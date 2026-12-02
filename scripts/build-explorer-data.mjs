@@ -208,6 +208,18 @@ function matchProvince(text, fallbackName) {
 
 // ---------------------------------------------------------------- baca data
 
+const maxSkdByJabatan = new Map();
+for (const row of readCsv(join(cleanDir, 'formasi_unik_2024.csv'), (r) => ({
+	jabatan: (r.jabatan_norm ?? '').trim().toUpperCase(),
+	max: r.skor_skd_max_lulus
+}))) {
+	if (!row.jabatan) continue;
+	const nilai = num(row.max);
+	if (nilai == null) continue;
+	const lama = maxSkdByJabatan.get(row.jabatan);
+	if (lama == null || nilai > lama) maxSkdByJabatan.set(row.jabatan, nilai);
+}
+
 const formasiRows = readCsv(join(cleanDir, 'formasi_2026_enriched.csv'));
 const jurusanRows = readCsv(join(cleanDir, 'jurusan_x_formasi_2026.csv'), (r) => ({
 	no: r.no,
@@ -284,6 +296,7 @@ const COLS = [
 	'keyakinan',
 	'skdMin',
 	'skdMed',
+	'skdMax',
 	'lat',
 	'lon',
 	'geoSumber',
@@ -362,6 +375,7 @@ for (const r of formasiRows) {
 		r.est_keyakinan.trim(),
 		num(r.skd_ref_min_24),
 		num(r.skd_ref_med_24),
+		maxSkdByJabatan.get(r.nama_jabatan.trim().toUpperCase()) ?? null,
 		round(lat, 5),
 		round(lon, 5),
 		geoSumber,

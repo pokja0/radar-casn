@@ -183,12 +183,29 @@ export interface HasilPencarian {
 		provinsi: Record<string, number>;
 		jenis: Record<string, number>;
 	};
+	wajibJurusan: boolean;
 }
 
 export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian {
 	const jurusan = params.jurusan ? (JURUSAN_BY_SLUG.get(params.jurusan) ?? null) : null;
-	const ids: Iterable<number> = jurusan ? (JURUSAN_MAP[jurusan.s] ?? []) : FORMASI.keys();
 	const asal = asalJarak(params);
+
+	if (!jurusan) {
+		return {
+			items: [],
+			total: 0,
+			page: 1,
+			pageSize,
+			totalPages: 1,
+			hasMore: false,
+			asal,
+			jurusan: null,
+			facets: { provinsi: {}, jenis: {} },
+			wajibJurusan: true
+		};
+	}
+
+	const ids: Iterable<number> = JURUSAN_MAP[jurusan.s] ?? [];
 	const instansiNama = params.instansi ? INSTANSI_BY_SLUG.get(params.instansi)?.nama : null;
 
 	const facetProvinsi: Record<string, number> = {};
@@ -242,7 +259,8 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		hasMore: page < totalPages,
 		asal,
 		jurusan,
-		facets: { provinsi: facetProvinsi, jenis: facetJenis }
+		facets: { provinsi: facetProvinsi, jenis: facetJenis },
+		wajibJurusan: false
 	};
 }
 

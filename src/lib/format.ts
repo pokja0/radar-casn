@@ -32,6 +32,16 @@ export function rupiahRentang(min: number | null, max: number | null): string {
 export const km = (value: number | null | undefined): string =>
 	value == null || !Number.isFinite(value) ? '—' : `${angka1(value)} km`;
 
+export function rentangSkd(
+	min: number | null | undefined,
+	max: number | null | undefined
+): string {
+	if (min == null && max == null) return '—';
+	if (min == null) return angka(max);
+	if (max == null) return angka(min);
+	return `${angka(min)}–${angka(max)}`;
+}
+
 export function rupiahSingkat(value: number | null | undefined): string {
 	if (value == null || !Number.isFinite(value)) return '—';
 	if (value >= 1_000_000_000) return `Rp${angka1(value / 1_000_000_000)} M`;

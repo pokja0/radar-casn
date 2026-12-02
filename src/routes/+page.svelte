@@ -14,13 +14,20 @@
 
 	let jurusan = $state<Pilihan | null>(null);
 	let wilayah = $state<Pilihan | null>(null);
+	let errorJurusan = $state('');
 
 	function cari(event: SubmitEvent) {
 		event.preventDefault();
+		if (!jurusan) {
+			errorJurusan = 'Pilih jurusan dulu, ya. Biar hasilnya nggak 21 ribu semuanya.';
+			document.getElementById('cari-jurusan')?.focus();
+			return;
+		}
+		errorJurusan = '';
 		const params = new URLSearchParams();
-		if (jurusan) params.set('jurusan', jurusan.value);
+		params.set('jurusan', jurusan.value);
 		if (wilayah) params.set('wilayah', wilayah.value);
-		goto(`/formasi${params.size ? `?${params}` : ''}`);
+		goto(`/formasi?${params.toString()}`);
 	}
 
 	const langkah = [
@@ -67,7 +74,10 @@
 						id="cari-jurusan"
 						tipe="jurusan"
 						placeholder="Contoh: Akuntansi"
-						onselect={(opsi) => (jurusan = opsi)}
+						onselect={(opsi) => {
+							jurusan = opsi;
+							errorJurusan = '';
+						}}
 					/>
 				</div>
 				<div>
@@ -88,8 +98,11 @@
 					</button>
 				</div>
 			</div>
+			{#if errorJurusan}
+				<p class="mt-2 px-1 text-[11px] font-semibold text-brick" role="alert">{errorJurusan}</p>
+			{/if}
 			<p class="mt-3 px-1 text-[11px] text-muted">
-				Isi jurusan aja dulu juga boleh. Tambahin lokasi kalau mau lihat jarak. Nggak perlu bikin akun, kok.
+				Jurusan wajib dipilih. Tambahin lokasi kalau mau lihat jarak. Nggak perlu bikin akun, kok.
 			</p>
 		</form>
 
@@ -107,37 +120,9 @@
 	</div>
 </section>
 
-<section class="container-page -mt-5">
-	<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
-		{#each [{ label: 'Formasi live', nilai: data.ringkas.formasi }, { label: 'Kursi tersedia', nilai: data.ringkas.kuota }, { label: 'Instansi', nilai: data.ringkas.instansi }, { label: 'Jurusan unik', nilai: data.ringkas.jurusan }] as stat (stat.label)}
-			<div class="card-base px-4 py-3.5">
-				<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
-				<p class="mt-0.5 text-xl font-extrabold tracking-tight sm:text-2xl">{angka(stat.nilai)}</p>
-			</div>
-		{/each}
-	</div>
-</section>
 
-<section class="container-page mt-4 grid gap-3 sm:grid-cols-3">
-	<div class="card-base flex items-center gap-3 px-4 py-3">
-		<span class="rounded-lg bg-brand-soft px-2 py-1 text-xs font-bold text-brand-deep">
-			{angka(data.zona.tinggi)}
-		</span>
-		<p class="text-xs text-muted"><strong class="text-ink">Peluang tinggi</strong> dari sinyal histori</p>
-	</div>
-	<div class="card-base flex items-center gap-3 px-4 py-3">
-		<span class="rounded-lg bg-ochre-soft px-2 py-1 text-xs font-bold text-ochre">
-			{angka(data.zona.sedang)}
-		</span>
-		<p class="text-xs text-muted"><strong class="text-ink">Persaingan sedang</strong> atau formasi baru</p>
-	</div>
-	<div class="card-base flex items-center gap-3 px-4 py-3">
-		<span class="rounded-lg bg-brick-soft px-2 py-1 text-xs font-bold text-brick">
-			{angka(data.zona.ketat)}
-		</span>
-		<p class="text-xs text-muted"><strong class="text-ink">Perlu waspada</strong> kuota/lokasi</p>
-	</div>
-</section>
+
+
 
 <section class="container-page mt-12">
 	<div class="flex items-end justify-between gap-4">
@@ -162,64 +147,19 @@
 	</div>
 </section>
 
-<section class="container-page mt-12">
-	<div class="flex items-end justify-between gap-4">
+<section class="container-page mt-10">
+	<a
+		href="/instansi"
+		class="card-base flex flex-wrap items-center justify-between gap-3 p-5 transition hover:border-brand-line hover:shadow-sm sm:flex-nowrap"
+	>
 		<div>
-			<p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Instansi</p>
-			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Instansi dengan kuota terbesar</h2>
+			<h2 class="text-sm font-bold">Mau lihat per instansi?</h2>
+			<p class="mt-1 text-xs text-muted">
+				22 instansi, lengkap dengan kuota, fill rate, dan estimasi pendapatan.
+			</p>
 		</div>
-		<a href="/instansi" class="text-sm font-semibold text-brand-deep hover:underline">Semua instansi</a>
-	</div>
-
-	<div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-		{#each data.instansi as inst (inst.slug)}
-			<a
-				href="/formasi?instansi={inst.slug}"
-				class="card-base group flex flex-col gap-3 p-4 transition hover:border-brand-line hover:shadow-sm"
-			>
-				<div class="flex items-start justify-between gap-2">
-					<p class="text-sm font-bold leading-snug text-ink group-hover:text-brand-deep">
-						{inst.nama}
-					</p>
-					<ZoneBadge zona={inst.zona} ringkas />
-				</div>
-				<div class="grid grid-cols-3 gap-2 text-center">
-					<div>
-						<p class="text-[10px] uppercase tracking-wide text-muted">Kursi</p>
-						<p class="text-sm font-bold">{angka(inst.kuota)}</p>
-					</div>
-					<div>
-						<p class="text-[10px] uppercase tracking-wide text-muted">Formasi</p>
-						<p class="text-sm font-bold">{angka(inst.formasi)}</p>
-					</div>
-					<div>
-						<p class="text-[10px] uppercase tracking-wide text-muted">Terisi 2024</p>
-						<p class="text-sm font-bold">{persen(inst.fill24)}</p>
-					</div>
-				</div>
-				<p class="text-[11px] text-muted">
-					Rasio 2024{' '}<strong class="text-ink">1 : {angka1(inst.rasio24)}</strong> · estimasi 2026{' '}
-					<strong class="text-ink">1 : {angka1(inst.estRasio)}</strong>
-				</p>
-			</a>
-		{/each}
-	</div>
-</section>
-
-<section class="container-page mt-12">
-	<div class="card-base overflow-hidden">
-		<div class="grid gap-0 sm:grid-cols-3">
-			{#each langkah as item, i (item.judul)}
-				<div class="border-b border-line p-5 last:border-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
-					<span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-sm font-extrabold text-ink">
-						{i + 1}
-					</span>
-					<h3 class="mt-3 text-sm font-bold">{item.judul}</h3>
-					<p class="mt-1 text-xs leading-relaxed text-muted">{item.isi}</p>
-				</div>
-			{/each}
-		</div>
-	</div>
+		<span class="shrink-0 text-sm font-semibold text-brand-deep">Kenalan →</span>
+	</a>
 </section>
 
 <section class="container-page mt-10 mb-4">

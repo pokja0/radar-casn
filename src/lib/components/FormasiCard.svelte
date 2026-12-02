@@ -1,7 +1,7 @@
 <script lang="ts">
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { angka, angka1, km, labelJenis, pecahLokasi, rupiahSingkat } from '#lib/format';
+	import { angka, angka1, km, labelJenis, pecahLokasi, rentangSkd, rupiahSingkat } from '#lib/format';
 	import type { HasilFormasi } from '#lib/types';
 
 	let {
@@ -55,8 +55,8 @@
 			</dd>
 		</div>
 		<div>
-			<dt class="text-[10px] font-semibold uppercase tracking-wide text-muted">SKD 2024</dt>
-			<dd class="text-sm font-bold text-ink">{item.skdMin == null ? '—' : angka(item.skdMin)}</dd>
+			<dt class="text-[10px] font-semibold uppercase tracking-wide text-muted" title="Rentang nilai SKD peserta yang lulus 2024">SKD lulus</dt>
+			<dd class="text-sm font-bold text-ink">{rentangSkd(item.skdMin, item.skdMax)}</dd>
 		</div>
 	</dl>
 
@@ -67,7 +67,7 @@
 				<circle cx="12" cy="10" r="2.5" />
 			</svg>
 			{#if item.jarak == null}
-				Pilih lokasi untuk lihat jarak
+				Pilih lokasi buat lihat jarak
 			{:else}
 				≈ {km(item.jarak)}{perkiraan ? ' (perkiraan)' : ''}
 				{#if asal}<span class="hidden sm:inline">dari {asal.label}</span>{/if}

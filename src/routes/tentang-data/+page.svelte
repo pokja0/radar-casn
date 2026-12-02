@@ -173,6 +173,12 @@
 				</div>
 			{/each}
 		</div>
+
+		<p class="mt-3 text-[10px] leading-relaxed text-muted">
+			<strong class="text-ink">Rentang SKD lulus</strong> = nilai minimum–maksimum peserta
+			yang lulus SKD 2024 pada jabatan yang sama (agregat nasional). Ini acuan, bukan
+			jaminan lolos, ya.
+		</p>
 	</section>
 
 	<section class="mt-8">

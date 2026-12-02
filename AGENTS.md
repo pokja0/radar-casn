@@ -75,7 +75,8 @@ Dataset referensi lokal:
 1. `bun run sync:data` menjalankan tiga skrip berurutan.
 2. `sync-snapshot.mjs` menulis `src/lib/casn-snapshot.ts` dari audit summary.
 3. `build-explorer-data.mjs` membaca CSV, mencocokkan lokasi ke kota/provinsi/
-   instansi, lalu menulis `src/lib/data/*.json` + `static/data/*.json`.
+   instansi, mengambil batas atas SKD lulus 2024 per `jabatan_norm`, lalu
+   menulis `src/lib/data/*.json` + `static/data/*.json`.
 4. `validate-data.mjs` mencocokkan jumlah, join, kuota, zona, dan geolokasi
    dengan audit summary; keluar 1 bila gagal.
 5. Halaman memakai `src/lib/server/data.ts` (SSR) dan hanya mengirim hasil
@@ -114,6 +115,12 @@ Dataset referensi lokal:
 - **`audit_summary.json` bisa lebih tua dari scrape terbaru.** Bandingkan
   `generated_at` dengan `scraped_at_utc` di `output/` Scraping CASN.
 - **Jangan klaim cakupan 100%.** API baru memuat 22 dari 24 instansi.
+- **Jurusan wajib dipilih.** `cariFormasi` sengaja mengembalikan hasil kosong
+  tanpa `jurusan`; jangan mengembalikan seluruh 21.429 formasi karena membuat
+  halaman berat dan pengguna bingung.
+- **Rentang SKD lulus = agregat jabatan nasional 2024**, bukan nilai spesifik
+  formasi. Batas atas diambil dari `formasi_unik_2024.skor_skd_max_lulus` per
+  `jabatan_norm`; jangan menampilkannya sebagai jaminan lolos.
 - **Jarak selalu perkiraan.** 60,2% formasi cocok ke kota, sisanya provinsi atau
   kantor pusat instansi. Jangan hapus label `≈`/“perkiraan”.
 - **Koordinat OSM bisa salah/ambigu.** Kementerian Kehutanan, Kemenag, dan BSSN

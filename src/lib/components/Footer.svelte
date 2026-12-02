@@ -33,7 +33,6 @@
 				<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
 				<li><a class="text-ink hover:text-brand-deep" href="/instansi">Kenalan sama instansi</a></li>
 				<li><a class="text-ink hover:text-brand-deep" href="/bandingkan">Adu formasi</a></li>
-				<li><a class="text-ink hover:text-brand-deep" href="/formasi?sort=jarak">Formasi terdekat</a></li>
 			</ul>
 		</div>
 

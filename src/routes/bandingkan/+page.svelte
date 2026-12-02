@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { angka, angka1, km, labelJenis, persen, rupiahRentang } from '#lib/format';
+	import { angka, angka1, km, labelJenis, persen, rentangSkd, rupiahRentang } from '#lib/format';
 	import { compare } from '#lib/stores/compare.svelte';
 	import type { PageData } from './$types';
 
@@ -35,8 +35,8 @@
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota) },
 		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`) },
 		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase) },
-		{ label: 'SKD min 2024', nilai: (item) => angka(item.formasi.skdMin) },
-		{ label: 'SKD median 2024', nilai: (item) => angka(item.formasi.skdMed) },
+		{ label: 'SKD lulus 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax) },
+		{ label: 'Median SKD 2024', nilai: (item) => angka(item.formasi.skdMed) },
 		{ label: 'Jarak', nilai: (item) => (item.jarak == null ? '—' : `≈ ${km(item.jarak)}`) },
 		{ label: 'Gaji', nilai: (item) => rupiahRentang(item.formasi.gajiMin, item.formasi.gajiMax) },
 		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—' },

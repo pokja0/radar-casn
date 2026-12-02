@@ -55,7 +55,8 @@ Aturan penting:
 
 ### Kontrak URL
 
-Semua state ada di URL agar bisa dibagikan dan tahan refresh.
+Semua state ada di URL agar bisa dibagikan dan tahan refresh. Parameter
+`jurusan` **wajib**; tanpa itu halaman hanya menampilkan prompt pemilihan.
 
 | Parameter | Contoh | Arti |
 |---|---|---|
@@ -73,8 +74,9 @@ Semua state ada di URL agar bisa dibagikan dan tahan refresh.
 ### Alur server
 
 1. `load` mem-parse query dan memvalidasi nilai.
-2. `cariFormasi` mengambil daftar id formasi dari `jurusan-map.json` (atau
-   seluruh formasi bila tanpa jurusan).
+2. `cariFormasi` mengambil daftar id formasi dari `jurusan-map.json`. Bila
+   `jurusan` kosong/tidak valid, hasil langsung kosong dengan flag
+   `wajibJurusan`; halaman tidak pernah merender 21.429 formasi sekaligus.
 3. Setiap id di-join ke baris `formasi.json`, lalu difilter jenjang/rumpun
    (indeks balik `formasi → jurusan`), provinsi, jenis, dan instansi.
 4. Jarak dihitung dengan Haversine bila ada `wilayah`/`lat`/`lon`.
@@ -237,6 +239,7 @@ Otomatis (`bun run validate:data`):
 - [ ] Jumlah instansi = `counts.instansi_2026_live`.
 - [ ] Tidak ada id formasi duplikat; semua pemetaan menunjuk id valid.
 - [ ] Kuota per instansi sama dengan `ringkasan_instansi_2026.csv`.
+- [ ] Setiap rentang SKD memenuhi `skdMax >= skdMin`.
 - [ ] Total sumber geolokasi = jumlah formasi.
 - [ ] Tidak ada kolom PII (`nik`, `email`, `no_hp`, dst.).
 - [ ] `meta.json` konsisten dengan hasil hitung ulang.
@@ -274,6 +277,8 @@ socials: {
 ## 8. Catatan performa
 
 - Dataset server ±27 MB (formasi + detail + pemetaan) tidak masuk bundle client.
+- Skor SKD memakai rentang lulus 2024: batas atas diagregasi dari
+  `formasi_unik_2024.skor_skd_max_lulus` per `jabatan_norm` (cakupan ±90%).
 - JS client terbesar ±54 KB (Fuse.js + runtime SvelteKit), CSS ±39 KB.
 - Font Plus Jakarta Sans di-self-host (satu berkas woff2 ±27 KB).
 - Autocomplete dimuat saat fokus, bukan saat first paint.

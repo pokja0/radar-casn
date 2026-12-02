@@ -1,4 +1,4 @@
-import { cariFormasi, getFilterOptions, getJurusan, getWilayah } from '#lib/server/data';
+import { JURUSAN, cariFormasi, getFilterOptions, getJurusan, getWilayah } from '#lib/server/data';
 import type { QueryFormasi, SortKey } from '#lib/types';
 
 const SORT: SortKey[] = ['peluang', 'jarak', 'kuota', 'skd'];
@@ -40,8 +40,15 @@ export const load = ({ url }: { url: URL }) => {
 		detail.set('lon', q.lon.toFixed(4));
 	}
 
+	const populer = [...JURUSAN]
+		.sort((a, b) => b.c - a.c)
+		.slice(0, 6)
+		.map((j) => ({ s: j.s, n: j.n }));
+
 	return {
 		hasil,
+		populer,
+		wajibJurusan: !hasil.jurusan,
 		options: getFilterOptions(),
 		q,
 		queryString: url.searchParams.toString(),

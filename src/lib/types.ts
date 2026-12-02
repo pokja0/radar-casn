@@ -43,6 +43,7 @@ export interface Formasi {
 	keyakinan: string;
 	skdMin: number | null;
 	skdMed: number | null;
+	skdMax: number | null;
 	lat: number;
 	lon: number;
 	geoSumber: GeoSumber;

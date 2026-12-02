@@ -92,28 +92,32 @@
 		<div>
 			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Cari formasi yang pas</h1>
 			<p class="mt-1 text-sm text-muted">
-				{angka(data.hasil.total)} formasi
-				{#if data.jurusanTerpilih}
-					buat jurusan <strong class="text-ink">{data.jurusanTerpilih.n}</strong>
+				{#if data.wajibJurusan}
+					Pilih jurusan dulu buat mulai
 				{:else}
-					dari 22 instansi
+					{angka(data.hasil.total)} formasi
+					{#if data.jurusanTerpilih}
+						buat jurusan <strong class="text-ink">{data.jurusanTerpilih.n}</strong>
+					{/if}
 				{/if}
 			</p>
 		</div>
-		<div class="flex items-center gap-2">
-			<label for="sort" class="text-[11px] font-semibold uppercase tracking-wide text-muted">Urutkan</label>
-			<select
-				id="sort"
-				class="select-field w-auto py-2 text-xs"
-				value={sortAktif}
-				onchange={(event) => atur('sort', event.currentTarget.value)}
-			>
-				<option value="peluang">Peluang terbaik</option>
-				<option value="jarak">Jarak terdekat</option>
-				<option value="kuota">Kuota terbesar</option>
-				<option value="skd">SKD terendah</option>
-			</select>
-		</div>
+		{#if !data.wajibJurusan}
+			<div class="flex items-center gap-2">
+				<label for="sort" class="text-[11px] font-semibold uppercase tracking-wide text-muted">Urutkan</label>
+				<select
+					id="sort"
+					class="select-field w-auto py-2 text-xs"
+					value={sortAktif}
+					onchange={(event) => atur('sort', event.currentTarget.value)}
+				>
+					<option value="peluang">Peluang terbaik</option>
+					<option value="jarak">Jarak terdekat</option>
+					<option value="kuota">Kuota terbesar</option>
+					<option value="skd">SKD terendah</option>
+				</select>
+			</div>
+		{/if}
 	</div>
 
 	<div class="card-base mt-4 p-3 sm:p-4">
@@ -179,6 +183,33 @@
 		{/if}
 	</div>
 
+		{#if data.wajibJurusan}
+		<div class="card-base mt-4 p-6 text-center sm:p-8">
+			<p class="text-sm font-bold">Pilih jurusan dulu, ya</p>
+			<p class="mx-auto mt-1 max-w-md text-xs leading-relaxed text-muted">
+				Kami saring formasi yang benar-benar menerima jurusanmu. Kalau tanpa jurusan,
+				daftarnya bisa 21 ribu dan malah bikin bingung.
+			</p>
+			{#if data.q.instansi || data.q.provinsi || data.q.jenis || data.q.jenjang || data.q.rumpun}
+				<p class="mt-2 text-[11px] text-muted">
+					Filter yang sudah kamu pilih tetap aktif setelah jurusan dipilih.
+				</p>
+			{/if}
+			<p class="mt-4 text-[10px] font-semibold uppercase tracking-wide text-muted">
+				Mulai dari jurusan populer
+			</p>
+			<div class="mt-2 flex flex-wrap justify-center gap-1.5">
+				{#each data.populer as j (j.s)}
+					<a
+						href="/formasi?jurusan={j.s}"
+						class="chip transition hover:border-brand-line hover:bg-brand-soft hover:text-ink"
+					>
+						{j.n}
+					</a>
+				{/each}
+			</div>
+		</div>
+	{:else}
 	<div class="mt-4 lg:grid lg:grid-cols-[250px_1fr] lg:items-start lg:gap-6">
 		<aside class="hidden lg:sticky lg:top-20 lg:block">
 			<div class="card-base p-4">
@@ -260,4 +291,5 @@
 			{/if}
 		</div>
 	</div>
+	{/if}
 </div>

@@ -9,6 +9,7 @@
 		labelJenis,
 		pecahLokasi,
 		persen,
+		rentangSkd,
 		rupiah,
 		rupiahRentang
 	} from '#lib/format';
@@ -35,9 +36,10 @@
 	);
 
 	let bar = $derived([
-		{ label: 'SKD minimum 2024', nilai: f.skdMin, warna: 'bg-brand-strong' },
-		{ label: 'Median lulus 2024', nilai: f.skdMed, warna: 'bg-ink' },
-		{ label: 'Passing grade total', nilai: passingGrade, warna: 'bg-brand-strong' }
+		{ label: 'SKD minimum lulus', nilai: f.skdMin, warna: 'bg-brand-strong' },
+		{ label: 'Median lulus', nilai: f.skdMed, warna: 'bg-ink' },
+		{ label: 'SKD maksimum lulus', nilai: f.skdMax, warna: 'bg-ochre' },
+		{ label: 'Passing grade total', nilai: passingGrade, warna: 'bg-brick' }
 	]);
 
 	const skala = 500;
@@ -82,7 +84,7 @@
 	</p>
 
 	<div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}` }, { label: 'Est. pendaftar', nilai: angka(f.estBase) }, { label: 'SKD acuan', nilai: f.skdMin == null ? '—' : angka(f.skdMin) }, { label: 'Jarak', nilai: data.jarak == null ? '—' : `≈ ${km(data.jarak)}` }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
+		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}` }, { label: 'Est. pendaftar', nilai: angka(f.estBase) }, { label: 'SKD lulus', nilai: rentangSkd(f.skdMin, f.skdMax) }, { label: 'Jarak', nilai: data.jarak == null ? '—' : `≈ ${km(data.jarak)}` }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
 			<div class="card-base px-3.5 py-3">
 				<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
 				<p class="mt-0.5 text-base font-extrabold tracking-tight">{stat.nilai}</p>
@@ -165,9 +167,13 @@
 						</div>
 					{/each}
 				</div>
-				<p class="mt-3 text-[10px] leading-relaxed text-muted">
+				<p class="mt-3 text-xs leading-relaxed text-muted">
+					Rentang peserta yang lulus 2024: <strong class="text-ink">{rentangSkd(f.skdMin, f.skdMax)}</strong>,
+					median <strong class="text-ink">{angka(f.skdMed)}</strong>.
+				</p>
+				<p class="mt-2 text-[10px] leading-relaxed text-muted">
 					Passing grade resmi: TWK 65 + TIU 80 + TKP 166 = 311. Bar ini bukan distribusi nilai
-					pelamar, ya—cuma pembanding antara acuan formasi dan passing grade.
+					pelamar, ya—cuma pembanding antara acuan jabatan dan passing grade.
 				</p>
 			</section>
 
@@ -249,7 +255,7 @@
 				<dl class="mt-3 space-y-2 text-xs">
 					<div class="flex justify-between gap-2"><dt class="text-muted">Kuota</dt><dd class="font-bold">{angka(f.kuota)}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Estimasi rasio</dt><dd class="font-bold">{f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}`}</dd></div>
-					<div class="flex justify-between gap-2"><dt class="text-muted">SKD minimum 2024</dt><dd class="font-bold">{angka(f.skdMin)}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">SKD lulus 2024</dt><dd class="font-bold">{rentangSkd(f.skdMin, f.skdMax)}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Jarak</dt><dd class="font-bold">{data.jarak == null ? '—' : `≈ ${km(data.jarak)}`}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Gaji</dt><dd class="text-right font-bold">{rupiahRentang(f.gajiMin, f.gajiMax)}</dd></div>
 				</dl>

@@ -58,6 +58,11 @@ for (const row of rows) {
 	cek(Boolean(row[idx('jabatan')]), `jabatan kosong pada formasi ${id}`);
 	cek(Boolean(row[idx('provinsi')]), `provinsi kosong pada formasi ${id}`);
 	cek(Number(row[idx('kuota')]) > 0, `kuota tidak valid pada formasi ${id}`);
+	const skdMin = row[idx('skdMin')];
+	const skdMax = row[idx('skdMax')];
+	if (skdMin != null && skdMax != null) {
+		cek(skdMax >= skdMin, `rentang SKD terbalik pada formasi ${id}: ${skdMin}–${skdMax}`);
+	}
 }
 cek(Object.keys(detail).length === rows.length, `detail ${Object.keys(detail).length} != formasi ${rows.length}`);
 
