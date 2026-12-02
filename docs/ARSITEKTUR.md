@@ -153,6 +153,7 @@ CREATE TABLE formasi_geo (
   latitude        REAL NOT NULL,
   longitude       REAL NOT NULL,
   sumber          TEXT NOT NULL CHECK (sumber IN ('kota','provinsi','instansi')),
+  akurasi         TEXT NOT NULL CHECK (akurasi IN ('kantor','ibukota','instansi','centroid')),
   label           TEXT NOT NULL,
   perkiraan       INTEGER NOT NULL DEFAULT 1
 );
@@ -190,7 +191,7 @@ Padanan JSON:
 |---|---|
 | `instansi` + `instansi_koordinat` | `src/lib/data/instansi.json`, `data/instansi-koordinat.json` |
 | `wilayah` | `src/lib/data/wilayah.json` |
-| `formasi` + `formasi_geo` | `src/lib/data/formasi.json` (kolom `lat`, `lon`, `geoSumber`, `geoNama`) |
+| `formasi` + `formasi_geo` | `src/lib/data/formasi.json` (kolom `lat`, `lon`, `geoSumber`, `geoNama`, `geoAkurasi`) |
 | `formasi_jurusan` | `src/lib/data/jurusan-map.json` |
 | `jurusan` | `src/lib/data/jurusan-index.json` |
 
@@ -201,12 +202,13 @@ sehingga request tidak perlu join lagi.
 
 Sumber yang dipakai:
 
-- **OpenStreetMap/Overpass** untuk kantor pemerintah:
-  `nwr["government"="ministry"]` di area Indonesia.
-- **Nominatim** untuk verifikasi kantor pusat per instansi (satu request per
-  instansi, User-Agent jelas, jeda ≥1 detik).
-- **Dataset kota/kabupaten**: `data/wilayah-kota.csv` (514 wilayah, koordinat
-  OSM) dan `data/provinsi.json` (38 provinsi).
+- **OpenStreetMap/Overpass** untuk kantor gubernur, bupati, dan walikota.
+- **Nominatim** untuk verifikasi kantor pusat instansi dan beberapa kantor
+  daerah (satu request per titik, User-Agent jelas, jeda ≥1 detik).
+- **Dataset kota/kabupaten**: `data/wilayah-kota.csv` (514 wilayah) dan
+  `data/provinsi.json` (38 provinsi).
+- **Ibu kota**: emsifa/api-wilayah-indonesia v2 (BPS) sebagai fallback bila
+  kantor pemerintahan belum terpetakan.
 
 Prosedur pembaruan:
 
@@ -218,13 +220,18 @@ Prosedur pembaruan:
    `akurasi`.
 5. Jalankan `bun run sync:data` untuk mem-join ulang ke formasi.
 
-Fallback berlapis:
+Urutan titik lokasi:
 
-| Kondisi | Titik | Label UI |
-|---|---|---|
-| Nama kota/kabupaten ditemukan di `lokasi_penempatan` | centroid kota | `≈ jarak` |
-| Nama provinsi ditemukan / kolom provinsi terisi | centroid provinsi | `≈ jarak (perkiraan)` |
-| `NASIONAL` tanpa kota/provinsi | kantor pusat instansi | `≈ jarak (perkiraan)` |
+| Prioritas | Titik | `geoAkurasi` | Label UI |
+|---|---|---|---|
+| 1 | Kantor bupati/walikota | `kantor` | `(titik: Kantor Bupati …)` |
+| 2 | Ibu kota kabupaten/kota | `ibukota` | `(perkiraan: Ibu kota …)` |
+| 3 | Kantor gubernur | `kantor` | `(titik: Kantor Gubernur …)` |
+| 4 | Ibu kota provinsi | `ibukota` | `(perkiraan: Ibu kota …)` |
+| 5 | Kantor pusat instansi | `instansi` | `(perkiraan: Kantor pusat …)` |
+
+Cakupan saat ini: 32/38 kantor gubernur dan 312/514 kantor bupati/walikota
+terpetakan langsung. Sisanya memakai ibu kota, bukan centroid kabupaten.
 
 Catatan: koordinat OSM bisa tidak lengkap untuk instansi daerah. Jangan
 menghapus label “perkiraan” hanya karena hasilnya terlihat masuk akal.

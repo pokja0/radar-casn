@@ -147,7 +147,7 @@
 		</div>
 
 		<p class="mt-3 text-[12px] leading-relaxed text-muted">
-			Jarak dihitung dari {data.asal?.label ?? 'lokasi yang kamu pilih'} dan bisa berupa
+			Jarak dihitung dari {data.asal?.titik ?? 'lokasi yang kamu pilih'} dan bisa berupa
 			perkiraan. Angka rasio, pendaftar, dan SKD juga estimasi—bukan angka resmi.
 		</p>
 

@@ -13,11 +13,16 @@ export const load = ({ url }: { url: URL }) => {
 	const lon = Number(url.searchParams.get('lon'));
 	const wilayah = wilayahKode ? (getWilayah(wilayahKode) ?? null) : null;
 
-	let asal: { label: string; lat: number; lon: number } | null = null;
+	let asal: { label: string; titik: string; lat: number; lon: number } | null = null;
 	if (Number.isFinite(lat) && Number.isFinite(lon) && url.searchParams.has('lat')) {
-		asal = { label: 'lokasi perangkat', lat, lon };
+		asal = { label: 'lokasi perangkat', titik: 'Lokasi perangkat', lat, lon };
 	} else if (wilayah) {
-		asal = { label: `${wilayah.n}, ${wilayah.p}`, lat: wilayah.lat, lon: wilayah.lon };
+		asal = {
+			label: `${wilayah.n}, ${wilayah.p}`,
+			titik: wilayah.t ?? wilayah.n,
+			lat: wilayah.lat,
+			lon: wilayah.lon
+		};
 	}
 
 	const items = getBanyakFormasi(ids).map((item) => ({

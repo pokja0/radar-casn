@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T14:57:49.055Z",
+ "generatedAt": "2026-12-02T22:41:33.681Z",
  "sumberGeneratedAt": "2026-12-02 19:46:13 WITA",
  "kalibrasiGeneratedAt": "2026-11-29 13:33:45 WITA",
  "counts": {
@@ -79,6 +79,12 @@
    "kota": 12896,
    "provinsi": 4645,
    "instansi": 3888
+  },
+  "geoAkurasi": {
+   "kantor": 12393,
+   "ibukota": 5148,
+   "instansi": 3888,
+   "centroid": 0
   },
   "geoPersenKota": 60.2,
   "datasets": {

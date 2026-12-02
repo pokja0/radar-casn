@@ -94,6 +94,7 @@ tautan disembunyikan.
 
 ## Atribusi
 
-- Data peta: © OpenStreetMap contributors (ODbL).
+- Data peta & kantor pemerintah: © OpenStreetMap contributors (ODbL).
+- Koordinat ibu kota fallback: emsifa/api-wilayah-indonesia v2 (BPS).
 - Data formasi & estimasi: pipeline Scraping CASN, bersumber dari SSCASN BKN.
 - Estimasi bukan angka resmi. Selalu cek pengumuman SSCASN.

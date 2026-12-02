@@ -1,5 +1,6 @@
 export type Zona = 'tinggi' | 'sedang' | 'ketat';
 export type GeoSumber = 'kota' | 'provinsi' | 'instansi';
+export type GeoAkurasi = 'kantor' | 'ibukota' | 'instansi' | 'centroid';
 
 export interface Jurusan {
 	/** slug */
@@ -20,6 +21,8 @@ export interface Wilayah {
 	p: string;
 	lat: number;
 	lon: number;
+	akurasi: GeoAkurasi;
+	t?: string;
 }
 
 export interface Formasi {
@@ -48,6 +51,7 @@ export interface Formasi {
 	lon: number;
 	geoSumber: GeoSumber;
 	geoNama: string;
+	geoAkurasi: GeoAkurasi;
 }
 
 export interface FormasiDetail {

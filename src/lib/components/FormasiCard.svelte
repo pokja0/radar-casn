@@ -11,12 +11,15 @@
 	}: {
 		item: HasilFormasi;
 		query?: string;
-		asal?: { label: string } | null;
+		asal?: { label: string; titik?: string } | null;
 	} = $props();
 
 	let bagian = $derived(pecahLokasi(item.lokasi));
 	let href = $derived(`/formasi/${item.id}${query ? `?${query}` : ''}`);
-	let perkiraan = $derived(item.geoSumber !== 'kota');
+	let perkiraan = $derived(item.geoAkurasi !== 'kantor');
+	let titikLabel = $derived(
+		item.geoAkurasi === 'kantor' ? item.geoNama : `${item.geoNama} (perkiraan)`
+	);
 </script>
 
 <article class="card-base flex flex-col gap-3 p-4 transition hover:border-brand-line hover:shadow-sm">
@@ -61,7 +64,7 @@
 	</dl>
 
 	<div class="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
-		<span class="inline-flex items-center gap-1" title="Perkiraan dari {item.geoNama}">
+		<span class="inline-flex items-center gap-1" title="Titik acuan: {titikLabel}">
 			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 				<path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
 				<circle cx="12" cy="10" r="2.5" />
@@ -70,7 +73,7 @@
 				Pilih lokasi buat lihat jarak
 			{:else}
 				≈ {km(item.jarak)}{perkiraan ? ' (perkiraan)' : ''}
-				{#if asal}<span class="hidden sm:inline">dari {asal.label}</span>{/if}
+				{#if asal}<span class="hidden sm:inline">dari {asal.titik ?? asal.label}</span>{/if}
 			{/if}
 		</span>
 		<span>{rupiahSingkat(item.gajiMin)} – {rupiahSingkat(item.gajiMax)}</span>

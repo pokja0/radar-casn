@@ -53,6 +53,7 @@ export const META = metaRaw as {
 		pemetaan: number;
 		instansi: number;
 		geo: Record<string, number>;
+		geoAkurasi: Record<string, number>;
 		geoPersenKota: number;
 		datasets: Record<string, number>;
 	};
@@ -144,6 +145,7 @@ export function haversine(lat1: number, lon1: number, lat2: number, lon2: number
 
 export interface AsalJarak {
 	label: string;
+	titik: string;
 	lat: number;
 	lon: number;
 }
@@ -155,11 +157,17 @@ function asalJarak(params: QueryFormasi): AsalJarak | null {
 		Number.isFinite(params.lat) &&
 		Number.isFinite(params.lon)
 	) {
-		return { label: 'Lokasi perangkat', lat: params.lat, lon: params.lon };
+		return { label: 'Lokasi perangkat', titik: 'Lokasi perangkat', lat: params.lat, lon: params.lon };
 	}
 	if (params.wilayah) {
 		const wilayah = WILAYAH_BY_KODE.get(params.wilayah);
-		if (wilayah) return { label: `${wilayah.n}, ${wilayah.p}`, lat: wilayah.lat, lon: wilayah.lon };
+		if (wilayah)
+			return {
+				label: `${wilayah.n}, ${wilayah.p}`,
+				titik: wilayah.t ?? wilayah.n,
+				lat: wilayah.lat,
+				lon: wilayah.lon
+			};
 	}
 	return null;
 }

@@ -7,6 +7,7 @@
 
 	const c = $derived(data.meta.counts);
 	const geo = $derived(data.meta.eksplorer.geo ?? {});
+	const geoAkurasi = $derived(data.meta.eksplorer.geoAkurasi ?? {});
 	const ds = $derived(data.meta.eksplorer.datasets ?? {});
 
 	const dataset = $derived([
@@ -218,15 +219,22 @@
 				<span class="chip">Provinsi: {angka(geo.provinsi)}</span>
 				<span class="chip">Kantor pusat instansi: {angka(geo.instansi)}</span>
 			</div>
+			<div class="mt-2 flex flex-wrap gap-2">
+				<span class="chip chip-active">Kantor pemerintah: {angka(geoAkurasi.kantor)}</span>
+				<span class="chip">Ibu kota: {angka(geoAkurasi.ibukota)}</span>
+				<span class="chip">Perkiraan lain: {angka((geoAkurasi.instansi ?? 0) + (geoAkurasi.centroid ?? 0))}</span>
+			</div>
 			<p class="mt-3 text-sm leading-relaxed text-muted">
-				Kami cocokkan nama kota/kabupaten dari teks <code>lokasi_penempatan</code>. Kalau nggak
-				ketemu, dipakai titik tengah provinsi; kalau masih nggak ada, dipakai kantor pusat
-				instansi. Jaraknya dihitung pakai Haversine dan selalu dikasih tanda “≈” karena
-				titiknya bisa berupa perkiraan.
+				Kami cocokkan nama kota/kabupaten dari teks <code>lokasi_penempatan</code>. Titik
+				utamanya <strong class="text-ink">kantor bupati/walikota</strong>; kalau kantornya
+				belum terpetakan, dipakai <strong class="text-ink">ibu kota kabupaten/kota</strong>.
+				Untuk penempatan provinsi, dipakai <strong class="text-ink">kantor gubernur</strong>,
+				lalu ibu kota provinsi. Kalau semuanya nggak tersedia, dipakai kantor pusat instansi.
+				Jaraknya dihitung pakai Haversine dan selalu dikasih tanda “≈”.
 			</p>
 			<p class="mt-2 text-[12px] text-muted">
-				{data.meta.atribusi}. Sumber kota/kabupaten: dataset geocode wilayah Indonesia
-				(OpenStreetMap), 514 kabupaten/kota.
+				{data.meta.atribusi}. Data ibukota: emsifa/api-wilayah-indonesia (BPS). Kantor
+gubernur/bupati/walikota: OpenStreetMap via Overpass API.
 			</p>
 		</div>
 	</section>

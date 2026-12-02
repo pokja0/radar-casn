@@ -1,0 +1,3873 @@
+{
+	"sumber": "OpenStreetMap (Overpass API) + data ibukota emsifa/api-wilayah-indonesia",
+	"lisensi": "© OpenStreetMap contributors, ODbL",
+	"diambil": "2026-12-03",
+	"provinsi": {
+		"ACEH": {
+			"lat": 5.5703739,
+			"lon": 95.3407618,
+			"nama": "Kantor Gubernur Aceh",
+			"akurasi": "kantor",
+			"sumber": "OSM way/368785658"
+		},
+		"SUMATERA UTARA": {
+			"lat": 3.5808332,
+			"lon": 98.671736,
+			"nama": "Kantor Gubernur Sumatera Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM node/9218515229"
+		},
+		"SUMATERA BARAT": {
+			"lat": -0.9375843,
+			"lon": 100.3602774,
+			"nama": "Kantor Gubernur Sumatera Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/123481257"
+		},
+		"RIAU": {
+			"lat": 0.5172586,
+			"lon": 101.4462468,
+			"nama": "Kantor Gubernur Riau",
+			"akurasi": "kantor",
+			"sumber": "OSM way/318104574"
+		},
+		"JAMBI": {
+			"lat": -1.603087,
+			"lon": 103.5836619,
+			"nama": "Kantor Gubernur Jambi",
+			"akurasi": "kantor",
+			"sumber": "OSM node/2778131598"
+		},
+		"SUMATERA SELATAN": {
+			"lat": -2.9763945,
+			"lon": 104.7505498,
+			"nama": "Kantor Gubernur Sumatera Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/122232027"
+		},
+		"BENGKULU": {
+			"lat": -3.8215604,
+			"lon": 102.2835764,
+			"nama": "Kantor Gubernur Bengkulu",
+			"akurasi": "kantor",
+			"sumber": "OSM way/236165376"
+		},
+		"LAMPUNG": {
+			"lat": -5.4407786,
+			"lon": 105.258388,
+			"nama": "Kantor Gubernur Lampung",
+			"akurasi": "kantor",
+			"sumber": "OSM node/3875833262"
+		},
+		"KEPULAUAN BANGKA BELITUNG": {
+			"lat": -2.1527455,
+			"lon": 106.1597347,
+			"nama": "Kantor Gubernur Kepulauan Bangka Belitung",
+			"akurasi": "kantor",
+			"sumber": "OSM node/5492894573"
+		},
+		"KEPULAUAN RIAU": {
+			"lat": 0.8762342,
+			"lon": 104.4450796,
+			"nama": "Kantor Gubernur Kepulauan Riau",
+			"akurasi": "kantor",
+			"sumber": "OSM way/541367157"
+		},
+		"DKI JAKARTA": {
+			"lat": -6.1812627,
+			"lon": 106.8286123,
+			"nama": "Balai Kota DKI Jakarta",
+			"akurasi": "kantor",
+			"sumber": "OSM/Nominatim Balai Kota DKI Jakarta"
+		},
+		"JAWA BARAT": {
+			"lat": -6.9015419,
+			"lon": 107.6187689,
+			"nama": "Gedung Sate",
+			"akurasi": "kantor",
+			"sumber": "OSM/Nominatim Gedung Sate"
+		},
+		"JAWA TENGAH": {
+			"lat": -6.9939935,
+			"lon": 110.4199943,
+			"nama": "Kantor Gubernur Jawa Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/439247774"
+		},
+		"DI YOGYAKARTA": {
+			"lat": -7.7951518,
+			"lon": 110.3673019,
+			"nama": "Kantor Gubernur DI Yogyakarta",
+			"akurasi": "kantor",
+			"sumber": "OSM way/283412237"
+		},
+		"JAWA TIMUR": {
+			"lat": -7.2458488,
+			"lon": 112.7392995,
+			"nama": "Kantor Gubernur Jawa Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/18985436"
+		},
+		"BANTEN": {
+			"lat": -6.173912,
+			"lon": 106.1566675,
+			"nama": "Kantor Gubernur Banten",
+			"akurasi": "kantor",
+			"sumber": "OSM way/449532241"
+		},
+		"BALI": {
+			"lat": -8.6678749,
+			"lon": 115.2341217,
+			"nama": "Kantor Gubernur Bali",
+			"akurasi": "kantor",
+			"sumber": "OSM way/318343244"
+		},
+		"NUSA TENGGARA BARAT": {
+			"lat": -8.5819309,
+			"lon": 116.1096953,
+			"nama": "Kantor Gubernur Nusa Tenggara Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/181976258"
+		},
+		"NUSA TENGGARA TIMUR": {
+			"lat": -10.1717287,
+			"lon": 123.6075488,
+			"nama": "Kantor Gubernur Nusa Tenggara Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/987631327"
+		},
+		"KALIMANTAN BARAT": {
+			"lat": -0.0615062,
+			"lon": 109.3530195,
+			"nama": "Kantor Gubernur Kalimantan Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/245938008"
+		},
+		"KALIMANTAN TENGAH": {
+			"lat": -2.2175101,
+			"lon": 113.9185592,
+			"nama": "Kantor Gubernur Kalimantan Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/572423393"
+		},
+		"KALIMANTAN SELATAN": {
+			"lat": -3.484313042784926,
+			"lon": 114.83380115548034,
+			"nama": "Ibu kota Banjarmasin",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"KALIMANTAN TIMUR": {
+			"lat": -0.501,
+			"lon": 117.1392909,
+			"nama": "Kantor Gubernur Kalimantan Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/274713263"
+		},
+		"KALIMANTAN UTARA": {
+			"lat": 2.8418631,
+			"lon": 117.3740593,
+			"nama": "Kantor Gubernur Kalimantan Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/849683286"
+		},
+		"SULAWESI UTARA": {
+			"lat": 1.4696889,
+			"lon": 124.8452293,
+			"nama": "Kantor Gubernur Sulawesi Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1328550783"
+		},
+		"SULAWESI TENGAH": {
+			"lat": -0.8903643,
+			"lon": 119.8717671,
+			"nama": "Kantor Gubernur Sulawesi Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/598320437"
+		},
+		"SULAWESI SELATAN": {
+			"lat": -5.1393006,
+			"lon": 119.4523263,
+			"nama": "Kantor Gubernur Sulawesi Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/2000698944"
+		},
+		"SULAWESI TENGGARA": {
+			"lat": -4.0246413,
+			"lon": 122.5405505,
+			"nama": "Kantor Gubernur Sulawesi Tenggara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/546534693"
+		},
+		"GORONTALO": {
+			"lat": 0.5239062370158745,
+			"lon": 123.07745587796073,
+			"nama": "Ibu kota Gorontalo",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"SULAWESI BARAT": {
+			"lat": -2.6649201,
+			"lon": 118.8527976,
+			"nama": "Kantor Gubernur Sulawesi Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM node/4989186246"
+		},
+		"MALUKU": {
+			"lat": -3.6943538,
+			"lon": 128.1826032,
+			"nama": "Kantor Gubernur Maluku",
+			"akurasi": "kantor",
+			"sumber": "OSM node/way (Ambon)"
+		},
+		"MALUKU UTARA": {
+			"lat": 0.7557739,
+			"lon": 127.6097793,
+			"nama": "Kantor Gubernur Maluku Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/597609623"
+		},
+		"PAPUA": {
+			"lat": -2.536300864438473,
+			"lon": 140.71502399915792,
+			"nama": "Ibu kota Jayapura",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"PAPUA BARAT": {
+			"lat": -0.9182879,
+			"lon": 134.0304622,
+			"nama": "Kantor Gubernur Papua Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/506403899"
+		},
+		"PAPUA SELATAN": {
+			"lat": -8.508696154665504,
+			"lon": 140.40967635178788,
+			"nama": "Ibu kota Merauke",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"PAPUA TENGAH": {
+			"lat": -3.366307,
+			"lon": 135.4979503,
+			"nama": "Kantor Gubernur Papua Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1448555435"
+		},
+		"PAPUA PEGUNUNGAN": {
+			"lat": -4.099306801793126,
+			"lon": 138.94314903715775,
+			"nama": "Ibu kota Jayawijaya",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"PAPUA BARAT DAYA": {
+			"lat": -0.881124482673792,
+			"lon": 131.28763959924163,
+			"nama": "Ibu kota Sorong",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		}
+	},
+	"kabupaten_kota": {
+		"11.01": {
+			"lat": 3.2548016392931354,
+			"lon": 97.17411233973566,
+			"nama": "Ibu kota Tapak Tuan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.02": {
+			"lat": 3.4728897,
+			"lon": 97.8190604,
+			"nama": "Kantor Bupati Aceh Tenggara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1051865908"
+		},
+		"11.03": {
+			"lat": 4.932736888548549,
+			"lon": 97.7838443591112,
+			"nama": "Ibu kota Idi Rayeuk",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.04": {
+			"lat": 4.6217574,
+			"lon": 96.8456605,
+			"nama": "Kantor Bupati Aceh Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/228619502"
+		},
+		"11.05": {
+			"lat": 4.15301021563362,
+			"lon": 96.1314406676852,
+			"nama": "Ibu kota Meulaboh",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.06": {
+			"lat": 5.2973395526628515,
+			"lon": 95.61087103885502,
+			"nama": "Ibu kota Kota Jantho",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.07": {
+			"lat": 5.367600459124008,
+			"lon": 95.95788011001953,
+			"nama": "Ibu kota Sigli",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.08": {
+			"lat": 5.0756194,
+			"lon": 97.3025771,
+			"nama": "Kantor Bupati Aceh Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM node/13013348841"
+		},
+		"11.09": {
+			"lat": 2.4614125527223116,
+			"lon": 96.38037739836625,
+			"nama": "Ibu kota Sinabang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.1": {
+			"lat": 2.2707856,
+			"lon": 97.8153708,
+			"nama": "Kantor Bupati Aceh Singkil",
+			"akurasi": "kantor",
+			"sumber": "OSM node/12858975120"
+		},
+		"11.11": {
+			"lat": 5.207616,
+			"lon": 96.7262454,
+			"nama": "Kantor Bupati Bireuen",
+			"akurasi": "kantor",
+			"sumber": "OSM way/345504772"
+		},
+		"11.12": {
+			"lat": 3.7391033250335153,
+			"lon": 96.85150507428492,
+			"nama": "Ibu kota Blangpidie",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.13": {
+			"lat": 3.9991463,
+			"lon": 97.3257954,
+			"nama": "Kantor Bupati Gayo Lues",
+			"akurasi": "kantor",
+			"sumber": "OSM node/3678315052"
+		},
+		"11.14": {
+			"lat": 4.6240348,
+			"lon": 95.6167488,
+			"nama": "Kantor Bupati Aceh Jaya",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1113528938"
+		},
+		"11.15": {
+			"lat": 4.169426810266828,
+			"lon": 96.32437393884945,
+			"nama": "Ibu kota Suka Makmue",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.16": {
+			"lat": 4.3008534,
+			"lon": 98.0456308,
+			"nama": "Kantor Bupati Aceh Tamiang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1050000953"
+		},
+		"11.17": {
+			"lat": 4.7025668,
+			"lon": 96.8619281,
+			"nama": "Kantor Bupati Bener Meriah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/234202542"
+		},
+		"11.18": {
+			"lat": 5.2288994377471605,
+			"lon": 96.24475688303401,
+			"nama": "Ibu kota Meureudu",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.71": {
+			"lat": 5.550049859538454,
+			"lon": 95.31782669652819,
+			"nama": "Ibu kota Banda Aceh",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.72": {
+			"lat": 5.892656382959924,
+			"lon": 95.32111719653021,
+			"nama": "Ibu kota Sabang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.73": {
+			"lat": 5.1791221,
+			"lon": 97.1488592,
+			"nama": "Kantor Walikota Lhokseumawe",
+			"akurasi": "kantor",
+			"sumber": "OSM way/298592158"
+		},
+		"11.74": {
+			"lat": 4.46948210581997,
+			"lon": 97.96644605234316,
+			"nama": "Ibu kota Langsa",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"11.75": {
+			"lat": 2.6707917619957486,
+			"lon": 97.99301166767994,
+			"nama": "Ibu kota Subulussalam",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.01": {
+			"lat": 1.684690341229827,
+			"lon": 98.82771720471466,
+			"nama": "Ibu kota Pandan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.02": {
+			"lat": 2.0218496600101576,
+			"lon": 98.96179136764661,
+			"nama": "Ibu kota Tarutung",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.03": {
+			"lat": 1.3658265,
+			"lon": 99.2764763,
+			"nama": "Kantor Bupati Tapanuli Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/469813589"
+		},
+		"12.04": {
+			"lat": 1.2417545046363359,
+			"lon": 97.64991802740695,
+			"nama": "Ibu kota Gido",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.05": {
+			"lat": 3.7425183,
+			"lon": 98.4476615,
+			"nama": "Kantor Bupati Langkat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/633451308"
+		},
+		"12.06": {
+			"lat": 3.1106092,
+			"lon": 98.5013885,
+			"nama": "Kantor Bupati Karo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/689270324"
+		},
+		"12.07": {
+			"lat": 3.5503775,
+			"lon": 98.8664471,
+			"nama": "Kantor Bupati Deli Serdang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/869937447"
+		},
+		"12.08": {
+			"lat": 2.9653486091382972,
+			"lon": 98.86209969919715,
+			"nama": "Ibu kota Raya",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.09": {
+			"lat": 2.9881211,
+			"lon": 99.6128613,
+			"nama": "Kantor Bupati Asahan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/9653161010"
+		},
+		"12.1": {
+			"lat": 2.069931,
+			"lon": 99.8569504,
+			"nama": "Kantor Bupati Labuhanbatu",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1195909253"
+		},
+		"12.11": {
+			"lat": 2.7479672571598934,
+			"lon": 98.31396934594967,
+			"nama": "Ibu kota Sidikalang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.12": {
+			"lat": 2.3318009358602985,
+			"lon": 99.05102147349844,
+			"nama": "Ibu kota Balige",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.13": {
+			"lat": 0.7968333,
+			"lon": 99.5789446,
+			"nama": "Kantor Bupati Mandailing Natal",
+			"akurasi": "kantor",
+			"sumber": "OSM node/10164518575"
+		},
+		"12.14": {
+			"lat": 0.5832371,
+			"lon": 97.7779094,
+			"nama": "Kantor Bupati Nias Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/17518029"
+		},
+		"12.15": {
+			"lat": 2.541054180498141,
+			"lon": 98.32258850116699,
+			"nama": "Ibu kota Salak",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.16": {
+			"lat": 2.2503511,
+			"lon": 98.7904705,
+			"nama": "Kantor Bupati Humbang Hasundutan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/11124198887"
+		},
+		"12.17": {
+			"lat": 2.5598708852610876,
+			"lon": 98.7223886458626,
+			"nama": "Ibu kota Pangururan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.18": {
+			"lat": 3.4912225,
+			"lon": 99.1258078,
+			"nama": "Kantor Bupati Serdang Bedagai",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1047615257"
+		},
+		"12.19": {
+			"lat": 3.1719074,
+			"lon": 99.4210577,
+			"nama": "Kantor Bupati Batu Bara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/851618496"
+		},
+		"12.21": {
+			"lat": 1.0555897761779505,
+			"lon": 99.77552008687299,
+			"nama": "Ibu kota Sibuhuan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.22": {
+			"lat": 1.8682211662701844,
+			"lon": 100.04114555938138,
+			"nama": "Ibu kota Pinang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.23": {
+			"lat": 2.5629139,
+			"lon": 99.6581729,
+			"nama": "Kantor Bupati Labuhanbatu Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1046406453"
+		},
+		"12.24": {
+			"lat": 1.3890732,
+			"lon": 97.3809903,
+			"nama": "Kantor Bupati Nias Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1515900600"
+		},
+		"12.25": {
+			"lat": 0.9989625537417939,
+			"lon": 97.49525171290033,
+			"nama": "Ibu kota Lahomi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.71": {
+			"lat": 3.5905033,
+			"lon": 98.6749087,
+			"nama": "Kantor Walikota Medan",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/11221710"
+		},
+		"12.72": {
+			"lat": 2.956496281855757,
+			"lon": 99.06182098647018,
+			"nama": "Ibu kota Pematangsiantar",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.73": {
+			"lat": 1.7460206351072023,
+			"lon": 98.77558765380772,
+			"nama": "Ibu kota Sibolga",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.74": {
+			"lat": 2.9480742,
+			"lon": 99.766734,
+			"nama": "Kantor Walikota Tanjung Balai",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1041981187"
+		},
+		"12.75": {
+			"lat": 3.6031017,
+			"lon": 98.4831315,
+			"nama": "Kantor Walikota Binjai",
+			"akurasi": "kantor",
+			"sumber": "OSM node/2148946159"
+		},
+		"12.76": {
+			"lat": 3.3275651079027178,
+			"lon": 99.16631751787298,
+			"nama": "Ibu kota Tebing Tinggi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"12.77": {
+			"lat": 1.3776766,
+			"lon": 99.2718818,
+			"nama": "Kantor Walikota Padangsidimpuan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/470859496"
+		},
+		"12.78": {
+			"lat": 1.2826405556021396,
+			"lon": 97.61346302920929,
+			"nama": "Ibu kota Gunungsitoli",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"13.01": {
+			"lat": -1.3480352,
+			"lon": 100.5775873,
+			"nama": "Kantor Bupati Pesisir Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/212195255"
+		},
+		"13.02": {
+			"lat": -0.9515709623485049,
+			"lon": 100.621363864246,
+			"nama": "Ibu kota Arosuka",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"13.03": {
+			"lat": -0.6658838,
+			"lon": 100.9446594,
+			"nama": "Kantor Bupati Sijunjung",
+			"akurasi": "kantor",
+			"sumber": "OSM way/287471009"
+		},
+		"13.04": {
+			"lat": -0.4742493,
+			"lon": 100.6235057,
+			"nama": "Kantor Bupati Tanah Datar",
+			"akurasi": "kantor",
+			"sumber": "OSM node/1943937664"
+		},
+		"13.05": {
+			"lat": -0.6209981455774217,
+			"lon": 100.30654186745963,
+			"nama": "Ibu kota Parit Malintang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"13.06": {
+			"lat": -0.3151932364711986,
+			"lon": 100.02965550313753,
+			"nama": "Ibu kota Lubuk Basung",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"13.07": {
+			"lat": -0.1524407,
+			"lon": 100.6608025,
+			"nama": "Kantor Bupati Lima Puluh Kota",
+			"akurasi": "kantor",
+			"sumber": "OSM way/681048231"
+		},
+		"13.08": {
+			"lat": 0.1404146,
+			"lon": 100.1667647,
+			"nama": "Kantor Bupati Pasaman",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1131907885"
+		},
+		"13.09": {
+			"lat": -2.054155901765037,
+			"lon": 99.58047028483205,
+			"nama": "Ibu kota Tuapejat",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"13.11": {
+			"lat": -1.5567446,
+			"lon": 101.2394748,
+			"nama": "Kantor Bupati Solok Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/311064851"
+		},
+		"13.12": {
+			"lat": 0.1101599,
+			"lon": 99.8279061,
+			"nama": "Kantor Bupati Pasaman Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/619347598"
+		},
+		"13.71": {
+			"lat": -0.8758770365307109,
+			"lon": 100.38728839371491,
+			"nama": "Ibu kota Padang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"13.72": {
+			"lat": -0.7990456,
+			"lon": 100.6527417,
+			"nama": "Kantor Walikota Solok",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1013272878"
+		},
+		"13.73": {
+			"lat": -0.6750372451200484,
+			"lon": 100.76750125689844,
+			"nama": "Ibu kota Sawahlunto",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"13.74": {
+			"lat": -0.4619794,
+			"lon": 100.3902293,
+			"nama": "Kantor Walikota Padang Panjang",
+			"akurasi": "kantor",
+			"sumber": "OSM node/2766151659"
+		},
+		"13.75": {
+			"lat": -0.285927,
+			"lon": 100.3671485,
+			"nama": "Kantor Walikota Bukittinggi",
+			"akurasi": "kantor",
+			"sumber": "OSM way/449175115"
+		},
+		"13.76": {
+			"lat": -0.2224981,
+			"lon": 100.6319506,
+			"nama": "Kantor Walikota Payakumbuh",
+			"akurasi": "kantor",
+			"sumber": "OSM way/384143538"
+		},
+		"13.77": {
+			"lat": -0.6289899582270029,
+			"lon": 100.1377134437062,
+			"nama": "Ibu kota Pariaman",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"14.01": {
+			"lat": 0.3143399,
+			"lon": 101.0181664,
+			"nama": "Kantor Bupati Kampar",
+			"akurasi": "kantor",
+			"sumber": "OSM node/3763310789"
+		},
+		"14.02": {
+			"lat": -0.3928986,
+			"lon": 102.4378626,
+			"nama": "Kantor Bupati Indragiri Hulu",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1046518107"
+		},
+		"14.03": {
+			"lat": 1.4727336,
+			"lon": 102.1133182,
+			"nama": "Kantor Bupati Bengkalis",
+			"akurasi": "kantor",
+			"sumber": "OSM way/311552396"
+		},
+		"14.04": {
+			"lat": -0.3148926,
+			"lon": 103.1578408,
+			"nama": "Kantor Bupati Indragiri Hilir",
+			"akurasi": "kantor",
+			"sumber": "OSM way/572725024"
+		},
+		"14.05": {
+			"lat": 0.3840242,
+			"lon": 101.8420388,
+			"nama": "Kantor Bupati Pelalawan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1046518117"
+		},
+		"14.06": {
+			"lat": 0.8998182,
+			"lon": 100.3072606,
+			"nama": "Kantor Bupati Rokan Hulu",
+			"akurasi": "kantor",
+			"sumber": "OSM node/5271529548"
+		},
+		"14.07": {
+			"lat": 2.0996125,
+			"lon": 100.8178155,
+			"nama": "Kantor Bupati Rokan Hilir",
+			"akurasi": "kantor",
+			"sumber": "OSM way/267156334"
+		},
+		"14.08": {
+			"lat": 0.8050461,
+			"lon": 102.0204264,
+			"nama": "Kantor Bupati Siak",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1050706550"
+		},
+		"14.09": {
+			"lat": -0.5052083,
+			"lon": 101.5378695,
+			"nama": "Kantor Bupati Kuantan Singingi",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/19424071"
+		},
+		"14.1": {
+			"lat": 1.0011809,
+			"lon": 102.7255388,
+			"nama": "Kantor Bupati Kepulauan Meranti",
+			"akurasi": "kantor",
+			"sumber": "OSM node/7023607805"
+		},
+		"14.71": {
+			"lat": 0.517212,
+			"lon": 101.5408824,
+			"nama": "Kantor Walikota Pekanbaru",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1384091797"
+		},
+		"14.72": {
+			"lat": 1.6058028,
+			"lon": 101.3923057,
+			"nama": "Kantor Walikota Dumai",
+			"akurasi": "kantor",
+			"sumber": "OSM node/3191768238"
+		},
+		"15.01": {
+			"lat": -2.057362540443507,
+			"lon": 101.3884655651427,
+			"nama": "Ibu kota Siulak",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"15.02": {
+			"lat": -2.060008,
+			"lon": 102.2743771,
+			"nama": "Kantor Bupati Merangin",
+			"akurasi": "kantor",
+			"sumber": "OSM node/4982467400"
+		},
+		"15.03": {
+			"lat": -2.3132156092521274,
+			"lon": 102.75041232450403,
+			"nama": "Ibu kota Sarolangun",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"15.04": {
+			"lat": -1.7142486,
+			"lon": 103.261578,
+			"nama": "Kantor Bupati Batanghari",
+			"akurasi": "kantor",
+			"sumber": "OSM way/533506298"
+		},
+		"15.05": {
+			"lat": -1.4479232,
+			"lon": 103.5154533,
+			"nama": "Kantor Bupati Muaro Jambi",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1049518568"
+		},
+		"15.06": {
+			"lat": -0.8265297,
+			"lon": 103.4612764,
+			"nama": "Kantor Bupati Tanjung Jabung Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1043292994"
+		},
+		"15.07": {
+			"lat": -1.2060166,
+			"lon": 103.7903408,
+			"nama": "Kantor Bupati Tanjung Jabung Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1043358902"
+		},
+		"15.08": {
+			"lat": -1.5163502,
+			"lon": 102.1192863,
+			"nama": "Kantor Bupati Bungo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/353219408"
+		},
+		"15.09": {
+			"lat": -1.4661405,
+			"lon": 102.3582801,
+			"nama": "Kantor Bupati Tebo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/580983026"
+		},
+		"15.71": {
+			"lat": -1.6305013396917745,
+			"lon": 103.60727024612254,
+			"nama": "Ibu kota Jambi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"15.72": {
+			"lat": -2.0708833,
+			"lon": 101.396071,
+			"nama": "Kantor Walikota Sungai Penuh",
+			"akurasi": "kantor",
+			"sumber": "OSM way/313113618"
+		},
+		"16.01": {
+			"lat": -4.165710009351137,
+			"lon": 104.19777124067642,
+			"nama": "Ibu kota Baturaja",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"16.02": {
+			"lat": -3.4117033,
+			"lon": 104.8228902,
+			"nama": "Kantor Bupati Ogan Komering Ilir",
+			"akurasi": "kantor",
+			"sumber": "OSM way/611242829"
+		},
+		"16.03": {
+			"lat": -3.6556303086592794,
+			"lon": 103.77700425898033,
+			"nama": "Ibu kota Muara Enim",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"16.04": {
+			"lat": -3.7781858650486404,
+			"lon": 103.55048129479607,
+			"nama": "Ibu kota Lahat",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"16.05": {
+			"lat": -3.2443028,
+			"lon": 103.0121819,
+			"nama": "Kantor Bupati Musi Rawas",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/19320450"
+		},
+		"16.06": {
+			"lat": -2.8888611,
+			"lon": 103.840199,
+			"nama": "Kantor Bupati Musi Banyuasin",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1382704877"
+		},
+		"16.07": {
+			"lat": -2.917028,
+			"lon": 104.4065937,
+			"nama": "Kantor Bupati Banyuasin",
+			"akurasi": "kantor",
+			"sumber": "OSM way/374675851"
+		},
+		"16.08": {
+			"lat": -4.368780840384969,
+			"lon": 104.35844673228776,
+			"nama": "Ibu kota Martapura",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"16.09": {
+			"lat": -4.532324222637718,
+			"lon": 104.09536192072122,
+			"nama": "Ibu kota Muaradua",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"16.11": {
+			"lat": -3.609843671060275,
+			"lon": 103.10276373795163,
+			"nama": "Ibu kota Tebing Tinggi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"16.12": {
+			"lat": -3.3098740053582287,
+			"lon": 103.88405107482733,
+			"nama": "Ibu kota Talang Ubi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"16.13": {
+			"lat": -2.7348818,
+			"lon": 102.9013207,
+			"nama": "Kantor Bupati Musi Rawas Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1458679409"
+		},
+		"16.71": {
+			"lat": -2.991045,
+			"lon": 104.756728,
+			"nama": "Kantor Walikota Palembang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/605453912"
+		},
+		"16.72": {
+			"lat": -4.0392248,
+			"lon": 103.1969635,
+			"nama": "Kantor Walikota Pagar Alam",
+			"akurasi": "kantor",
+			"sumber": "OSM way/329992068"
+		},
+		"16.73": {
+			"lat": -3.3267024,
+			"lon": 102.8254276,
+			"nama": "Kantor Walikota Lubuk Linggau",
+			"akurasi": "kantor",
+			"sumber": "OSM node/7168539020"
+		},
+		"16.74": {
+			"lat": -3.3689384034331873,
+			"lon": 104.30842635256347,
+			"nama": "Ibu kota Kota Prabumulih",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"17.01": {
+			"lat": -4.4400776,
+			"lon": 102.8951323,
+			"nama": "Kantor Bupati Bengkulu Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1059457572"
+		},
+		"17.02": {
+			"lat": -3.4778894,
+			"lon": 102.531911,
+			"nama": "Kantor Bupati Rejang Lebong",
+			"akurasi": "kantor",
+			"sumber": "OSM node/8928448993"
+		},
+		"17.03": {
+			"lat": -3.4366678,
+			"lon": 102.2017521,
+			"nama": "Kantor Bupati Bengkulu Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/676124219"
+		},
+		"17.04": {
+			"lat": -4.7589786,
+			"lon": 103.3487586,
+			"nama": "Kantor Bupati Kaur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1126427724"
+		},
+		"17.05": {
+			"lat": -4.0776522,
+			"lon": 102.556122,
+			"nama": "Kantor Bupati Seluma",
+			"akurasi": "kantor",
+			"sumber": "OSM way/549057602"
+		},
+		"17.06": {
+			"lat": -2.5527631166770415,
+			"lon": 101.10421399515411,
+			"nama": "Ibu kota Mukomuko",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"17.07": {
+			"lat": -3.1575285,
+			"lon": 102.1825435,
+			"nama": "Kantor Bupati Lebong",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1031613365"
+		},
+		"17.08": {
+			"lat": -3.6250487,
+			"lon": 102.5563133,
+			"nama": "Kantor Bupati Kepahiang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1208980469"
+		},
+		"17.09": {
+			"lat": -3.7728554135369468,
+			"lon": 102.3899904291284,
+			"nama": "Ibu kota Karang Tinggi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"17.71": {
+			"lat": -3.792845099999999,
+			"lon": 102.26076409999996,
+			"nama": "Ibu kota Bengkulu",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"18.01": {
+			"lat": -5.717676069034854,
+			"lon": 105.58534802478252,
+			"nama": "Ibu kota Kalianda",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"18.02": {
+			"lat": -4.977561,
+			"lon": 105.2089409,
+			"nama": "Kantor Bupati Lampung Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM node/7973244088"
+		},
+		"18.03": {
+			"lat": -4.8289044,
+			"lon": 104.8879643,
+			"nama": "Kantor Bupati Lampung Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM node/13096095935"
+		},
+		"18.04": {
+			"lat": -5.018974596354066,
+			"lon": 104.06076281355635,
+			"nama": "Ibu kota Liwa",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"18.05": {
+			"lat": -4.4949454,
+			"lon": 105.2202861,
+			"nama": "Kantor Bupati Tulang Bawang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/821338203"
+		},
+		"18.06": {
+			"lat": -5.4807087,
+			"lon": 104.6823613,
+			"nama": "Kantor Bupati Tanggamus",
+			"akurasi": "kantor",
+			"sumber": "OSM way/518195019"
+		},
+		"18.07": {
+			"lat": -5.048183264548101,
+			"lon": 105.52825470212977,
+			"nama": "Ibu kota Sukadana",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"18.08": {
+			"lat": -4.506182074363012,
+			"lon": 104.51131397505866,
+			"nama": "Ibu kota Blambangan Umpu",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"18.09": {
+			"lat": -5.3975193,
+			"lon": 105.0702937,
+			"nama": "Kantor Bupati Pesawaran",
+			"akurasi": "kantor",
+			"sumber": "OSM node/13814180598"
+		},
+		"18.1": {
+			"lat": -5.3442449,
+			"lon": 105.0064459,
+			"nama": "Kantor Bupati Pringsewu",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1062754553"
+		},
+		"18.11": {
+			"lat": -3.8732043,
+			"lon": 105.4281928,
+			"nama": "Kantor Bupati Mesuji",
+			"akurasi": "kantor",
+			"sumber": "OSM node/12836846622"
+		},
+		"18.12": {
+			"lat": -4.4995511,
+			"lon": 105.1198098,
+			"nama": "Kantor Bupati Tulang Bawang Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1040569640"
+		},
+		"18.13": {
+			"lat": -5.188425335364648,
+			"lon": 103.93458368482928,
+			"nama": "Ibu kota Krui",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"18.71": {
+			"lat": -5.4299016,
+			"lon": 105.2624598,
+			"nama": "Kantor Walikota Bandar Lampung",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1352935175"
+		},
+		"18.72": {
+			"lat": -5.1137181,
+			"lon": 105.3068558,
+			"nama": "Kantor Walikota Metro",
+			"akurasi": "kantor",
+			"sumber": "OSM way/587729051"
+		},
+		"19.01": {
+			"lat": -1.8875922,
+			"lon": 106.1048915,
+			"nama": "Kantor Bupati Bangka",
+			"akurasi": "kantor",
+			"sumber": "OSM way/339253874"
+		},
+		"19.02": {
+			"lat": -2.742308350486171,
+			"lon": 107.65431549651602,
+			"nama": "Ibu kota Tanjung Pandan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"19.03": {
+			"lat": -3.0201163,
+			"lon": 106.5116263,
+			"nama": "Kantor Bupati Bangka Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/441617161"
+		},
+		"19.04": {
+			"lat": -2.515349261743928,
+			"lon": 106.41589404069474,
+			"nama": "Ibu kota Koba",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"19.05": {
+			"lat": -2.0586102945536235,
+			"lon": 105.20138132535004,
+			"nama": "Ibu kota Muntok",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"19.06": {
+			"lat": -2.8835304,
+			"lon": 108.2393349,
+			"nama": "Kantor Bupati Belitung Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM node/4554883935"
+		},
+		"19.71": {
+			"lat": -2.1416312,
+			"lon": 106.1160331,
+			"nama": "Kantor Walikota Pangkal Pinang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/129134231"
+		},
+		"21.01": {
+			"lat": 1.087347,
+			"lon": 104.5016908,
+			"nama": "Kantor Bupati Bintan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/9488716607"
+		},
+		"21.02": {
+			"lat": 1.032978125457723,
+			"lon": 103.37578135747897,
+			"nama": "Ibu kota Tanjung Balai Karimun",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"21.03": {
+			"lat": 3.923444039666034,
+			"lon": 108.3369318453504,
+			"nama": "Ibu kota Ranai",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"21.04": {
+			"lat": -0.2098377,
+			"lon": 104.6046581,
+			"nama": "Kantor Bupati Lingga",
+			"akurasi": "kantor",
+			"sumber": "OSM node/7249109963"
+		},
+		"21.05": {
+			"lat": 3.2145458693401,
+			"lon": 106.24870240264536,
+			"nama": "Ibu kota Tarempa",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"21.71": {
+			"lat": 1.1279427,
+			"lon": 104.055197,
+			"nama": "Kantor Walikota Batam",
+			"akurasi": "kantor",
+			"sumber": "OSM node/5526854670"
+		},
+		"21.72": {
+			"lat": 0.9654808,
+			"lon": 104.4414979,
+			"nama": "Kantor Walikota Tanjung Pinang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1190839559"
+		},
+		"31.01": {
+			"lat": -5.746480997815013,
+			"lon": 106.61316002536523,
+			"nama": "Ibu kota Pulau Pramuka",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"31.71": {
+			"lat": -6.1732554,
+			"lon": 106.8187648,
+			"nama": "Kantor Walikota Jakarta Pusat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/496804894"
+		},
+		"31.72": {
+			"lat": -6.1202253,
+			"lon": 106.8918526,
+			"nama": "Kantor Walikota Jakarta Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/523546101"
+		},
+		"31.73": {
+			"lat": -6.1859734,
+			"lon": 106.7376571,
+			"nama": "Kantor Walikota Jakarta Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/494189226"
+		},
+		"31.74": {
+			"lat": -6.2478508,
+			"lon": 106.8077427,
+			"nama": "Kantor Walikota Jakarta Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/157347056"
+		},
+		"31.75": {
+			"lat": -6.2139233,
+			"lon": 106.9446999,
+			"nama": "Kantor Walikota Jakarta Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/497798958"
+		},
+		"32.01": {
+			"lat": -6.4783396,
+			"lon": 106.8248071,
+			"nama": "Kantor Bupati Bogor",
+			"akurasi": "kantor",
+			"sumber": "OSM way/222859670"
+		},
+		"32.02": {
+			"lat": -6.989164614549726,
+			"lon": 106.55022261003006,
+			"nama": "Ibu kota Palabuhanratu",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"32.03": {
+			"lat": -6.823032,
+			"lon": 107.1394218,
+			"nama": "Kantor Bupati Cianjur",
+			"akurasi": "kantor",
+			"sumber": "OSM node/6002462087"
+		},
+		"32.04": {
+			"lat": -7.0222354,
+			"lon": 107.5274201,
+			"nama": "Kantor Bupati Bandung",
+			"akurasi": "kantor",
+			"sumber": "OSM way/498084080"
+		},
+		"32.05": {
+			"lat": -7.202671667220667,
+			"lon": 107.88606805421097,
+			"nama": "Ibu kota Tarogong Kidul",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"32.06": {
+			"lat": -7.361038703594784,
+			"lon": 108.11307619839148,
+			"nama": "Ibu kota Singaparna",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"32.07": {
+			"lat": -7.3256132,
+			"lon": 108.3513622,
+			"nama": "Kantor Bupati Ciamis",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/19370526"
+		},
+		"32.08": {
+			"lat": -6.9755543,
+			"lon": 108.4834047,
+			"nama": "Kantor Bupati Kuningan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/2800384022"
+		},
+		"32.09": {
+			"lat": -6.7648851,
+			"lon": 108.4785834,
+			"nama": "Kantor Bupati Cirebon",
+			"akurasi": "kantor",
+			"sumber": "OSM way/359007486"
+		},
+		"32.1": {
+			"lat": -6.8364786,
+			"lon": 108.2277208,
+			"nama": "Kantor Bupati Majalengka",
+			"akurasi": "kantor",
+			"sumber": "OSM way/545034658"
+		},
+		"32.11": {
+			"lat": -6.86120394309925,
+			"lon": 107.92061689653679,
+			"nama": "Ibu kota Sumedang Utara",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"32.12": {
+			"lat": -6.3274698,
+			"lon": 108.3232651,
+			"nama": "Kantor Bupati Indramayu",
+			"akurasi": "kantor",
+			"sumber": "OSM way/234237062"
+		},
+		"32.13": {
+			"lat": -6.5715651,
+			"lon": 107.7623497,
+			"nama": "Kantor Bupati Subang",
+			"akurasi": "kantor",
+			"sumber": "OSM node/4666415423"
+		},
+		"32.14": {
+			"lat": -6.556211845847212,
+			"lon": 107.44125672537048,
+			"nama": "Ibu kota Purwakarta",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"32.15": {
+			"lat": -6.301616343281738,
+			"lon": 107.30488191002529,
+			"nama": "Ibu kota Karawang Barat",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"32.16": {
+			"lat": -6.3645121,
+			"lon": 107.1723277,
+			"nama": "Kantor Bupati Bekasi",
+			"akurasi": "kantor",
+			"sumber": "OSM way/820027235"
+		},
+		"32.17": {
+			"lat": -6.8410201,
+			"lon": 107.5124076,
+			"nama": "Kantor Bupati Bandung Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/572959419"
+		},
+		"32.18": {
+			"lat": -7.6538067,
+			"lon": 108.5103845,
+			"nama": "Kantor Bupati Pangandaran",
+			"akurasi": "kantor",
+			"sumber": "OSM way/689581881"
+		},
+		"32.71": {
+			"lat": -6.5951403,
+			"lon": 106.7937927,
+			"nama": "Kantor Walikota Bogor",
+			"akurasi": "kantor",
+			"sumber": "OSM way/584206028"
+		},
+		"32.72": {
+			"lat": -6.9176939,
+			"lon": 106.9316812,
+			"nama": "Kantor Walikota Sukabumi",
+			"akurasi": "kantor",
+			"sumber": "OSM way/292247234"
+		},
+		"32.73": {
+			"lat": -6.9109633,
+			"lon": 107.6098134,
+			"nama": "Kantor Walikota Bandung",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/20104779"
+		},
+		"32.74": {
+			"lat": -6.7073767,
+			"lon": 108.557154,
+			"nama": "Kantor Walikota Cirebon",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1416823394"
+		},
+		"32.75": {
+			"lat": -6.2373454,
+			"lon": 106.9939519,
+			"nama": "Kantor Walikota Bekasi",
+			"akurasi": "kantor",
+			"sumber": "OSM way/173779774"
+		},
+		"32.76": {
+			"lat": -6.3945413,
+			"lon": 106.8227238,
+			"nama": "Kantor Walikota Depok",
+			"akurasi": "kantor",
+			"sumber": "OSM way/377082822"
+		},
+		"32.77": {
+			"lat": -6.870807159364418,
+			"lon": 107.55515922352156,
+			"nama": "Ibu kota Cimahi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"32.78": {
+			"lat": -7.3164241,
+			"lon": 108.1969687,
+			"nama": "Kantor Walikota Tasikmalaya",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/15706405"
+		},
+		"32.79": {
+			"lat": -7.3625,
+			"lon": 108.5595042,
+			"nama": "Kantor Walikota Banjar",
+			"akurasi": "kantor",
+			"sumber": "OSM way/683841525"
+		},
+		"33.01": {
+			"lat": -7.7258862,
+			"lon": 109.009527,
+			"nama": "Kantor Bupati Cilacap",
+			"akurasi": "kantor",
+			"sumber": "OSM way/634938752"
+		},
+		"33.02": {
+			"lat": -7.4229373,
+			"lon": 109.2301513,
+			"nama": "Kantor Bupati Banyumas",
+			"akurasi": "kantor",
+			"sumber": "OSM way/190870205"
+		},
+		"33.03": {
+			"lat": -7.388814420295788,
+			"lon": 109.3640761679762,
+			"nama": "Ibu kota Purbalingga",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.04": {
+			"lat": -7.395695390770286,
+			"lon": 109.69606973623053,
+			"nama": "Ibu kota Banjarnegara",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.05": {
+			"lat": -7.668443736529897,
+			"lon": 109.65371583117799,
+			"nama": "Ibu kota Kebumen",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.06": {
+			"lat": -7.7149047,
+			"lon": 110.0076232,
+			"nama": "Kantor Bupati Purworejo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/281351740"
+		},
+		"33.07": {
+			"lat": -7.3588467,
+			"lon": 109.9046959,
+			"nama": "Kantor Bupati Wonosobo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/256925543"
+		},
+		"33.08": {
+			"lat": -7.596984026372694,
+			"lon": 110.22353113036982,
+			"nama": "Ibu kota Mungkid",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.09": {
+			"lat": -7.5449284,
+			"lon": 110.6112382,
+			"nama": "Kantor Bupati Boyolali",
+			"akurasi": "kantor",
+			"sumber": "OSM way/590383018"
+		},
+		"33.11": {
+			"lat": -7.664598872152095,
+			"lon": 110.83586765421464,
+			"nama": "Ibu kota Sukoharjo",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.12": {
+			"lat": -7.8154398,
+			"lon": 110.9256109,
+			"nama": "Kantor Bupati Wonogiri",
+			"akurasi": "kantor",
+			"sumber": "OSM way/255401730"
+		},
+		"33.13": {
+			"lat": -7.595516965884652,
+			"lon": 110.93964029654224,
+			"nama": "Ibu kota Karanganyar",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.14": {
+			"lat": -7.4264275,
+			"lon": 111.0232336,
+			"nama": "Kantor Bupati Sragen",
+			"akurasi": "kantor",
+			"sumber": "OSM way/270024326"
+		},
+		"33.15": {
+			"lat": -7.082058555310319,
+			"lon": 110.91737159653837,
+			"nama": "Ibu kota Purwodadi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.16": {
+			"lat": -6.969718505731454,
+			"lon": 111.41492279653751,
+			"nama": "Ibu kota Blora",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.17": {
+			"lat": -6.703466029933058,
+			"lon": 111.34262144071498,
+			"nama": "Ibu kota Rembang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.18": {
+			"lat": -6.7519268,
+			"lon": 111.0402652,
+			"nama": "Kantor Bupati Pati",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1360683316"
+		},
+		"33.19": {
+			"lat": -6.806025,
+			"lon": 110.8419025,
+			"nama": "Kantor Bupati Kudus",
+			"akurasi": "kantor",
+			"sumber": "OSM way/307527738"
+		},
+		"33.21": {
+			"lat": -6.8918534,
+			"lon": 110.6382765,
+			"nama": "Kantor Bupati Demak",
+			"akurasi": "kantor",
+			"sumber": "OSM way/309666243"
+		},
+		"33.22": {
+			"lat": -7.1290915,
+			"lon": 110.4036111,
+			"nama": "Kantor Bupati Semarang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/720407237"
+		},
+		"33.23": {
+			"lat": -7.315316457103409,
+			"lon": 110.18189242537592,
+			"nama": "Ibu kota Temanggung",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.24": {
+			"lat": -6.922836880283628,
+			"lon": 110.20356709653716,
+			"nama": "Ibu kota Kendal",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.25": {
+			"lat": -6.9109975,
+			"lon": 109.7296502,
+			"nama": "Kantor Bupati Batang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/862857031"
+		},
+		"33.26": {
+			"lat": -7.0250357325518875,
+			"lon": 109.59114532537376,
+			"nama": "Ibu kota Kajen",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.27": {
+			"lat": -6.893151410423199,
+			"lon": 109.38071935420861,
+			"nama": "Ibu kota Pemalang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.28": {
+			"lat": -6.995407828046843,
+			"lon": 109.12789492537367,
+			"nama": "Ibu kota Slawi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.29": {
+			"lat": -6.8718165,
+			"lon": 109.0366951,
+			"nama": "Kantor Bupati Brebes",
+			"akurasi": "kantor",
+			"sumber": "OSM way/480573244"
+		},
+		"33.71": {
+			"lat": -7.50371096633142,
+			"lon": 110.22147082537745,
+			"nama": "Ibu kota Magelang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.72": {
+			"lat": -7.569260552279098,
+			"lon": 110.82945951003452,
+			"nama": "Ibu kota Surakarta",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.73": {
+			"lat": -7.3315556,
+			"lon": 110.5004179,
+			"nama": "Kantor Walikota Salatiga",
+			"akurasi": "kantor",
+			"sumber": "OSM way/469350068"
+		},
+		"33.74": {
+			"lat": -6.9821927,
+			"lon": 110.4128019,
+			"nama": "Kantor Walikota Semarang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/598435639"
+		},
+		"33.75": {
+			"lat": -6.897199,
+			"lon": 109.6620723,
+			"nama": "Kantor Walikota Pekalongan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1080553697"
+		},
+		"33.76": {
+			"lat": -6.8704087484501155,
+			"lon": 109.13741611002918,
+			"nama": "Ibu kota Tegal",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"34.01": {
+			"lat": -7.857808676282555,
+			"lon": 110.15916128305197,
+			"nama": "Ibu kota Wates",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"34.02": {
+			"lat": -7.8864487,
+			"lon": 110.3275569,
+			"nama": "Kantor Bupati Bantul",
+			"akurasi": "kantor",
+			"sumber": "OSM node/13146154429"
+		},
+		"34.03": {
+			"lat": -7.9644168,
+			"lon": 110.6015325,
+			"nama": "Kantor Bupati Gunungkidul",
+			"akurasi": "kantor",
+			"sumber": "OSM way/442384411"
+		},
+		"34.04": {
+			"lat": -7.7168329,
+			"lon": 110.3559567,
+			"nama": "Kantor Bupati Sleman",
+			"akurasi": "kantor",
+			"sumber": "OSM node/1361158549"
+		},
+		"34.71": {
+			"lat": -7.8003754,
+			"lon": 110.3911566,
+			"nama": "Kantor Walikota Yogyakarta",
+			"akurasi": "kantor",
+			"sumber": "OSM way/270038889"
+		},
+		"35.01": {
+			"lat": -8.1927236,
+			"lon": 111.1032635,
+			"nama": "Kantor Bupati Pacitan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/3438537661"
+		},
+		"35.02": {
+			"lat": -7.8677975,
+			"lon": 111.4624257,
+			"nama": "Kantor Bupati Ponorogo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/681519272"
+		},
+		"35.03": {
+			"lat": -8.0480159,
+			"lon": 111.708915,
+			"nama": "Kantor Bupati Trenggalek",
+			"akurasi": "kantor",
+			"sumber": "OSM way/229484156"
+		},
+		"35.04": {
+			"lat": -8.064364715839401,
+			"lon": 111.90068000547873,
+			"nama": "Ibu kota Tulungagung",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.05": {
+			"lat": -8.1297042,
+			"lon": 112.2135494,
+			"nama": "Kantor Bupati Blitar",
+			"akurasi": "kantor",
+			"sumber": "OSM way/720928903"
+		},
+		"35.06": {
+			"lat": -7.8098662,
+			"lon": 112.0410979,
+			"nama": "Kantor Bupati Kediri",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1100787704"
+		},
+		"35.07": {
+			"lat": -7.9826665,
+			"lon": 112.6319466,
+			"nama": "Kantor Bupati Malang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/428366537"
+		},
+		"35.08": {
+			"lat": -8.1336702,
+			"lon": 113.2249734,
+			"nama": "Kantor Bupati Lumajang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/193053359"
+		},
+		"35.09": {
+			"lat": -8.169670975121788,
+			"lon": 113.70215105421875,
+			"nama": "Ibu kota Jember",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.1": {
+			"lat": -8.2232654,
+			"lon": 114.3664358,
+			"nama": "Kantor Bupati Banyuwangi",
+			"akurasi": "kantor",
+			"sumber": "OSM node/9831978066"
+		},
+		"35.11": {
+			"lat": -7.9146283,
+			"lon": 113.821749,
+			"nama": "Kantor Bupati Bondowoso",
+			"akurasi": "kantor",
+			"sumber": "OSM way/150908487"
+		},
+		"35.12": {
+			"lat": -7.707340624354634,
+			"lon": 114.00177518305065,
+			"nama": "Ibu kota Situbondo",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.13": {
+			"lat": -7.761999,
+			"lon": 113.4159751,
+			"nama": "Kantor Bupati Probolinggo",
+			"akurasi": "kantor",
+			"sumber": "OSM node/9759112859"
+		},
+		"35.14": {
+			"lat": -7.6102329,
+			"lon": 112.8285228,
+			"nama": "Kantor Bupati Pasuruan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/9673322624"
+		},
+		"35.15": {
+			"lat": -7.447596,
+			"lon": 112.717934,
+			"nama": "Kantor Bupati Sidoarjo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/249861265"
+		},
+		"35.16": {
+			"lat": -7.4629026,
+			"lon": 112.4335307,
+			"nama": "Kantor Bupati Mojokerto",
+			"akurasi": "kantor",
+			"sumber": "OSM way/638905744"
+		},
+		"35.17": {
+			"lat": -7.5515802,
+			"lon": 112.2361831,
+			"nama": "Kantor Bupati Jombang",
+			"akurasi": "kantor",
+			"sumber": "OSM node/2411780417"
+		},
+		"35.18": {
+			"lat": -7.601982862041979,
+			"lon": 111.90189545421411,
+			"nama": "Ibu kota Nganjuk",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.19": {
+			"lat": -7.538540959979179,
+			"lon": 111.6534826499319,
+			"nama": "Ibu kota Caruban",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.21": {
+			"lat": -7.4005127,
+			"lon": 111.4451484,
+			"nama": "Kantor Bupati Ngawi",
+			"akurasi": "kantor",
+			"sumber": "OSM node/13646359393"
+		},
+		"35.22": {
+			"lat": -7.149935359747551,
+			"lon": 111.88154262537478,
+			"nama": "Ibu kota Bojonegoro",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.23": {
+			"lat": -6.8966145,
+			"lon": 112.0649838,
+			"nama": "Kantor Bupati Tuban",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/21954645"
+		},
+		"35.24": {
+			"lat": -7.1210348508171615,
+			"lon": 112.41543434071801,
+			"nama": "Ibu kota Lamongan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.25": {
+			"lat": -7.1678275,
+			"lon": 112.5995113,
+			"nama": "Kantor Bupati Gresik",
+			"akurasi": "kantor",
+			"sumber": "OSM node/10965543540"
+		},
+		"35.26": {
+			"lat": -7.0472567,
+			"lon": 112.7356736,
+			"nama": "Kantor Bupati Bangkalan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/12292818135"
+		},
+		"35.27": {
+			"lat": -7.1875353391978205,
+			"lon": 113.23734031169953,
+			"nama": "Ibu kota Sampang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.28": {
+			"lat": -7.156884154270928,
+			"lon": 113.47188259653895,
+			"nama": "Ibu kota Pamekasan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.29": {
+			"lat": -7.014033429943415,
+			"lon": 113.86352599653785,
+			"nama": "Ibu kota Sumenep",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.71": {
+			"lat": -7.8125081,
+			"lon": 112.014045,
+			"nama": "Kantor Walikota Kediri",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1374200375"
+		},
+		"35.72": {
+			"lat": -8.0995246,
+			"lon": 112.164383,
+			"nama": "Kantor Walikota Blitar",
+			"akurasi": "kantor",
+			"sumber": "OSM way/149950468"
+		},
+		"35.73": {
+			"lat": -7.9781385,
+			"lon": 112.6338392,
+			"nama": "Kantor Walikota Malang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/427917727"
+		},
+		"35.74": {
+			"lat": -7.7536742,
+			"lon": 113.2143666,
+			"nama": "Kantor Walikota Probolinggo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/190549483"
+		},
+		"35.75": {
+			"lat": -7.6476404,
+			"lon": 112.9086565,
+			"nama": "Kantor Walikota Pasuruan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/14007861927"
+		},
+		"35.76": {
+			"lat": -7.4696535,
+			"lon": 112.4400906,
+			"nama": "Kantor Walikota Mojokerto",
+			"akurasi": "kantor",
+			"sumber": "OSM way/628063768"
+		},
+		"35.77": {
+			"lat": -7.6247425,
+			"lon": 111.5207981,
+			"nama": "Kantor Walikota Madiun",
+			"akurasi": "kantor",
+			"sumber": "OSM way/390004858"
+		},
+		"35.78": {
+			"lat": -7.2593084,
+			"lon": 112.7470869,
+			"nama": "Kantor Walikota Surabaya",
+			"akurasi": "kantor",
+			"sumber": "OSM way/155884166"
+		},
+		"35.79": {
+			"lat": -7.862516051170755,
+			"lon": 112.5133531677289,
+			"nama": "Ibu kota Batu",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"36.01": {
+			"lat": -6.3096739,
+			"lon": 106.1049359,
+			"nama": "Kantor Bupati Pandeglang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/587731345"
+		},
+		"36.02": {
+			"lat": -6.3613281,
+			"lon": 106.2467855,
+			"nama": "Kantor Bupati Lebak",
+			"akurasi": "kantor",
+			"sumber": "OSM way/666249835"
+		},
+		"36.03": {
+			"lat": -6.2698521,
+			"lon": 106.4843553,
+			"nama": "Kantor Bupati Tangerang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/482147815"
+		},
+		"36.04": {
+			"lat": -6.1155611,
+			"lon": 106.1519618,
+			"nama": "Kantor Bupati Serang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/665482166"
+		},
+		"36.71": {
+			"lat": -6.1708317,
+			"lon": 106.6406541,
+			"nama": "Kantor Walikota Tangerang",
+			"akurasi": "kantor",
+			"sumber": "OSM node/10593879650"
+		},
+		"36.72": {
+			"lat": -6.0098704,
+			"lon": 106.0422025,
+			"nama": "Kantor Walikota Cilegon",
+			"akurasi": "kantor",
+			"sumber": "OSM way/516565739"
+		},
+		"36.73": {
+			"lat": -6.1327043,
+			"lon": 106.1932708,
+			"nama": "Kantor Walikota Serang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/667363036"
+		},
+		"36.74": {
+			"lat": -6.3226338,
+			"lon": 106.7081228,
+			"nama": "Kantor Walikota Tangerang Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/667024538"
+		},
+		"51.01": {
+			"lat": -8.3567826,
+			"lon": 114.6367874,
+			"nama": "Kantor Bupati Jembrana",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1069977697"
+		},
+		"51.02": {
+			"lat": -8.539888,
+			"lon": 115.1316348,
+			"nama": "Kantor Bupati Tabanan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/8654889434"
+		},
+		"51.03": {
+			"lat": -8.601920881989042,
+			"lon": 115.17914542538679,
+			"nama": "Ibu kota Mangupura",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"51.04": {
+			"lat": -8.5408527,
+			"lon": 115.3241531,
+			"nama": "Kantor Bupati Gianyar",
+			"akurasi": "kantor",
+			"sumber": "OSM way/496241525"
+		},
+		"51.05": {
+			"lat": -8.5347283,
+			"lon": 115.402977,
+			"nama": "Kantor Bupati Klungkung",
+			"akurasi": "kantor",
+			"sumber": "OSM node/3329762091"
+		},
+		"51.06": {
+			"lat": -8.4618782,
+			"lon": 115.352163,
+			"nama": "Kantor Bupati Bangli",
+			"akurasi": "kantor",
+			"sumber": "OSM way/541196320"
+		},
+		"51.07": {
+			"lat": -8.438846951802109,
+			"lon": 115.61223348305695,
+			"nama": "Ibu kota Amlapura",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"51.08": {
+			"lat": -8.1254762,
+			"lon": 115.0928845,
+			"nama": "Kantor Bupati Buleleng",
+			"akurasi": "kantor",
+			"sumber": "OSM way/592924135"
+		},
+		"51.71": {
+			"lat": -8.6561468,
+			"lon": 115.2162244,
+			"nama": "Kantor Walikota Denpasar",
+			"akurasi": "kantor",
+			"sumber": "OSM way/313951090"
+		},
+		"52.01": {
+			"lat": -8.6816514,
+			"lon": 116.1367354,
+			"nama": "Kantor Bupati Lombok Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/444287257"
+		},
+		"52.02": {
+			"lat": -8.7060804,
+			"lon": 116.269974,
+			"nama": "Kantor Bupati Lombok Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/148930443"
+		},
+		"52.03": {
+			"lat": -8.6514405,
+			"lon": 116.5295172,
+			"nama": "Kantor Bupati Lombok Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/247587900"
+		},
+		"52.04": {
+			"lat": -8.489511525311054,
+			"lon": 117.4196890006745,
+			"nama": "Ibu kota Sumbawa Besar",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"52.05": {
+			"lat": -8.5345465,
+			"lon": 118.4642786,
+			"nama": "Kantor Bupati Dompu",
+			"akurasi": "kantor",
+			"sumber": "OSM way/258585728"
+		},
+		"52.06": {
+			"lat": -8.5624581,
+			"lon": 118.670328,
+			"nama": "Kantor Bupati Bima",
+			"akurasi": "kantor",
+			"sumber": "OSM node/11225139182"
+		},
+		"52.07": {
+			"lat": -8.753910149465758,
+			"lon": 116.85426539840077,
+			"nama": "Ibu kota Taliwang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"52.08": {
+			"lat": -8.35633546555901,
+			"lon": 116.15926985422034,
+			"nama": "Ibu kota Tanjung",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"52.71": {
+			"lat": -8.583162,
+			"lon": 116.1080477,
+			"nama": "Kantor Walikota Mataram",
+			"akurasi": "kantor",
+			"sumber": "OSM way/583406335"
+		},
+		"52.72": {
+			"lat": -8.461655165060522,
+			"lon": 118.74871988305718,
+			"nama": "Ibu kota Bima",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.01": {
+			"lat": -10.0728473,
+			"lon": 123.8642596,
+			"nama": "Kantor Bupati Kupang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/992423909"
+		},
+		"53.02": {
+			"lat": -9.851780619986599,
+			"lon": 124.26648135633013,
+			"nama": "Ibu kota Soe",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.03": {
+			"lat": -9.516017,
+			"lon": 124.4928481,
+			"nama": "Kantor Bupati Timor Tengah Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM node/1676757882"
+		},
+		"53.04": {
+			"lat": -9.105891366920305,
+			"lon": 124.87357678138326,
+			"nama": "Ibu kota Atambua",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.05": {
+			"lat": -8.209309443192296,
+			"lon": 124.5734638597916,
+			"nama": "Ibu kota Kalabahi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.06": {
+			"lat": -8.326454792692857,
+			"lon": 123.00311081827232,
+			"nama": "Ibu kota Larantuka",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.07": {
+			"lat": -8.616591300597133,
+			"lon": 122.2080821234478,
+			"nama": "Ibu kota Maumere",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.08": {
+			"lat": -8.84344514400059,
+			"lon": 121.66223033425577,
+			"nama": "Ibu kota Ende",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.09": {
+			"lat": -8.7850305,
+			"lon": 120.9746203,
+			"nama": "Kantor Bupati Ngada",
+			"akurasi": "kantor",
+			"sumber": "OSM way/141334142"
+		},
+		"53.1": {
+			"lat": -8.6112783,
+			"lon": 120.4642938,
+			"nama": "Kantor Bupati Manggarai",
+			"akurasi": "kantor",
+			"sumber": "OSM node/4739861501"
+		},
+		"53.11": {
+			"lat": -9.660787895234368,
+			"lon": 120.26131862254613,
+			"nama": "Ibu kota Waingapu",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.12": {
+			"lat": -9.647321540554708,
+			"lon": 119.39400717233693,
+			"nama": "Ibu kota Waikabubak",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.13": {
+			"lat": -8.3600482,
+			"lon": 123.4592614,
+			"nama": "Kantor Bupati Lembata",
+			"akurasi": "kantor",
+			"sumber": "OSM way/364274287"
+		},
+		"53.14": {
+			"lat": -10.7579354,
+			"lon": 123.0625893,
+			"nama": "Kantor Bupati Rote Ndao",
+			"akurasi": "kantor",
+			"sumber": "OSM node/1684880064"
+		},
+		"53.15": {
+			"lat": -8.495959,
+			"lon": 119.8944173,
+			"nama": "Kantor Bupati Manggarai Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM way/356946706"
+		},
+		"53.16": {
+			"lat": -8.575463250173927,
+			"lon": 121.28112874980738,
+			"nama": "Ibu kota Mbay",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.17": {
+			"lat": -9.6226902,
+			"lon": 119.6004167,
+			"nama": "Kantor Bupati Sumba Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/2833038"
+		},
+		"53.18": {
+			"lat": -9.3918313,
+			"lon": 119.1809638,
+			"nama": "Kantor Bupati Sumba Barat Daya",
+			"akurasi": "kantor",
+			"sumber": "OSM node/10038867117"
+		},
+		"53.19": {
+			"lat": -8.749471050872256,
+			"lon": 120.60861905890188,
+			"nama": "Ibu kota Borong",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.2": {
+			"lat": -10.4526085,
+			"lon": 121.8782124,
+			"nama": "Kantor Bupati Sabu Raijua",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1178119434"
+		},
+		"53.21": {
+			"lat": -9.444597244521727,
+			"lon": 124.91757971876395,
+			"nama": "Ibu kota Betun",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"53.71": {
+			"lat": -10.153396,
+			"lon": 123.6193128,
+			"nama": "Kantor Walikota Kupang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/124894459"
+		},
+		"61.01": {
+			"lat": 1.3606469,
+			"lon": 109.3284928,
+			"nama": "Kantor Bupati Sambas",
+			"akurasi": "kantor",
+			"sumber": "OSM way/575518332"
+		},
+		"61.02": {
+			"lat": 0.3507375156189089,
+			"lon": 108.96247645418383,
+			"nama": "Ibu kota Mempawah",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"61.03": {
+			"lat": 0.1235044,
+			"lon": 110.5960038,
+			"nama": "Kantor Bupati Sanggau",
+			"akurasi": "kantor",
+			"sumber": "OSM way/944246340"
+		},
+		"61.04": {
+			"lat": -1.8444747,
+			"lon": 109.9791833,
+			"nama": "Kantor Bupati Ketapang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/605440796"
+		},
+		"61.05": {
+			"lat": 0.0786531223680243,
+			"lon": 111.49548392534787,
+			"nama": "Ibu kota Sintang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"61.06": {
+			"lat": 0.8792574508162577,
+			"lon": 112.92539148302002,
+			"nama": "Ibu kota Putussibau",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"61.07": {
+			"lat": 0.8691040170174341,
+			"lon": 109.49749129836343,
+			"nama": "Ibu kota Bengkayang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"61.08": {
+			"lat": 0.37478897210209017,
+			"lon": 109.9382701253479,
+			"nama": "Ibu kota Ngabang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"61.09": {
+			"lat": 0.0069252,
+			"lon": 110.9546545,
+			"nama": "Kantor Bupati Sekadau",
+			"akurasi": "kantor",
+			"sumber": "OSM node/3051503129"
+		},
+		"61.11": {
+			"lat": -1.2535867,
+			"lon": 109.9541885,
+			"nama": "Kantor Bupati Kayong Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM node/3345252246"
+		},
+		"61.12": {
+			"lat": -0.1272882,
+			"lon": 109.4036125,
+			"nama": "Kantor Bupati Kubu Raya",
+			"akurasi": "kantor",
+			"sumber": "OSM way/338000349"
+		},
+		"61.71": {
+			"lat": -0.0224508,
+			"lon": 109.337815,
+			"nama": "Kantor Walikota Pontianak",
+			"akurasi": "kantor",
+			"sumber": "OSM way/308745922"
+		},
+		"61.72": {
+			"lat": 0.9041751,
+			"lon": 108.9770968,
+			"nama": "Kantor Walikota Singkawang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/351379377"
+		},
+		"62.01": {
+			"lat": -2.6920347,
+			"lon": 111.6344138,
+			"nama": "Kantor Bupati Kotawaringin Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM node/2313964245"
+		},
+		"62.02": {
+			"lat": -2.5379348,
+			"lon": 112.9409962,
+			"nama": "Kantor Bupati Kotawaringin Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/417429444"
+		},
+		"62.03": {
+			"lat": -2.964778,
+			"lon": 114.4158402,
+			"nama": "Kantor Bupati Kapuas",
+			"akurasi": "kantor",
+			"sumber": "OSM way/422204564"
+		},
+		"62.04": {
+			"lat": -1.7195551,
+			"lon": 114.845072,
+			"nama": "Kantor Bupati Barito Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/423252346"
+		},
+		"62.05": {
+			"lat": -0.9520746870429637,
+			"lon": 114.89845405524693,
+			"nama": "Ibu kota Muara Teweh",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"62.06": {
+			"lat": -1.8809345,
+			"lon": 113.3989668,
+			"nama": "Kantor Bupati Katingan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1525978053"
+		},
+		"62.07": {
+			"lat": -3.41411,
+			"lon": 112.5416062,
+			"nama": "Kantor Bupati Seruyan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/13391861951"
+		},
+		"62.08": {
+			"lat": -2.7612838,
+			"lon": 111.1764328,
+			"nama": "Kantor Bupati Sukamara",
+			"akurasi": "kantor",
+			"sumber": "OSM node/4369426092"
+		},
+		"62.09": {
+			"lat": -2.1848222337113796,
+			"lon": 111.42761967058787,
+			"nama": "Ibu kota Nanga Bulik",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"62.11": {
+			"lat": -2.7164345343156215,
+			"lon": 114.30473004401904,
+			"nama": "Ibu kota Pulang Pisau",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"62.12": {
+			"lat": -0.6407546,
+			"lon": 114.5686828,
+			"nama": "Kantor Bupati Murung Raya",
+			"akurasi": "kantor",
+			"sumber": "OSM way/981200030"
+		},
+		"62.13": {
+			"lat": -2.1157529,
+			"lon": 115.169067,
+			"nama": "Kantor Bupati Barito Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/339875746"
+		},
+		"62.71": {
+			"lat": -2.1743543,
+			"lon": 113.880058,
+			"nama": "Kantor Walikota Palangkaraya",
+			"akurasi": "kantor",
+			"sumber": "OSM way/573387927"
+		},
+		"63.01": {
+			"lat": -3.7998953,
+			"lon": 114.7830141,
+			"nama": "Kantor Bupati Tanah Laut",
+			"akurasi": "kantor",
+			"sumber": "OSM way/236022504"
+		},
+		"63.02": {
+			"lat": -3.3378716,
+			"lon": 116.164631,
+			"nama": "Kantor Bupati Kotabaru",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1356546624"
+		},
+		"63.03": {
+			"lat": -3.408734828681626,
+			"lon": 114.84815554140891,
+			"nama": "Ibu kota Martapura",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"63.04": {
+			"lat": -2.9786332,
+			"lon": 114.7658032,
+			"nama": "Kantor Bupati Barito Kuala",
+			"akurasi": "kantor",
+			"sumber": "OSM way/575497535"
+		},
+		"63.05": {
+			"lat": -2.9336975,
+			"lon": 115.1625691,
+			"nama": "Kantor Bupati Tapin",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1349159645"
+		},
+		"63.06": {
+			"lat": -2.786510324118423,
+			"lon": 115.26594525712335,
+			"nama": "Ibu kota Kandangan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"63.07": {
+			"lat": -2.5847414,
+			"lon": 115.3844886,
+			"nama": "Kantor Bupati Hulu Sungai Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/382603159"
+		},
+		"63.08": {
+			"lat": -2.4192038,
+			"lon": 115.2542982,
+			"nama": "Kantor Bupati Hulu Sungai Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM node/2528863979"
+		},
+		"63.09": {
+			"lat": -2.1644111,
+			"lon": 115.3825163,
+			"nama": "Kantor Bupati Tabalong",
+			"akurasi": "kantor",
+			"sumber": "OSM way/246397611"
+		},
+		"63.1": {
+			"lat": -3.4835858,
+			"lon": 115.9466245,
+			"nama": "Kantor Bupati Tanah Bumbu",
+			"akurasi": "kantor",
+			"sumber": "OSM way/321766666"
+		},
+		"63.11": {
+			"lat": -2.3638628,
+			"lon": 115.4710197,
+			"nama": "Kantor Bupati Balangan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/381971948"
+		},
+		"63.71": {
+			"lat": -3.3277425,
+			"lon": 114.5887317,
+			"nama": "Kantor Walikota Banjarmasin",
+			"akurasi": "kantor",
+			"sumber": "OSM way/558907717"
+		},
+		"63.72": {
+			"lat": -3.4386861,
+			"lon": 114.8309454,
+			"nama": "Kantor Walikota Banjarbaru",
+			"akurasi": "kantor",
+			"sumber": "OSM way/561948299"
+		},
+		"64.01": {
+			"lat": -1.9106496,
+			"lon": 116.1913174,
+			"nama": "Kantor Bupati Paser",
+			"akurasi": "kantor",
+			"sumber": "OSM way/255358889"
+		},
+		"64.02": {
+			"lat": -0.4427799289927499,
+			"lon": 116.99867075751636,
+			"nama": "Ibu kota Tenggarong",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"64.03": {
+			"lat": 2.1500322293440193,
+			"lon": 117.50760061575453,
+			"nama": "Ibu kota Tanjung Redeb",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"64.07": {
+			"lat": -0.2365477692797606,
+			"lon": 115.69643256908253,
+			"nama": "Ibu kota Sendawar",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"64.08": {
+			"lat": 0.5256603,
+			"lon": 117.6081277,
+			"nama": "Kantor Bupati Kutai Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/560226064"
+		},
+		"64.09": {
+			"lat": -1.3100658,
+			"lon": 116.7273037,
+			"nama": "Kantor Bupati Penajam Paser Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/312016898"
+		},
+		"64.11": {
+			"lat": 0.5056814783065791,
+			"lon": 115.27080682675607,
+			"nama": "Ibu kota Ujoh Bilang",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"64.71": {
+			"lat": -1.2765917,
+			"lon": 116.8278708,
+			"nama": "Kantor Walikota Balikpapan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/613783966"
+		},
+		"64.72": {
+			"lat": -0.4921953,
+			"lon": 117.1457798,
+			"nama": "Kantor Walikota Samarinda",
+			"akurasi": "kantor",
+			"sumber": "OSM way/246449120"
+		},
+		"64.74": {
+			"lat": 0.0693876,
+			"lon": 117.4442292,
+			"nama": "Kantor Walikota Bontang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/341694334"
+		},
+		"65.01": {
+			"lat": 2.8399524,
+			"lon": 117.3980768,
+			"nama": "Kantor Bupati Bulungan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1293778108"
+		},
+		"65.02": {
+			"lat": 3.5520121,
+			"lon": 116.6221551,
+			"nama": "Kantor Bupati Malinau",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/21368508"
+		},
+		"65.03": {
+			"lat": 4.0769045,
+			"lon": 117.7188259,
+			"nama": "Kantor Bupati Nunukan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/631300728"
+		},
+		"65.04": {
+			"lat": 3.6077404,
+			"lon": 116.9031507,
+			"nama": "Kantor Bupati Tana Tidung",
+			"akurasi": "kantor",
+			"sumber": "OSM way/679618118"
+		},
+		"65.71": {
+			"lat": 3.313742611777654,
+			"lon": 117.60485527164477,
+			"nama": "Ibu kota Tarakan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"71.01": {
+			"lat": 0.8704102,
+			"lon": 124.0244738,
+			"nama": "Kantor Bupati Bolaang Mongondow",
+			"akurasi": "kantor",
+			"sumber": "OSM way/673266016"
+		},
+		"71.02": {
+			"lat": 1.3003735,
+			"lon": 124.9102539,
+			"nama": "Kantor Bupati Minahasa",
+			"akurasi": "kantor",
+			"sumber": "OSM way/534648105"
+		},
+		"71.03": {
+			"lat": 3.6122134,
+			"lon": 125.4997313,
+			"nama": "Kantor Bupati Kepulauan Sangihe",
+			"akurasi": "kantor",
+			"sumber": "OSM way/617291252"
+		},
+		"71.04": {
+			"lat": 4.005791698949146,
+			"lon": 126.68188419135473,
+			"nama": "Ibu kota Melonguane",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"71.05": {
+			"lat": 1.2130226,
+			"lon": 124.597155,
+			"nama": "Kantor Bupati Minahasa Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/450465679"
+		},
+		"71.06": {
+			"lat": 1.4589213,
+			"lon": 124.9747129,
+			"nama": "Kantor Bupati Minahasa Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/526100332"
+		},
+		"71.07": {
+			"lat": 1.0418132213011337,
+			"lon": 124.79762142886007,
+			"nama": "Ibu kota Ratahan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"71.08": {
+			"lat": 0.9067986,
+			"lon": 123.2590462,
+			"nama": "Kantor Bupati Bolaang Mongondow Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/673264110"
+		},
+		"71.09": {
+			"lat": 2.744597043553609,
+			"lon": 125.36228788467754,
+			"nama": "Ibu kota Ondong Siau",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"71.1": {
+			"lat": 0.7683255,
+			"lon": 124.6131594,
+			"nama": "Kantor Bupati Bolaang Mongondow Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/673265859"
+		},
+		"71.11": {
+			"lat": 0.3825225,
+			"lon": 124.0499477,
+			"nama": "Kantor Bupati Bolaang Mongondow Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/673264998"
+		},
+		"71.71": {
+			"lat": 1.4843368,
+			"lon": 124.8492319,
+			"nama": "Kantor Walikota Manado",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1115640887"
+		},
+		"71.72": {
+			"lat": 1.4453354,
+			"lon": 125.1835091,
+			"nama": "Kantor Walikota Bitung",
+			"akurasi": "kantor",
+			"sumber": "OSM way/597947805"
+		},
+		"71.73": {
+			"lat": 1.3139731,
+			"lon": 124.8276983,
+			"nama": "Kantor Walikota Tomohon",
+			"akurasi": "kantor",
+			"sumber": "OSM node/8343248799"
+		},
+		"71.74": {
+			"lat": 0.7431036,
+			"lon": 124.312615,
+			"nama": "Kantor Walikota Kotamobagu",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1117644673"
+		},
+		"72.01": {
+			"lat": -0.9943229896836165,
+			"lon": 122.78853827900993,
+			"nama": "Ibu kota Luwuk",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"72.02": {
+			"lat": -1.3955004,
+			"lon": 120.7547122,
+			"nama": "Kantor Bupati Poso",
+			"akurasi": "kantor",
+			"sumber": "OSM node/5150629808"
+		},
+		"72.03": {
+			"lat": -0.6784643651141344,
+			"lon": 119.75257412858682,
+			"nama": "Ibu kota Banawa",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"72.04": {
+			"lat": 1.0172365,
+			"lon": 120.7981396,
+			"nama": "Kantor Bupati Toli Toli",
+			"akurasi": "kantor",
+			"sumber": "OSM way/588524389"
+		},
+		"72.05": {
+			"lat": 1.1688062,
+			"lon": 121.4098356,
+			"nama": "Kantor Bupati Buol",
+			"akurasi": "kantor",
+			"sumber": "OSM way/610545804"
+		},
+		"72.06": {
+			"lat": -2.480863226531761,
+			"lon": 121.93428529937842,
+			"nama": "Ibu kota Bungku",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"72.07": {
+			"lat": -1.3119041730240604,
+			"lon": 123.29844358843701,
+			"nama": "Ibu kota Salakan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"72.08": {
+			"lat": -0.8054270040019127,
+			"lon": 120.16032341521101,
+			"nama": "Ibu kota Parigi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"72.09": {
+			"lat": -0.9151245,
+			"lon": 121.588435,
+			"nama": "Kantor Bupati Tojo Una Una",
+			"akurasi": "kantor",
+			"sumber": "OSM node/9460592413"
+		},
+		"72.11": {
+			"lat": -1.6062920063926547,
+			"lon": 123.4963867573023,
+			"nama": "Ibu kota Banggai",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"72.12": {
+			"lat": -1.9772829228540625,
+			"lon": 121.33550832771283,
+			"nama": "Ibu kota Kolonodale",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"72.71": {
+			"lat": -0.9001345,
+			"lon": 119.8910643,
+			"nama": "Kantor Walikota Palu",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/8367288"
+		},
+		"73.01": {
+			"lat": -6.120485,
+			"lon": 120.4663406,
+			"nama": "Kantor Bupati Kepulauan Selayar",
+			"akurasi": "kantor",
+			"sumber": "OSM way/452821668"
+		},
+		"73.02": {
+			"lat": -5.5583806,
+			"lon": 120.1928339,
+			"nama": "Kantor Bupati Bulukumba",
+			"akurasi": "kantor",
+			"sumber": "OSM way/275280697"
+		},
+		"73.03": {
+			"lat": -5.5535345,
+			"lon": 119.9671493,
+			"nama": "Kantor Bupati Bantaeng",
+			"akurasi": "kantor",
+			"sumber": "OSM way/226520734"
+		},
+		"73.04": {
+			"lat": -5.6773969,
+			"lon": 119.7495178,
+			"nama": "Kantor Bupati Jeneponto",
+			"akurasi": "kantor",
+			"sumber": "OSM way/228492254"
+		},
+		"73.05": {
+			"lat": -5.4260843,
+			"lon": 119.4410173,
+			"nama": "Kantor Bupati Takalar",
+			"akurasi": "kantor",
+			"sumber": "OSM way/121314605"
+		},
+		"73.06": {
+			"lat": -5.2007242,
+			"lon": 119.4534057,
+			"nama": "Kantor Bupati Gowa",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/18021736"
+		},
+		"73.07": {
+			"lat": -5.1201738,
+			"lon": 120.2352333,
+			"nama": "Kantor Bupati Sinjai",
+			"akurasi": "kantor",
+			"sumber": "OSM node/12595947016"
+		},
+		"73.08": {
+			"lat": -4.5399431,
+			"lon": 120.3092246,
+			"nama": "Kantor Bupati Bone",
+			"akurasi": "kantor",
+			"sumber": "OSM node/14285461932"
+		},
+		"73.09": {
+			"lat": -5.0165032,
+			"lon": 119.5747377,
+			"nama": "Kantor Bupati Maros",
+			"akurasi": "kantor",
+			"sumber": "OSM way/220748028"
+		},
+		"73.1": {
+			"lat": -4.8456325,
+			"lon": 119.5599643,
+			"nama": "Kantor Bupati Pangkajene Kepulauan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/14285461935"
+		},
+		"73.11": {
+			"lat": -4.4145398,
+			"lon": 119.6178452,
+			"nama": "Kantor Bupati Barru",
+			"akurasi": "kantor",
+			"sumber": "OSM way/188174267"
+		},
+		"73.12": {
+			"lat": -4.3645535,
+			"lon": 119.8979195,
+			"nama": "Kantor Bupati Soppeng",
+			"akurasi": "kantor",
+			"sumber": "OSM node/14285461938"
+		},
+		"73.13": {
+			"lat": -4.1124055,
+			"lon": 120.0274737,
+			"nama": "Kantor Bupati Wajo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1064567981"
+		},
+		"73.14": {
+			"lat": -3.9332635,
+			"lon": 119.7693413,
+			"nama": "Kantor Bupati Sidenreng Rappang",
+			"akurasi": "kantor",
+			"sumber": "OSM node/14285461939"
+		},
+		"73.15": {
+			"lat": -3.8095089,
+			"lon": 119.6498767,
+			"nama": "Kantor Bupati Pinrang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/479853959"
+		},
+		"73.16": {
+			"lat": -3.5883054,
+			"lon": 119.7703927,
+			"nama": "Kantor Bupati Enrekang",
+			"akurasi": "kantor",
+			"sumber": "OSM way/287306172"
+		},
+		"73.17": {
+			"lat": -3.3948435,
+			"lon": 120.3651818,
+			"nama": "Kantor Bupati Luwu",
+			"akurasi": "kantor",
+			"sumber": "OSM way/896448527"
+		},
+		"73.18": {
+			"lat": -3.0866765,
+			"lon": 119.8569412,
+			"nama": "Kantor Bupati Tana Toraja",
+			"akurasi": "kantor",
+			"sumber": "OSM node/10945199312"
+		},
+		"73.22": {
+			"lat": -2.5499199,
+			"lon": 120.3461111,
+			"nama": "Kantor Bupati Luwu Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/828428429"
+		},
+		"73.24": {
+			"lat": -2.6166785,
+			"lon": 121.1237341,
+			"nama": "Kantor Bupati Luwu Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM node/9068986563"
+		},
+		"73.26": {
+			"lat": -2.957759,
+			"lon": 119.9236041,
+			"nama": "Kantor Bupati Toraja Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/520245818"
+		},
+		"73.71": {
+			"lat": -5.1334266,
+			"lon": 119.4078689,
+			"nama": "Kantor Walikota Makassar",
+			"akurasi": "kantor",
+			"sumber": "OSM way/28919517"
+		},
+		"73.72": {
+			"lat": -4.0280621,
+			"lon": 119.6333563,
+			"nama": "Kantor Walikota Pare Pare",
+			"akurasi": "kantor",
+			"sumber": "OSM way/156413539"
+		},
+		"73.73": {
+			"lat": -3.0086599,
+			"lon": 120.2014379,
+			"nama": "Kantor Walikota Palopo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/914029827"
+		},
+		"74.01": {
+			"lat": -4.060808748107698,
+			"lon": 121.61611935687937,
+			"nama": "Ibu kota Kolaka",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.02": {
+			"lat": -3.8545203,
+			"lon": 122.0427676,
+			"nama": "Kantor Bupati Konawe",
+			"akurasi": "kantor",
+			"sumber": "OSM way/593492748"
+		},
+		"74.03": {
+			"lat": -4.797870620269443,
+			"lon": 122.71895870272489,
+			"nama": "Ibu kota Raha",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.04": {
+			"lat": -5.495773575456685,
+			"lon": 122.84013943527818,
+			"nama": "Ibu kota Pasarwajo",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.05": {
+			"lat": -4.332035736807719,
+			"lon": 122.28131524347981,
+			"nama": "Ibu kota Andolo",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.06": {
+			"lat": -4.747234642989351,
+			"lon": 122.0110926542551,
+			"nama": "Ibu kota Rumbia",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.07": {
+			"lat": -5.328300233247569,
+			"lon": 23.5389007621827,
+			"nama": "Ibu kota Wangi-Wangi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.08": {
+			"lat": -3.4901354632505868,
+			"lon": 120.88752770777094,
+			"nama": "Ibu kota Lasusua",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.09": {
+			"lat": -3.5123015,
+			"lon": 122.1107141,
+			"nama": "Kantor Bupati Konawe Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/679624880"
+		},
+		"74.1": {
+			"lat": -4.8010158,
+			"lon": 122.9831448,
+			"nama": "Kantor Bupati Buton Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/679624881"
+		},
+		"74.11": {
+			"lat": -4.000510057990807,
+			"lon": 121.8619498140791,
+			"nama": "Ibu kota Tirawuta",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.12": {
+			"lat": -4.052608169270012,
+			"lon": 122.9885847942083,
+			"nama": "Ibu kota Langara",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.13": {
+			"lat": -4.7917142624455,
+			"lon": 122.49418357893698,
+			"nama": "Ibu kota Sawerigadi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"74.14": {
+			"lat": -5.3163443,
+			"lon": 122.5320699,
+			"nama": "Kantor Bupati Buton Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/460144228"
+		},
+		"74.15": {
+			"lat": -5.6081991,
+			"lon": 122.6005908,
+			"nama": "Kantor Bupati Buton Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/185393707"
+		},
+		"74.71": {
+			"lat": -3.9727898,
+			"lon": 122.5117818,
+			"nama": "Kantor Walikota Kendari",
+			"akurasi": "kantor",
+			"sumber": "OSM way/549360794"
+		},
+		"74.72": {
+			"lat": -5.4851409,
+			"lon": 122.5847575,
+			"nama": "Kantor Walikota Bau Bau",
+			"akurasi": "kantor",
+			"sumber": "OSM way/121774386"
+		},
+		"75.01": {
+			"lat": 0.6290456,
+			"lon": 122.9809447,
+			"nama": "Kantor Bupati Gorontalo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/601024715"
+		},
+		"75.02": {
+			"lat": 0.5292892,
+			"lon": 122.3476687,
+			"nama": "Kantor Bupati Boalemo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/682823631"
+		},
+		"75.03": {
+			"lat": 0.5570204,
+			"lon": 123.1453309,
+			"nama": "Kantor Bupati Bone Bolango",
+			"akurasi": "kantor",
+			"sumber": "OSM way/682823632"
+		},
+		"75.04": {
+			"lat": 0.7055277999999999,
+			"lon": 121.71954589999996,
+			"nama": "Ibu kota Marisa",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"75.05": {
+			"lat": 0.7909549,
+			"lon": 122.8686333,
+			"nama": "Kantor Bupati Gorontalo Utara",
+			"akurasi": "kantor",
+			"sumber": "OSM way/682823633"
+		},
+		"75.71": {
+			"lat": 0.5320039,
+			"lon": 123.0594376,
+			"nama": "Kantor Walikota Gorontalo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1251099301"
+		},
+		"76.01": {
+			"lat": -1.1737447997757244,
+			"lon": 119.37723724714068,
+			"nama": "Ibu kota Pasangkayu",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"76.02": {
+			"lat": -2.68985,
+			"lon": 118.8845578,
+			"nama": "Kantor Bupati Mamuju",
+			"akurasi": "kantor",
+			"sumber": "OSM node/14285504510"
+		},
+		"76.03": {
+			"lat": -2.9558009,
+			"lon": 119.3632643,
+			"nama": "Kantor Bupati Mamasa",
+			"akurasi": "kantor",
+			"sumber": "OSM way/504132664"
+		},
+		"76.04": {
+			"lat": -3.4076659,
+			"lon": 119.310919,
+			"nama": "Kantor Bupati Polewali Mandar",
+			"akurasi": "kantor",
+			"sumber": "OSM way/317472542"
+		},
+		"76.05": {
+			"lat": -3.548131,
+			"lon": 118.959449,
+			"nama": "Kantor Bupati Majene",
+			"akurasi": "kantor",
+			"sumber": "OSM node/14285504511"
+		},
+		"76.06": {
+			"lat": -2.0819741,
+			"lon": 119.3012614,
+			"nama": "Kantor Bupati Mamuju Tengah",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1313141254"
+		},
+		"81.01": {
+			"lat": -3.3042648189510224,
+			"lon": 128.95408633796967,
+			"nama": "Ibu kota Masohi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"81.02": {
+			"lat": -5.682916545472394,
+			"lon": 132.71727708818904,
+			"nama": "Ibu kota Langgur",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"81.03": {
+			"lat": -7.970115508208761,
+			"lon": 131.3122650572608,
+			"nama": "Ibu kota Kepulauan Tanimbar (Maluku Tenggara Barat)",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"81.04": {
+			"lat": -3.2591745680268827,
+			"lon": 127.10278183791851,
+			"nama": "Ibu kota Namlea",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"81.05": {
+			"lat": -3.10374969502556,
+			"lon": 130.4886076064629,
+			"nama": "Ibu kota Bula",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"81.06": {
+			"lat": -3.066663330229327,
+			"lon": 128.23003905355495,
+			"nama": "Ibu kota Piru",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"81.07": {
+			"lat": -5.7752318,
+			"lon": 134.2145232,
+			"nama": "Kantor Bupati Kepulauan Aru",
+			"akurasi": "kantor",
+			"sumber": "OSM node/5496309753"
+		},
+		"81.08": {
+			"lat": -8.148038324123522,
+			"lon": 127.8015502463786,
+			"nama": "Ibu kota Tiakur",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"81.09": {
+			"lat": -3.8384983,
+			"lon": 126.7343934,
+			"nama": "Kantor Bupati Buru Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/12128989210"
+		},
+		"81.71": {
+			"lat": -3.6946538,
+			"lon": 128.1809899,
+			"nama": "Kantor Walikota Ambon",
+			"akurasi": "kantor",
+			"sumber": "OSM way/426507492"
+		},
+		"81.72": {
+			"lat": -5.6346717,
+			"lon": 132.7516959,
+			"nama": "Kantor Walikota Tual",
+			"akurasi": "kantor",
+			"sumber": "OSM way/966094574"
+		},
+		"82.01": {
+			"lat": 1.0805865,
+			"lon": 127.4801236,
+			"nama": "Kantor Bupati Halmahera Barat",
+			"akurasi": "kantor",
+			"sumber": "OSM node/3278429820"
+		},
+		"82.02": {
+			"lat": 0.3304236239764005,
+			"lon": 127.87025115227507,
+			"nama": "Ibu kota Weda",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"82.03": {
+			"lat": 1.728187436226181,
+			"lon": 127.99219712155028,
+			"nama": "Ibu kota Tobelo",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"82.04": {
+			"lat": -0.6452391,
+			"lon": 127.4971689,
+			"nama": "Kantor Bupati Halmahera Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM node/7175082782"
+		},
+		"82.05": {
+			"lat": -2.0066276,
+			"lon": 125.9640723,
+			"nama": "Kantor Bupati Kepulauan Sula",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1443212592"
+		},
+		"82.06": {
+			"lat": 0.677887,
+			"lon": 128.2835854,
+			"nama": "Kantor Bupati Halmahera Timur",
+			"akurasi": "kantor",
+			"sumber": "OSM way/286690311"
+		},
+		"82.07": {
+			"lat": 2.0132967093802083,
+			"lon": 128.2837176160731,
+			"nama": "Ibu kota Daruba",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"82.08": {
+			"lat": -1.9474435273583983,
+			"lon": 124.3872161387243,
+			"nama": "Ibu kota Bobong",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"82.71": {
+			"lat": 0.7857513986405484,
+			"lon": 127.38784601086685,
+			"nama": "Ibu kota Ternate",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"82.72": {
+			"lat": 0.6714654,
+			"lon": 127.4465989,
+			"nama": "Kantor Walikota Tidore Kepulauan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/394183617"
+		},
+		"91.03": {
+			"lat": -2.5496782,
+			"lon": 140.4772253,
+			"nama": "Kantor Bupati Jayapura",
+			"akurasi": "kantor",
+			"sumber": "OSM way/558980401"
+		},
+		"91.05": {
+			"lat": -1.874066803353508,
+			"lon": 136.23707760338652,
+			"nama": "Ibu kota Serui",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"91.06": {
+			"lat": -1.170708606082667,
+			"lon": 136.0901928711222,
+			"nama": "Ibu kota Biak",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"91.11": {
+			"lat": -2.9087252628071565,
+			"lon": 140.77334129532647,
+			"nama": "Ibu kota Waris",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"91.15": {
+			"lat": -2.2408409305863604,
+			"lon": 136.3794501810602,
+			"nama": "Ibu kota Botawa",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"91.19": {
+			"lat": -0.730681951344063,
+			"lon": 135.7326415849256,
+			"nama": "Ibu kota Sorendiweri",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"91.71": {
+			"lat": -2.5626261642155557,
+			"lon": 140.69263309579875,
+			"nama": "Ibu kota Jayapura",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"92.02": {
+			"lat": -0.8899688,
+			"lon": 134.0365681,
+			"nama": "Kantor Bupati Manokwari",
+			"akurasi": "kantor",
+			"sumber": "OSM way/512505879"
+		},
+		"92.03": {
+			"lat": -2.928858303144004,
+			"lon": 132.29363471143284,
+			"nama": "Ibu kota Fakfak",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"92.06": {
+			"lat": -2.0349716122196853,
+			"lon": 133.73180639786548,
+			"nama": "Ibu kota Bintuni",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"92.07": {
+			"lat": -2.8276928485593285,
+			"lon": 134.53572347142966,
+			"nama": "Ibu kota Rasiei",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"92.08": {
+			"lat": -3.6395139,
+			"lon": 133.7400189,
+			"nama": "Kantor Bupati Kaimana",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1165443359"
+		},
+		"92.11": {
+			"lat": -1.5564768,
+			"lon": 134.1445278,
+			"nama": "Kantor Bupati Manokwari Selatan",
+			"akurasi": "kantor",
+			"sumber": "OSM way/506869808"
+		},
+		"92.12": {
+			"lat": -1.3250472221470158,
+			"lon": 133.9165696939254,
+			"nama": "Ibu kota Anggi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"93.01": {
+			"lat": -8.5086376,
+			"lon": 140.4094436,
+			"nama": "Kantor Bupati Merauke",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1390976225"
+		},
+		"93.02": {
+			"lat": -6.100403916696958,
+			"lon": 140.32061122283034,
+			"nama": "Ibu kota Tanah Merah",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"93.03": {
+			"lat": -6.5281463061129115,
+			"lon": 139.3192523694171,
+			"nama": "Ibu kota Kepi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"93.04": {
+			"lat": -5.5409474839359305,
+			"lon": 138.13682960832256,
+			"nama": "Ibu kota Agats",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"94.01": {
+			"lat": -3.3632161,
+			"lon": 135.50419,
+			"nama": "Kantor Bupati Nabire",
+			"akurasi": "kantor",
+			"sumber": "OSM way/545961120"
+		},
+		"94.02": {
+			"lat": -3.716207542016092,
+			"lon": 137.98781735692376,
+			"nama": "Ibu kota Mulia",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"94.03": {
+			"lat": -3.9415889,
+			"lon": 136.4216579,
+			"nama": "Kantor Bupati Paniai",
+			"akurasi": "kantor",
+			"sumber": "OSM way/990170071"
+		},
+		"94.04": {
+			"lat": -4.4558567246897995,
+			"lon": 136.85372895723708,
+			"nama": "Ibu kota Timika",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"94.05": {
+			"lat": -3.9716703,
+			"lon": 137.6414333,
+			"nama": "Kantor Bupati Puncak",
+			"akurasi": "kantor",
+			"sumber": "OSM node/5156326221"
+		},
+		"94.06": {
+			"lat": -4.004608084689695,
+			"lon": 136.0377620012195,
+			"nama": "Ibu kota Kigamani",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"94.07": {
+			"lat": -3.7438882,
+			"lon": 137.0521545,
+			"nama": "Kantor Bupati Intan Jaya",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1042129109"
+		},
+		"94.08": {
+			"lat": -4.032249309755539,
+			"lon": 136.29899153745475,
+			"nama": "Ibu kota Tigi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"95.01": {
+			"lat": -4.099306801793126,
+			"lon": 138.94314903715775,
+			"nama": "Ibu kota Wamena",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"95.02": {
+			"lat": -4.890902753435135,
+			"lon": 140.6399248830013,
+			"nama": "Ibu kota Oksibil",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"95.03": {
+			"lat": -4.887236,
+			"lon": 139.5202229,
+			"nama": "Kantor Bupati Yahukimo",
+			"akurasi": "kantor",
+			"sumber": "OSM way/1472156560"
+		},
+		"95.04": {
+			"lat": -3.682250900207365,
+			"lon": 138.4734846330228,
+			"nama": "Ibu kota Karubaga",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"95.05": {
+			"lat": -3.671617193020148,
+			"lon": 139.06076334013963,
+			"nama": "Ibu kota Kobakma",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"95.06": {
+			"lat": -3.7788529007356377,
+			"lon": 139.38315671497205,
+			"nama": "Ibu kota Elelim",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"95.07": {
+			"lat": -3.923598745963506,
+			"lon": 138.4495844424401,
+			"nama": "Ibu kota Tiom",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"95.08": {
+			"lat": -4.406940530605307,
+			"lon": 138.23935476923037,
+			"nama": "Ibu kota Kenyam",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"96.01": {
+			"lat": -0.9881558893864777,
+			"lon": 131.36621325742883,
+			"nama": "Ibu kota Aimas",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"96.04": {
+			"lat": -0.4973012250548381,
+			"lon": 132.08809753102656,
+			"nama": "Ibu kota Fef",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"96.05": {
+			"lat": -1.257254042993835,
+			"lon": 132.49862338124385,
+			"nama": "Ibu kota Kumurkek",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"96.09": {
+			"lat": -0.7858165,
+			"lon": 132.4177434,
+			"nama": "Kantor Bupati Tambrauw",
+			"akurasi": "kantor",
+			"sumber": "OSM relation/11764132"
+		},
+		"96.71": {
+			"lat": -0.8810034,
+			"lon": 131.2876261,
+			"nama": "Kantor Walikota Sorong",
+			"akurasi": "kantor",
+			"sumber": "OSM way/506019022"
+		},
+		"12.2": {
+			"lat": 2.0218496600101576,
+			"lon": 98.96179136764661,
+			"nama": "Ibu kota Tarutung",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"13.1": {
+			"lat": -1.3480157543827396,
+			"lon": 100.57771703088352,
+			"nama": "Ibu kota Painan",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"16.1": {
+			"lat": -4.165710009351137,
+			"lon": 104.19777124067642,
+			"nama": "Ibu kota Baturaja",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.1": {
+			"lat": -7.725598913851234,
+			"lon": 109.00953989681535,
+			"nama": "Ibu kota Cilacap",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"33.2": {
+			"lat": -7.4227990604767795,
+			"lon": 109.23008333914095,
+			"nama": "Ibu kota Purwokerto",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"35.2": {
+			"lat": -7.870873802089809,
+			"lon": 111.46254871373611,
+			"nama": "Ibu kota Ponorogo",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"61.1": {
+			"lat": 1.3610923732904279,
+			"lon": 109.3285001118564,
+			"nama": "Ibu kota Sambas",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"62.1": {
+			"lat": -2.6922174879548355,
+			"lon": 111.63434121272037,
+			"nama": "Ibu kota Pangkalan Bun",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"72.1": {
+			"lat": -0.9943229896836165,
+			"lon": 122.78853827900993,
+			"nama": "Ibu kota Luwuk",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"96.1": {
+			"lat": -0.9881558893864777,
+			"lon": 131.36621325742883,
+			"nama": "Ibu kota Aimas",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"91.1": {
+			"lat": -1.8685726776038396,
+			"lon": 138.74422616800342,
+			"nama": "Ibu kota Sarmi",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		},
+		"91.2": {
+			"lat": -2.3708064074858095,
+			"lon": 138.04986837362105,
+			"nama": "Ibu kota Burmeso",
+			"akurasi": "ibukota",
+			"sumber": "emsifa/api-wilayah-indonesia v2"
+		}
+	}
+}

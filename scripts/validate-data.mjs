@@ -80,12 +80,23 @@ cek(totalPemetaan === counts.jurusan_x_formasi_2026, `total pemetaan ${totalPeme
 
 // 4. Geolokasi
 const geo = { kota: 0, provinsi: 0, instansi: 0 };
-for (const row of rows) geo[row[idx('geoSumber')]] = (geo[row[idx('geoSumber')]] ?? 0) + 1;
+const akurasi = { kantor: 0, ibukota: 0, instansi: 0, centroid: 0 };
+for (const row of rows) {
+	geo[row[idx('geoSumber')]] = (geo[row[idx('geoSumber')]] ?? 0) + 1;
+	const a = row[idx('geoAkurasi')];
+	cek(a in akurasi, `nilai geoAkurasi tidak dikenal: ${a}`);
+	akurasi[a] = (akurasi[a] ?? 0) + 1;
+}
 cek(
 	geo.kota + geo.provinsi + geo.instansi === rows.length,
 	'total sumber geolokasi tidak sama dengan jumlah formasi'
 );
+cek(
+	Object.values(akurasi).reduce((acc, n) => acc + n, 0) === rows.length,
+	'total akurasi geolokasi tidak sama dengan jumlah formasi'
+);
 cek(geo.kota > 0, 'tidak ada formasi yang cocok ke kota/kabupaten');
+cek(akurasi.kantor > rows.length * 0.3, 'cakupan titik kantor pemerintah terlalu rendah');
 
 const namaInstansi = new Set(instansi.map((i) => i.nama));
 for (const k of koordinat.instansi) {
@@ -132,6 +143,9 @@ console.log(`  instansi    : ${instansi.length}`);
 console.log(`  zona        : tinggi=${zona.tinggi} sedang=${zona.sedang} ketat=${zona.ketat}`);
 console.log(
 	`  geolokasi   : kota=${geo.kota} provinsi=${geo.provinsi} instansi=${geo.instansi} (${meta.eksplorer.geoPersenKota}% kota)`
+);
+console.log(
+	`  titik       : kantor=${akurasi.kantor} ibukota=${akurasi.ibukota} instansi=${akurasi.instansi} centroid=${akurasi.centroid}`
 );
 console.log(`  audit       : ${audit.generated_at}`);
 

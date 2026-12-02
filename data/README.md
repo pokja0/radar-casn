@@ -19,6 +19,17 @@ geografis pada formasi.
 - Asal: API wilayah Indonesia <https://www.emsifa.com/api-wilayah-indonesia/>.
 - Dipakai untuk: memetakan `province_id` pada data kota ke nama provinsi.
 
+## `kantor-pemerintah.json`
+
+- Isi: titik kantor gubernur (38 provinsi) dan kantor bupati/walikota
+  (514 kabupaten/kota), plus fallback ibu kota.
+- Asal kantor: OpenStreetMap via Overpass API, diambil 3 Desember 2026.
+- Asal ibu kota: <https://www.emsifa.com/api-wilayah-indonesia/> v2 (BPS).
+- Cakupan: 32 dari 38 kantor gubernur dan 312 dari 514 kantor bupati/walikota
+  terpetakan langsung; sisanya memakai koordinat ibu kota.
+- Dipakai untuk: titik asal/tujuan jarak, menggantikan centroid kabupaten/kota.
+- Lisensi: © OpenStreetMap contributors, ODbL.
+
 ## `instansi-koordinat.json`
 
 - Isi: 22 instansi CPNS 2026, koordinat kantor pusat, akurasi, dan sumber OSM.

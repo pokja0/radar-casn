@@ -69,6 +69,8 @@ Dataset referensi lokal:
 - `data/wilayah-kota.csv` — 514 kabupaten/kota + koordinat (OSM).
 - `data/provinsi.json` — 38 provinsi.
 - `data/instansi-koordinat.json` — 22 kantor pusat + sumber OSM.
+- `data/kantor-pemerintah.json` — kantor gubernur/bupati/walikota + fallback
+  ibu kota; titik utama perhitungan jarak.
 
 ## Dasar hukum
 
@@ -137,8 +139,12 @@ Dataset referensi lokal:
 - **Rentang SKD lulus = agregat jabatan nasional 2024**, bukan nilai spesifik
   formasi. Batas atas diambil dari `formasi_unik_2024.skor_skd_max_lulus` per
   `jabatan_norm`; jangan menampilkannya sebagai jaminan lolos.
+- **Jarak memakai kantor pemerintah, bukan centroid.** Urutannya: kantor
+  bupati/walikota → ibu kota kabupaten/kota → kantor gubernur → ibu kota
+  provinsi → kantor pusat instansi. Jangan mengembalikan ke centroid tanpa
+  memperbarui `data/kantor-pemerintah.json` dan label `geoAkurasi`.
 - **Jarak selalu perkiraan.** 60,2% formasi cocok ke kota, sisanya provinsi atau
-  kantor pusat instansi. Jangan hapus label `≈`/“perkiraan”.
+  kantor pusat instansi. Jangan hapus label `≈`/“perkiraan” dan `geoAkurasi`.
 - **Koordinat OSM bisa salah/ambigu.** Kementerian Kehutanan, Kemenag, dan BSSN
   sudah di-override manual di `data/instansi-koordinat.json`.
 - **Sosial media:** Instagram Pitu Labs sudah terisi di `src/lib/site.ts`; YouTube

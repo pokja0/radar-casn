@@ -123,6 +123,7 @@ const cities = citiesRaw.map((c) => {
 		kode: c.id,
 		nama: name,
 		namaLengkap: c.name,
+		tipe: /^Kota\s+/i.test(c.name) ? 'kota' : 'kabupaten',
 		provinsiId: c.province_id,
 		provinsi: provinsiById.get(c.province_id) ?? '',
 		lat: Number(c.latitude),
@@ -147,6 +148,10 @@ const provinceCentroids = new Map(
 const instansiGeo = new Map(
 	readJson(join(root, 'data', 'instansi-koordinat.json')).instansi.map((i) => [i.nama, i])
 );
+
+const kantorData = readJson(join(root, 'data', 'kantor-pemerintah.json'));
+const kantorProvinsi = new Map(Object.entries(kantorData.provinsi));
+const kantorKota = new Map(Object.entries(kantorData.kabupaten_kota));
 
 // Pencocokan nama wilayah: spasi dibuat fleksibel (Tanjung Balai = Tanjungbalai).
 const boundary = (text) =>
@@ -300,12 +305,14 @@ const COLS = [
 	'lat',
 	'lon',
 	'geoSumber',
-	'geoNama'
+	'geoNama',
+	'geoAkurasi'
 ];
 
 const rows = [];
 const details = {};
 const geoStats = { kota: 0, provinsi: 0, instansi: 0 };
+const geoAkurasiStats = { kantor: 0, ibukota: 0, instansi: 0, centroid: 0 };
 const instansiStats = new Map();
 
 for (const r of formasiRows) {
@@ -322,32 +329,52 @@ for (const r of formasiRows) {
 	let lon = null;
 	let geoSumber = 'instansi';
 	let geoNama = '';
+	let geoAkurasi = 'instansi';
 
 	const city = matchCity(lokasi);
 	let provinceHit = null;
 	if (city) {
-		lat = city.lat;
-		lon = city.lon;
+		const kantor = kantorKota.get(city.kode);
+		if (kantor) {
+			lat = kantor.lat;
+			lon = kantor.lon;
+			geoNama = kantor.nama;
+			geoAkurasi = kantor.akurasi;
+		} else {
+			lat = city.lat;
+			lon = city.lon;
+			geoNama = `${city.nama}, ${city.provinsi}`;
+			geoAkurasi = 'centroid';
+		}
 		geoSumber = 'kota';
-		geoNama = `${city.nama}, ${city.provinsi}`;
 	} else {
 		provinceHit = matchProvince(lokasi, provinsi === 'NASIONAL' ? null : provinsi);
 		if (!provinceHit && provinsi !== 'NASIONAL') provinceHit = matchProvince(provinsi, provinsi);
+		const kantor = provinceHit ? kantorProvinsi.get(provinceHit) : null;
 		const centroid = provinceHit ? provinceCentroids.get(provinceHit) : null;
-		if (centroid) {
+		if (kantor) {
+			lat = kantor.lat;
+			lon = kantor.lon;
+			geoSumber = 'provinsi';
+			geoNama = kantor.nama;
+			geoAkurasi = kantor.akurasi;
+		} else if (centroid) {
 			lat = centroid.lat;
 			lon = centroid.lon;
 			geoSumber = 'provinsi';
 			geoNama = `Provinsi ${provinceHit}`;
+			geoAkurasi = 'centroid';
 		} else {
 			const geo = instansiGeo.get(instansi);
 			lat = geo?.lat ?? -6.2;
 			lon = geo?.lon ?? 106.8167;
 			geoSumber = 'instansi';
 			geoNama = geo ? `Kantor pusat ${instansi}` : 'Jakarta (perkiraan)';
+			geoAkurasi = 'instansi';
 		}
 	}
 	geoStats[geoSumber]++;
+	geoAkurasiStats[geoAkurasi]++;
 
 	const stat = instansiStats.get(instansi) ?? { formasi: 0, kuota: 0 };
 	stat.formasi++;
@@ -379,7 +406,8 @@ for (const r of formasiRows) {
 		round(lat, 5),
 		round(lon, 5),
 		geoSumber,
-		geoNama
+		geoNama,
+		geoAkurasi
 	]);
 
 	const detail = {
@@ -489,6 +517,7 @@ const meta = {
 		pemetaan: totalPemetaan,
 		instansi: instansiList.length,
 		geo: geoStats,
+		geoAkurasi: geoAkurasiStats,
 		geoPersenKota: round((geoStats.kota / totalFormasi) * 100, 1),
 		datasets: datasetRows
 	},
@@ -503,7 +532,18 @@ writeFileSync(join(outData, 'instansi.json'), JSON.stringify(instansiList));
 writeFileSync(join(outData, 'meta.json'), JSON.stringify(meta, null, 1));
 
 const wilayahClient = cities
-	.map((c) => ({ k: c.kode, n: c.nama, p: c.provinsi, lat: round(c.lat, 4), lon: round(c.lon, 4) }))
+	.map((c) => {
+		const kantor = kantorKota.get(c.kode);
+		return {
+			k: c.kode,
+			n: c.tipe === 'kota' ? c.namaLengkap : `Kabupaten ${c.nama}`,
+			p: c.provinsi,
+			lat: round(kantor?.lat ?? c.lat, 4),
+			lon: round(kantor?.lon ?? c.lon, 4),
+			akurasi: kantor?.akurasi ?? 'centroid',
+			t: kantor?.nama ?? `Ibu kota ${c.nama}`
+		};
+	})
 	.sort((a, b) => a.n.localeCompare(b.n, 'id'));
 
 writeFileSync(join(outStatic, 'jurusan-index.json'), JSON.stringify(jurusanIndex));

@@ -236,7 +236,7 @@
 				</p>
 				{#if data.hasil.asal}
 					<p>
-						Jarak dari <strong class="text-ink">{data.hasil.asal.label}</strong>
+						Jarak dari <strong class="text-ink">{data.hasil.asal.titik}</strong>
 						<span class="hidden sm:inline">(perkiraan)</span>
 					</p>
 				{:else}

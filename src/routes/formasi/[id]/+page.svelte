@@ -141,8 +141,8 @@
 					Jarak: {#if data.jarak == null}
 						pilih lokasi di halaman formasi buat lihat perkiraannya.
 					{:else}
-						≈ <strong class="text-ink">{km(data.jarak)}</strong> dari {data.asal?.label}
-						{#if f.geoSumber !== 'kota'} (perkiraan dari {f.geoNama}){/if}.
+						≈ <strong class="text-ink">{km(data.jarak)}</strong> dari {data.asal?.titik}
+						{#if f.geoAkurasi === 'kantor'} (titik: {f.geoNama}){:else} (perkiraan: {f.geoNama}){/if}.
 					{/if}
 				</p>
 			</section>
