@@ -25,7 +25,7 @@
 	onclick={klik}
 	aria-pressed={aktif}
 	disabled={penuh}
-	title={penuh ? `Maksimal ${MAKS_BANDING} formasi` : aktif ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}
+	title={penuh ? `Maksimal ${MAKS_BANDING} formasi, ya` : aktif ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}
 	class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition {aktif
 		? 'border-brand bg-brick-soft text-brand-deep'
 		: 'border-line bg-surface text-muted hover:border-brand-line hover:text-ink'} disabled:cursor-not-allowed disabled:opacity-40"

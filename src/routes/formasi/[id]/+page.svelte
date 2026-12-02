@@ -93,12 +93,12 @@
 	<div class="mt-6 grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start">
 		<div class="space-y-4">
 			<section class="card-base p-5">
-				<h2 class="text-sm font-bold">Syarat kualifikasi</h2>
+				<h2 class="text-sm font-bold">Siapa yang boleh daftar?</h2>
 				<p class="mt-1 text-xs text-muted">
-					{f.jmlJurusan} jurusan diterima. {#if kualifikasi.length > 0}Daftar di bawah dari data SSCASN.{/if}
+					Ada {f.jmlJurusan} jurusan yang diterima. Cek daftar di bawah—siapa tahu jurusanmu masuk.
 				</p>
 				{#if kualifikasi.length === 0}
-					<p class="mt-3 text-xs text-muted">Rincian jurusan tidak tersedia pada snapshot ini.</p>
+					<p class="mt-3 text-xs text-muted">Rincian jurusannya belum tersedia di snapshot ini.</p>
 				{:else}
 					<ul class="mt-3 flex flex-wrap gap-1.5">
 						{#each kualifikasi.slice(0, 10) as syarat (syarat)}
@@ -125,7 +125,7 @@
 			</section>
 
 			<section class="card-base p-5">
-				<h2 class="text-sm font-bold">Lokasi penempatan</h2>
+				<h2 class="text-sm font-bold">Nanti ditempatkan di mana?</h2>
 				<ul class="mt-3 space-y-2">
 					{#each bagianLokasi as lokasi (lokasi)}
 						<li class="flex gap-2 text-xs leading-relaxed text-muted">
@@ -136,7 +136,7 @@
 				</ul>
 				<p class="mt-3 text-[11px] text-muted">
 					Jarak: {#if data.jarak == null}
-						pilih lokasi di halaman formasi untuk menghitung.
+						pilih lokasi di halaman formasi buat lihat perkiraannya.
 					{:else}
 						≈ <strong class="text-ink">{km(data.jarak)}</strong> dari {data.asal?.label}
 						{#if f.geoSumber !== 'kota'} (perkiraan dari {f.geoNama}){/if}.
@@ -146,7 +146,7 @@
 
 			<section class="card-base p-5">
 				<div class="flex items-center justify-between gap-3">
-					<h2 class="text-sm font-bold">Perbandingan skor SKD</h2>
+					<h2 class="text-sm font-bold">SKD-nya harus seberapa tinggi?</h2>
 					<span class="chip">Acuan 2024</span>
 				</div>
 				<div class="mt-4 space-y-3">
@@ -166,8 +166,8 @@
 					{/each}
 				</div>
 				<p class="mt-3 text-[10px] leading-relaxed text-muted">
-					Passing grade resmi: TWK 65 + TIU 80 + TKP 166 = 311. Bar di atas membandingkan
-					nilai acuan formasi dengan passing grade, bukan distribusi nilai pelamar.
+					Passing grade resmi: TWK 65 + TIU 80 + TKP 166 = 311. Bar ini bukan distribusi nilai
+					pelamar, ya—cuma pembanding antara acuan formasi dan passing grade.
 				</p>
 			</section>
 
@@ -196,7 +196,7 @@
 
 			<section class="grid gap-3 sm:grid-cols-2">
 				<div class="card-base p-5">
-					<h2 class="text-sm font-bold">Histori 2024</h2>
+					<h2 class="text-sm font-bold">Rekap 2024</h2>
 					<dl class="mt-3 space-y-2 text-xs">
 						<div class="flex justify-between gap-2"><dt class="text-muted">Kuota instansi</dt><dd class="font-semibold">{angka(d.instKuota24)}</dd></div>
 						<div class="flex justify-between gap-2"><dt class="text-muted">Pelamar SKD</dt><dd class="font-semibold">{angka(d.instPelamar24)}</dd></div>
@@ -206,7 +206,7 @@
 					</dl>
 				</div>
 				<div class="card-base p-5">
-					<h2 class="text-sm font-bold">Histori 2021</h2>
+					<h2 class="text-sm font-bold">Rekap 2021</h2>
 					<dl class="mt-3 space-y-2 text-xs">
 						<div class="flex justify-between gap-2"><dt class="text-muted">Kuota instansi</dt><dd class="font-semibold">{angka(d.instKuota21)}</dd></div>
 						<div class="flex justify-between gap-2"><dt class="text-muted">Rasio</dt><dd class="font-semibold">1 : {angka1(d.instRasio21)}</dd></div>
@@ -220,7 +220,7 @@
 			</section>
 
 			<section class="card-base p-5">
-				<h2 class="text-sm font-bold">Estimasi & ketentuan</h2>
+				<h2 class="text-sm font-bold">Estimasi & syarat umum</h2>
 				<div class="mt-3 grid gap-3 sm:grid-cols-2">
 					<div class="rounded-lg bg-paper p-3">
 						<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Estimasi pendaftar 2026</p>
@@ -238,7 +238,7 @@
 					{#if d.catatan}<span class="block">{d.catatan}</span>{/if}
 				</p>
 				<p class="mt-2 text-[10px] text-muted">
-					Estimasi memakai parameter kalibrasi dan histori; bukan angka resmi BKN.
+					Angka ini estimasi dari pipeline Scraping CASN, bukan angka resmi BKN. Tenang, anggap aja rambu—bukan vonis.
 				</p>
 			</section>
 		</div>
@@ -263,10 +263,9 @@
 			</div>
 
 			<div class="rounded-card border border-brand-line/40 bg-brand-soft/60 p-4">
-				<p class="text-xs font-bold">Cek pengumuman resmi</p>
+				<p class="text-xs font-bold">Cek tetap pengumuman resmi, ya</p>
 				<p class="mt-1 text-[11px] leading-relaxed text-muted">
-					Syarat, lokasi, dan kuota bisa berubah. Verifikasi di SSCASN BKN sebelum
-					mendaftar.
+					Syarat, lokasi, dan kuota bisa berubah. Verifikasi di SSCASN BKN sebelum mendaftar.
 				</p>
 			</div>
 		</aside>

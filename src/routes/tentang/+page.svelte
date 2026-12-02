@@ -5,7 +5,7 @@
 
 <svelte:head>
 	<title>Tentang Radar Formasi</title>
-	<meta name="description" content="Tentang Radar Formasi, proyek pemetaan peluang formasi CPNS 2026." />
+	<meta name="description" content="Kenalan sama Radar Formasi, produk Pitu Labs untuk cari formasi CPNS 2026." />
 </svelte:head>
 
 <div class="container-page py-5 sm:py-7">
@@ -35,33 +35,33 @@
 	<div class="mt-6 grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start">
 		<div class="space-y-4">
 			<section class="card-base p-5">
-				<h2 class="text-sm font-bold">Kenapa dibuat</h2>
+				<h2 class="text-sm font-bold">Kenapa kami bikin ini?</h2>
 				<p class="mt-2 text-xs leading-relaxed text-muted">
-					Memilih formasi CPNS sering dilakukan dengan menebak. Radar Formasi mencoba
-					membuat keputusan itu lebih terukur: berapa kursi, seberapa ketat persaingan
-					menurut histori, skor SKD acuan, dan seberapa jauh lokasi penempatan dari rumah.
+					Milih formasi CPNS tuh seringnya cuma nebak. Radar Formasi bikin keputusan itu
+					lebih terukur: berapa kursinya, seberapa ketat menurut histori, skor SKD acuannya,
+					dan seberapa jauh lokasi penempatan dari rumah.
 				</p>
 				<p class="mt-2 text-xs leading-relaxed text-muted">
-					Situs ini adalah lapisan publik dari proyek <strong class="text-ink">Scraping CASN</strong>
-					yang dikembangkan <strong class="text-ink">Pitu Labs</strong>. Data mentah tidak pernah
-					memuat identitas pelamar; seluruh produk bersifat Non-PII.
+					Ini lapisan publik dari proyek <strong class="text-ink">Scraping CASN</strong> yang
+					dikembangkan <strong class="text-ink">Pitu Labs</strong>. Data mentahnya nggak pernah
+					memuat identitas pelamar; semua produk Non-PII.
 				</p>
 			</section>
 
 			<section class="card-base p-5">
 				<h2 class="text-sm font-bold">Prinsip</h2>
 				<ul class="mt-2 space-y-2 text-xs text-muted">
-					<li class="flex gap-2"><span class="text-brand-deep">•</span> Tunjukkan angka apa adanya, termasuk cakupan data yang belum 100%.</li>
-					<li class="flex gap-2"><span class="text-brand-deep">•</span> Setiap estimasi diberi label dan dijelaskan metodenya.</li>
-					<li class="flex gap-2"><span class="text-brand-deep">•</span> Tidak ada data pribadi, tidak ada pendaftaran akun, tidak ada iklan.</li>
-					<li class="flex gap-2"><span class="text-brand-deep">•</span> Selalu arahkan pengguna ke pengumuman resmi SSCASN BKN.</li>
+					<li class="flex gap-2"><span class="text-brand-deep">•</span> Tunjukkan angka apa adanya, termasuk kalau cakupannya belum 100%.</li>
+					<li class="flex gap-2"><span class="text-brand-deep">•</span> Setiap estimasi dikasih label dan dijelasin metodenya.</li>
+					<li class="flex gap-2"><span class="text-brand-deep">•</span> Nggak ada data pribadi, nggak ada akun, nggak ada iklan.</li>
+					<li class="flex gap-2"><span class="text-brand-deep">•</span> Selalu arahin ke pengumuman resmi SSCASN BKN.</li>
 				</ul>
 			</section>
 
 			<section class="card-base p-5">
 				<h2 class="text-sm font-bold">Ikuti Pitu Labs</h2>
 				{#if socialsConfigured}
-					<p class="mt-2 text-xs text-muted">Konten singkat, pembaruan data, dan tips memilih formasi.</p>
+					<p class="mt-2 text-xs text-muted">Konten singkat, update data, dan tips milih formasi.</p>
 					<div class="mt-3"><SocialLinks /></div>
 				{:else}
 					<p class="mt-2 text-xs leading-relaxed text-muted">
@@ -78,8 +78,8 @@
 				<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Tautan</p>
 				<ul class="mt-2 space-y-2 text-xs">
 					<li><a class="text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi data</a></li>
-					<li><a class="text-ink hover:text-brand-deep" href="/formasi">Jelajah formasi</a></li>
-					<li><a class="text-ink hover:text-brand-deep" href="/instansi">Ringkasan instansi</a></li>
+					<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
+					<li><a class="text-ink hover:text-brand-deep" href="/instansi">Kenalan sama instansi</a></li>
 					<li>
 						<a class="text-ink hover:text-brand-deep" href={site.repo} target="_blank" rel="noopener noreferrer">
 							Repo GitHub ↗
@@ -91,7 +91,7 @@
 			<div class="rounded-card border border-brand-line/40 bg-brand-soft/60 p-4">
 				<p class="text-xs font-bold">Bukan situs resmi</p>
 				<p class="mt-1 text-[11px] leading-relaxed text-muted">
-					Radar Formasi tidak berafiliasi dengan BKN atau instansi mana pun. Informasi resmi
+					Radar Formasi nggak berafiliasi dengan BKN atau instansi mana pun. Info resmi
 					ada di sscasn.bkn.go.id.
 				</p>
 			</div>

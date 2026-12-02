@@ -51,7 +51,7 @@
 	<title>Tentang data & metodologi — Radar Formasi</title>
 	<meta
 		name="description"
-		content="Sumber data, metode estimasi, cakupan geolokasi, dan disclaimer Radar Formasi."
+		content="Dari mana angka Radar Formasi datang, gimana estimasinya, dan sejauh mana cakupannya."
 	/>
 </svelte:head>
 
@@ -62,11 +62,12 @@
 		<span class="text-ink">Tentang Data</span>
 	</nav>
 
-	<h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Tentang data</h1>
+	<h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Dari mana angka ini datang?</h1>
 	<p class="mt-1 max-w-3xl text-sm leading-relaxed text-muted">
 		Radar Formasi membaca hasil pipeline <strong class="text-ink">Scraping CASN</strong>:
 		data resmi SSCASN BKN yang dibersihkan dan diperkaya dengan histori 2021–2024, PDDikti,
-		serta Tukin/TPP. Tidak ada data pribadi pelamar.
+		serta Tukin/TPP. Jadi angka di sini bukan hasil ketik manual, ya. Nggak ada data pribadi
+		pelamar.
 	</p>
 
 	<div class="mt-4 grid gap-2.5 sm:grid-cols-3">
@@ -130,15 +131,15 @@
 	</section>
 
 	<section class="mt-8">
-		<h2 class="text-lg font-extrabold tracking-tight">Cara estimasi bekerja</h2>
+		<h2 class="text-lg font-extrabold tracking-tight">Gimana estimasi ini bekerja?</h2>
 		<div class="mt-3 grid gap-3 sm:grid-cols-2">
 			<div class="card-base p-4">
 				<h3 class="text-sm font-bold">Sinyal peluang</h3>
 				<p class="mt-1 text-xs leading-relaxed text-muted">
-					Zona <strong class="text-ink">bukan</strong> estimasi rasio 2026. Pipeline memberi
+					Zona <strong class="text-ink">bukan</strong> estimasi rasio 2026. Pipeline kasih
 					label dari kombinasi histori instansi, rasio kuota 2026 vs 2024, dan kondisi kursi
-					2024. Karena itu formasi dengan estimasi 1 : 3 bisa “Waspada” bila kuotanya turun
-					tajam, sementara 1 : 4 bisa “Peluang tinggi” bila kuota melonjak.
+					2024. Makanya formasi dengan estimasi 1 : 3 bisa “Waspada” kalau kuotanya turun
+					tajam, sementara 1 : 4 bisa “Peluang tinggi” kalau kuota melonjak.
 				</p>
 				<ul class="mt-3 space-y-2">
 					{#each zona as z (z.label)}
@@ -175,7 +176,7 @@
 	</section>
 
 	<section class="mt-8">
-		<h2 class="text-lg font-extrabold tracking-tight">Geolokasi & jarak</h2>
+		<h2 class="text-lg font-extrabold tracking-tight">Jaraknya dihitung dari mana?</h2>
 		<div class="card-base mt-3 p-4">
 			<div class="flex flex-wrap gap-2">
 				<span class="chip">Kota/kabupaten: {angka(geo.kota)} formasi</span>
@@ -183,10 +184,10 @@
 				<span class="chip">Kantor pusat instansi: {angka(geo.instansi)}</span>
 			</div>
 			<p class="mt-3 text-xs leading-relaxed text-muted">
-				Lokasi dicocokkan dari teks <code>lokasi_penempatan</code>. Jika tidak ada
-				kota/kabupaten, dipakai centroid provinsi; jika masih tidak ada, dipakai koordinat
-				kantor pusat instansi. Jarak dihitung dengan formula Haversine dan selalu diberi tanda
-				“≈” karena titiknya bisa berupa centroid.
+				Kami cocokkan nama kota/kabupaten dari teks <code>lokasi_penempatan</code>. Kalau nggak
+				ketemu, dipakai titik tengah provinsi; kalau masih nggak ada, dipakai kantor pusat
+				instansi. Jaraknya dihitung pakai Haversine dan selalu dikasih tanda “≈” karena
+				titiknya bisa berupa perkiraan.
 			</p>
 			<p class="mt-2 text-[10px] text-muted">
 				{data.meta.atribusi}. Sumber kota/kabupaten: dataset geocode wilayah Indonesia
@@ -199,7 +200,7 @@
 		<h2 class="text-sm font-bold text-brick">Disclaimer</h2>
 		<p class="mt-1 text-xs leading-relaxed text-brick">
 			Semua rasio, estimasi pendaftar, dan skor SKD adalah <strong>estimasi</strong> dari data
-			historis, bukan angka resmi. Formasi, syarat, dan lokasi dapat berubah. Selalu
+			historis—anggap aja rambu, bukan vonis. Formasi, syarat, dan lokasi bisa berubah. Selalu
 			verifikasi di pengumuman resmi SSCASN BKN. Radar Formasi tidak berafiliasi dengan BKN.
 		</p>
 	</section>

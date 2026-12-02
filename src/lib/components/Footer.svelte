@@ -31,8 +31,8 @@
 			<h2 class="text-xs font-bold uppercase tracking-[0.12em] text-muted">Jelajahi</h2>
 			<ul class="mt-3 space-y-2 text-sm">
 				<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
-				<li><a class="text-ink hover:text-brand-deep" href="/instansi">Ringkasan instansi</a></li>
-				<li><a class="text-ink hover:text-brand-deep" href="/bandingkan">Bandingkan formasi</a></li>
+				<li><a class="text-ink hover:text-brand-deep" href="/instansi">Kenalan sama instansi</a></li>
+				<li><a class="text-ink hover:text-brand-deep" href="/bandingkan">Adu formasi</a></li>
 				<li><a class="text-ink hover:text-brand-deep" href="/formasi?sort=jarak">Formasi terdekat</a></li>
 			</ul>
 		</div>
@@ -63,8 +63,8 @@
 		<div>
 			<h2 class="text-xs font-bold uppercase tracking-[0.12em] text-muted">Catatan</h2>
 			<p class="mt-3 text-xs leading-relaxed text-muted">
-				Angka persaingan dan skor SKD adalah <strong class="text-ink">estimasi</strong>, bukan
-				angka resmi BKN. Selalu cek pengumuman resmi SSCASN sebelum memutuskan.
+				Angka persaingan dan SKD itu <strong class="text-ink">estimasi</strong>, bukan angka resmi
+				BKN. Anggap rambu, bukan vonis. Tetap cek pengumuman resmi SSCASN, ya.
 			</p>
 		</div>
 	</div>

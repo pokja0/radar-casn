@@ -74,10 +74,10 @@
 </script>
 
 <svelte:head>
-	<title>Jelajah formasi CPNS 2026 — Radar Formasi</title>
+	<title>Cari formasi CPNS 2026 — Radar Formasi</title>
 	<meta
 		name="description"
-		content="Filter formasi CPNS 2026 menurut jurusan, jenjang, provinsi, dan instansi. Lihat estimasi persaingan, SKD acuan, dan jarak."
+		content="Cari formasi CPNS 2026 sesuai jurusan, jenjang, provinsi, dan instansi. Lihat estimasi persaingan, SKD acuan, dan jarak."
 	/>
 </svelte:head>
 
@@ -90,11 +90,11 @@
 
 	<div class="mt-2 flex flex-wrap items-end justify-between gap-3">
 		<div>
-			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Jelajah formasi</h1>
+			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Cari formasi yang pas</h1>
 			<p class="mt-1 text-sm text-muted">
 				{angka(data.hasil.total)} formasi
 				{#if data.jurusanTerpilih}
-					untuk jurusan <strong class="text-ink">{data.jurusanTerpilih.n}</strong>
+					buat jurusan <strong class="text-ink">{data.jurusanTerpilih.n}</strong>
 				{:else}
 					dari 22 instansi
 				{/if}
@@ -119,11 +119,11 @@
 	<div class="card-base mt-4 p-3 sm:p-4">
 		<div class="grid gap-3 md:grid-cols-2">
 			<div>
-				<label for="cari-jurusan" class="field-label">Jurusan</label>
+				<label for="cari-jurusan" class="field-label">Jurusan kamu</label>
 				<Autocomplete
 					id="cari-jurusan"
 					tipe="jurusan"
-					placeholder="Cari jurusan…"
+					placeholder="Ketik jurusan…"
 					value={data.jurusanTerpilih?.s ?? ''}
 					label={data.jurusanTerpilih?.n ?? ''}
 					onselect={(opsi) => atur('jurusan', opsi?.value)}
@@ -131,7 +131,7 @@
 			</div>
 			<div>
 				<div class="flex items-center justify-between">
-					<label for="cari-wilayah" class="field-label">Lokasi saya</label>
+					<label for="cari-wilayah" class="field-label">Lokasi kamu</label>
 					<button
 						type="button"
 						onclick={pakaiLokasi}
@@ -142,20 +142,20 @@
 							<circle cx="12" cy="12" r="3" />
 							<path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round" />
 						</svg>
-						{geoStatus === 'memuat' ? 'Mencari…' : 'Pakai lokasi saya'}
+						{geoStatus === 'memuat' ? 'Mencari…' : 'Pakai lokasi kamu'}
 					</button>
 				</div>
 				<Autocomplete
 					id="cari-wilayah"
 					tipe="wilayah"
-					placeholder="Cari kota/kabupaten…"
+					placeholder="Ketik kota/kabupaten…"
 					value={data.wilayahTerpilih?.k ?? ''}
 					label={data.wilayahTerpilih?.n ?? ''}
 					onselect={aturWilayah}
 				/>
 				{#if geoStatus === 'gagal'}
 					<p class="mt-1 text-[10px] text-brand-deep">
-						Lokasi tidak bisa diambil. Pilih kota/kabupaten manual.
+						Lokasi nggak bisa diambil. Pilih kota/kabupaten manual, ya.
 					</p>
 				{/if}
 			</div>
@@ -188,7 +188,7 @@
 
 		<div class="mt-4 lg:mt-0">
 			<details class="card-base p-3 lg:hidden">
-				<summary class="cursor-pointer text-sm font-bold">Filter lanjutan</summary>
+				<summary class="cursor-pointer text-sm font-bold">Filter tambahan</summary>
 				<div class="mt-4 border-t border-line pt-4">
 					<FilterPanel idPrefix="mobile" options={data.options} q={data.q} onchange={atur} onreset={resetFilter} />
 				</div>
@@ -196,7 +196,7 @@
 
 			<div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
 				<p>
-					Menampilkan
+					Nampilin
 					<strong class="text-ink">{data.hasil.items.length}</strong> dari
 					<strong class="text-ink">{angka(data.hasil.total)}</strong> formasi
 					{#if data.hasil.totalPages > 1}
@@ -209,22 +209,22 @@
 						<span class="hidden sm:inline">(perkiraan)</span>
 					</p>
 				{:else}
-					<p>Tambahkan lokasi untuk melihat jarak</p>
+					<p>Tambahin lokasi buat lihat jarak</p>
 				{/if}
 			</div>
 
 			<p class="mt-2 rounded-lg border border-line bg-surface-2 px-3 py-2 text-[10px] leading-relaxed text-muted">
-				<strong class="text-ink">Zona peluang</strong> berasal dari sinyal histori dan perubahan kuota,
-				bukan dari estimasi rasio. <a href="/tentang-data" class="font-semibold text-brand-deep hover:underline">Pelajari metodologi →</a>
+				<strong class="text-ink">Zona peluang</strong> itu bukan nilai rapor persaingan, lho.
+				Dia sinyal dari histori dan perubahan kuota. <a href="/tentang-data" class="font-semibold text-brand-deep hover:underline">Cek cara hitungnya →</a>
 			</p>
 
 			{#if data.hasil.items.length === 0}
 				<div class="card-base mt-3 p-8 text-center">
-					<p class="text-sm font-bold">Tidak ada formasi yang cocok</p>
+					<p class="text-sm font-bold">Belum ada yang cocok, nih</p>
 					<p class="mt-1 text-xs text-muted">
-						Coba hapus beberapa filter atau ubah jurusan/lokasi.
+						Coba longgarin filter atau ganti jurusan/lokasi.
 					</p>
-					<a href="/formasi" class="btn-secondary mt-4 text-xs">Reset pencarian</a>
+					<a href="/formasi" class="btn-secondary mt-4 text-xs">Ulangi dari awal</a>
 				</div>
 			{:else}
 				<h2 class="sr-only">Hasil formasi</h2>

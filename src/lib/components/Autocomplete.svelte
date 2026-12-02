@@ -216,11 +216,11 @@
 			class="absolute z-40 mt-1.5 max-h-72 w-full overflow-auto rounded-xl border border-line bg-surface py-1 shadow-xl"
 		>
 			{#if memuat}
-				<p class="px-3 py-2 text-xs text-muted">Memuat data…</p>
+				<p class="px-3 py-2 text-xs text-muted">Sebentar, lagi dimuat…</p>
 			{:else if gagal}
-				<p class="px-3 py-2 text-xs text-brand-deep">Gagal memuat. Coba lagi.</p>
+				<p class="px-3 py-2 text-xs text-brand-deep">Gagal memuat. Coba lagi, ya.</p>
 			{:else if hasil.length === 0}
-				<p class="px-3 py-2 text-xs text-muted">Tidak ada hasil. Coba kata kunci lain.</p>
+				<p class="px-3 py-2 text-xs text-muted">Nggak ketemu. Coba kata kunci lain, ya.</p>
 			{:else}
 				{#each hasil as opsi, i (opsi.value)}
 					<button

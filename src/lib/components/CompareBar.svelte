@@ -30,7 +30,7 @@
 				<p class="text-xs font-semibold text-ink">
 					{compare.ids.length} formasi dipilih
 				</p>
-				<p class="truncate text-[11px] text-muted">Maksimal 4 formasi</p>
+				<p class="truncate text-[11px] text-muted">Maksimal 4, ya</p>
 			</div>
 			<div class="flex items-center gap-2">
 				<button
@@ -38,7 +38,7 @@
 					onclick={() => compare.bersihkan()}
 					class="rounded-lg px-2.5 py-2 text-xs font-semibold text-muted hover:text-ink"
 				>
-					Bersihkan
+					Kosongkan
 				</button>
 				<a href={href} class="btn-primary px-3 py-2 text-xs">Lihat perbandingan</a>
 			</div>

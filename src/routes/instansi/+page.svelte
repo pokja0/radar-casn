@@ -7,10 +7,10 @@
 </script>
 
 <svelte:head>
-	<title>Ringkasan instansi CPNS 2026 — Radar Formasi</title>
+	<title>Info instansi CPNS 2026 — Radar Formasi</title>
 	<meta
 		name="description"
-		content="Kuota, formasi, rasio, dan fill rate 22 instansi CPNS 2026 beserta estimasi pendaftar."
+		content="Kuota, formasi, rasio, dan fill rate 22 instansi CPNS 2026, plus estimasi pendaftar."
 	/>
 </svelte:head>
 
@@ -21,10 +21,11 @@
 		<span class="text-ink">Instansi</span>
 	</nav>
 
-	<h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Ringkasan instansi</h1>
+	<h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Kenalan sama instansinya</h1>
 	<p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
-		{angka(data.instansi.length)} instansi live dengan {angka(data.totalFormasi)} formasi dan
-		{angka(data.totalKuota)} kursi. Bandingkan kuota 2026 dengan histori 2021 dan 2024.
+		{angka(data.instansi.length)} instansi sudah tayang dengan {angka(data.totalFormasi)} formasi
+		dan {angka(data.totalKuota)} kursi. Bandingin kuota 2026 sama histori 2021/2024 biar
+		kelihatan polanya.
 	</p>
 
 	{#if data.referensi.instansi_belum_tayang && data.referensi.instansi_belum_tayang.length > 0}
@@ -35,7 +36,7 @@
 				{angka(data.referensi.kuota_total)} kursi. API SSCASN baru memuat
 				{data.instansi.length} instansi ({data.referensi.cakupan_kuota_persen}%).
 				Belum tayang:
-				{data.referensi.instansi_belum_tayang.join(' dan ')}.
+				{data.referensi.instansi_belum_tayang.join(' dan ')}. Jadi angka di sini belum 100%, ya.
 			</p>
 		</div>
 	{/if}
@@ -95,7 +96,6 @@
 	</div>
 
 	<p class="mt-5 text-[10px] text-muted">
-		Snapshot data {data.generatedAt}. Estimasi dihitung oleh pipeline Scraping CASN, bukan angka
-		resmi BKN.
+		Data per {data.generatedAt}. Semua estimasi dari pipeline Scraping CASN, bukan angka resmi BKN.
 	</p>
 </div>

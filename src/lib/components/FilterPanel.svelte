@@ -45,7 +45,7 @@
 		</h2>
 		{#if jumlahAktif > 0}
 			<button type="button" onclick={onreset} class="text-[11px] font-semibold text-brand-deep hover:underline">
-				Hapus filter
+				Bersihin filter
 			</button>
 		{/if}
 	</div>
@@ -108,7 +108,7 @@
 				<option value={jenjang}>{jenjang}</option>
 			{/each}
 		</select>
-		<p class="mt-1 text-[10px] text-muted">Berlaku untuk formasi yang menerima minimal satu jurusan pada jenjang ini.</p>
+		<p class="mt-1 text-[10px] text-muted">Berlaku buat formasi yang menerima minimal satu jurusan di jenjang ini.</p>
 	</div>
 
 	<div>

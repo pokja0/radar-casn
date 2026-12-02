@@ -86,6 +86,9 @@ Dataset referensi lokal:
 ## Konvensi
 
 - Bahasa Indonesia ringkas untuk UI dan dokumentasi.
+- Gaya bahasa UI: semi-formal dan hangat ala Zenius. Pakai “kamu”, analogi
+  singkat, dan partikel sehari-hari (“nggak”, “banget”, “nanti”). Tetap jelas,
+  jangan berlebihan, dan jangan bercanda di bagian disclaimer/angka resmi.
 - Svelte 5 runes; jangan gaya Svelte 4.
 - Alias impor proyek adalah `#lib/*` (SvelteKit 3), bukan `$lib/*`.
 - Dataset besar hanya diimpor dari `#lib/server/*`; jangan pernah dari

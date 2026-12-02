@@ -64,13 +64,13 @@
 
 	<div class="mt-2 flex flex-wrap items-end justify-between gap-3">
 		<div>
-			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Bandingkan formasi</h1>
+			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Adu formasi</h1>
 			<p class="mt-1 text-sm text-muted">
 				{#if data.items.length > 0}
 					{data.items.length} formasi dipilih
 					{#if data.wilayah}· jarak dari {data.wilayah.n}{/if}
 				{:else}
-					Pilih 2–4 formasi untuk dibandingkan berdampingan.
+					Pilih 2–4 formasi, lalu bandingin apple-to-apple.
 				{/if}
 			</p>
 		</div>
@@ -88,10 +88,10 @@
 					<path d="M4 7h16M4 12h10M4 17h7" stroke-linecap="round" />
 				</svg>
 			</div>
-			<p class="mt-3 text-sm font-bold">Belum ada formasi yang dipilih</p>
+			<p class="mt-3 text-sm font-bold">Masih kosong, nih</p>
 			<p class="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted">
-				Buka daftar formasi, lalu tekan tombol “Bandingkan” pada kartu yang menarik.
-				Pilihan tersimpan di perangkat ini.
+				Buka daftar formasi, lalu tekan tombol “Bandingkan” di kartu yang menarik.
+				Pilihanmu disimpan di perangkat ini, kok.
 			</p>
 			<a href="/formasi" class="btn-primary mt-4 text-xs">Cari formasi</a>
 		</div>
@@ -147,14 +147,14 @@
 		</div>
 
 		<p class="mt-3 text-[10px] leading-relaxed text-muted">
-			Baris “Jarak” dihitung dari {data.asal?.label ?? 'lokasi yang dipilih'} dan bisa berupa
-			perkiraan centroid. Angka rasio, pendaftar, dan SKD adalah estimasi, bukan angka resmi.
+			Jarak dihitung dari {data.asal?.label ?? 'lokasi yang kamu pilih'} dan bisa berupa
+			perkiraan. Angka rasio, pendaftar, dan SKD juga estimasi—bukan angka resmi.
 		</p>
 
 		<div class="mt-4 flex flex-wrap gap-2">
-			<a href="/formasi" class="btn-secondary text-xs">Tambah formasi lain</a>
+			<a href="/formasi" class="btn-secondary text-xs">Tambah formasi lagi</a>
 			{#if data.items.length < 2}
-				<span class="chip">Tambahkan minimal satu formasi lagi</span>
+				<span class="chip">Isi minimal 2 formasi biar bisa dibandingin</span>
 			{/if}
 		</div>
 	{/if}

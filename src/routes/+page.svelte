@@ -26,15 +26,15 @@
 	const langkah = [
 		{
 			judul: 'Pilih jurusan',
-			isi: 'Ketik jurusanmu. 3.094 jurusan sudah dipetakan ke formasi yang menerimanya.'
+			isi: 'Ketik jurusanmu—3.094 jurusan sudah dipetakan ke formasi yang menerimanya. Nggak ketemu? Coba kata kunci yang lebih umum.'
 		},
 		{
-			judul: 'Tentukan lokasi',
-			isi: 'Pilih kota/kabupaten untuk melihat perkiraan jarak ke lokasi penempatan.'
+			judul: 'Tambahin lokasi',
+			isi: 'Pilih kota/kabupaten buat lihat perkiraan jarak ke lokasi penempatan. Boleh dilewati kalau belum fix.'
 		},
 		{
-			judul: 'Bandingkan',
-			isi: 'Urutkan menurut peluang, jarak, kuota, atau skor SKD. Simpan 2–4 formasi favorit.'
+			judul: 'Adu 2–4 formasi',
+			isi: 'Urutkan berdasarkan peluang, jarak, kuota, atau SKD. Simpan formasi favoritmu buat dibandingkan.'
 		}
 	];
 </script>
@@ -53,17 +53,16 @@
 			CPNS 2026 · Data SSCASN BKN
 		</p>
 		<h1 class="mt-3 max-w-3xl text-[32px] font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-			Cari formasi CPNS yang <span class="text-brand-deep">cocok</span> dengan jurusan dan lokasimu.
+			Cari formasi CPNS yang <span class="text-brand-deep">pas</span> buat jurusan dan lokasimu.
 		</h1>
 		<p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-			Bandingkan kuota, estimasi persaingan, skor SKD acuan, dan jarak ke lokasi penempatan.
-			Semua dari {angka(data.ringkas.formasi)} formasi live dan {angka(data.ringkas.kuota)} kursi.
+			Kami bantu bandingin kuota, estimasi persaingan, skor SKD acuan, dan jarak—biar kamu nggak cuma ikut-ikutan. Datanya dari {angka(data.ringkas.formasi)} formasi live dan {angka(data.ringkas.kuota)} kursi.
 		</p>
 
 		<form onsubmit={cari} class="card-base mt-7 p-3 shadow-sm sm:p-4">
 			<div class="grid gap-3 md:grid-cols-[1fr_1fr_auto]">
 				<div>
-					<label for="cari-jurusan" class="field-label">Jurusan saya</label>
+					<label for="cari-jurusan" class="field-label">Jurusan kamu</label>
 					<Autocomplete
 						id="cari-jurusan"
 						tipe="jurusan"
@@ -72,7 +71,7 @@
 					/>
 				</div>
 				<div>
-					<label for="cari-wilayah" class="field-label">Lokasi saya</label>
+					<label for="cari-wilayah" class="field-label">Lokasi kamu</label>
 					<Autocomplete
 						id="cari-wilayah"
 						tipe="wilayah"
@@ -90,7 +89,7 @@
 				</div>
 			</div>
 			<p class="mt-3 px-1 text-[11px] text-muted">
-				Mulai dari jurusan saja, atau tambahkan lokasi untuk melihat jarak. Tidak perlu daftar akun.
+				Isi jurusan aja dulu juga boleh. Tambahin lokasi kalau mau lihat jarak. Nggak perlu bikin akun, kok.
 			</p>
 		</form>
 
@@ -124,13 +123,13 @@
 		<span class="rounded-lg bg-brand-soft px-2 py-1 text-xs font-bold text-brand-deep">
 			{angka(data.zona.tinggi)}
 		</span>
-		<p class="text-xs text-muted"><strong class="text-ink">Peluang tinggi</strong> menurut histori</p>
+		<p class="text-xs text-muted"><strong class="text-ink">Peluang tinggi</strong> dari sinyal histori</p>
 	</div>
 	<div class="card-base flex items-center gap-3 px-4 py-3">
 		<span class="rounded-lg bg-ochre-soft px-2 py-1 text-xs font-bold text-ochre">
 			{angka(data.zona.sedang)}
 		</span>
-		<p class="text-xs text-muted"><strong class="text-ink">Persaingan sedang</strong> dan formasi baru</p>
+		<p class="text-xs text-muted"><strong class="text-ink">Persaingan sedang</strong> atau formasi baru</p>
 	</div>
 	<div class="card-base flex items-center gap-3 px-4 py-3">
 		<span class="rounded-lg bg-brick-soft px-2 py-1 text-xs font-bold text-brick">
@@ -143,11 +142,11 @@
 <section class="container-page mt-12">
 	<div class="flex items-end justify-between gap-4">
 		<div>
-			<p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Mulai cepat</p>
-			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Jurusan paling banyak formasinya</h2>
+			<p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Mulai dari sini</p>
+			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Jurusan dengan formasi terbanyak</h2>
 		</div>
 		<a href="/formasi" class="hidden text-sm font-semibold text-brand-deep hover:underline sm:block">
-			Lihat semua jurusan
+			Lihat semua
 		</a>
 	</div>
 	<div class="mt-4 flex flex-wrap gap-2">
@@ -167,7 +166,7 @@
 	<div class="flex items-end justify-between gap-4">
 		<div>
 			<p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Instansi</p>
-			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Kuota terbesar 2026</h2>
+			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Instansi dengan kuota terbesar</h2>
 		</div>
 		<a href="/instansi" class="text-sm font-semibold text-brand-deep hover:underline">Semua instansi</a>
 	</div>
@@ -226,10 +225,10 @@
 <section class="container-page mt-10 mb-4">
 	<div class="rounded-card border border-brand-line/40 bg-brand-soft/60 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
 		<div>
-			<h2 class="text-sm font-bold">Angka estimasi, bukan janji</h2>
+			<h2 class="text-sm font-bold">Angka ini estimasi, bukan ramalan</h2>
 			<p class="mt-1 max-w-2xl text-xs leading-relaxed text-muted">
-				Rasio persaingan dan skor SKD dihitung dari histori 2021–2024 dengan metode yang
-				didokumentasikan. Selalu cek pengumuman resmi SSCASN sebelum mendaftar.
+				Rasio persaingan dan skor SKD dihitung dari histori 2021–2024. Anggap aja kompas,
+				bukan vonis. Tetap cek pengumuman resmi SSCASN sebelum mendaftar.
 			</p>
 		</div>
 		<a href="/tentang-data" class="btn-secondary mt-4 shrink-0 text-xs sm:mt-0">Baca metodologi</a>

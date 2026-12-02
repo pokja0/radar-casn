@@ -6,6 +6,9 @@ validasi, dan rencana integrasi logo/sosial media.
 
 ## 1. Ringkasan
 
+Gaya bahasa UI: semi-formal ala Zenius—santai, pakai analogi, tetap akurat.
+Angka dan disclaimer tidak dibuat bercanda.
+
 - SvelteKit 3 + Svelte 5 (runes) + TypeScript, Vite 8, Bun 1.4.
 - Tailwind CSS 4 untuk styling; Fuse.js untuk autocomplete jurusan/wilayah.
 - SSR di Vercel (`@sveltejs/adapter-vercel`). Dataset besar hanya dibaca di
