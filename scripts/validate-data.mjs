@@ -23,6 +23,7 @@ const cek = (kondisi, pesan) => {
 
 const audit = baca(join(cleanDir, 'audit_summary.json'));
 const meta = baca(join(dataDir, 'meta.json'));
+const skdSumber = baca(join(root, 'data', 'skd-2024-per-jenis.json'));
 const formasi = baca(join(dataDir, 'formasi.json'));
 const detail = baca(join(dataDir, 'formasi-detail.json'));
 const jurusan = baca(join(dataDir, 'jurusan-index.json'));
@@ -59,10 +60,16 @@ for (const row of rows) {
 	cek(Boolean(row[idx('provinsi')]), `provinsi kosong pada formasi ${id}`);
 	cek(Number(row[idx('kuota')]) > 0, `kuota tidak valid pada formasi ${id}`);
 	const skdMin = row[idx('skdMin')];
+	const skdMed = row[idx('skdMed')];
 	const skdMax = row[idx('skdMax')];
 	if (skdMin != null && skdMax != null) {
 		cek(skdMax >= skdMin, `rentang SKD terbalik pada formasi ${id}: ${skdMin}–${skdMax}`);
 	}
+	if (skdMin != null && skdMed != null) {
+		cek(skdMed >= skdMin, `median SKD di bawah minimum pada formasi ${id}`);
+		if (skdMax != null) cek(skdMed <= skdMax, `median SKD di atas maksimum pada formasi ${id}`);
+	}
+	if (skdMax != null) cek(skdMax <= 550, `SKD maksimum melebihi 550 pada formasi ${id}`);
 	if (row[idx('jenis')] === 'UMUM' && skdMin != null) {
 		cek(skdMin >= 311, `SKD UMUM di bawah ambang batas umum pada formasi ${id}: ${skdMin}`);
 	}
@@ -129,13 +136,24 @@ for (const i of instansi) {
 	cek(hitung === i.kuota, `kuota ${i.nama}: ${hitung} != ${i.kuota}`);
 }
 
-// 7. Tidak ada kolom data pribadi
+// 7. Sumber SKD per jenis
+cek(skdSumber.non_pii === true, 'dataset SKD per jenis belum ditandai Non-PII');
+cek(
+	typeof skdSumber.populasi_lulus === 'number' && skdSumber.populasi_lulus > 0,
+	'populasi lulus akhir SKD tidak valid'
+);
+cek(
+	meta.skd?.populasi === skdSumber.populasi_lulus && meta.skd?.dipakai === skdSumber.dipakai,
+	'meta SKD tidak sinkron dengan data/skd-2024-per-jenis.json'
+);
+
+// 8. Tidak ada kolom data pribadi
 const terlarang = ['nik', 'nama_pelamar', 'no_hp', 'email', 'alamat_pelamar', 'npwp'];
 for (const kolom of cols) {
 	cek(!terlarang.includes(kolom), `kolom berpotensi PII: ${kolom}`);
 }
 
-// 8. Konsistensi meta
+// 9. Konsistensi meta
 cek(Math.abs(meta.eksplorer.geoPersenKota - (geo.kota / rows.length) * 100) < 0.2, 'persentase geolokasi tidak konsisten');
 
 console.log('Validasi dataset Radar Formasi');

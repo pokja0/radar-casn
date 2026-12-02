@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T23:38:12.768Z",
+ "generatedAt": "2026-12-02T23:56:12.303Z",
  "sumberGeneratedAt": "2026-12-02 19:46:13 WITA",
  "kalibrasiGeneratedAt": "2026-11-29 13:33:45 WITA",
  "counts": {
@@ -69,6 +69,14 @@
    "coverage_tier2_pct": 70,
    "coverage_tier3_pct": 70.1
   }
+ },
+ "skd": {
+  "sumber": "Pengumuman hasil akhir CPNS 2024 (BKN) melalui proyek Scraping CASN",
+  "definisi": "Peserta dengan is_lulus = 1 (lulus akhir), nilai total_skd",
+  "populasi": 123274,
+  "dipakai": 121636,
+  "kelompok": 799,
+  "generatedAt": "2026-12-02T23:55:33.156Z"
  },
  "eksplorer": {
   "formasi": 21429,

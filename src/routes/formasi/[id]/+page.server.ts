@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getWilayah, haversine, cariInstansiNama } from '#lib/server/data';
+import { META, getWilayah, haversine, cariInstansiNama } from '#lib/server/data';
 import { getFormasiLengkap } from '#lib/server/detail';
 
 export const load = ({ params, url }: { params: { id: string }; url: URL }) => {
@@ -42,6 +42,7 @@ export const load = ({ params, url }: { params: { id: string }; url: URL }) => {
 		jarak,
 		asal,
 		kembali: kembali.toString(),
+		skdInfo: META.skd,
 		wilayah: wilayah ? { k: wilayah.k, n: wilayah.n, p: wilayah.p } : null
 	};
 };

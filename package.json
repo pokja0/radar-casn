@@ -17,6 +17,7 @@
 		"sync:data": "node scripts/sync-snapshot.mjs && node scripts/build-explorer-data.mjs && node scripts/validate-data.mjs",
 		"validate:data": "node scripts/validate-data.mjs",
 		"build:icons": "node scripts/build-icons.mjs",
+		"build:skd": "node scripts/build-skd-jenis.mjs",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"

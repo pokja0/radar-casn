@@ -30,6 +30,18 @@ geografis pada formasi.
 - Dipakai untuk: titik asal/tujuan jarak, menggantikan centroid kabupaten/kota.
 - Lisensi: © OpenStreetMap contributors, ODbL.
 
+## `skd-2024-per-jenis.json`
+
+- Isi: agregat nilai SKD 2024 per `jabatan_norm` × `jenis_formasi`
+  (`n`, `min`, `med`, `max`).
+- Definisi: peserta dengan `is_lulus = 1` (lulus akhir), bukan sekadar lolos
+  passing grade.
+- Populasi: 123.274 lulus akhir; 121.636 dipakai setelah validasi.
+- Asal: `Hasil CPNS 2021 & 2024/_Data/Detail_Final.csv` (BKN 2024 via
+  pipeline Scraping CASN).
+- Dibangun oleh: `bun run build:skd`.
+- Sifat: agregat Non-PII; tidak memuat nama, NIK, atau nomor peserta.
+
 ## `instansi-koordinat.json`
 
 - Isi: 22 instansi CPNS 2026, koordinat kantor pusat, akurasi, dan sumber OSM.

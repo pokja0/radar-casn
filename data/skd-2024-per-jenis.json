@@ -1,0 +1,5869 @@
+{
+	"sumber": "Pengumuman hasil akhir CPNS 2024 (BKN) melalui proyek Scraping CASN",
+	"berkas": "Hasil CPNS 2021 & 2024/_Data/Detail_Final.csv",
+	"definisi": "Peserta dengan is_lulus = 1 (lulus akhir), nilai total_skd",
+	"tahun": 2024,
+	"populasi_lulus": 123274,
+	"dipakai": 121636,
+	"tanpa_jabatan": 0,
+	"nilai_tidak_valid": 0,
+	"jumlah_kelompok": 799,
+	"generated_at": "2026-12-02T23:55:33.156Z",
+	"non_pii": true,
+	"data": {
+		"-": {
+			"UMUM": {
+				"n": 625,
+				"min": 315,
+				"med": 403,
+				"max": 474
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 360,
+				"med": 365,
+				"max": 424
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 421,
+				"med": 421,
+				"max": 421
+			}
+		},
+		"ADMINISTRATOR DATABASE KEPENDUDUKAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 42,
+				"min": 324,
+				"med": 380,
+				"max": 460
+			}
+		},
+		"ADMINISTRATOR KESEHATAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 481,
+				"min": 319,
+				"med": 416,
+				"max": 472
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 7,
+				"min": 308,
+				"med": 363,
+				"max": 422
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 400,
+				"med": 400,
+				"max": 400
+			}
+		},
+		"ADYATAMA KEPARIWISATAAN DAN EKONOMI KREATIF AHLI PERTAMA": {
+			"UMUM": {
+				"n": 180,
+				"min": 327,
+				"med": 400,
+				"max": 468
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 351,
+				"med": 351,
+				"max": 351
+			}
+		},
+		"AGEN INTELIJEN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 54,
+				"min": 322,
+				"med": 370.5,
+				"max": 439
+			}
+		},
+		"ANALIS AKUAKULTUR AHLI PERTAMA": {
+			"UMUM": {
+				"n": 43,
+				"min": 339,
+				"med": 432,
+				"max": 466
+			}
+		},
+		"ANALIS ANGGARAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 329,
+				"min": 323,
+				"med": 385,
+				"max": 468
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 5,
+				"min": 324,
+				"med": 373,
+				"max": 414
+			},
+			"LULUSAN TERBAIK": {
+				"n": 12,
+				"min": 320,
+				"med": 396.5,
+				"max": 435
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 343,
+				"med": 354,
+				"max": 365
+			}
+		},
+		"ANALIS DATA ILMIAH AHLI PERTAMA": {
+			"UMUM": {
+				"n": 38,
+				"min": 341,
+				"med": 424.5,
+				"max": 465
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 334,
+				"med": 334,
+				"max": 334
+			},
+			"LULUSAN TERBAIK": {
+				"n": 2,
+				"min": 365,
+				"med": 399,
+				"max": 433
+			}
+		},
+		"ANALIS HUKUM AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1284,
+				"min": 319,
+				"med": 387,
+				"max": 477
+			},
+			"LULUSAN TERBAIK": {
+				"n": 59,
+				"min": 327,
+				"med": 398,
+				"max": 441
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 16,
+				"min": 290,
+				"med": 344.5,
+				"max": 423
+			}
+		},
+		"ANALIS INTELIJEN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 18,
+				"min": 321,
+				"med": 386,
+				"max": 442
+			}
+		},
+		"ANALIS INVESTIGASI DAN PENGAMANAN PERDAGANGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 22,
+				"min": 344,
+				"med": 426,
+				"max": 469
+			}
+		},
+		"ANALIS KEBAKARAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 66,
+				"min": 339,
+				"med": 402.5,
+				"max": 469
+			}
+		},
+		"ANALIS KEBENCANAAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 139,
+				"min": 324,
+				"med": 412,
+				"max": 477
+			},
+			"LULUSAN TERBAIK": {
+				"n": 2,
+				"min": 437,
+				"med": 438,
+				"max": 439
+			}
+		},
+		"ANALIS KEBIJAKAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1608,
+				"min": 318,
+				"med": 410,
+				"max": 495
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 4,
+				"min": 293,
+				"med": 316.5,
+				"max": 368
+			},
+			"LULUSAN TERBAIK": {
+				"n": 62,
+				"min": 352,
+				"med": 417,
+				"max": 467
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 54,
+				"min": 302,
+				"med": 359.5,
+				"max": 428
+			}
+		},
+		"ANALIS KEKAYAAN INTELEKTUAL AHLI PERTAMA": {
+			"UMUM": {
+				"n": 82,
+				"min": 409,
+				"med": 427,
+				"max": 472
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 7,
+				"min": 320,
+				"med": 365,
+				"max": 453
+			}
+		},
+		"ANALIS KERJA SAMA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 61,
+				"min": 342,
+				"med": 402,
+				"max": 464
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 428,
+				"med": 428,
+				"max": 428
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 385,
+				"med": 385,
+				"max": 385
+			}
+		},
+		"ANALIS KETAHANAN PANGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 140,
+				"min": 312,
+				"med": 424,
+				"max": 478
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 440,
+				"med": 449,
+				"max": 470
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 387,
+				"med": 387,
+				"max": 387
+			}
+		},
+		"ANALIS KEUANGAN PUSAT DAN DAERAH AHLI PERTAMA": {
+			"UMUM": {
+				"n": 354,
+				"min": 327,
+				"med": 414,
+				"max": 493
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 8,
+				"min": 325,
+				"med": 357.5,
+				"max": 387
+			},
+			"LULUSAN TERBAIK": {
+				"n": 6,
+				"min": 430,
+				"med": 444,
+				"max": 460
+			}
+		},
+		"ANALIS LEGISLATIF AHLI PERTAMA": {
+			"UMUM": {
+				"n": 4,
+				"min": 401,
+				"med": 420,
+				"max": 439
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 411,
+				"med": 411,
+				"max": 411
+			}
+		},
+		"ANALIS PASAR HASIL PERIKANAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 27,
+				"min": 355,
+				"med": 413,
+				"max": 476
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 376,
+				"med": 376,
+				"max": 376
+			}
+		},
+		"ANALIS PASAR HASIL PERIKANAN TERAMPIL": {
+			"UMUM": {
+				"n": 4,
+				"min": 359,
+				"med": 417.5,
+				"max": 439
+			}
+		},
+		"ANALIS PASAR HASIL PERTANIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 95,
+				"min": 326,
+				"med": 396,
+				"max": 466
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 319,
+				"med": 319,
+				"max": 319
+			}
+		},
+		"ANALIS PASAR HASIL PERTANIAN TERAMPIL": {
+			"UMUM": {
+				"n": 13,
+				"min": 367,
+				"med": 419,
+				"max": 455
+			}
+		},
+		"ANALIS PEMANFAATAN ILMU PENGETAHUAN DAN TEKNOLOGI AHLI PERTAMA": {
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 343,
+				"med": 423,
+				"max": 436
+			},
+			"UMUM": {
+				"n": 21,
+				"min": 353,
+				"med": 414,
+				"max": 470
+			}
+		},
+		"ANALIS PEMBERANTASAN TINDAK PIDANA KORUPSI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 4,
+				"min": 358,
+				"med": 372.5,
+				"max": 401
+			}
+		},
+		"ANALIS PEMBIAYAAN INFRASTRUKTUR PEKERJAAN UMUM DAN PERUMAHAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 60,
+				"min": 348,
+				"med": 419,
+				"max": 466
+			}
+		},
+		"ANALIS PENGELOLAAN KEUANGAN APBN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1435,
+				"min": 317,
+				"med": 402,
+				"max": 479
+			},
+			"LULUSAN TERBAIK": {
+				"n": 18,
+				"min": 335,
+				"med": 393.5,
+				"max": 452
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 19,
+				"min": 290,
+				"med": 323,
+				"max": 423
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 11,
+				"min": 304,
+				"med": 355,
+				"max": 424
+			}
+		},
+		"ANALIS PENGEMBANGAN KOMPETENSI ASN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 77,
+				"min": 348,
+				"med": 414,
+				"max": 461
+			},
+			"LULUSAN TERBAIK": {
+				"n": 7,
+				"min": 374,
+				"med": 411,
+				"max": 461
+			}
+		},
+		"ANALIS PENGUSAHAAN JASA KELAUTAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 12,
+				"min": 392,
+				"med": 422.5,
+				"max": 439
+			}
+		},
+		"ANALIS PERDAGANGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 127,
+				"min": 325,
+				"med": 418,
+				"max": 477
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 357,
+				"med": 357,
+				"max": 357
+			}
+		},
+		"ANALIS PERKARA PERADILAN": {
+			"UMUM": {
+				"n": 740,
+				"min": 392,
+				"med": 416,
+				"max": 475
+			},
+			"LULUSAN TERBAIK": {
+				"n": 85,
+				"min": 392,
+				"med": 414,
+				"max": 460
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 377,
+				"med": 382,
+				"max": 387
+			}
+		},
+		"ANALIS PERKARANTINAAN TUMBUHAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 116,
+				"min": 336,
+				"med": 415,
+				"max": 469
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 422,
+				"med": 438.5,
+				"max": 455
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 302,
+				"med": 302,
+				"max": 302
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 408,
+				"med": 408,
+				"max": 408
+			}
+		},
+		"ANALIS PERKEBUNRAYAAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 2,
+				"min": 401,
+				"med": 417.5,
+				"max": 434
+			}
+		},
+		"ANALIS PRASARANA DAN SARANA PERTANIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 50,
+				"min": 334,
+				"med": 423.5,
+				"max": 462
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 453,
+				"med": 453,
+				"max": 461
+			}
+		},
+		"ANALIS STANDARDISASI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 131,
+				"min": 352,
+				"med": 424,
+				"max": 478
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 3,
+				"min": 326,
+				"med": 359,
+				"max": 388
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 297,
+				"med": 342.5,
+				"max": 388
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 460,
+				"med": 460,
+				"max": 460
+			}
+		},
+		"ANALIS SUMBER DAYA MANUSIA APARATUR AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1361,
+				"min": 311,
+				"med": 396,
+				"max": 480
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 25,
+				"min": 304,
+				"med": 355,
+				"max": 425
+			},
+			"LULUSAN TERBAIK": {
+				"n": 15,
+				"min": 378,
+				"med": 412,
+				"max": 465
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 6,
+				"min": 289,
+				"med": 324,
+				"max": 349
+			}
+		},
+		"APOTEKER AHLI PERTAMA": {
+			"UMUM": {
+				"n": 516,
+				"min": 314,
+				"med": 418.5,
+				"max": 481
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 420,
+				"med": 438,
+				"max": 453
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 6,
+				"min": 299,
+				"med": 386.5,
+				"max": 408
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 325,
+				"med": 325,
+				"max": 325
+			}
+		},
+		"ARSIPARIS AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1258,
+				"min": 311,
+				"med": 393,
+				"max": 486
+			},
+			"LULUSAN TERBAIK": {
+				"n": 6,
+				"min": 384,
+				"med": 438.5,
+				"max": 456
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 27,
+				"min": 287,
+				"med": 345,
+				"max": 422
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 9,
+				"min": 290,
+				"med": 337,
+				"max": 365
+			}
+		},
+		"ARSIPARIS TERAMPIL": {
+			"UMUM": {
+				"n": 1532,
+				"min": 316,
+				"med": 380,
+				"max": 478
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 29,
+				"min": 286,
+				"med": 344,
+				"max": 401
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 306,
+				"med": 306,
+				"max": 306
+			}
+		},
+		"ASESOR MANAJEMEN MUTU INDUSTRI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 28,
+				"min": 343,
+				"med": 410,
+				"max": 498
+			}
+		},
+		"ASESOR SUMBER DAYA MANUSIA APARATUR AHLI PERTAMA": {
+			"UMUM": {
+				"n": 200,
+				"min": 333,
+				"med": 421,
+				"max": 477
+			},
+			"LULUSAN TERBAIK": {
+				"n": 12,
+				"min": 359,
+				"med": 429,
+				"max": 455
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 318,
+				"med": 354.5,
+				"max": 391
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 395,
+				"med": 395,
+				"max": 395
+			}
+		},
+		"ASISTEN AGEN INTELIJEN TERAMPIL": {
+			"UMUM": {
+				"n": 2,
+				"min": 369,
+				"med": 372.5,
+				"max": 376
+			}
+		},
+		"ASISTEN APOTEKER TERAMPIL": {
+			"UMUM": {
+				"n": 668,
+				"min": 314,
+				"med": 393,
+				"max": 490
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 341,
+				"med": 341,
+				"max": 341
+			}
+		},
+		"ASISTEN INSPEKTUR MUTU HASIL PERIKANAN TERAMPIL": {
+			"UMUM": {
+				"n": 17,
+				"min": 399,
+				"med": 418,
+				"max": 450
+			}
+		},
+		"ASISTEN PELATIH OLAHRAGA PEMULA": {
+			"UMUM": {
+				"n": 21,
+				"min": 327,
+				"med": 382,
+				"max": 417
+			}
+		},
+		"ASISTEN PELATIH OLAHRAGA TERAMPIL": {
+			"UMUM": {
+				"n": 1,
+				"min": 340,
+				"med": 340,
+				"max": 340
+			}
+		},
+		"ASISTEN PEMBINA MUTU HASIL KELAUTAN DAN PERIKANAN TERAMPIL": {
+			"UMUM": {
+				"n": 6,
+				"min": 369,
+				"med": 409,
+				"max": 438
+			}
+		},
+		"ASISTEN PENATA ANESTESI TERAMPIL": {
+			"UMUM": {
+				"n": 26,
+				"min": 325,
+				"med": 367.5,
+				"max": 428
+			}
+		},
+		"ASISTEN PENATA KELOLA INTELIJEN TERAMPIL": {
+			"UMUM": {
+				"n": 2,
+				"min": 349,
+				"med": 371.5,
+				"max": 394
+			}
+		},
+		"ASISTEN PENGAWAS PERIKANAN TERAMPIL": {
+			"UMUM": {
+				"n": 1,
+				"min": 381,
+				"med": 381,
+				"max": 381
+			}
+		},
+		"ASISTEN PENGELOLA PRODUKSI PERIKANAN TANGKAP TERAMPIL": {
+			"UMUM": {
+				"n": 7,
+				"min": 362,
+				"med": 380,
+				"max": 391
+			}
+		},
+		"ASISTEN PENGUJI PERANGKAT TELEKOMUNIKASI TERAMPIL": {
+			"UMUM": {
+				"n": 5,
+				"min": 393,
+				"med": 416,
+				"max": 462
+			}
+		},
+		"ASISTEN PENGUJI PRASARANA PERKERETAAPIAN TERAMPIL": {
+			"UMUM": {
+				"n": 1,
+				"min": 427,
+				"med": 427,
+				"max": 427
+			}
+		},
+		"ASISTEN PENGUJI SARANA PERKERETAAPIAN TERAMPIL": {
+			"UMUM": {
+				"n": 1,
+				"min": 416,
+				"med": 416,
+				"max": 416
+			}
+		},
+		"ASISTEN PERISALAH LEGISLATIF TERAMPIL": {
+			"UMUM": {
+				"n": 16,
+				"min": 374,
+				"med": 408,
+				"max": 440
+			}
+		},
+		"ASISTEN PERPUSTAKAAN TERAMPIL": {
+			"UMUM": {
+				"n": 79,
+				"min": 323,
+				"med": 383,
+				"max": 441
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 330,
+				"med": 330,
+				"max": 330
+			}
+		},
+		"ASISTEN PRANATA SIARAN TERAMPIL": {
+			"UMUM": {
+				"n": 235,
+				"min": 316,
+				"med": 381,
+				"max": 470
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 339,
+				"med": 342,
+				"max": 345
+			}
+		},
+		"ASISTEN STATISTISI TERAMPIL": {
+			"UMUM": {
+				"n": 16,
+				"min": 381,
+				"med": 412,
+				"max": 446
+			}
+		},
+		"ASISTEN TEKNISI SIARAN PEMULA": {
+			"UMUM": {
+				"n": 745,
+				"min": 327,
+				"med": 414,
+				"max": 479
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 26,
+				"min": 287,
+				"med": 325,
+				"max": 369
+			}
+		},
+		"ASISTEN TEKNISI SIARAN TERAMPIL": {
+			"UMUM": {
+				"n": 440,
+				"min": 320,
+				"med": 410,
+				"max": 475
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 3,
+				"min": 301,
+				"med": 307,
+				"max": 328
+			}
+		},
+		"AUDITOR AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1729,
+				"min": 316,
+				"med": 418,
+				"max": 490
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 33,
+				"min": 297,
+				"med": 371,
+				"max": 442
+			},
+			"LULUSAN TERBAIK": {
+				"n": 48,
+				"min": 361,
+				"med": 421.5,
+				"max": 486
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 6,
+				"min": 308,
+				"med": 317.5,
+				"max": 388
+			}
+		},
+		"AUDITOR MANAJEMEN APARATUR SIPIL NEGARA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 29,
+				"min": 328,
+				"med": 405,
+				"max": 458
+			}
+		},
+		"AUDITOR PERKERETAAPIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1,
+				"min": 372,
+				"med": 372,
+				"max": 372
+			}
+		},
+		"AUDITOR TERAMPIL": {
+			"UMUM": {
+				"n": 762,
+				"min": 319,
+				"med": 415,
+				"max": 478
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 302,
+				"med": 366.5,
+				"max": 431
+			}
+		},
+		"BIDAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 218,
+				"min": 317,
+				"med": 394.5,
+				"max": 456
+			}
+		},
+		"BIDAN TERAMPIL": {
+			"UMUM": {
+				"n": 1541,
+				"min": 315,
+				"med": 390,
+				"max": 479
+			}
+		},
+		"CO - PILOT": {
+			"UMUM": {
+				"n": 1,
+				"min": 382,
+				"med": 382,
+				"max": 382
+			}
+		},
+		"DESAINER BUKU": {
+			"UMUM": {
+				"n": 5,
+				"min": 350,
+				"med": 374,
+				"max": 453
+			}
+		},
+		"DIPLOMAT AHLI PERTAMA": {
+			"UMUM": {
+				"n": 75,
+				"min": 387,
+				"med": 438,
+				"max": 490
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 328,
+				"med": 357.5,
+				"max": 387
+			}
+		},
+		"DOKTER AHLI MUDA - DOKTER SUB SPESIALIS ANAK - NEONATOLOGI": {
+			"UMUM": {
+				"n": 1,
+				"min": 429,
+				"med": 429,
+				"max": 429
+			}
+		},
+		"DOKTER AHLI MUDA - DOKTER SUB SPESIALIS BEDAH - BEDAH DIGESTIF": {
+			"UMUM": {
+				"n": 2,
+				"min": 331,
+				"med": 366.5,
+				"max": 402
+			}
+		},
+		"DOKTER AHLI MUDA - DOKTER SUB SPESIALIS BEDAH - BEDAH ONKOLOGI": {
+			"UMUM": {
+				"n": 1,
+				"min": 379,
+				"med": 379,
+				"max": 379
+			}
+		},
+		"DOKTER AHLI MUDA - DOKTER SUB SPESIALIS JANTUNG DAN PEMBULUH DARAH - KARDIOLOGI INTERVENSI": {
+			"UMUM": {
+				"n": 1,
+				"min": 409,
+				"med": 409,
+				"max": 409
+			}
+		},
+		"DOKTER AHLI MUDA - DOKTER SUB SPESIALIS ORTHOPAEDI DAN TRAUMATOLOGI - SPINE ORTHOPEDIC": {
+			"UMUM": {
+				"n": 1,
+				"min": 374,
+				"med": 374,
+				"max": 374
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER (UMUM)": {
+			"UMUM": {
+				"n": 1951,
+				"min": 316,
+				"med": 406,
+				"max": 490
+			},
+			"LULUSAN TERBAIK": {
+				"n": 25,
+				"min": 361,
+				"med": 416,
+				"max": 451
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS AKUPUNKTUR MEDIS": {
+			"UMUM": {
+				"n": 1,
+				"min": 325,
+				"med": 325,
+				"max": 325
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS ANAK": {
+			"UMUM": {
+				"n": 56,
+				"min": 330,
+				"med": 395,
+				"max": 474
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS ANESTESIOLOGI DAN TERAPI INTENSIF": {
+			"UMUM": {
+				"n": 28,
+				"min": 330,
+				"med": 390,
+				"max": 449
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS BEDAH (UMUM)": {
+			"UMUM": {
+				"n": 47,
+				"min": 342,
+				"med": 388,
+				"max": 449
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS BEDAH ANAK": {
+			"UMUM": {
+				"n": 7,
+				"min": 359,
+				"med": 397,
+				"max": 424
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS BEDAH PLASTIK REKONSTRUKSI DAN ESTETIS": {
+			"UMUM": {
+				"n": 2,
+				"min": 369,
+				"med": 392,
+				"max": 415
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS BEDAH SARAF": {
+			"UMUM": {
+				"n": 21,
+				"min": 352,
+				"med": 400,
+				"max": 454
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS BEDAH TORAKS KARDIOVASKULAR": {
+			"UMUM": {
+				"n": 4,
+				"min": 389,
+				"med": 413,
+				"max": 428
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS DERMATOLOGI DAN VENEREOLOGI": {
+			"UMUM": {
+				"n": 3,
+				"min": 413,
+				"med": 419,
+				"max": 444
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS GIZI KLINIK": {
+			"UMUM": {
+				"n": 4,
+				"min": 376,
+				"med": 389,
+				"max": 393
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS JANTUNG DAN PEMBULUH DARAH": {
+			"UMUM": {
+				"n": 25,
+				"min": 339,
+				"med": 400,
+				"max": 461
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS KEDOKTERAN FISIK DAN REHABILITASI": {
+			"UMUM": {
+				"n": 5,
+				"min": 407,
+				"med": 438,
+				"max": 450
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS KEDOKTERAN JIWA ATAU PSIKIATRI": {
+			"UMUM": {
+				"n": 14,
+				"min": 346,
+				"med": 419,
+				"max": 451
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS KEDOKTERAN OKUPASI": {
+			"UMUM": {
+				"n": 1,
+				"min": 412,
+				"med": 412,
+				"max": 412
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS MATA": {
+			"UMUM": {
+				"n": 27,
+				"min": 350,
+				"med": 397,
+				"max": 460
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS MIKROBIOLOGI KLINIK": {
+			"UMUM": {
+				"n": 6,
+				"min": 348,
+				"med": 401,
+				"max": 439
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS OBSTETRI DAN GINEKOLOGI": {
+			"UMUM": {
+				"n": 49,
+				"min": 326,
+				"med": 396,
+				"max": 492
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS ONKOLOGI RADIASI": {
+			"UMUM": {
+				"n": 6,
+				"min": 388,
+				"med": 400.5,
+				"max": 443
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS ORTHOPAEDI DAN TRAUMATOLOGI": {
+			"UMUM": {
+				"n": 16,
+				"min": 344,
+				"med": 378,
+				"max": 424
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS PATOLOGI ANATOMI": {
+			"UMUM": {
+				"n": 19,
+				"min": 336,
+				"med": 407,
+				"max": 459
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS PATOLOGI KLINIK": {
+			"UMUM": {
+				"n": 32,
+				"min": 346,
+				"med": 396,
+				"max": 468
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS PENYAKIT DALAM": {
+			"UMUM": {
+				"n": 85,
+				"min": 334,
+				"med": 407,
+				"max": 466
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS PULMONOLOGI DAN KEDOKTERAN RESPIRASI (PARU)": {
+			"UMUM": {
+				"n": 9,
+				"min": 331,
+				"med": 400,
+				"max": 458
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS RADIOLOGI": {
+			"UMUM": {
+				"n": 24,
+				"min": 347,
+				"med": 407,
+				"max": 451
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS REHABILITASI MEDIK": {
+			"UMUM": {
+				"n": 2,
+				"min": 365,
+				"med": 381,
+				"max": 397
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS SARAF/NEUROLOGI": {
+			"UMUM": {
+				"n": 34,
+				"min": 353,
+				"med": 402,
+				"max": 462
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS TELINGA HIDUNG TENGGOROK - BEDAH KEPALA DAN LEHER": {
+			"UMUM": {
+				"n": 8,
+				"min": 343,
+				"med": 397.5,
+				"max": 423
+			}
+		},
+		"DOKTER AHLI PERTAMA - DOKTER SPESIALIS UROLOGI": {
+			"UMUM": {
+				"n": 15,
+				"min": 356,
+				"med": 381,
+				"max": 451
+			}
+		},
+		"DOKTER GIGI AHLI PERTAMA - DOKTER GIGI (UMUM)": {
+			"UMUM": {
+				"n": 468,
+				"min": 323,
+				"med": 404,
+				"max": 494
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 409,
+				"med": 409,
+				"max": 409
+			}
+		},
+		"DOKTER GIGI AHLI PERTAMA - DOKTER GIGI SPESIALIS BEDAH MULUT DAN MAKSILOFASIAL": {
+			"UMUM": {
+				"n": 2,
+				"min": 369,
+				"med": 406.5,
+				"max": 444
+			}
+		},
+		"DOKTER GIGI AHLI PERTAMA - DOKTER GIGI SPESIALIS KONSERVASI GIGI": {
+			"UMUM": {
+				"n": 6,
+				"min": 368,
+				"med": 393,
+				"max": 408
+			}
+		},
+		"DOKTER GIGI AHLI PERTAMA - DOKTER GIGI SPESIALIS ORTODONSIA": {
+			"UMUM": {
+				"n": 5,
+				"min": 343,
+				"med": 420,
+				"max": 469
+			}
+		},
+		"DOKTER GIGI AHLI PERTAMA - DOKTER GIGI SPESIALIS PENYAKIT MULUT": {
+			"UMUM": {
+				"n": 3,
+				"min": 371,
+				"med": 375,
+				"max": 411
+			}
+		},
+		"DOKTER GIGI AHLI PERTAMA - DOKTER GIGI SPESIALIS PERIODONSIA": {
+			"UMUM": {
+				"n": 7,
+				"min": 367,
+				"med": 402,
+				"max": 440
+			}
+		},
+		"DOKTER GIGI AHLI PERTAMA - DOKTER GIGI SPESIALIS PROSTODONSIA": {
+			"UMUM": {
+				"n": 1,
+				"min": 382,
+				"med": 382,
+				"max": 382
+			}
+		},
+		"DOKTER HEWAN KARANTINA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 125,
+				"min": 332,
+				"med": 412,
+				"max": 464
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 5,
+				"min": 315,
+				"med": 379,
+				"max": 453
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 438,
+				"med": 438,
+				"max": 438
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 372,
+				"med": 372,
+				"max": 372
+			}
+		},
+		"DOKUMENTALIS HUKUM": {
+			"UMUM": {
+				"n": 1929,
+				"min": 313,
+				"med": 374,
+				"max": 466
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 6,
+				"min": 320,
+				"med": 340,
+				"max": 451
+			}
+		},
+		"DOSEN ASISTEN AHLI": {
+			"UMUM": {
+				"n": 7242,
+				"min": 315,
+				"med": 390,
+				"max": 490
+			},
+			"LULUSAN TERBAIK": {
+				"n": 815,
+				"min": 311,
+				"med": 383,
+				"max": 484
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 18,
+				"min": 296,
+				"med": 319,
+				"max": 397
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 15,
+				"min": 290,
+				"med": 335,
+				"max": 414
+			}
+		},
+		"DOSEN LEKTOR": {
+			"UMUM": {
+				"n": 359,
+				"min": 311,
+				"med": 371,
+				"max": 466
+			},
+			"LULUSAN TERBAIK": {
+				"n": 15,
+				"min": 342,
+				"med": 378,
+				"max": 442
+			}
+		},
+		"EDITOR BUKU": {
+			"UMUM": {
+				"n": 7,
+				"min": 431,
+				"med": 440,
+				"max": 449
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 469,
+				"med": 469,
+				"max": 469
+			}
+		},
+		"EDUKATOR": {
+			"UMUM": {
+				"n": 21,
+				"min": 347,
+				"med": 398,
+				"max": 456
+			}
+		},
+		"ENTOMOLOG KESEHATAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 57,
+				"min": 319,
+				"med": 400,
+				"max": 455
+			}
+		},
+		"ENTOMOLOG KESEHATAN TERAMPIL": {
+			"UMUM": {
+				"n": 19,
+				"min": 334,
+				"med": 393,
+				"max": 431
+			}
+		},
+		"EPIDEMIOLOG KESEHATAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 166,
+				"min": 328,
+				"med": 404.5,
+				"max": 470
+			}
+		},
+		"EPIDEMIOLOG KESEHATAN TERAMPIL": {
+			"UMUM": {
+				"n": 38,
+				"min": 319,
+				"med": 408,
+				"max": 453
+			}
+		},
+		"FASILITATOR BAHASA ISYARAT": {
+			"UMUM": {
+				"n": 15,
+				"min": 331,
+				"med": 408,
+				"max": 451
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 314,
+				"med": 335,
+				"max": 356
+			}
+		},
+		"FASILITATOR BELA NEGARA": {
+			"UMUM": {
+				"n": 107,
+				"min": 314,
+				"med": 367,
+				"max": 438
+			}
+		},
+		"FASILITATOR PEMERINTAHAN": {
+			"UMUM": {
+				"n": 1743,
+				"min": 316,
+				"med": 403,
+				"max": 481
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 33,
+				"min": 310,
+				"med": 368,
+				"max": 472
+			},
+			"LULUSAN TERBAIK": {
+				"n": 18,
+				"min": 379,
+				"med": 414,
+				"max": 456
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 3,
+				"min": 293,
+				"med": 312,
+				"max": 312
+			}
+		},
+		"FASILITATOR PENERAPAN STANDAR DAN PENILAIAN KESESUAIAN": {
+			"UMUM": {
+				"n": 91,
+				"min": 347,
+				"med": 441,
+				"max": 474
+			}
+		},
+		"FASILITATOR REHABILITASI": {
+			"UMUM": {
+				"n": 38,
+				"min": 344,
+				"med": 408,
+				"max": 459
+			}
+		},
+		"FISIKAWAN MEDIS AHLI PERTAMA": {
+			"UMUM": {
+				"n": 95,
+				"min": 331,
+				"med": 414,
+				"max": 479
+			}
+		},
+		"FISIOTERAPIS AHLI PERTAMA": {
+			"UMUM": {
+				"n": 68,
+				"min": 337,
+				"med": 407,
+				"max": 475
+			}
+		},
+		"FISIOTERAPIS TERAMPIL": {
+			"UMUM": {
+				"n": 192,
+				"min": 317,
+				"med": 384,
+				"max": 447
+			}
+		},
+		"GURU AHLI PERTAMA - GURU AGAMA ISLAM": {
+			"UMUM": {
+				"n": 2,
+				"min": 426,
+				"med": 426.5,
+				"max": 427
+			}
+		},
+		"GURU AHLI PERTAMA - GURU AGAMA ISLAM / GURU AHLI PERTAMA - GURU PENDIDIKAN PANCASILA": {
+			"UMUM": {
+				"n": 2,
+				"min": 415,
+				"med": 417,
+				"max": 419
+			}
+		},
+		"GURU AHLI PERTAMA - GURU AGRIBISNIS PENGOLAHAN HASIL PERTANIAN": {
+			"UMUM": {
+				"n": 3,
+				"min": 383,
+				"med": 404,
+				"max": 419
+			}
+		},
+		"GURU AHLI PERTAMA - GURU AGRIBISNIS TANAMAN": {
+			"UMUM": {
+				"n": 1,
+				"min": 388,
+				"med": 388,
+				"max": 388
+			}
+		},
+		"GURU AHLI PERTAMA - GURU AGRITEKNOLOGI PENGOLAHAN HASIL PERTANIAN": {
+			"UMUM": {
+				"n": 6,
+				"min": 373,
+				"med": 428,
+				"max": 447
+			}
+		},
+		"GURU AHLI PERTAMA - GURU AKIDAH AKHLAQ": {
+			"UMUM": {
+				"n": 220,
+				"min": 339,
+				"med": 409,
+				"max": 466
+			}
+		},
+		"GURU AHLI PERTAMA - GURU AL - QURAN HADITS": {
+			"UMUM": {
+				"n": 247,
+				"min": 318,
+				"med": 400,
+				"max": 461
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 439,
+				"med": 439,
+				"max": 439
+			}
+		},
+		"GURU AHLI PERTAMA - GURU ANTROPOLOGI": {
+			"UMUM": {
+				"n": 21,
+				"min": 333,
+				"med": 385,
+				"max": 433
+			}
+		},
+		"GURU AHLI PERTAMA - GURU BAHASA ARAB": {
+			"UMUM": {
+				"n": 429,
+				"min": 324,
+				"med": 390,
+				"max": 457
+			}
+		},
+		"GURU AHLI PERTAMA - GURU BAHASA DAERAH": {
+			"UMUM": {
+				"n": 67,
+				"min": 326,
+				"med": 376,
+				"max": 467
+			}
+		},
+		"GURU AHLI PERTAMA - GURU BAHASA DAN SASTRA INDONESIA": {
+			"UMUM": {
+				"n": 4,
+				"min": 370,
+				"med": 400.5,
+				"max": 423
+			}
+		},
+		"GURU AHLI PERTAMA - GURU BAHASA INDONESIA": {
+			"UMUM": {
+				"n": 326,
+				"min": 324,
+				"med": 387,
+				"max": 460
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 321,
+				"med": 332,
+				"max": 352
+			}
+		},
+		"GURU AHLI PERTAMA - GURU BAHASA INGGRIS": {
+			"UMUM": {
+				"n": 378,
+				"min": 339,
+				"med": 406,
+				"max": 463
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 303,
+				"med": 337.5,
+				"max": 372
+			}
+		},
+		"GURU AHLI PERTAMA - GURU BAHASA JAWA": {
+			"UMUM": {
+				"n": 87,
+				"min": 345,
+				"med": 400,
+				"max": 461
+			}
+		},
+		"GURU AHLI PERTAMA - GURU BIMBINGAN KONSELING": {
+			"UMUM": {
+				"n": 759,
+				"min": 319,
+				"med": 380,
+				"max": 471
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 4,
+				"min": 296,
+				"med": 350.5,
+				"max": 408
+			}
+		},
+		"GURU AHLI PERTAMA - GURU BIOLOGI": {
+			"UMUM": {
+				"n": 77,
+				"min": 360,
+				"med": 421,
+				"max": 469
+			}
+		},
+		"GURU AHLI PERTAMA - GURU DESAIN DAN PRODUKSI KRIYA": {
+			"UMUM": {
+				"n": 1,
+				"min": 421,
+				"med": 421,
+				"max": 421
+			}
+		},
+		"GURU AHLI PERTAMA - GURU DOGMATIKA": {
+			"UMUM": {
+				"n": 3,
+				"min": 324,
+				"med": 366,
+				"max": 392
+			}
+		},
+		"GURU AHLI PERTAMA - GURU DOKTRIN GEREJA KATOLIK": {
+			"UMUM": {
+				"n": 1,
+				"min": 326,
+				"med": 326,
+				"max": 326
+			}
+		},
+		"GURU AHLI PERTAMA - GURU EKONOMI": {
+			"UMUM": {
+				"n": 53,
+				"min": 334,
+				"med": 410,
+				"max": 446
+			}
+		},
+		"GURU AHLI PERTAMA - GURU ETIKA KRISTEN": {
+			"UMUM": {
+				"n": 2,
+				"min": 373,
+				"med": 375.5,
+				"max": 378
+			}
+		},
+		"GURU AHLI PERTAMA - GURU FIQIH": {
+			"UMUM": {
+				"n": 210,
+				"min": 329,
+				"med": 385,
+				"max": 456
+			}
+		},
+		"GURU AHLI PERTAMA - GURU FISIKA": {
+			"UMUM": {
+				"n": 114,
+				"min": 331,
+				"med": 424.5,
+				"max": 470
+			}
+		},
+		"GURU AHLI PERTAMA - GURU GEOGRAFI": {
+			"UMUM": {
+				"n": 132,
+				"min": 317,
+				"med": 398,
+				"max": 461
+			}
+		},
+		"GURU AHLI PERTAMA - GURU ILMU TAFSIR": {
+			"UMUM": {
+				"n": 8,
+				"min": 323,
+				"med": 342,
+				"max": 406
+			}
+		},
+		"GURU AHLI PERTAMA - GURU IPA": {
+			"UMUM": {
+				"n": 126,
+				"min": 326,
+				"med": 421,
+				"max": 465
+			}
+		},
+		"GURU AHLI PERTAMA - GURU IPS": {
+			"UMUM": {
+				"n": 106,
+				"min": 337,
+				"med": 383,
+				"max": 443
+			}
+		},
+		"GURU AHLI PERTAMA - GURU KECANTIKAN DAN SPA": {
+			"UMUM": {
+				"n": 6,
+				"min": 332,
+				"med": 351.5,
+				"max": 386
+			}
+		},
+		"GURU AHLI PERTAMA - GURU KEHUTANAN": {
+			"UMUM": {
+				"n": 2,
+				"min": 401,
+				"med": 417,
+				"max": 433
+			}
+		},
+		"GURU AHLI PERTAMA - GURU KELAS": {
+			"UMUM": {
+				"n": 519,
+				"min": 336,
+				"med": 412,
+				"max": 479
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 24,
+				"min": 315,
+				"med": 353,
+				"max": 434
+			}
+		},
+		"GURU AHLI PERTAMA - GURU KEWARGANEGARAAN": {
+			"UMUM": {
+				"n": 11,
+				"min": 338,
+				"med": 372,
+				"max": 442
+			}
+		},
+		"GURU AHLI PERTAMA - GURU KIMIA": {
+			"UMUM": {
+				"n": 101,
+				"min": 348,
+				"med": 430,
+				"max": 482
+			}
+		},
+		"GURU AHLI PERTAMA - GURU KIMIA ANALIS": {
+			"UMUM": {
+				"n": 1,
+				"min": 395,
+				"med": 395,
+				"max": 395
+			}
+		},
+		"GURU AHLI PERTAMA - GURU KIMIA INDUSTRI": {
+			"UMUM": {
+				"n": 2,
+				"min": 425,
+				"med": 429.5,
+				"max": 434
+			}
+		},
+		"GURU AHLI PERTAMA - GURU MATEMATIKA": {
+			"UMUM": {
+				"n": 293,
+				"min": 349,
+				"med": 429,
+				"max": 509
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 306,
+				"med": 353,
+				"max": 374
+			}
+		},
+		"GURU AHLI PERTAMA - GURU MUATAN LOKAL": {
+			"UMUM": {
+				"n": 8,
+				"min": 344,
+				"med": 354,
+				"max": 421
+			}
+		},
+		"GURU AHLI PERTAMA - GURU MULTIMEDIA": {
+			"UMUM": {
+				"n": 17,
+				"min": 332,
+				"med": 369,
+				"max": 407
+			}
+		},
+		"GURU AHLI PERTAMA - GURU PENDIDIKAN PANCASILA": {
+			"UMUM": {
+				"n": 2,
+				"min": 399,
+				"med": 409,
+				"max": 419
+			}
+		},
+		"GURU AHLI PERTAMA - GURU PENGAWASAN MUTU HASIL PERTANIAN / GURU AHLI PERTAMA - GURU PRODUKSI PENGOLAHAN HASIL NABATI / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"UMUM": {
+				"n": 11,
+				"min": 316,
+				"med": 348,
+				"max": 419
+			}
+		},
+		"GURU AHLI PERTAMA - GURU PENJASORKES": {
+			"UMUM": {
+				"n": 429,
+				"min": 311,
+				"med": 361,
+				"max": 458
+			}
+		},
+		"GURU AHLI PERTAMA - GURU PPKN": {
+			"UMUM": {
+				"n": 294,
+				"min": 316,
+				"med": 378,
+				"max": 448
+			}
+		},
+		"GURU AHLI PERTAMA - GURU PRAKARYA DAN KEWIRAUSAHAAN": {
+			"UMUM": {
+				"n": 58,
+				"min": 316,
+				"med": 363.5,
+				"max": 416
+			}
+		},
+		"GURU AHLI PERTAMA - GURU SEJARAH": {
+			"UMUM": {
+				"n": 97,
+				"min": 326,
+				"med": 388,
+				"max": 447
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 344,
+				"med": 345,
+				"max": 346
+			}
+		},
+		"GURU AHLI PERTAMA - GURU SEJARAH GEREJA KATOLIK / GURU AHLI PERTAMA - GURU SENI MUSIK / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA BUDDHA / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"UMUM": {
+				"n": 76,
+				"min": 334,
+				"med": 381,
+				"max": 459
+			}
+		},
+		"GURU AHLI PERTAMA - GURU SEJARAH GEREJA KRISTEN / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA INGGRIS / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA BUDDHA / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 12,
+				"min": 291,
+				"med": 328,
+				"max": 369
+			},
+			"UMUM": {
+				"n": 3,
+				"min": 339,
+				"med": 355,
+				"max": 377
+			}
+		},
+		"GURU AHLI PERTAMA - GURU SEJARAH KEBUDAYAAN ISLAM": {
+			"UMUM": {
+				"n": 215,
+				"min": 318,
+				"med": 377,
+				"max": 450
+			}
+		},
+		"GURU AHLI PERTAMA - GURU SENI BUDAYA": {
+			"UMUM": {
+				"n": 146,
+				"min": 320,
+				"med": 362,
+				"max": 443
+			}
+		},
+		"GURU AHLI PERTAMA - GURU SENI RUPA": {
+			"UMUM": {
+				"n": 1,
+				"min": 347,
+				"med": 347,
+				"max": 347
+			}
+		},
+		"GURU AHLI PERTAMA - GURU SOSIOLOGI": {
+			"UMUM": {
+				"n": 143,
+				"min": 316,
+				"med": 384,
+				"max": 452
+			}
+		},
+		"GURU AHLI PERTAMA - GURU TATA BOGA": {
+			"UMUM": {
+				"n": 11,
+				"min": 367,
+				"med": 386,
+				"max": 423
+			}
+		},
+		"GURU AHLI PERTAMA - GURU TATA BUSANA": {
+			"UMUM": {
+				"n": 23,
+				"min": 350,
+				"med": 393,
+				"max": 433
+			}
+		},
+		"GURU AHLI PERTAMA - GURU TEKNIK ELEKTRONIKA": {
+			"UMUM": {
+				"n": 2,
+				"min": 326,
+				"med": 351.5,
+				"max": 377
+			}
+		},
+		"GURU AHLI PERTAMA - GURU TEKNIK JARINGAN KOMPUTER DAN TELEKOMUNIKASI": {
+			"UMUM": {
+				"n": 7,
+				"min": 334,
+				"med": 383,
+				"max": 426
+			}
+		},
+		"GURU AHLI PERTAMA - GURU TEKNIK KETENAGALISTRIKAN": {
+			"UMUM": {
+				"n": 2,
+				"min": 384,
+				"med": 397.5,
+				"max": 411
+			}
+		},
+		"GURU AHLI PERTAMA - GURU TEKNIK OTOMASI INDUSTRI": {
+			"UMUM": {
+				"n": 1,
+				"min": 402,
+				"med": 402,
+				"max": 402
+			}
+		},
+		"GURU AHLI PERTAMA - GURU TEKNIK OTOMOTIF": {
+			"UMUM": {
+				"n": 9,
+				"min": 369,
+				"med": 407,
+				"max": 441
+			}
+		},
+		"GURU AHLI PERTAMA - GURU TEKNIK PENGELASAN DAN FABRIKASI LOGAM": {
+			"UMUM": {
+				"n": 7,
+				"min": 321,
+				"med": 377,
+				"max": 426
+			}
+		},
+		"GURU AHLI PERTAMA - GURU TIK": {
+			"UMUM": {
+				"n": 389,
+				"min": 319,
+				"med": 386,
+				"max": 463
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 341,
+				"med": 341,
+				"max": 341
+			}
+		},
+		"ILUSTRATOR BUKU": {
+			"UMUM": {
+				"n": 1,
+				"min": 427,
+				"med": 427,
+				"max": 427
+			}
+		},
+		"INSPEKTUR KETENAGALISTRIKAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 21,
+				"min": 382,
+				"med": 432,
+				"max": 462
+			}
+		},
+		"INSPEKTUR MUTU HASIL PERIKANAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 20,
+				"min": 416,
+				"med": 439.5,
+				"max": 471
+			}
+		},
+		"INSPEKTUR PRASARANA PERKERETAAPIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1,
+				"min": 404,
+				"med": 404,
+				"max": 404
+			}
+		},
+		"INSPEKTUR SARANA PERKERETAAPIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1,
+				"min": 404,
+				"med": 404,
+				"max": 404
+			}
+		},
+		"INSTRUKTUR AHLI PERTAMA": {
+			"UMUM": {
+				"n": 301,
+				"min": 316,
+				"med": 407,
+				"max": 470
+			}
+		},
+		"INVESTIGATOR KESELAMATAN PELAYARAN": {
+			"UMUM": {
+				"n": 82,
+				"min": 320,
+				"med": 375,
+				"max": 450
+			}
+		},
+		"JAKSA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1773,
+				"min": 341,
+				"med": 394,
+				"max": 478
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 27,
+				"min": 291,
+				"med": 326,
+				"max": 376
+			},
+			"LULUSAN TERBAIK": {
+				"n": 200,
+				"min": 315,
+				"med": 394,
+				"max": 471
+			}
+		},
+		"JURU MESIN KAPAL KELAS I": {
+			"UMUM": {
+				"n": 32,
+				"min": 326,
+				"med": 365,
+				"max": 437
+			}
+		},
+		"JURU MINYAK KAPAL KELAS I": {
+			"UMUM": {
+				"n": 5,
+				"min": 356,
+				"med": 369,
+				"max": 410
+			}
+		},
+		"JURU MINYAK KAPAL KELAS II": {
+			"UMUM": {
+				"n": 2,
+				"min": 356,
+				"med": 364.5,
+				"max": 373
+			}
+		},
+		"JURU MUDI KAPAL KELAS I": {
+			"UMUM": {
+				"n": 1,
+				"min": 352,
+				"med": 352,
+				"max": 352
+			}
+		},
+		"JURU MUDI KAPAL KELAS II": {
+			"UMUM": {
+				"n": 5,
+				"min": 349,
+				"med": 365,
+				"max": 369
+			}
+		},
+		"JURU MUDI KAPAL KELAS III": {
+			"UMUM": {
+				"n": 16,
+				"min": 333,
+				"med": 367.5,
+				"max": 411
+			}
+		},
+		"JURU OPERASI DAN PEMELIHARAAN SUMBER DAYA AIR": {
+			"UMUM": {
+				"n": 145,
+				"min": 330,
+				"med": 390,
+				"max": 470
+			}
+		},
+		"KATALOGER PEMULA": {
+			"UMUM": {
+				"n": 445,
+				"min": 316,
+				"med": 392,
+				"max": 471
+			}
+		},
+		"KELASI KAPAL KELAS I": {
+			"UMUM": {
+				"n": 66,
+				"min": 326,
+				"med": 361,
+				"max": 434
+			}
+		},
+		"KELASI KAPAL KELAS II": {
+			"UMUM": {
+				"n": 1,
+				"min": 326,
+				"med": 326,
+				"max": 326
+			}
+		},
+		"KELASI KAPAL KELAS IV": {
+			"UMUM": {
+				"n": 8,
+				"min": 314,
+				"med": 359.5,
+				"max": 400
+			}
+		},
+		"KELASI KAPAL KELAS V": {
+			"UMUM": {
+				"n": 2,
+				"min": 365,
+				"med": 387.5,
+				"max": 410
+			}
+		},
+		"KEPALA KAMAR MESIN KAPAL KELAS III": {
+			"UMUM": {
+				"n": 1,
+				"min": 368,
+				"med": 368,
+				"max": 368
+			}
+		},
+		"KEPALA KAMAR MESIN KAPAL KELAS IV": {
+			"UMUM": {
+				"n": 1,
+				"min": 365,
+				"med": 365,
+				"max": 365
+			}
+		},
+		"KEPALA KAMAR MESIN KAPAL KELAS V": {
+			"UMUM": {
+				"n": 4,
+				"min": 322,
+				"med": 346.5,
+				"max": 368
+			}
+		},
+		"KERANI KAPAL KELAS II": {
+			"UMUM": {
+				"n": 1,
+				"min": 390,
+				"med": 390,
+				"max": 390
+			}
+		},
+		"KERANI KAPAL KELAS III": {
+			"UMUM": {
+				"n": 5,
+				"min": 348,
+				"med": 375,
+				"max": 384
+			}
+		},
+		"KONSELOR SDM": {
+			"UMUM": {
+				"n": 307,
+				"min": 327,
+				"med": 402,
+				"max": 471
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 344,
+				"med": 378.5,
+				"max": 413
+			},
+			"LULUSAN TERBAIK": {
+				"n": 5,
+				"min": 401,
+				"med": 445,
+				"max": 454
+			}
+		},
+		"KONSERVATOR": {
+			"UMUM": {
+				"n": 46,
+				"min": 340,
+				"med": 409,
+				"max": 457
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 434,
+				"med": 434,
+				"max": 434
+			}
+		},
+		"KONSULTAN INDUSTRI": {
+			"UMUM": {
+				"n": 65,
+				"min": 357,
+				"med": 428,
+				"max": 483
+			}
+		},
+		"KURATOR": {
+			"UMUM": {
+				"n": 64,
+				"min": 323,
+				"med": 394,
+				"max": 451
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 364,
+				"med": 364,
+				"max": 364
+			}
+		},
+		"KURATOR KEPERDATAAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 45,
+				"min": 390,
+				"med": 415,
+				"max": 461
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 390,
+				"med": 390,
+				"max": 390
+			}
+		},
+		"KURATOR KOLEKSI HAYATI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1,
+				"min": 433,
+				"med": 433,
+				"max": 433
+			}
+		},
+		"MANGGALA AGNI TERAMPIL": {
+			"UMUM": {
+				"n": 14,
+				"min": 319,
+				"med": 364.5,
+				"max": 446
+			}
+		},
+		"MANGGALA INFORMATIKA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 117,
+				"min": 338,
+				"med": 398,
+				"max": 470
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 368,
+				"med": 368,
+				"max": 368
+			}
+		},
+		"MASINIS I KAPAL KELAS III": {
+			"UMUM": {
+				"n": 2,
+				"min": 334,
+				"med": 342,
+				"max": 350
+			}
+		},
+		"MASINIS I KAPAL KELAS IV": {
+			"UMUM": {
+				"n": 1,
+				"min": 365,
+				"med": 365,
+				"max": 365
+			}
+		},
+		"MASINIS II KAPAL KELAS I": {
+			"UMUM": {
+				"n": 1,
+				"min": 373,
+				"med": 373,
+				"max": 373
+			}
+		},
+		"MASINIS III KAPAL KELAS II": {
+			"UMUM": {
+				"n": 1,
+				"min": 358,
+				"med": 358,
+				"max": 358
+			}
+		},
+		"MEDIATOR HUBUNGAN INDUSTRIAL AHLI PERTAMA": {
+			"UMUM": {
+				"n": 117,
+				"min": 324,
+				"med": 398,
+				"max": 475
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 429,
+				"med": 429,
+				"max": 429
+			}
+		},
+		"MEDIK VETERINER AHLI PERTAMA": {
+			"UMUM": {
+				"n": 183,
+				"min": 329,
+				"med": 413,
+				"max": 481
+			},
+			"LULUSAN TERBAIK": {
+				"n": 4,
+				"min": 425,
+				"med": 430.5,
+				"max": 471
+			}
+		},
+		"METROLOG AHLI PERTAMA": {
+			"UMUM": {
+				"n": 14,
+				"min": 371,
+				"med": 432.5,
+				"max": 466
+			}
+		},
+		"MUALIM I KAPAL KELAS II": {
+			"UMUM": {
+				"n": 2,
+				"min": 354,
+				"med": 359,
+				"max": 364
+			}
+		},
+		"MUALIM I KAPAL KELAS III": {
+			"UMUM": {
+				"n": 3,
+				"min": 352,
+				"med": 356,
+				"max": 360
+			}
+		},
+		"MUALIM I KAPAL KELAS IV": {
+			"UMUM": {
+				"n": 2,
+				"min": 347,
+				"med": 376.5,
+				"max": 406
+			}
+		},
+		"MUALIM II KAPAL KELAS I": {
+			"UMUM": {
+				"n": 1,
+				"min": 402,
+				"med": 402,
+				"max": 402
+			}
+		},
+		"MUALIM II KAPAL KELAS III": {
+			"UMUM": {
+				"n": 11,
+				"min": 316,
+				"med": 360,
+				"max": 389
+			}
+		},
+		"MUALIM III KAPAL KELAS II": {
+			"UMUM": {
+				"n": 1,
+				"min": 396,
+				"med": 396,
+				"max": 396
+			}
+		},
+		"NAKHODA KAPAL KELAS III": {
+			"UMUM": {
+				"n": 1,
+				"min": 378,
+				"med": 378,
+				"max": 378
+			}
+		},
+		"NAKHODA KAPAL KELAS V": {
+			"UMUM": {
+				"n": 6,
+				"min": 322,
+				"med": 349.5,
+				"max": 402
+			}
+		},
+		"NEGOSIATOR PERDAGANGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 8,
+				"min": 415,
+				"med": 437,
+				"max": 444
+			}
+		},
+		"NUTRISIONIS AHLI PERTAMA": {
+			"UMUM": {
+				"n": 178,
+				"min": 324,
+				"med": 412.5,
+				"max": 471
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 371,
+				"med": 376.5,
+				"max": 382
+			}
+		},
+		"NUTRISIONIS TERAMPIL": {
+			"UMUM": {
+				"n": 278,
+				"min": 323,
+				"med": 393,
+				"max": 464
+			}
+		},
+		"OKUPASI TERAPIS TERAMPIL": {
+			"UMUM": {
+				"n": 47,
+				"min": 334,
+				"med": 393,
+				"max": 435
+			}
+		},
+		"OPERATOR ALAT BERAT": {
+			"UMUM": {
+				"n": 57,
+				"min": 334,
+				"med": 370,
+				"max": 435
+			}
+		},
+		"OPERATOR LAYANAN KESEHATAN": {
+			"UMUM": {
+				"n": 505,
+				"min": 323,
+				"med": 404,
+				"max": 488
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 7,
+				"min": 299,
+				"med": 360,
+				"max": 380
+			}
+		},
+		"OPERATOR SISTEM INFORMASI ADMINISTRASI KEPENDUDUKAN TERAMPIL": {
+			"UMUM": {
+				"n": 63,
+				"min": 322,
+				"med": 380,
+				"max": 443
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 354,
+				"med": 354,
+				"max": 354
+			}
+		},
+		"ORTOTIS PROSTETIS TERAMPIL": {
+			"UMUM": {
+				"n": 28,
+				"min": 341,
+				"med": 368.5,
+				"max": 420
+			}
+		},
+		"PAMONG BUDAYA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 179,
+				"min": 316,
+				"med": 396,
+				"max": 469
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 368,
+				"med": 368,
+				"max": 368
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 414,
+				"med": 414,
+				"max": 414
+			}
+		},
+		"PAMONG BUDAYA TERAMPIL": {
+			"UMUM": {
+				"n": 35,
+				"min": 327,
+				"med": 398,
+				"max": 444
+			}
+		},
+		"PAMONG PEMERINTAHAN": {
+			"UMUM": {
+				"n": 147,
+				"min": 321,
+				"med": 390,
+				"max": 473
+			}
+		},
+		"PARAMEDIK VETERINER PEMULA": {
+			"UMUM": {
+				"n": 13,
+				"min": 347,
+				"med": 366,
+				"max": 409
+			}
+		},
+		"PARAMEDIK VETERINER TERAMPIL": {
+			"UMUM": {
+				"n": 114,
+				"min": 341,
+				"med": 397,
+				"max": 451
+			}
+		},
+		"PAWANG ANJING PELACAK": {
+			"UMUM": {
+				"n": 35,
+				"min": 379,
+				"med": 413,
+				"max": 454
+			}
+		},
+		"PEKERJA SOSIAL AHLI PERTAMA": {
+			"UMUM": {
+				"n": 263,
+				"min": 317,
+				"med": 394,
+				"max": 456
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 292,
+				"med": 330,
+				"max": 368
+			}
+		},
+		"PELATIH DAN PERAWAT SATWA LIAR": {
+			"UMUM": {
+				"n": 76,
+				"min": 336,
+				"med": 405.5,
+				"max": 462
+			}
+		},
+		"PELATIH OLAHRAGA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 34,
+				"min": 322,
+				"med": 382.5,
+				"max": 428
+			}
+		},
+		"PEMADAM KEBAKARAN PEMULA": {
+			"UMUM": {
+				"n": 325,
+				"min": 317,
+				"med": 386,
+				"max": 485
+			}
+		},
+		"PEMBIMBING KESEHATAN KERJA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 67,
+				"min": 339,
+				"med": 407,
+				"max": 448
+			}
+		},
+		"PEMBINA INDUSTRI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 128,
+				"min": 329,
+				"med": 439.5,
+				"max": 483
+			}
+		},
+		"PEMBINA JASA KONSTRUKSI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 170,
+				"min": 321,
+				"med": 417,
+				"max": 471
+			}
+		},
+		"PEMBINA MUTU HASIL KELAUTAN DAN PERIKANAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 26,
+				"min": 354,
+				"med": 431,
+				"max": 471
+			}
+		},
+		"PEMELIHARA TUMBUHAN": {
+			"UMUM": {
+				"n": 30,
+				"min": 349,
+				"med": 389,
+				"max": 427
+			}
+		},
+		"PEMERIKSA DESAIN INDUSTRI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 20,
+				"min": 396,
+				"med": 403.5,
+				"max": 472
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 298,
+				"med": 332.5,
+				"max": 367
+			}
+		},
+		"PEMERIKSA FORENSIK DIGITAL": {
+			"UMUM": {
+				"n": 38,
+				"min": 346,
+				"med": 403,
+				"max": 435
+			}
+		},
+		"PEMERIKSA KEIMIGRASIAN PEMULA": {
+			"UMUM": {
+				"n": 3033,
+				"min": 322,
+				"med": 413,
+				"max": 493
+			}
+		},
+		"PEMERIKSA PATEN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 15,
+				"min": 419,
+				"med": 433,
+				"max": 467
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 327,
+				"med": 327,
+				"max": 327
+			}
+		},
+		"PEMERIKSA PERDAGANGAN BERJANGKA KOMODITI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 3,
+				"min": 414,
+				"med": 417,
+				"max": 428
+			}
+		},
+		"PEMERIKSA PERLINDUNGAN VARIETAS TANAMAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1,
+				"min": 456,
+				"med": 456,
+				"max": 456
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 445,
+				"med": 445,
+				"max": 445
+			}
+		},
+		"PENATA ANESTESI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 130,
+				"min": 312,
+				"med": 377,
+				"max": 455
+			}
+		},
+		"PENATA BANGUNAN GEDUNG DAN PERMUKIMAN": {
+			"UMUM": {
+				"n": 182,
+				"min": 324,
+				"med": 400,
+				"max": 464
+			}
+		},
+		"PENATA KADASTRAL AHLI PERTAMA": {
+			"UMUM": {
+				"n": 18,
+				"min": 331,
+				"med": 391.5,
+				"max": 436
+			}
+		},
+		"PENATA KEHAKIMAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 62,
+				"min": 358,
+				"med": 402.5,
+				"max": 461
+			},
+			"LULUSAN TERBAIK": {
+				"n": 9,
+				"min": 396,
+				"med": 413,
+				"max": 435
+			}
+		},
+		"PENATA KELOLA BANGUNAN GEDUNG DAN KAWASAN PERMUKIMAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 792,
+				"min": 324,
+				"med": 420,
+				"max": 482
+			},
+			"LULUSAN TERBAIK": {
+				"n": 10,
+				"min": 392,
+				"med": 432,
+				"max": 477
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 4,
+				"min": 378,
+				"med": 406,
+				"max": 455
+			}
+		},
+		"PENATA KELOLA HUKUM DAN PERUNDANG-UNDANGAN": {
+			"UMUM": {
+				"n": 212,
+				"min": 329,
+				"med": 383.5,
+				"max": 462
+			},
+			"LULUSAN TERBAIK": {
+				"n": 2,
+				"min": 361,
+				"med": 403,
+				"max": 445
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 392,
+				"med": 392,
+				"max": 392
+			}
+		},
+		"PENATA KELOLA INTELIJEN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 48,
+				"min": 331,
+				"med": 383.5,
+				"max": 454
+			}
+		},
+		"PENATA KELOLA JALAN DAN JEMBATAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 419,
+				"min": 334,
+				"med": 423,
+				"max": 477
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 400,
+				"med": 400,
+				"max": 400
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 352,
+				"med": 352,
+				"max": 352
+			}
+		},
+		"PENATA KELOLA KELAUTAN DAN PERIKANAN": {
+			"UMUM": {
+				"n": 339,
+				"min": 325,
+				"med": 398,
+				"max": 462
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 308,
+				"med": 308,
+				"max": 308
+			}
+		},
+		"PENATA KELOLA LAYANAN KESEHATAN": {
+			"UMUM": {
+				"n": 314,
+				"min": 322,
+				"med": 413,
+				"max": 467
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 310,
+				"med": 346,
+				"max": 390
+			}
+		},
+		"PENATA KELOLA OBAT DAN MAKANAN": {
+			"UMUM": {
+				"n": 60,
+				"min": 359,
+				"med": 432,
+				"max": 456
+			},
+			"LULUSAN TERBAIK": {
+				"n": 7,
+				"min": 381,
+				"med": 418,
+				"max": 439
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 376,
+				"med": 376,
+				"max": 376
+			}
+		},
+		"PENATA KELOLA PEMBERDAYAAN PEREMPUAN DAN PERLINDUNGAN ANAK": {
+			"UMUM": {
+				"n": 196,
+				"min": 319,
+				"med": 401.5,
+				"max": 486
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 4,
+				"min": 301,
+				"med": 340,
+				"max": 371
+			}
+		},
+		"PENATA KELOLA PEMERINTAHAN": {
+			"UMUM": {
+				"n": 933,
+				"min": 316,
+				"med": 379,
+				"max": 473
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 5,
+				"min": 305,
+				"med": 363,
+				"max": 372
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 5,
+				"min": 306,
+				"med": 321,
+				"max": 353
+			},
+			"LULUSAN TERBAIK": {
+				"n": 7,
+				"min": 372,
+				"med": 381,
+				"max": 438
+			}
+		},
+		"PENATA KELOLA PEMILIHAN UMUM AHLI PERTAMA": {
+			"UMUM": {
+				"n": 481,
+				"min": 316,
+				"med": 404,
+				"max": 469
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 43,
+				"min": 287,
+				"med": 341,
+				"max": 430
+			},
+			"LULUSAN TERBAIK": {
+				"n": 41,
+				"min": 335,
+				"med": 407,
+				"max": 451
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 26,
+				"min": 293,
+				"med": 330,
+				"max": 378
+			}
+		},
+		"PENATA KELOLA PENANAMAN MODAL AHLI PERTAMA": {
+			"UMUM": {
+				"n": 178,
+				"min": 339,
+				"med": 417,
+				"max": 481
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 4,
+				"min": 297,
+				"med": 333.5,
+				"max": 426
+			},
+			"LULUSAN TERBAIK": {
+				"n": 6,
+				"min": 383,
+				"med": 414.5,
+				"max": 447
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 4,
+				"min": 318,
+				"med": 332,
+				"max": 372
+			}
+		},
+		"PENATA KELOLA PENGADAAN TANAH": {
+			"UMUM": {
+				"n": 37,
+				"min": 326,
+				"med": 414,
+				"max": 475
+			}
+		},
+		"PENATA KELOLA PENGAWASAN PEMILIHAN UMUM AHLI PERTAMA": {
+			"UMUM": {
+				"n": 581,
+				"min": 321,
+				"med": 382,
+				"max": 471
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 12,
+				"min": 288,
+				"med": 310,
+				"max": 404
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 6,
+				"min": 303,
+				"med": 338.5,
+				"max": 375
+			}
+		},
+		"PENATA KELOLA PENYEHATAN LINGKUNGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 347,
+				"min": 322,
+				"med": 413,
+				"max": 473
+			}
+		},
+		"PENATA KELOLA PERTAMBANGAN": {
+			"UMUM": {
+				"n": 44,
+				"min": 361,
+				"med": 420,
+				"max": 477
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 433,
+				"med": 433,
+				"max": 433
+			}
+		},
+		"PENATA KELOLA PERUMAHAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 800,
+				"min": 319,
+				"med": 410,
+				"max": 482
+			},
+			"LULUSAN TERBAIK": {
+				"n": 66,
+				"min": 357,
+				"med": 405,
+				"max": 465
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 347,
+				"med": 362,
+				"max": 427
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 375,
+				"med": 378,
+				"max": 381
+			}
+		},
+		"PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI": {
+			"UMUM": {
+				"n": 4497,
+				"min": 315,
+				"med": 390,
+				"max": 499
+			},
+			"LULUSAN TERBAIK": {
+				"n": 29,
+				"min": 352,
+				"med": 411,
+				"max": 475
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 345,
+				"med": 345,
+				"max": 345
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 31,
+				"min": 287,
+				"med": 372,
+				"max": 450
+			}
+		},
+		"PENATA KELOLA USAHA KETENAGALISTRIKAN": {
+			"UMUM": {
+				"n": 15,
+				"min": 371,
+				"med": 404,
+				"max": 452
+			}
+		},
+		"PENATA KEPENDUDUKAN DAN KELUARGA BERENCANA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 190,
+				"min": 336,
+				"med": 417.5,
+				"max": 471
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 12,
+				"min": 310,
+				"med": 378,
+				"max": 401
+			},
+			"LULUSAN TERBAIK": {
+				"n": 2,
+				"min": 395,
+				"med": 408,
+				"max": 421
+			}
+		},
+		"PENATA KEPROTOKOLAN": {
+			"UMUM": {
+				"n": 355,
+				"min": 319,
+				"med": 407,
+				"max": 477
+			},
+			"LULUSAN TERBAIK": {
+				"n": 5,
+				"min": 383,
+				"med": 417,
+				"max": 428
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 3,
+				"min": 318,
+				"med": 322,
+				"max": 362
+			}
+		},
+		"PENATA KESELAMATAN DAN KEAMANAN PELAYARAN": {
+			"UMUM": {
+				"n": 21,
+				"min": 356,
+				"med": 409,
+				"max": 440
+			}
+		},
+		"PENATA KESELAMATAN PELAYARAN": {
+			"UMUM": {
+				"n": 11,
+				"min": 347,
+				"med": 380,
+				"max": 403
+			},
+			"LULUSAN TERBAIK": {
+				"n": 5,
+				"min": 319,
+				"med": 350,
+				"max": 372
+			}
+		},
+		"PENATA LAKSANA AGRARIA DAN TATA RUANG": {
+			"UMUM": {
+				"n": 89,
+				"min": 329,
+				"med": 399,
+				"max": 452
+			}
+		},
+		"PENATA LAKSANA BANGUNAN GEDUNG DAN KAWASAN PERMUKIMAN PEMULA": {
+			"UMUM": {
+				"n": 14,
+				"min": 367,
+				"med": 396.5,
+				"max": 451
+			}
+		},
+		"PENATA LAKSANA BANGUNAN GEDUNG DAN KAWASAN PERMUKIMAN TERAMPIL": {
+			"UMUM": {
+				"n": 39,
+				"min": 343,
+				"med": 399,
+				"max": 460
+			}
+		},
+		"PENATA LAKSANA BARANG TERAMPIL": {
+			"UMUM": {
+				"n": 1442,
+				"min": 311,
+				"med": 392,
+				"max": 474
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 5,
+				"min": 288,
+				"med": 352,
+				"max": 409
+			}
+		},
+		"PENATA LAKSANA JALAN DAN JEMBATAN PEMULA": {
+			"UMUM": {
+				"n": 7,
+				"min": 380,
+				"med": 424,
+				"max": 470
+			}
+		},
+		"PENATA LAKSANA JALAN DAN JEMBATAN TERAMPIL": {
+			"UMUM": {
+				"n": 135,
+				"min": 315,
+				"med": 417,
+				"max": 476
+			}
+		},
+		"PENATA LAKSANA PENYEHATAN LINGKUNGAN PEMULA": {
+			"UMUM": {
+				"n": 1,
+				"min": 469,
+				"med": 469,
+				"max": 469
+			}
+		},
+		"PENATA LAKSANA PENYEHATAN LINGKUNGAN TERAMPIL": {
+			"UMUM": {
+				"n": 27,
+				"min": 342,
+				"med": 405,
+				"max": 440
+			}
+		},
+		"PENATA LAKSANA SUMBER DAYA AIR TERAMPIL": {
+			"UMUM": {
+				"n": 96,
+				"min": 327,
+				"med": 407.5,
+				"max": 456
+			}
+		},
+		"PENATA PAMERAN": {
+			"UMUM": {
+				"n": 17,
+				"min": 337,
+				"med": 376,
+				"max": 471
+			}
+		},
+		"PENATA PENANGGULANGAN BENCANA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 109,
+				"min": 323,
+				"med": 391,
+				"max": 446
+			}
+		},
+		"PENATA PENERBITAN ILMIAH AHLI PERTAMA": {
+			"UMUM": {
+				"n": 8,
+				"min": 403,
+				"med": 411,
+				"max": 489
+			}
+		},
+		"PENATA PERIZINAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 146,
+				"min": 318,
+				"med": 409,
+				"max": 466
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 297,
+				"med": 302,
+				"max": 305
+			},
+			"LULUSAN TERBAIK": {
+				"n": 2,
+				"min": 391,
+				"med": 417,
+				"max": 443
+			}
+		},
+		"PENATA PERLINDUNGAN SAKSI DAN KORBAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 36,
+				"min": 385,
+				"med": 419,
+				"max": 462
+			}
+		},
+		"PENATA PERTANAHAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1255,
+				"min": 316,
+				"med": 411,
+				"max": 481
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 17,
+				"min": 302,
+				"med": 368,
+				"max": 427
+			}
+		},
+		"PENATA RUANG AHLI PERTAMA": {
+			"UMUM": {
+				"n": 144,
+				"min": 322,
+				"med": 406,
+				"max": 480
+			}
+		},
+		"PENATA SARANA DAN PRASARANA KELAUTAN DAN PERIKANAN": {
+			"UMUM": {
+				"n": 30,
+				"min": 332,
+				"med": 395.5,
+				"max": 431
+			}
+		},
+		"PENELAAH PENGEMBANGAN STANDAR": {
+			"UMUM": {
+				"n": 1,
+				"min": 370,
+				"med": 370,
+				"max": 370
+			}
+		},
+		"PENELAAH TEKNIS INTELIJEN": {
+			"UMUM": {
+				"n": 114,
+				"min": 332,
+				"med": 388,
+				"max": 463
+			}
+		},
+		"PENELITI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 80,
+				"min": 345,
+				"med": 412,
+				"max": 464
+			}
+		},
+		"PENERA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 49,
+				"min": 344,
+				"med": 430,
+				"max": 464
+			}
+		},
+		"PENERA TERAMPIL": {
+			"UMUM": {
+				"n": 16,
+				"min": 365,
+				"med": 414.5,
+				"max": 464
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA ARAB": {
+			"UMUM": {
+				"n": 14,
+				"min": 367,
+				"med": 411.5,
+				"max": 453
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA ARAB / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA INGGRIS": {
+			"UMUM": {
+				"n": 23,
+				"min": 329,
+				"med": 409,
+				"max": 459
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 424,
+				"med": 424,
+				"max": 424
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 441,
+				"med": 441,
+				"max": 441
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA ARAB / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA INGGRIS / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA MANDARIN": {
+			"UMUM": {
+				"n": 32,
+				"min": 357,
+				"med": 400.5,
+				"max": 479
+			},
+			"LULUSAN TERBAIK": {
+				"n": 5,
+				"min": 393,
+				"med": 425,
+				"max": 436
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA ARAB / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA JEPANG / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA MANDARIN": {
+			"UMUM": {
+				"n": 3,
+				"min": 364,
+				"med": 403,
+				"max": 428
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA ARAB / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA MANDARIN": {
+			"UMUM": {
+				"n": 2,
+				"min": 405,
+				"med": 425.5,
+				"max": 446
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA BELANDA": {
+			"UMUM": {
+				"n": 2,
+				"min": 418,
+				"med": 420,
+				"max": 422
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA BELANDA / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA INGGRIS / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA MANDARIN": {
+			"UMUM": {
+				"n": 3,
+				"min": 385,
+				"med": 410,
+				"max": 428
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA INGGRIS": {
+			"UMUM": {
+				"n": 236,
+				"min": 341,
+				"med": 407,
+				"max": 477
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 373,
+				"med": 373,
+				"max": 373
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 345,
+				"med": 384,
+				"max": 424
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA INGGRIS / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA JEPANG": {
+			"UMUM": {
+				"n": 2,
+				"min": 352,
+				"med": 398,
+				"max": 444
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA INGGRIS / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA JEPANG / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA MANDARIN": {
+			"UMUM": {
+				"n": 6,
+				"min": 345,
+				"med": 383,
+				"max": 438
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA INGGRIS / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA MANDARIN": {
+			"UMUM": {
+				"n": 6,
+				"min": 375,
+				"med": 411.5,
+				"max": 455
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA JEPANG / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA KOREA": {
+			"UMUM": {
+				"n": 2,
+				"min": 375,
+				"med": 390.5,
+				"max": 406
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA KOREA / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA MANDARIN": {
+			"UMUM": {
+				"n": 4,
+				"min": 337,
+				"med": 389.5,
+				"max": 427
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA KOREA / PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA PRANCIS": {
+			"UMUM": {
+				"n": 2,
+				"min": 414,
+				"med": 417.5,
+				"max": 421
+			}
+		},
+		"PENERJEMAH AHLI PERTAMA - PENERJEMAH BAHASA MANDARIN": {
+			"UMUM": {
+				"n": 4,
+				"min": 364,
+				"med": 367,
+				"max": 390
+			}
+		},
+		"PENGAMAT METEOROLOGI DAN GEOFISIKA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 150,
+				"min": 330,
+				"med": 422,
+				"max": 479
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 431,
+				"med": 431,
+				"max": 431
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 316,
+				"med": 316,
+				"max": 316
+			}
+		},
+		"PENGAMAT TERA PEMULA": {
+			"UMUM": {
+				"n": 6,
+				"min": 355,
+				"med": 390,
+				"max": 429
+			}
+		},
+		"PENGAMAT TERA TERAMPIL": {
+			"UMUM": {
+				"n": 5,
+				"min": 367,
+				"med": 393,
+				"max": 422
+			}
+		},
+		"PENGANTAR KERJA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 94,
+				"min": 320,
+				"med": 404,
+				"max": 458
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 286,
+				"med": 309.5,
+				"max": 333
+			}
+		},
+		"PENGAWAS ALAT DAN MESIN PERTANIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 42,
+				"min": 322,
+				"med": 395,
+				"max": 454
+			}
+		},
+		"PENGAWAS BENIH TANAMAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 77,
+				"min": 333,
+				"med": 421,
+				"max": 481
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 358,
+				"med": 358,
+				"max": 358
+			}
+		},
+		"PENGAWAS BENIH TANAMAN PEMULA": {
+			"UMUM": {
+				"n": 4,
+				"min": 345,
+				"med": 352.5,
+				"max": 402
+			}
+		},
+		"PENGAWAS BENIH TANAMAN TERAMPIL": {
+			"UMUM": {
+				"n": 20,
+				"min": 369,
+				"med": 420.5,
+				"max": 457
+			}
+		},
+		"PENGAWAS BIBIT TERNAK AHLI PERTAMA": {
+			"UMUM": {
+				"n": 106,
+				"min": 331,
+				"med": 397,
+				"max": 454
+			}
+		},
+		"PENGAWAS BIBIT TERNAK TERAMPIL": {
+			"UMUM": {
+				"n": 40,
+				"min": 326,
+				"med": 377.5,
+				"max": 457
+			}
+		},
+		"PENGAWAS ENERGI BARU, TERBARUKAN, DAN KONSERVASI ENERGI": {
+			"UMUM": {
+				"n": 25,
+				"min": 359,
+				"med": 423,
+				"max": 482
+			}
+		},
+		"PENGAWAS FARMASI DAN MAKANAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 220,
+				"min": 372,
+				"med": 445,
+				"max": 489
+			},
+			"LULUSAN TERBAIK": {
+				"n": 66,
+				"min": 411,
+				"med": 443.5,
+				"max": 475
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 401,
+				"med": 402,
+				"max": 403
+			}
+		},
+		"PENGAWAS INDUSTRI": {
+			"UMUM": {
+				"n": 94,
+				"min": 326,
+				"med": 416,
+				"max": 473
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 397,
+				"med": 397,
+				"max": 397
+			}
+		},
+		"PENGAWAS INTELIJEN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 2,
+				"min": 387,
+				"med": 419,
+				"max": 451
+			}
+		},
+		"PENGAWAS JAMINAN PRODUK HALAL AHLI PERTAMA": {
+			"UMUM": {
+				"n": 668,
+				"min": 329,
+				"med": 414,
+				"max": 478
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 407,
+				"med": 412,
+				"max": 427
+			}
+		},
+		"PENGAWAS JARINGAN UTILITAS": {
+			"UMUM": {
+				"n": 58,
+				"min": 355,
+				"med": 414,
+				"max": 460
+			}
+		},
+		"PENGAWAS KEGIATAN KEPELABUHANAN": {
+			"UMUM": {
+				"n": 62,
+				"min": 337,
+				"med": 374,
+				"max": 436
+			}
+		},
+		"PENGAWAS KEMETROLOGIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 25,
+				"min": 365,
+				"med": 417,
+				"max": 472
+			}
+		},
+		"PENGAWAS KESELAMATAN PELAYARAN TERAMPIL": {
+			"UMUM": {
+				"n": 2,
+				"min": 429,
+				"med": 430.5,
+				"max": 432
+			}
+		},
+		"PENGAWAS KETENAGAKERJAAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 130,
+				"min": 313,
+				"med": 414.5,
+				"max": 485
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 298,
+				"med": 300.5,
+				"max": 303
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 416,
+				"med": 416,
+				"max": 416
+			}
+		},
+		"PENGAWAS KOPERASI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 126,
+				"min": 334,
+				"med": 399,
+				"max": 453
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 411,
+				"med": 411,
+				"max": 411
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 404,
+				"med": 404,
+				"max": 404
+			}
+		},
+		"PENGAWAS LINGKUNGAN HIDUP AHLI PERTAMA": {
+			"UMUM": {
+				"n": 172,
+				"min": 333,
+				"med": 418,
+				"max": 474
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 420,
+				"med": 440,
+				"max": 456
+			}
+		},
+		"PENGAWAS MUTU HASIL PERTANIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 186,
+				"min": 328,
+				"med": 416,
+				"max": 468
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 415,
+				"med": 446,
+				"max": 447
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 406,
+				"med": 408.5,
+				"max": 411
+			}
+		},
+		"PENGAWAS MUTU PAKAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 73,
+				"min": 331,
+				"med": 393,
+				"max": 475
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 306,
+				"med": 342.5,
+				"max": 379
+			}
+		},
+		"PENGAWAS MUTU PAKAN PEMULA": {
+			"UMUM": {
+				"n": 14,
+				"min": 332,
+				"med": 366.5,
+				"max": 406
+			}
+		},
+		"PENGAWAS MUTU PAKAN TERAMPIL": {
+			"UMUM": {
+				"n": 21,
+				"min": 325,
+				"med": 403,
+				"max": 434
+			}
+		},
+		"PENGAWAS PENANGGULANGAN PENCEMARAN DAN MUSIBAH SAR": {
+			"UMUM": {
+				"n": 3,
+				"min": 329,
+				"med": 364,
+				"max": 366
+			}
+		},
+		"PENGAWAS PENDATAAN STATISTIK": {
+			"UMUM": {
+				"n": 107,
+				"min": 345,
+				"med": 442,
+				"max": 480
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 413,
+				"med": 445,
+				"max": 461
+			}
+		},
+		"PENGAWAS PENYELENGGARA PEMILU": {
+			"UMUM": {
+				"n": 8,
+				"min": 336,
+				"med": 382,
+				"max": 404
+			}
+		},
+		"PENGAWAS PENYELENGGARAAN URUSAN PEMERINTAHAN DAERAH AHLI PERTAMA": {
+			"UMUM": {
+				"n": 374,
+				"min": 320,
+				"med": 397,
+				"max": 467
+			},
+			"LULUSAN TERBAIK": {
+				"n": 4,
+				"min": 322,
+				"med": 377,
+				"max": 404
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 359,
+				"med": 373,
+				"max": 387
+			}
+		},
+		"PENGAWAS PERDAGANGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 50,
+				"min": 336,
+				"med": 415.5,
+				"max": 468
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 431,
+				"med": 438,
+				"max": 449
+			}
+		},
+		"PENGAWAS PERIKANAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 34,
+				"min": 326,
+				"med": 376,
+				"max": 473
+			}
+		},
+		"PENGAWAS RADIASI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 2,
+				"min": 395,
+				"med": 410.5,
+				"max": 426
+			}
+		},
+		"PENGAWAS SALVAGE DAN PEKERJAAN BAWAH AIR": {
+			"UMUM": {
+				"n": 109,
+				"min": 334,
+				"med": 400,
+				"max": 455
+			}
+		},
+		"PENGAWAS TRANSPORTASI DARAT": {
+			"UMUM": {
+				"n": 155,
+				"min": 337,
+				"med": 399,
+				"max": 469
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 383,
+				"med": 418,
+				"max": 420
+			}
+		},
+		"PENGAWAS TRANSPORTASI PERKERETAAPIAN": {
+			"UMUM": {
+				"n": 6,
+				"min": 384,
+				"med": 409.5,
+				"max": 441
+			}
+		},
+		"PENGELOLA ADMINISTRASI INTELIJEN": {
+			"UMUM": {
+				"n": 19,
+				"min": 341,
+				"med": 428,
+				"max": 456
+			}
+		},
+		"PENGELOLA EKOSISTEM LAUT DAN PESISIR AHLI PERTAMA": {
+			"UMUM": {
+				"n": 22,
+				"min": 343,
+				"med": 434,
+				"max": 482
+			}
+		},
+		"PENGELOLA KEPROTOKOLAN": {
+			"UMUM": {
+				"n": 294,
+				"min": 320,
+				"med": 390.5,
+				"max": 499
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 360,
+				"med": 360,
+				"max": 360
+			}
+		},
+		"PENGELOLA KESEHATAN IKAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 38,
+				"min": 338,
+				"med": 391.5,
+				"max": 472
+			}
+		},
+		"PENGELOLA KESELAMATAN KETENAGALISTRIKAN": {
+			"UMUM": {
+				"n": 9,
+				"min": 371,
+				"med": 403,
+				"max": 416
+			}
+		},
+		"PENGELOLA LAYANAN KELAUTAN DAN PERIKANAN": {
+			"UMUM": {
+				"n": 112,
+				"min": 322,
+				"med": 392.5,
+				"max": 456
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 319,
+				"med": 319,
+				"max": 319
+			}
+		},
+		"PENGELOLA LAYANAN KESEHATAN": {
+			"UMUM": {
+				"n": 458,
+				"min": 318,
+				"med": 392,
+				"max": 476
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 293,
+				"med": 373,
+				"max": 376
+			}
+		},
+		"PENGELOLA PEMBERDAYAAN PEREMPUAN DAN PERLINDUNGAN ANAK": {
+			"UMUM": {
+				"n": 76,
+				"min": 322,
+				"med": 382,
+				"max": 449
+			}
+		},
+		"PENGELOLA PENANGANAN PERKARA": {
+			"UMUM": {
+				"n": 687,
+				"min": 318,
+				"med": 379,
+				"max": 476
+			}
+		},
+		"PENGELOLA PENCARIAN DAN PERTOLONGAN": {
+			"UMUM": {
+				"n": 15,
+				"min": 346,
+				"med": 399,
+				"max": 458
+			}
+		},
+		"PENGELOLA PENGADAAN BARANG/JASA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1377,
+				"min": 323,
+				"med": 413,
+				"max": 493
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 30,
+				"min": 286,
+				"med": 350,
+				"max": 449
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 32,
+				"min": 291,
+				"med": 321,
+				"max": 371
+			},
+			"LULUSAN TERBAIK": {
+				"n": 53,
+				"min": 335,
+				"med": 395,
+				"max": 448
+			}
+		},
+		"PENGELOLA PERALATAN KESELAMATAN PELAYARAN": {
+			"UMUM": {
+				"n": 1,
+				"min": 405,
+				"med": 405,
+				"max": 405
+			}
+		},
+		"PENGELOLA PRODUKSI PERIKANAN TANGKAP AHLI PERTAMA": {
+			"UMUM": {
+				"n": 78,
+				"min": 333,
+				"med": 402,
+				"max": 473
+			}
+		},
+		"PENGELOLA RUMAH AMAN": {
+			"UMUM": {
+				"n": 10,
+				"min": 336,
+				"med": 365.5,
+				"max": 442
+			}
+		},
+		"PENGELOLA SUMBER DAYA AIR AHLI PERTAMA": {
+			"UMUM": {
+				"n": 434,
+				"min": 323,
+				"med": 418,
+				"max": 475
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 375,
+				"med": 399.5,
+				"max": 424
+			}
+		},
+		"PENGEMBANG BUKU ELEKTRONIK": {
+			"UMUM": {
+				"n": 7,
+				"min": 390,
+				"med": 411,
+				"max": 433
+			}
+		},
+		"PENGEMBANG KEWIRAUSAHAAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 118,
+				"min": 326,
+				"med": 411.5,
+				"max": 479
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 371,
+				"med": 383,
+				"max": 395
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 324,
+				"med": 324,
+				"max": 324
+			},
+			"LULUSAN TERBAIK": {
+				"n": 2,
+				"min": 409,
+				"med": 430.5,
+				"max": 452
+			}
+		},
+		"PENGEMBANG KURIKULUM AHLI PERTAMA": {
+			"UMUM": {
+				"n": 5,
+				"min": 416,
+				"med": 416,
+				"max": 475
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 409,
+				"med": 409,
+				"max": 409
+			}
+		},
+		"PENGEMBANG SISTEM INTELIJEN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 12,
+				"min": 339,
+				"med": 391.5,
+				"max": 447
+			}
+		},
+		"PENGEMBANG TAFSIR AL QURAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 29,
+				"min": 324,
+				"med": 379,
+				"max": 427
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 297,
+				"med": 297,
+				"max": 297
+			}
+		},
+		"PENGEMBANG TEKNOLOGI PEMBELAJARAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 201,
+				"min": 326,
+				"med": 407,
+				"max": 460
+			},
+			"LULUSAN TERBAIK": {
+				"n": 9,
+				"min": 346,
+				"med": 384,
+				"max": 401
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 414,
+				"med": 414,
+				"max": 414
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 305,
+				"med": 305,
+				"max": 305
+			}
+		},
+		"PENGENDALI DAMPAK LINGKUNGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 242,
+				"min": 340,
+				"med": 435,
+				"max": 488
+			},
+			"LULUSAN TERBAIK": {
+				"n": 5,
+				"min": 391,
+				"med": 421,
+				"max": 430
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 3,
+				"min": 291,
+				"med": 312,
+				"max": 374
+			}
+		},
+		"PENGENDALI DAMPAK LINGKUNGAN TERAMPIL": {
+			"UMUM": {
+				"n": 22,
+				"min": 350,
+				"med": 415.5,
+				"max": 456
+			}
+		},
+		"PENGENDALI EKOSISTEM HUTAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 115,
+				"min": 328,
+				"med": 417,
+				"max": 476
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 7,
+				"min": 311,
+				"med": 324,
+				"max": 419
+			},
+			"LULUSAN TERBAIK": {
+				"n": 5,
+				"min": 417,
+				"med": 422,
+				"max": 436
+			}
+		},
+		"PENGENDALI EKOSISTEM HUTAN PEMULA": {
+			"UMUM": {
+				"n": 230,
+				"min": 313,
+				"med": 374.5,
+				"max": 442
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 4,
+				"min": 287,
+				"med": 337.5,
+				"max": 381
+			}
+		},
+		"PENGENDALI EKOSISTEM HUTAN TERAMPIL": {
+			"UMUM": {
+				"n": 100,
+				"min": 312,
+				"med": 387,
+				"max": 453
+			}
+		},
+		"PENGENDALI FREKUENSI RADIO AHLI PERTAMA": {
+			"UMUM": {
+				"n": 42,
+				"min": 366,
+				"med": 429.5,
+				"max": 470
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 364,
+				"med": 364,
+				"max": 364
+			}
+		},
+		"PENGENDALI FREKUENSI RADIO TERAMPIL": {
+			"UMUM": {
+				"n": 62,
+				"min": 339,
+				"med": 406,
+				"max": 457
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 296,
+				"med": 296,
+				"max": 296
+			}
+		},
+		"PENGENDALI HAMA DAN PENYAKIT IKAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 117,
+				"min": 323,
+				"med": 407,
+				"max": 462
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 296,
+				"med": 315,
+				"max": 334
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 385,
+				"med": 385,
+				"max": 385
+			}
+		},
+		"PENGENDALI KEDARURATAN PENGELOLAAN LIMBAH BAHAN BERBAHAYA BERACUN": {
+			"UMUM": {
+				"n": 8,
+				"min": 380,
+				"med": 398.5,
+				"max": 444
+			}
+		},
+		"PENGENDALI KONTEN INTERNET": {
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 290,
+				"med": 290,
+				"max": 290
+			},
+			"UMUM": {
+				"n": 21,
+				"min": 346,
+				"med": 405,
+				"max": 452
+			}
+		},
+		"PENGENDALI ORGANISME PENGGANGGU TUMBUHAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 183,
+				"min": 318,
+				"med": 407,
+				"max": 478
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 326,
+				"med": 367,
+				"max": 408
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 404,
+				"med": 421,
+				"max": 447
+			}
+		},
+		"PENGENDALI ORGANISME PENGGANGGU TUMBUHAN PEMULA": {
+			"UMUM": {
+				"n": 105,
+				"min": 312,
+				"med": 381,
+				"max": 451
+			}
+		},
+		"PENGENDALI ORGANISME PENGGANGGU TUMBUHAN TERAMPIL": {
+			"UMUM": {
+				"n": 10,
+				"min": 349,
+				"med": 377.5,
+				"max": 403
+			}
+		},
+		"PENGEVALUASI PENERBANGAN": {
+			"UMUM": {
+				"n": 5,
+				"min": 392,
+				"med": 423,
+				"max": 460
+			},
+			"LULUSAN TERBAIK": {
+				"n": 4,
+				"min": 400,
+				"med": 414.5,
+				"max": 440
+			}
+		},
+		"PENGGERAK SWADAYA MASYARAKAT AHLI PERTAMA": {
+			"UMUM": {
+				"n": 217,
+				"min": 330,
+				"med": 403,
+				"max": 469
+			}
+		},
+		"PENGHULU AHLI PERTAMA": {
+			"UMUM": {
+				"n": 3028,
+				"min": 311,
+				"med": 365,
+				"max": 463
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 291,
+				"med": 291,
+				"max": 291
+			}
+		},
+		"PENGOLAH DATA INTELIJEN": {
+			"UMUM": {
+				"n": 4,
+				"min": 357,
+				"med": 393,
+				"max": 435
+			}
+		},
+		"PENGUJI KENDARAAN BERMOTOR PEMULA": {
+			"UMUM": {
+				"n": 26,
+				"min": 332,
+				"med": 392.5,
+				"max": 438
+			}
+		},
+		"PENGUJI KENDARAAN BERMOTOR TERAMPIL": {
+			"UMUM": {
+				"n": 36,
+				"min": 321,
+				"med": 372.5,
+				"max": 414
+			}
+		},
+		"PENGUJI KESELAMATAN DAN KESEHATAN KERJA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 57,
+				"min": 355,
+				"med": 434,
+				"max": 474
+			}
+		},
+		"PENGUJI MUTU BARANG AHLI PERTAMA": {
+			"UMUM": {
+				"n": 49,
+				"min": 335,
+				"med": 413,
+				"max": 470
+			}
+		},
+		"PENGUJI MUTU BARANG PEMULA": {
+			"UMUM": {
+				"n": 15,
+				"min": 399,
+				"med": 418,
+				"max": 458
+			}
+		},
+		"PENGUJI MUTU BARANG TERAMPIL": {
+			"UMUM": {
+				"n": 29,
+				"min": 334,
+				"med": 406,
+				"max": 459
+			}
+		},
+		"PENGUJI PERANGKAT TELEKOMUNIKASI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 5,
+				"min": 438,
+				"med": 448,
+				"max": 466
+			}
+		},
+		"PENGUJI PRASARANA PERKERETAAPIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1,
+				"min": 421,
+				"med": 421,
+				"max": 421
+			}
+		},
+		"PENGUJI SARANA PERKERETAAPIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1,
+				"min": 413,
+				"med": 413,
+				"max": 413
+			}
+		},
+		"PENGUJI SUMBER DAYA MANUSIA PERKERETAAPIAN": {
+			"UMUM": {
+				"n": 1,
+				"min": 441,
+				"med": 441,
+				"max": 441
+			}
+		},
+		"PENILAI PEMERINTAH AHLI PERTAMA": {
+			"UMUM": {
+				"n": 547,
+				"min": 334,
+				"med": 393,
+				"max": 493
+			},
+			"LULUSAN TERBAIK": {
+				"n": 51,
+				"min": 313,
+				"med": 393,
+				"max": 449
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 14,
+				"min": 288,
+				"med": 332.5,
+				"max": 367
+			}
+		},
+		"PENILIK ANGKUTAN LAUT": {
+			"UMUM": {
+				"n": 41,
+				"min": 324,
+				"med": 397,
+				"max": 420
+			}
+		},
+		"PENILIK KELAIKLAUTAN KAPAL": {
+			"UMUM": {
+				"n": 33,
+				"min": 338,
+				"med": 397,
+				"max": 456
+			}
+		},
+		"PENILIK KENAVIGASIAN": {
+			"UMUM": {
+				"n": 4,
+				"min": 414,
+				"med": 419,
+				"max": 432
+			}
+		},
+		"PENILIK KEPELABUHANAN": {
+			"UMUM": {
+				"n": 19,
+				"min": 358,
+				"med": 407,
+				"max": 459
+			}
+		},
+		"PENJAGA MENARA SUAR": {
+			"UMUM": {
+				"n": 72,
+				"min": 330,
+				"med": 397,
+				"max": 468
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 3,
+				"min": 289,
+				"med": 301,
+				"max": 324
+			}
+		},
+		"PENJAGA TAHANAN": {
+			"UMUM": {
+				"n": 4981,
+				"min": 320,
+				"med": 409,
+				"max": 498
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 27,
+				"min": 292,
+				"med": 325,
+				"max": 398
+			}
+		},
+		"PENJAMIN MUTU PRODUK AHLI PERTAMA": {
+			"UMUM": {
+				"n": 6,
+				"min": 427,
+				"med": 433,
+				"max": 460
+			}
+		},
+		"PENTASHIH MUSHAF AL - QUR`AN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 61,
+				"min": 321,
+				"med": 378,
+				"max": 439
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 319,
+				"med": 350,
+				"max": 358
+			}
+		},
+		"PENYELIDIK BUMI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 14,
+				"min": 400,
+				"med": 431.5,
+				"max": 455
+			}
+		},
+		"PENYELIDIK TINDAK PIDANA KORUPSI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 65,
+				"min": 317,
+				"med": 404,
+				"max": 472
+			}
+		},
+		"PENYIDIK BADAN NARKOTIKA NASIONAL AHLI PERTAMA": {
+			"UMUM": {
+				"n": 16,
+				"min": 368,
+				"med": 401,
+				"max": 457
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA BUDDHA / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA HINDU / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"UMUM": {
+				"n": 418,
+				"min": 329,
+				"med": 379,
+				"max": 459
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA BUDDHA / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA HINDU / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"UMUM": {
+				"n": 10,
+				"min": 355,
+				"med": 391.5,
+				"max": 437
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA BUDDHA / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"UMUM": {
+				"n": 140,
+				"min": 326,
+				"med": 375,
+				"max": 445
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA HINDU / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM": {
+			"UMUM": {
+				"n": 14,
+				"min": 341,
+				"med": 381.5,
+				"max": 417
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA HINDU / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK": {
+			"UMUM": {
+				"n": 154,
+				"min": 349,
+				"med": 396,
+				"max": 455
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA HINDU / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"UMUM": {
+				"n": 266,
+				"min": 320,
+				"med": 374,
+				"max": 442
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA HINDU / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"UMUM": {
+				"n": 19,
+				"min": 329,
+				"med": 385,
+				"max": 443
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM": {
+			"UMUM": {
+				"n": 155,
+				"min": 358,
+				"med": 385,
+				"max": 448
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK": {
+			"UMUM": {
+				"n": 44,
+				"min": 354,
+				"med": 396,
+				"max": 452
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"UMUM": {
+				"n": 80,
+				"min": 324,
+				"med": 373.5,
+				"max": 429
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA ISLAM / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"UMUM": {
+				"n": 129,
+				"min": 322,
+				"med": 373,
+				"max": 451
+			}
+		},
+		"PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KATOLIK / PENYULUH AGAMA AHLI PERTAMA - PENYULUH AGAMA KRISTEN": {
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 4,
+				"min": 292,
+				"med": 335.5,
+				"max": 351
+			}
+		},
+		"PENYULUH BAHASA": {
+			"UMUM": {
+				"n": 45,
+				"min": 355,
+				"med": 411,
+				"max": 451
+			},
+			"LULUSAN TERBAIK": {
+				"n": 4,
+				"min": 349,
+				"med": 401.5,
+				"max": 422
+			}
+		},
+		"PENYULUH HUKUM AHLI PERTAMA": {
+			"UMUM": {
+				"n": 75,
+				"min": 333,
+				"med": 376,
+				"max": 465
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 371,
+				"med": 371,
+				"max": 371
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 359,
+				"med": 359,
+				"max": 359
+			}
+		},
+		"PENYULUH KEHUTANAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 70,
+				"min": 335,
+				"med": 405.5,
+				"max": 463
+			}
+		},
+		"PENYULUH KEHUTANAN PEMULA": {
+			"UMUM": {
+				"n": 32,
+				"min": 337,
+				"med": 365,
+				"max": 433
+			}
+		},
+		"PENYULUH KEHUTANAN TERAMPIL": {
+			"UMUM": {
+				"n": 66,
+				"min": 327,
+				"med": 390,
+				"max": 446
+			}
+		},
+		"PENYULUH KELUARGA BERENCANA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 179,
+				"min": 357,
+				"med": 407,
+				"max": 473
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 6,
+				"min": 318,
+				"med": 331.5,
+				"max": 380
+			},
+			"LULUSAN TERBAIK": {
+				"n": 2,
+				"min": 408,
+				"med": 423.5,
+				"max": 439
+			}
+		},
+		"PENYULUH LINGKUNGAN HIDUP AHLI PERTAMA": {
+			"UMUM": {
+				"n": 104,
+				"min": 344,
+				"med": 417,
+				"max": 469
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 295,
+				"med": 366,
+				"max": 437
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 416,
+				"med": 416,
+				"max": 416
+			}
+		},
+		"PENYULUH NARKOBA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 2,
+				"min": 370,
+				"med": 385,
+				"max": 400
+			}
+		},
+		"PENYULUH PERINDUSTRIAN DAN PERDAGANGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 78,
+				"min": 339,
+				"med": 424.5,
+				"max": 481
+			},
+			"LULUSAN TERBAIK": {
+				"n": 2,
+				"min": 448,
+				"med": 454,
+				"max": 460
+			}
+		},
+		"PENYULUH PERTANIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 302,
+				"min": 322,
+				"med": 416.5,
+				"max": 481
+			},
+			"LULUSAN TERBAIK": {
+				"n": 1,
+				"min": 438,
+				"med": 438,
+				"max": 438
+			}
+		},
+		"PENYULUH PERTANIAN TERAMPIL": {
+			"UMUM": {
+				"n": 82,
+				"min": 321,
+				"med": 388.5,
+				"max": 464
+			}
+		},
+		"PENYULUH SOSIAL AHLI PERTAMA": {
+			"UMUM": {
+				"n": 178,
+				"min": 325,
+				"med": 394,
+				"max": 474
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 7,
+				"min": 295,
+				"med": 373,
+				"max": 429
+			}
+		},
+		"PENYUSUN MATERI HUKUM DAN PERUNDANG-UNDANGAN": {
+			"UMUM": {
+				"n": 1470,
+				"min": 321,
+				"med": 393,
+				"max": 488
+			},
+			"LULUSAN TERBAIK": {
+				"n": 33,
+				"min": 321,
+				"med": 377,
+				"max": 449
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 338,
+				"med": 354,
+				"max": 406
+			}
+		},
+		"PERANCANG PERATURAN PERUNDANG-UNDANGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 617,
+				"min": 329,
+				"med": 397,
+				"max": 475
+			},
+			"LULUSAN TERBAIK": {
+				"n": 24,
+				"min": 344,
+				"med": 398.5,
+				"max": 454
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 16,
+				"min": 286,
+				"med": 351.5,
+				"max": 439
+			}
+		},
+		"PERAWAT AHLI PERTAMA": {
+			"UMUM": {
+				"n": 2607,
+				"min": 311,
+				"med": 384,
+				"max": 468
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 290,
+				"med": 321.5,
+				"max": 353
+			}
+		},
+		"PERAWAT TERAMPIL": {
+			"UMUM": {
+				"n": 3536,
+				"min": 312,
+				"med": 376,
+				"max": 469
+			}
+		},
+		"PEREKAM MEDIS AHLI PERTAMA": {
+			"UMUM": {
+				"n": 72,
+				"min": 320,
+				"med": 395,
+				"max": 438
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 355,
+				"med": 355,
+				"max": 355
+			}
+		},
+		"PEREKAM MEDIS TERAMPIL": {
+			"UMUM": {
+				"n": 383,
+				"min": 318,
+				"med": 389,
+				"max": 466
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 4,
+				"min": 312,
+				"med": 385.5,
+				"max": 396
+			}
+		},
+		"PEREKAYASA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 32,
+				"min": 339,
+				"med": 395,
+				"max": 462
+			},
+			"LULUSAN TERBAIK": {
+				"n": 4,
+				"min": 401,
+				"med": 429.5,
+				"max": 457
+			}
+		},
+		"PERENCANA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 2859,
+				"min": 314,
+				"med": 403,
+				"max": 493
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 30,
+				"min": 287,
+				"med": 373,
+				"max": 447
+			},
+			"LULUSAN TERBAIK": {
+				"n": 160,
+				"min": 332,
+				"med": 433,
+				"max": 471
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 12,
+				"min": 300,
+				"med": 341.5,
+				"max": 417
+			}
+		},
+		"PEREVITALISASI BAHASA DAN SASTRA": {
+			"UMUM": {
+				"n": 6,
+				"min": 358,
+				"med": 382.5,
+				"max": 406
+			}
+		},
+		"PERISALAH LEGISLATIF AHLI PERTAMA": {
+			"UMUM": {
+				"n": 32,
+				"min": 317,
+				"med": 383.5,
+				"max": 446
+			}
+		},
+		"PETUGAS BARANG BUKTI": {
+			"UMUM": {
+				"n": 408,
+				"min": 318,
+				"med": 373.5,
+				"max": 450
+			}
+		},
+		"PETUGAS LALU LINTAS DAN ANGKUTAN TRANSPORTASI": {
+			"UMUM": {
+				"n": 21,
+				"min": 339,
+				"med": 372,
+				"max": 409
+			}
+		},
+		"PETUGAS LAPANGAN KELUARGA BERENCANA TERAMPIL": {
+			"UMUM": {
+				"n": 112,
+				"min": 315,
+				"med": 395,
+				"max": 457
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 315,
+				"med": 315,
+				"max": 315
+			}
+		},
+		"PETUGAS OPERASI DAN PEMELIHARAAN": {
+			"UMUM": {
+				"n": 193,
+				"min": 316,
+				"med": 427,
+				"max": 472
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 348,
+				"med": 348,
+				"max": 348
+			}
+		},
+		"PETUGAS PENGAMAN HUTAN DAN HASIL HUTAN": {
+			"UMUM": {
+				"n": 110,
+				"min": 343,
+				"med": 391.5,
+				"max": 467
+			}
+		},
+		"PETUGAS SARANA DAN PRASARANA TRANSPORTASI": {
+			"UMUM": {
+				"n": 28,
+				"min": 326,
+				"med": 371,
+				"max": 461
+			}
+		},
+		"PETUGAS SURVEI GEOLOGI": {
+			"UMUM": {
+				"n": 4,
+				"min": 381,
+				"med": 387.5,
+				"max": 405
+			}
+		},
+		"PETUGAS TRANSPORTASI DARAT": {
+			"UMUM": {
+				"n": 125,
+				"min": 319,
+				"med": 378,
+				"max": 472
+			}
+		},
+		"PETUGAS TRANSPORTASI PERKERETAAPIAN": {
+			"UMUM": {
+				"n": 16,
+				"min": 356,
+				"med": 427.5,
+				"max": 453
+			}
+		},
+		"PETUGAS UKUR KAWASAN HUTAN": {
+			"UMUM": {
+				"n": 13,
+				"min": 341,
+				"med": 380,
+				"max": 423
+			}
+		},
+		"POLISI KEHUTANAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 271,
+				"min": 319,
+				"med": 369,
+				"max": 446
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 6,
+				"min": 295,
+				"med": 313,
+				"max": 356
+			},
+			"LULUSAN TERBAIK": {
+				"n": 2,
+				"min": 339,
+				"med": 361,
+				"max": 383
+			}
+		},
+		"POLISI KEHUTANAN PEMULA": {
+			"UMUM": {
+				"n": 332,
+				"min": 311,
+				"med": 365,
+				"max": 460
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 4,
+				"min": 288,
+				"med": 305,
+				"max": 338
+			}
+		},
+		"POLISI KEHUTANAN TERAMPIL": {
+			"UMUM": {
+				"n": 32,
+				"min": 329,
+				"med": 361.5,
+				"max": 428
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 365,
+				"med": 365,
+				"max": 365
+			}
+		},
+		"POLISI KHUSUS CAGAR BUDAYA": {
+			"UMUM": {
+				"n": 44,
+				"min": 371,
+				"med": 419.5,
+				"max": 457
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 288,
+				"med": 315,
+				"max": 342
+			}
+		},
+		"POLISI PAMONG PRAJA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 368,
+				"min": 318,
+				"med": 374,
+				"max": 454
+			},
+			"LULUSAN TERBAIK": {
+				"n": 3,
+				"min": 324,
+				"med": 341,
+				"max": 352
+			}
+		},
+		"POLISI PAMONG PRAJA PEMULA": {
+			"UMUM": {
+				"n": 684,
+				"min": 317,
+				"med": 381,
+				"max": 458
+			}
+		},
+		"POLISI PAMONG PRAJA TERAMPIL": {
+			"UMUM": {
+				"n": 113,
+				"min": 323,
+				"med": 375,
+				"max": 442
+			}
+		},
+		"PRANATA HUBUNGAN MASYARAKAT AHLI PERTAMA": {
+			"UMUM": {
+				"n": 1103,
+				"min": 318,
+				"med": 400,
+				"max": 471
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 16,
+				"min": 305,
+				"med": 351.5,
+				"max": 390
+			},
+			"LULUSAN TERBAIK": {
+				"n": 14,
+				"min": 328,
+				"med": 411.5,
+				"max": 452
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 5,
+				"min": 316,
+				"med": 346,
+				"max": 388
+			}
+		},
+		"PRANATA HUBUNGAN MASYARAKAT TERAMPIL": {
+			"UMUM": {
+				"n": 314,
+				"min": 311,
+				"med": 389.5,
+				"max": 462
+			}
+		},
+		"PRANATA KEUANGAN APBN TERAMPIL": {
+			"UMUM": {
+				"n": 1092,
+				"min": 316,
+				"med": 389,
+				"max": 464
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 11,
+				"min": 300,
+				"med": 387,
+				"max": 405
+			}
+		},
+		"PRANATA KEWILAYAHAN": {
+			"UMUM": {
+				"n": 63,
+				"min": 333,
+				"med": 391,
+				"max": 481
+			}
+		},
+		"PRANATA KOMPUTER AHLI PERTAMA": {
+			"UMUM": {
+				"n": 3464,
+				"min": 311,
+				"med": 392,
+				"max": 479
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 45,
+				"min": 291,
+				"med": 335,
+				"max": 443
+			},
+			"LULUSAN TERBAIK": {
+				"n": 18,
+				"min": 350,
+				"med": 390,
+				"max": 427
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 16,
+				"min": 288,
+				"med": 328,
+				"max": 376
+			}
+		},
+		"PRANATA KOMPUTER TERAMPIL": {
+			"UMUM": {
+				"n": 1015,
+				"min": 313,
+				"med": 382,
+				"max": 470
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 4,
+				"min": 307,
+				"med": 326.5,
+				"max": 353
+			}
+		},
+		"PRANATA LABORATORIUM KEMETROLOGIAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 3,
+				"min": 383,
+				"med": 444,
+				"max": 447
+			}
+		},
+		"PRANATA LABORATORIUM KESEHATAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 213,
+				"min": 321,
+				"med": 405,
+				"max": 479
+			}
+		},
+		"PRANATA LABORATORIUM KESEHATAN TERAMPIL": {
+			"UMUM": {
+				"n": 504,
+				"min": 319,
+				"med": 398,
+				"max": 468
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 333,
+				"med": 350.5,
+				"max": 368
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 326,
+				"med": 356.5,
+				"max": 387
+			}
+		},
+		"PRANATA LABORATORIUM PENDIDIKAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 565,
+				"min": 318,
+				"med": 412,
+				"max": 478
+			},
+			"LULUSAN TERBAIK": {
+				"n": 13,
+				"min": 314,
+				"med": 413,
+				"max": 431
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 332,
+				"med": 365,
+				"max": 421
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 337,
+				"med": 337,
+				"max": 337
+			}
+		},
+		"PRANATA LABORATORIUM PENDIDIKAN TERAMPIL": {
+			"UMUM": {
+				"n": 548,
+				"min": 319,
+				"med": 395,
+				"max": 460
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 403,
+				"med": 403,
+				"max": 403
+			}
+		},
+		"PRANATA PEMBERANTASAN TINDAK PIDANA KORUPSI TERAMPIL": {
+			"UMUM": {
+				"n": 34,
+				"min": 322,
+				"med": 389,
+				"max": 441
+			}
+		},
+		"PRANATA PENCARIAN DAN PERTOLONGAN PEMULA": {
+			"UMUM": {
+				"n": 998,
+				"min": 314,
+				"med": 369,
+				"max": 474
+			}
+		},
+		"PRANATA PENCARIAN DAN PERTOLONGAN TERAMPIL": {
+			"UMUM": {
+				"n": 3,
+				"min": 357,
+				"med": 363,
+				"max": 427
+			}
+		},
+		"PRANATA SIARAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 420,
+				"min": 314,
+				"med": 398,
+				"max": 468
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 2,
+				"min": 380,
+				"med": 382.5,
+				"max": 385
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 4,
+				"min": 304,
+				"med": 314.5,
+				"max": 326
+			}
+		},
+		"PRANATA SUMBER DAYA MANUSIA APARATUR TERAMPIL": {
+			"UMUM": {
+				"n": 703,
+				"min": 314,
+				"med": 389,
+				"max": 465
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 337,
+				"med": 360,
+				"max": 383
+			}
+		},
+		"PROTOKOL KENEGARAAN": {
+			"UMUM": {
+				"n": 3,
+				"min": 411,
+				"med": 435,
+				"max": 439
+			}
+		},
+		"PSIKOLOG KLINIS AHLI PERTAMA": {
+			"UMUM": {
+				"n": 89,
+				"min": 334,
+				"med": 392,
+				"max": 454
+			}
+		},
+		"PUSTAKAWAN AHLI PERTAMA": {
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 287,
+				"med": 287,
+				"max": 287
+			},
+			"UMUM": {
+				"n": 350,
+				"min": 314,
+				"med": 384,
+				"max": 460
+			},
+			"LULUSAN TERBAIK": {
+				"n": 8,
+				"min": 351,
+				"med": 394.5,
+				"max": 454
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 308,
+				"med": 310,
+				"max": 328
+			}
+		},
+		"RADIOGRAFER AHLI PERTAMA": {
+			"UMUM": {
+				"n": 129,
+				"min": 323,
+				"med": 399,
+				"max": 451
+			}
+		},
+		"RADIOGRAFER TERAMPIL": {
+			"UMUM": {
+				"n": 226,
+				"min": 315,
+				"med": 383,
+				"max": 456
+			}
+		},
+		"REFRAKSIONIS OPTISIEN TERAMPIL": {
+			"UMUM": {
+				"n": 27,
+				"min": 343,
+				"med": 377,
+				"max": 428
+			}
+		},
+		"REGISTRAR": {
+			"UMUM": {
+				"n": 19,
+				"min": 329,
+				"med": 381,
+				"max": 417
+			}
+		},
+		"SANDIMAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 92,
+				"min": 336,
+				"med": 403.5,
+				"max": 476
+			}
+		},
+		"SANDIMAN TERAMPIL": {
+			"UMUM": {
+				"n": 15,
+				"min": 346,
+				"med": 435,
+				"max": 452
+			}
+		},
+		"STATISTISI AHLI PERTAMA": {
+			"UMUM": {
+				"n": 504,
+				"min": 344,
+				"med": 430,
+				"max": 482
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 10,
+				"min": 305,
+				"med": 386,
+				"max": 429
+			},
+			"LULUSAN TERBAIK": {
+				"n": 9,
+				"min": 390,
+				"med": 421,
+				"max": 451
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 3,
+				"min": 323,
+				"med": 357,
+				"max": 410
+			}
+		},
+		"SUBSPESIALIS ORTHOPAEDI DAN TRAUMATOLOGI - HAND, UPPER LIMB": {
+			"UMUM": {
+				"n": 1,
+				"min": 408,
+				"med": 408,
+				"max": 408
+			}
+		},
+		"SURVEYOR PEMETAAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 108,
+				"min": 370,
+				"med": 430,
+				"max": 478
+			},
+			"LULUSAN TERBAIK": {
+				"n": 6,
+				"min": 381,
+				"med": 427.5,
+				"max": 442
+			}
+		},
+		"SURVEYOR PEMETAAN TERAMPIL": {
+			"UMUM": {
+				"n": 5,
+				"min": 400,
+				"med": 413,
+				"max": 470
+			}
+		},
+		"SURVEYOR PENGANGKUTAN BARANG BERBAHAYA": {
+			"UMUM": {
+				"n": 8,
+				"min": 342,
+				"med": 386,
+				"max": 456
+			}
+		},
+		"TEKNISI AKUAKULTUR PEMULA": {
+			"UMUM": {
+				"n": 3,
+				"min": 437,
+				"med": 438,
+				"max": 447
+			}
+		},
+		"TEKNISI AKUAKULTUR TERAMPIL": {
+			"UMUM": {
+				"n": 13,
+				"min": 336,
+				"med": 396,
+				"max": 467
+			}
+		},
+		"TEKNISI ELEKTROMEDIS AHLI PERTAMA": {
+			"UMUM": {
+				"n": 54,
+				"min": 337,
+				"med": 395,
+				"max": 455
+			}
+		},
+		"TEKNISI ELEKTROMEDIS TERAMPIL": {
+			"UMUM": {
+				"n": 138,
+				"min": 316,
+				"med": 378,
+				"max": 458
+			}
+		},
+		"TEKNISI GIGI TERAMPIL": {
+			"UMUM": {
+				"n": 19,
+				"min": 334,
+				"med": 391,
+				"max": 439
+			}
+		},
+		"TEKNISI KESEHATAN IKAN PEMULA": {
+			"UMUM": {
+				"n": 1,
+				"min": 441,
+				"med": 441,
+				"max": 441
+			}
+		},
+		"TEKNISI KESEHATAN IKAN TERAMPIL": {
+			"UMUM": {
+				"n": 11,
+				"min": 360,
+				"med": 388,
+				"max": 438
+			}
+		},
+		"TEKNISI MENARA SUAR": {
+			"UMUM": {
+				"n": 60,
+				"min": 336,
+				"med": 379.5,
+				"max": 471
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 297,
+				"med": 318.5,
+				"max": 340
+			}
+		},
+		"TEKNISI MESIN ALAT BERAT": {
+			"UMUM": {
+				"n": 129,
+				"min": 318,
+				"med": 360,
+				"max": 445
+			}
+		},
+		"TEKNISI PENELITIAN DAN PEREKAYASAAN TERAMPIL": {
+			"UMUM": {
+				"n": 2,
+				"min": 354,
+				"med": 385.5,
+				"max": 417
+			}
+		},
+		"TEKNISI PENGENDALI HAMA DAN PENYAKIT IKAN TERAMPIL": {
+			"UMUM": {
+				"n": 78,
+				"min": 319,
+				"med": 413.5,
+				"max": 462
+			}
+		},
+		"TEKNISI PERKEBUNRAYAAN PEMULA": {
+			"UMUM": {
+				"n": 1,
+				"min": 447,
+				"med": 447,
+				"max": 447
+			}
+		},
+		"TEKNISI PERKEBUNRAYAAN TERAMPIL": {
+			"UMUM": {
+				"n": 5,
+				"min": 423,
+				"med": 427,
+				"max": 428
+			}
+		},
+		"TEKNISI PERKERETAAPIAN": {
+			"UMUM": {
+				"n": 1,
+				"min": 438,
+				"med": 438,
+				"max": 438
+			}
+		},
+		"TEKNISI SARANA DAN PRASARANA": {
+			"UMUM": {
+				"n": 1493,
+				"min": 315,
+				"med": 398,
+				"max": 482
+			},
+			"LULUSAN TERBAIK": {
+				"n": 80,
+				"min": 338,
+				"med": 398,
+				"max": 449
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 2,
+				"min": 307,
+				"med": 335,
+				"max": 363
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 381,
+				"med": 381,
+				"max": 381
+			}
+		},
+		"TEKNISI SIARAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 311,
+				"min": 317,
+				"med": 396,
+				"max": 464
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 3,
+				"min": 327,
+				"med": 351,
+				"max": 371
+			}
+		},
+		"TEKNISI TRANSFUSI DARAH TERAMPIL": {
+			"UMUM": {
+				"n": 106,
+				"min": 322,
+				"med": 381.5,
+				"max": 451
+			}
+		},
+		"TENAGA PENANGGULANGAN PENCEMARAN KAPAL KELAS I": {
+			"UMUM": {
+				"n": 1,
+				"min": 402,
+				"med": 402,
+				"max": 402
+			}
+		},
+		"TENAGA PROMOSI KESEHATAN DAN ILMU PERILAKU AHLI PERTAMA": {
+			"UMUM": {
+				"n": 238,
+				"min": 314,
+				"med": 402,
+				"max": 469
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 1,
+				"min": 435,
+				"med": 435,
+				"max": 435
+			}
+		},
+		"TENAGA PROMOSI KESEHATAN DAN ILMU PERILAKU TERAMPIL": {
+			"UMUM": {
+				"n": 12,
+				"min": 381,
+				"med": 403.5,
+				"max": 443
+			}
+		},
+		"TENAGA SANITASI LINGKUNGAN AHLI PERTAMA": {
+			"UMUM": {
+				"n": 157,
+				"min": 331,
+				"med": 396,
+				"max": 463
+			}
+		},
+		"TENAGA SANITASI LINGKUNGAN TERAMPIL": {
+			"UMUM": {
+				"n": 279,
+				"min": 323,
+				"med": 385,
+				"max": 448
+			}
+		},
+		"TERAPIS GIGI DAN MULUT AHLI PERTAMA": {
+			"UMUM": {
+				"n": 35,
+				"min": 329,
+				"med": 378,
+				"max": 434
+			}
+		},
+		"TERAPIS GIGI DAN MULUT TERAMPIL": {
+			"UMUM": {
+				"n": 203,
+				"min": 325,
+				"med": 382,
+				"max": 453
+			}
+		},
+		"TERAPIS WICARA TERAMPIL": {
+			"UMUM": {
+				"n": 52,
+				"min": 324,
+				"med": 382.5,
+				"max": 447
+			}
+		},
+		"WIDYABASA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 3,
+				"min": 401,
+				"med": 401,
+				"max": 408
+			}
+		},
+		"WIDYAISWARA AHLI PERTAMA": {
+			"UMUM": {
+				"n": 300,
+				"min": 318,
+				"med": 413,
+				"max": 479
+			},
+			"LULUSAN TERBAIK": {
+				"n": 11,
+				"min": 338,
+				"med": 429,
+				"max": 447
+			},
+			"PENYANDANG DISABILITAS": {
+				"n": 3,
+				"min": 357,
+				"med": 367,
+				"max": 417
+			},
+			"PUTRA/PUTRI PAPUA DAN PAPUA BARAT": {
+				"n": 1,
+				"min": 389,
+				"med": 389,
+				"max": 389
+			}
+		}
+	}
+}

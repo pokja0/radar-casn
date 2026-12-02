@@ -37,9 +37,9 @@
 	);
 
 	let bar = $derived([
-		{ label: 'SKD minimum lulus', nilai: f.skdMin, warna: 'bg-brand-strong' },
-		{ label: 'Median lulus', nilai: f.skdMed, warna: 'bg-ink' },
-		{ label: 'SKD maksimum lulus', nilai: f.skdMax, warna: 'bg-ochre' },
+		{ label: 'SKD minimum lulus akhir', nilai: f.skdMin, warna: 'bg-brand-strong' },
+		{ label: 'Median lulus akhir', nilai: f.skdMed, warna: 'bg-ink' },
+		{ label: 'SKD maksimum lulus akhir', nilai: f.skdMax, warna: 'bg-ochre' },
 		{ label: 'Ambang batas total', nilai: pg.total, warna: 'bg-brick' }
 	]);
 
@@ -85,7 +85,7 @@
 	</p>
 
 	<div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}` }, { label: 'Est. pendaftar', nilai: angka(f.estBase) }, { label: 'SKD lulus', nilai: rentangSkd(f.skdMin, f.skdMax) }, { label: 'Jarak', nilai: data.jarak == null ? '—' : `≈ ${km(data.jarak)}` }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
+		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}` }, { label: 'Est. pendaftar', nilai: angka(f.estBase) }, { label: 'SKD lulus akhir', nilai: rentangSkd(f.skdMin, f.skdMax) }, { label: 'Jarak', nilai: data.jarak == null ? '—' : `≈ ${km(data.jarak)}` }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
 			<div class="card-base px-3.5 py-3">
 				<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
 				<p class="mt-0.5 text-lg font-extrabold tracking-tight">{stat.nilai}</p>
@@ -174,10 +174,14 @@
 					</p>
 				{:else}
 					<p class="mt-3 text-sm leading-relaxed text-muted">
-						Rentang peserta yang lulus 2024 (jenis {labelJenis(f.jenis)}):
+						Rentang peserta yang lulus akhir 2024 (jenis {labelJenis(f.jenis)}):
 						<strong class="text-ink">{rentangSkd(f.skdMin, f.skdMax)}</strong>, median
 						<strong class="text-ink">{angka(f.skdMed)}</strong>.
 						{#if f.skdMax == null}Maksimum belum tersedia.{/if}
+					</p>
+					<p class="mt-1 text-[12px] leading-relaxed text-muted">
+						Sumber: agregat BKN 2024 · {data.skdInfo.populasi.toLocaleString('id-ID')} peserta
+						lulus akhir · Non-PII.
 					</p>
 				{/if}
 				<p class="mt-2 text-[12px] leading-relaxed text-muted">
@@ -264,7 +268,7 @@
 				<dl class="mt-3 space-y-2 text-sm">
 					<div class="flex justify-between gap-2"><dt class="text-muted">Kuota</dt><dd class="font-bold">{angka(f.kuota)}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Estimasi rasio</dt><dd class="font-bold">{f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}`}</dd></div>
-					<div class="flex justify-between gap-2"><dt class="text-muted">SKD lulus 2024</dt><dd class="font-bold">{rentangSkd(f.skdMin, f.skdMax)}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">SKD lulus akhir</dt><dd class="font-bold">{rentangSkd(f.skdMin, f.skdMax)}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Jarak</dt><dd class="font-bold">{data.jarak == null ? '—' : `≈ ${km(data.jarak)}`}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Gaji</dt><dd class="text-right font-bold">{rupiahRentang(f.gajiMin, f.gajiMax)}</dd></div>
 				</dl>

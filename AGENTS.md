@@ -27,6 +27,7 @@ Jalankan dari root proyek (path berisi spasi, selalu kutip).
 | Sinkron data | `bun run sync:data` | Snapshot + dataset + validasi |
 | Validasi saja | `bun run validate:data` | Gagal bila tidak cocok audit |
 | Regenerasi ikon | `bun run build:icons` | Butuh `static/pitulabs-icon.png` |
+| Regenerasi SKD | `bun run build:skd` | Butuh `Detail_Final.csv` 148 MB; hasil 799 kelompok |
 | Sumber data lain | `CASN_DIR="/path/Scraping CASN" bun run sync:data` | |
 
 ## Struktur
@@ -71,6 +72,8 @@ Dataset referensi lokal:
 - `data/instansi-koordinat.json` — 22 kantor pusat + sumber OSM.
 - `data/kantor-pemerintah.json` — kantor gubernur/bupati/walikota + fallback
   ibu kota; titik utama perhitungan jarak.
+- `data/skd-2024-per-jenis.json` — agregat Non-PII SKD lulus akhir 2024 per
+  jabatan × jenis formasi, dibangun dari `Detail_Final.csv`.
 
 ## Dasar hukum
 
@@ -136,11 +139,10 @@ Dataset referensi lokal:
 - **Jurusan wajib dipilih.** `cariFormasi` sengaja mengembalikan hasil kosong
   tanpa `jurusan`; jangan mengembalikan seluruh 21.429 formasi karena membuat
   halaman berat dan pengguna bingung.
-- **Rentang SKD lulus dipisah per jenis formasi.** Jangan mencampur UMUM dengan
-  disabilitas/Papua/cum laude—nilai UMUM tidak boleh di bawah 311. Minimum
-  diambil dari `formasi_x_jenis_2024` per jenis; maksimum hanya dari
-  `formasi_unik_2024` yang bertipe tunggal. Jangan menampilkannya sebagai
-  jaminan lolos.
+- **Rentang SKD lulus akhir dipisah per jenis formasi.** Jangan mencampur UMUM
+  dengan disabilitas/Papua/cum laude—nilai UMUM tidak boleh di bawah 311.
+  Sumbernya `data/skd-2024-per-jenis.json` (dari `Detail_Final.csv`, bukan
+  agregat formasi bertipe tunggal). Jangan menampilkannya sebagai jaminan lolos.
 - **Jarak memakai kantor pemerintah, bukan centroid.** Urutannya: kantor
   bupati/walikota → ibu kota kabupaten/kota → kantor gubernur → ibu kota
   provinsi → kantor pusat instansi. Jangan mengembalikan ke centroid tanpa
@@ -168,7 +170,8 @@ Dataset referensi lokal:
 ## Definition of done
 
 - [ ] `bun run check` 0 error dan `bun run build` sukses.
-- [ ] `bun run sync:data` dijalankan bila data Scraping CASN berubah; validasi OK.
+- [ ] `bun run build:skd` dijalankan bila `Detail_Final.csv` berubah, lalu
+      `bun run sync:data`; validasi OK.
 - [ ] Angka headline sama dengan `audit_summary.json`.
 - [ ] Tidak ada PII atau CSV besar yang masuk repo.
 - [ ] Lighthouse mobile ≥ 90 untuk performance, accessibility, best practices,

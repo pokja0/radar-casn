@@ -49,6 +49,16 @@ Validasi saja:
 bun run validate:data
 ```
 
+Regenerasi agregat SKD per jenis (hanya bila `Detail_Final.csv` berubah):
+
+```bash
+bun run build:skd
+```
+
+Perintah ini membaca `Hasil CPNS 2021 & 2024/_Data/Detail_Final.csv`, mengambil
+peserta `is_lulus = 1` (lulus akhir), lalu menulis
+`data/skd-2024-per-jenis.json` (799 kelompok, Non-PII).
+
 ## Uji dan build
 
 ```bash

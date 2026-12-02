@@ -36,7 +36,7 @@
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota) },
 		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`) },
 		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase) },
-		{ label: 'SKD lulus 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax) },
+		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax) },
 		{ label: 'Median SKD 2024', nilai: (item) => angka(item.formasi.skdMed) },
 		{ label: 'Jarak', nilai: (item) => (item.jarak == null ? '—' : `≈ ${km(item.jarak)}`) },
 		{ label: 'Gaji', nilai: (item) => rupiahRentang(item.formasi.gajiMin, item.formasi.gajiMax) },

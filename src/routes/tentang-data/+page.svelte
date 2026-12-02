@@ -18,6 +18,7 @@
 		{ nama: 'formasi_x_jenis_2024.csv', baris: ds.formasi_x_jenis_2024 ?? c.formasi_jenis_2024, isi: 'Pecahan formasi 2024 per jenis formasi.' },
 		{ nama: 'jurusan_x_formasi_2024.csv', baris: ds.jurusan_x_formasi_2024 ?? c.jurusan_x_formasi_2024, isi: 'Pemetaan jurusan historis 2024.' },
 		{ nama: 'profil_jurusan_2024.csv', baris: ds.profil_jurusan_2024 ?? c.profil_jurusan_2024, isi: 'Performa jurusan: pelamar, lulus, median skor.' },
+		{ nama: 'skd-2024-per-jenis.json', baris: data.meta.skd.kelompok, isi: 'Agregat SKD lulus akhir 2024 per jabatan × jenis formasi (Non-PII).' },
 		{ nama: 'instansi_2021_2024.csv', baris: ds.instansi_2021_2024 ?? 0, isi: 'Rekap instansi 2021 dan 2024.' },
 		{ nama: 'head_to_head_instansi_2021_2024.csv', baris: ds.head_to_head_instansi_2021_2024 ?? 0, isi: 'Perbandingan langsung instansi 2021 vs 2024.' },
 		{ nama: 'jabatan_2021_vs_2024.csv', baris: ds.jabatan_2021_vs_2024 ?? 0, isi: 'Tren jabatan dan skor acuan SKD.' },
@@ -205,11 +206,13 @@
 		</div>
 
 		<p class="mt-3 text-[12px] leading-relaxed text-muted">
-			<strong class="text-ink">Rentang SKD lulus</strong> dihitung terpisah per
-			<strong class="text-ink">jenis formasi</strong> (umum, cum laude, disabilitas,
-			Papua). Formasi umum tidak memakai nilai peserta disabilitas/Papua, begitu juga
-			sebaliknya. Nilai minimum diambil dari formasi bertipe sama; maksimum hanya dari
-			formasi bertipe tunggal. Ini acuan, bukan jaminan lolos, ya.
+			<strong class="text-ink">Rentang SKD lulus akhir</strong> dihitung dari
+			{angka(data.meta.skd.populasi)} peserta lulus akhir 2024
+			({angka(data.meta.skd.dipakai)} dipakai), dikelompokkan per jabatan +
+			<strong class="text-ink">jenis formasi</strong>. Formasi umum tidak memakai nilai
+			peserta disabilitas/Papua, begitu juga sebaliknya. Minimum, median, dan maksimum
+			berasal dari peserta yang benar-benar lulus akhir—bukan sekadar lolos passing grade.
+			Ini acuan, bukan jaminan lolos, ya.
 		</p>
 	</section>
 

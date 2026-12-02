@@ -47,6 +47,14 @@ export const META = metaRaw as {
 		instansi_belum_tayang?: string[];
 	};
 	kalibrasi: Record<string, unknown>;
+	skd: {
+		sumber: string;
+		definisi: string;
+		populasi: number;
+		dipakai: number;
+		kelompok: number;
+		generatedAt: string;
+	};
 	eksplorer: {
 		formasi: number;
 		jurusan: number;

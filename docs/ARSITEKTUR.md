@@ -21,6 +21,7 @@ Angka dan disclaimer tidak dibuat bercanda.
 Scraping CASN/clean_data/*.csv + audit_summary.json
         │
         ▼  bun run sync:data
+scripts/build-skd-jenis.mjs      → data/skd-2024-per-jenis.json (SKD per jenis)
 scripts/sync-snapshot.mjs        → src/lib/casn-snapshot.ts (angka ringkas)
 scripts/build-explorer-data.mjs  → src/lib/data/*.json (dataset eksplorer)
                                     static/data/*.json (autocomplete)
@@ -284,9 +285,9 @@ socials: {
 ## 8. Catatan performa
 
 - Dataset server ±27 MB (formasi + detail + pemetaan) tidak masuk bundle client.
-- Skor SKD memakai rentang lulus 2024 per **jabatan + jenis formasi**.
-  Minimum dari `formasi_x_jenis_2024`; maksimum hanya dari formasi bertipe
-  tunggal di `formasi_unik_2024`. Tidak boleh dicampur antar jenis.
+- Skor SKD memakai rentang lulus akhir 2024 per **jabatan + jenis formasi**
+  dari `data/skd-2024-per-jenis.json` (dibangun dari `Detail_Final.csv`:
+  123.274 peserta lulus akhir). Tidak boleh dicampur antar jenis.
 - JS client terbesar ±54 KB (Fuse.js + runtime SvelteKit), CSS ±39 KB.
 - Font Plus Jakarta Sans di-self-host (satu berkas woff2 ±27 KB).
 - Autocomplete dimuat saat fokus, bukan saat first paint.
