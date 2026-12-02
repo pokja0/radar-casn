@@ -8,10 +8,19 @@
 <footer class="mt-16 border-t border-line bg-surface">
 	<div class="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
 		<div class="sm:col-span-2 lg:col-span-1">
-			<a href="/" class="flex items-center gap-2.5">
-				<img src="/logo.svg" alt="" width="34" height="34" class="h-[34px] w-[34px] rounded-lg" />
-				<span class="text-sm font-extrabold tracking-tight">{site.name}</span>
+			<a href="/" class="inline-flex">
+				<img
+					src="/pitulabs-logo.png"
+					alt="Pitu Labs"
+					width="868"
+					height="782"
+					class="h-16 w-auto"
+				/>
 			</a>
+			<p class="mt-2 text-sm font-extrabold tracking-tight">{site.name}</p>
+			<p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+				Produk Pitu Labs
+			</p>
 			<p class="mt-3 max-w-xs text-sm leading-relaxed text-muted">{site.description}</p>
 			<div class="mt-4">
 				<SocialLinks />

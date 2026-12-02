@@ -15,11 +15,20 @@
 		<span class="text-ink">Tentang</span>
 	</nav>
 
-	<div class="mt-2 flex items-center gap-4">
-		<img src="/logo.svg" alt="Logo Radar Formasi" width="64" height="64" class="h-16 w-16 rounded-2xl" />
+	<div class="mt-2 flex flex-wrap items-center gap-4">
+		<img
+			src="/pitulabs-logo.png"
+			alt="Pitu Labs"
+			width="868"
+			height="782"
+			class="h-20 w-auto"
+		/>
+		<div class="hidden h-12 w-px bg-line sm:block"></div>
 		<div>
 			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">{site.name}</h1>
-			<p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">CPNS 2026</p>
+			<p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+				Produk Pitu Labs · CPNS 2026
+			</p>
 		</div>
 	</div>
 
@@ -33,8 +42,9 @@
 					menurut histori, skor SKD acuan, dan seberapa jauh lokasi penempatan dari rumah.
 				</p>
 				<p class="mt-2 text-xs leading-relaxed text-muted">
-					Situs ini adalah lapisan publik dari proyek <strong class="text-ink">Scraping CASN</strong>.
-					Data mentah tidak pernah memuat identitas pelamar; seluruh produk bersifat Non-PII.
+					Situs ini adalah lapisan publik dari proyek <strong class="text-ink">Scraping CASN</strong>
+					yang dikembangkan <strong class="text-ink">Pitu Labs</strong>. Data mentah tidak pernah
+					memuat identitas pelamar; seluruh produk bersifat Non-PII.
 				</p>
 			</section>
 
@@ -49,7 +59,7 @@
 			</section>
 
 			<section class="card-base p-5">
-				<h2 class="text-sm font-bold">Ikuti</h2>
+				<h2 class="text-sm font-bold">Ikuti Pitu Labs</h2>
 				{#if socialsConfigured}
 					<p class="mt-2 text-xs text-muted">Konten singkat, pembaruan data, dan tips memilih formasi.</p>
 					<div class="mt-3"><SocialLinks /></div>

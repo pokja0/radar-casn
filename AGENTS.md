@@ -26,7 +26,7 @@ Jalankan dari root proyek (path berisi spasi, selalu kutip).
 | Pratinjau build | `bun run preview` | |
 | Sinkron data | `bun run sync:data` | Snapshot + dataset + validasi |
 | Validasi saja | `bun run validate:data` | Gagal bila tidak cocok audit |
-| Regenerasi ikon | `bun run build:icons` | Butuh `static/logo.svg` |
+| Regenerasi ikon | `bun run build:icons` | Butuh `static/pitulabs-icon.png` |
 | Sumber data lain | `CASN_DIR="/path/Scraping CASN" bun run sync:data` | |
 
 ## Struktur
@@ -115,13 +115,18 @@ Dataset referensi lokal:
   kantor pusat instansi. Jangan hapus label `≈`/“perkiraan”.
 - **Koordinat OSM bisa salah/ambigu.** Kementerian Kehutanan, Kemenag, dan BSSN
   sudah di-override manual di `data/instansi-koordinat.json`.
-- **Sosial media kosong secara default.** Isi `socials` di `src/lib/site.ts`;
+- **Sosial media:** Instagram Pitu Labs sudah terisi di `src/lib/site.ts`; YouTube
+  masih kosong dan tautannya disembunyikan. Jangan mengarang URL.
   jangan mengarang URL.
 - **Service worker punya versi cache.** Naikkan `VERSION` di `static/sw.js` bila
   strategi cache berubah, agar pengguna tidak tertahan versi lama.
 - **`bun run sync:data` butuh folder saudara `Scraping CASN`.** Di CI/Vercel
   jangan jalankan sync; cukup pakai data yang sudah di-commit.
 - **Skrip `.mjs` tidak ikut `svelte-check`.** Uji dengan menjalankannya langsung.
+- **Autocomplete memakai input uncontrolled + `defaultValue`.** Jangan mengganti
+  ke `value={label}`; itu menghapus teks yang diketik sebelum hidrasi selesai.
+- **Logo resmi Pitu Labs** ada di `static/pitulabs-icon.png` (ikon 7 node) dan
+  `static/pitulabs-logo.png` (wordmark). Jangan mewarnai ulang logo brand.
 - **Folder proyek berisi spasi.** Selalu kutip path di shell.
 
 ## Definition of done

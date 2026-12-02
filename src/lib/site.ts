@@ -7,7 +7,7 @@ export const site = {
 	panduasnData: 'https://panduasn.com/sumber-data',
 	// Isi dengan URL akun resmi. Kosongkan untuk menyembunyikan tautan.
 	socials: {
-		instagram: '',
+		instagram: 'https://instagram.com/pitulabs',
 		youtube: ''
 	}
 };

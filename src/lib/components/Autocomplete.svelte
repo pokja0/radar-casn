@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Fuse from 'fuse.js';
+	import { onMount } from 'svelte';
 	import type { Jurusan, Wilayah } from '#lib/types';
 
 	interface Opsi {
@@ -26,9 +27,12 @@
 		onselect: (opsi: Opsi | null) => void;
 	} = $props();
 
+	let inputEl = $state<HTMLInputElement | null>(null);
 	// Nilai awal dari server; sinkronisasi berikutnya lewat $effect di bawah.
 	// svelte-ignore state_referenced_locally
 	let teks = $state(label);
+	// svelte-ignore state_referenced_locally
+	let labelTerakhir = label;
 	let buka = $state(false);
 	let aktif = $state(-1);
 	let semua = $state<Opsi[]>([]);
@@ -38,7 +42,20 @@
 	let gagal = $state(false);
 
 	$effect(() => {
-		teks = label;
+		if (label !== labelTerakhir) {
+			labelTerakhir = label;
+			teks = label;
+			if (inputEl) inputEl.value = label;
+		}
+	});
+
+	onMount(() => {
+		// Jangan buang teks yang sempat diketik sebelum hidrasi selesai.
+		if (inputEl && inputEl.value !== teks) teks = inputEl.value;
+		if (inputEl && document.activeElement === inputEl) {
+			pastikanData();
+			buka = true;
+		}
 	});
 
 	async function pastikanData() {
@@ -86,6 +103,7 @@
 
 	function pilih(opsi: Opsi) {
 		teks = opsi.label;
+		if (inputEl) inputEl.value = opsi.label;
 		buka = false;
 		aktif = -1;
 		onselect(opsi);
@@ -93,6 +111,7 @@
 
 	function bersihkan() {
 		teks = '';
+		if (inputEl) inputEl.value = '';
 		buka = false;
 		aktif = -1;
 		onselect(null);
@@ -152,15 +171,22 @@
 			aria-autocomplete="list"
 			aria-activedescendant={aktif >= 0 ? `${id}-opsi-${aktif}` : undefined}
 			autocomplete="off"
+			autocapitalize="none"
+			autocorrect="off"
+			spellcheck="false"
+			inputmode="search"
+			enterkeyhint="search"
 			class="w-full rounded-xl border border-line bg-surface py-3 pl-10 pr-10 text-sm text-ink placeholder:text-muted/70 focus:border-brand-line focus:outline-none"
-			placeholder={placeholder ?? (tipe === 'jurusan' ? 'Cari jurusan…' : 'Cari kota/kabupaten…')}
-			value={teks}
+			placeholder={placeholder ?? (tipe === 'jurusan' ? 'Ketik jurusan…' : 'Ketik kota/kabupaten…')}
+			bind:this={inputEl}
+			defaultValue={label}
 			oninput={oninput}
 			onkeydown={onkeydown}
 			onfocus={(event) => {
 				pastikanData();
 				buka = true;
-				event.currentTarget.select();
+				const akhir = event.currentTarget.value.length;
+				event.currentTarget.setSelectionRange(akhir, akhir);
 			}}
 			onblur={() => {
 				setTimeout(() => {
@@ -203,6 +229,7 @@
 						role="option"
 						aria-selected={i === aktif}
 						onmousedown={(event) => event.preventDefault()}
+						onpointerdown={(event) => event.preventDefault()}
 						onclick={() => pilih(opsi)}
 						class="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm transition {i === aktif
 							? 'bg-brand-soft'

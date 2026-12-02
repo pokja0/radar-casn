@@ -252,10 +252,11 @@ Manual sebelum publikasi:
 
 ## 7. Logo dan sosial media
 
-1. Ganti `static/logo.svg` dengan berkas final (viewBox persegi).
-2. Jalankan `bun run build:icons` untuk menghasilkan 192/512, maskable, dan
-   apple-touch-icon.
-3. Isi URL di `src/lib/site.ts`:
+1. Logo resmi ada di `static/pitulabs-icon.png` (ikon 7 node) dan
+   `static/pitulabs-logo.png` (wordmark transparan).
+2. Jalankan `bun run build:icons` untuk menghasilkan favicon, 192/512,
+   maskable, dan apple-touch-icon dari ikon Pitu Labs.
+3. Isi URL di `src/lib/site.ts` (Instagram `@pitulabs` sudah terisi):
 
 ```ts
 socials: {

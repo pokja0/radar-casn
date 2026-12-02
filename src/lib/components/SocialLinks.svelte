@@ -10,7 +10,7 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				class="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:border-brand-line hover:text-ink"
-				aria-label="Instagram Radar Formasi"
+				aria-label="Instagram Pitu Labs"
 			>
 				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 					<rect x="3" y="3" width="18" height="18" rx="5" />
@@ -25,7 +25,7 @@
 				target="_blank"
 				rel="noopener noreferrer"
 				class="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:border-brand-line hover:text-ink"
-				aria-label="YouTube Radar Formasi"
+				aria-label="YouTube Pitu Labs"
 			>
 				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 					<rect x="2.5" y="5.5" width="19" height="13" rx="4" />

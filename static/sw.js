@@ -1,10 +1,10 @@
 // Service worker sederhana: shell + aset statis, fallback offline.
-const VERSION = 'radar-v1';
+const VERSION = 'radar-v2';
 const SHELL = [
 	'/',
 	'/offline',
-	'/logo.svg',
-	'/favicon.svg',
+	'/pitulabs-icon.png',
+	'/favicon.png',
 	'/manifest.webmanifest',
 	'/data/jurusan-index.json',
 	'/data/wilayah.json'

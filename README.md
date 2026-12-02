@@ -59,13 +59,15 @@ bun run preview
 
 ## Ikon PWA
 
-Ganti `static/logo.svg` lalu:
+Ganti `static/pitulabs-icon.png` (dan `static/pitulabs-logo.png` untuk footer)
+lalu:
 
 ```bash
 bun run build:icons
 ```
 
-Menghasilkan ikon 192/512, maskable, dan apple-touch-icon.
+Menghasilkan favicon, ikon 192/512, maskable, dan apple-touch-icon dari logo
+Pitu Labs.
 
 ## Deploy ke Vercel
 

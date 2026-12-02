@@ -7,7 +7,13 @@
 </svelte:head>
 
 <div class="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
-	<img src="/logo.svg" alt="" width="64" height="64" class="h-16 w-16 rounded-2xl" />
+	<img
+		src="/pitulabs-icon.png"
+		alt="Pitu Labs"
+		width="64"
+		height="64"
+		class="h-16 w-16 rounded-2xl bg-surface-2 object-contain p-2"
+	/>
 	<h1 class="mt-5 text-2xl font-extrabold tracking-tight">Sedang offline</h1>
 	<p class="mt-2 max-w-sm text-sm leading-relaxed text-muted">
 		Halaman ini tersimpan di perangkatmu, tetapi data formasi butuh koneksi. Coba sambungkan
