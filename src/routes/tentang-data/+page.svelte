@@ -205,9 +205,11 @@
 		</div>
 
 		<p class="mt-3 text-[12px] leading-relaxed text-muted">
-			<strong class="text-ink">Rentang SKD lulus</strong> = nilai minimum–maksimum peserta
-			yang lulus SKD 2024 pada jabatan yang sama (agregat nasional). Ini acuan, bukan
-			jaminan lolos, ya.
+			<strong class="text-ink">Rentang SKD lulus</strong> dihitung terpisah per
+			<strong class="text-ink">jenis formasi</strong> (umum, cum laude, disabilitas,
+			Papua). Formasi umum tidak memakai nilai peserta disabilitas/Papua, begitu juga
+			sebaliknya. Nilai minimum diambil dari formasi bertipe sama; maksimum hanya dari
+			formasi bertipe tunggal. Ini acuan, bukan jaminan lolos, ya.
 		</p>
 	</section>
 

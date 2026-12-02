@@ -63,6 +63,9 @@ for (const row of rows) {
 	if (skdMin != null && skdMax != null) {
 		cek(skdMax >= skdMin, `rentang SKD terbalik pada formasi ${id}: ${skdMin}–${skdMax}`);
 	}
+	if (row[idx('jenis')] === 'UMUM' && skdMin != null) {
+		cek(skdMin >= 311, `SKD UMUM di bawah ambang batas umum pada formasi ${id}: ${skdMin}`);
+	}
 }
 cek(Object.keys(detail).length === rows.length, `detail ${Object.keys(detail).length} != formasi ${rows.length}`);
 

@@ -58,7 +58,7 @@
 			</dd>
 		</div>
 		<div>
-			<dt class="text-[12px] font-semibold uppercase tracking-wide text-muted" title="Rentang nilai SKD peserta yang lulus 2024">SKD lulus</dt>
+			<dt class="text-[12px] font-semibold uppercase tracking-wide text-muted" title="Rentang nilai SKD peserta yang lulus 2024 pada jenis formasi ini">SKD lulus</dt>
 			<dd class="text-base font-bold text-ink">{rentangSkd(item.skdMin, item.skdMax)}</dd>
 		</div>
 	</dl>

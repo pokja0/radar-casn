@@ -136,9 +136,11 @@ Dataset referensi lokal:
 - **Jurusan wajib dipilih.** `cariFormasi` sengaja mengembalikan hasil kosong
   tanpa `jurusan`; jangan mengembalikan seluruh 21.429 formasi karena membuat
   halaman berat dan pengguna bingung.
-- **Rentang SKD lulus = agregat jabatan nasional 2024**, bukan nilai spesifik
-  formasi. Batas atas diambil dari `formasi_unik_2024.skor_skd_max_lulus` per
-  `jabatan_norm`; jangan menampilkannya sebagai jaminan lolos.
+- **Rentang SKD lulus dipisah per jenis formasi.** Jangan mencampur UMUM dengan
+  disabilitas/Papua/cum laude—nilai UMUM tidak boleh di bawah 311. Minimum
+  diambil dari `formasi_x_jenis_2024` per jenis; maksimum hanya dari
+  `formasi_unik_2024` yang bertipe tunggal. Jangan menampilkannya sebagai
+  jaminan lolos.
 - **Jarak memakai kantor pemerintah, bukan centroid.** Urutannya: kantor
   bupati/walikota → ibu kota kabupaten/kota → kantor gubernur → ibu kota
   provinsi → kantor pusat instansi. Jangan mengembalikan ke centroid tanpa

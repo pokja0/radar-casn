@@ -38,7 +38,7 @@ export function rentangSkd(
 ): string {
 	if (min == null && max == null) return '—';
 	if (min == null) return angka(max);
-	if (max == null) return angka(min);
+	if (max == null) return `≥ ${angka(min)}`;
 	return `${angka(min)}–${angka(max)}`;
 }
 

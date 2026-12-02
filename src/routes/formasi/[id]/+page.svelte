@@ -168,10 +168,18 @@
 						</div>
 					{/each}
 				</div>
-				<p class="mt-3 text-sm leading-relaxed text-muted">
-					Rentang peserta yang lulus 2024: <strong class="text-ink">{rentangSkd(f.skdMin, f.skdMax)}</strong>,
-					median <strong class="text-ink">{angka(f.skdMed)}</strong>.
-				</p>
+				{#if f.skdMin == null}
+					<p class="mt-3 text-sm leading-relaxed text-muted">
+						Data SKD per jenis formasi ini belum tersedia di snapshot 2024.
+					</p>
+				{:else}
+					<p class="mt-3 text-sm leading-relaxed text-muted">
+						Rentang peserta yang lulus 2024 (jenis {labelJenis(f.jenis)}):
+						<strong class="text-ink">{rentangSkd(f.skdMin, f.skdMax)}</strong>, median
+						<strong class="text-ink">{angka(f.skdMed)}</strong>.
+						{#if f.skdMax == null}Maksimum belum tersedia.{/if}
+					</p>
+				{/if}
 				<p class="mt-2 text-[12px] leading-relaxed text-muted">
 					Ambang batas {pg.label.toLowerCase()}: {pg.rincian} Skor maksimum SKD 550. Bar ini
 					bukan distribusi nilai pelamar, ya—cuma pembanding.

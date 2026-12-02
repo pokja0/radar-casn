@@ -213,18 +213,83 @@ function matchProvince(text, fallbackName) {
 
 // ---------------------------------------------------------------- baca data
 
-const maxSkdByJabatan = new Map();
-for (const row of readCsv(join(cleanDir, 'formasi_unik_2024.csv'), (r) => ({
-	jabatan: (r.jabatan_norm ?? '').trim().toUpperCase(),
-	max: r.skor_skd_max_lulus
-}))) {
-	if (!row.jabatan) continue;
-	const nilai = num(row.max);
-	if (nilai == null) continue;
-	const lama = maxSkdByJabatan.get(row.jabatan);
-	if (lama == null || nilai > lama) maxSkdByJabatan.set(row.jabatan, nilai);
+// Rentang SKD lulus 2024 per jabatan + jenis formasi.
+// Jangan dicampur antar jenis: nilai UMUM tidak boleh memakai peserta
+// disabilitas/Papua/cum laude.
+const jabatanByFormasiKey = new Map();
+const skdByJabatanJenis = new Map();
+
+function tambahSkd(jabatan, jenis, min, med, max) {
+	if (!jabatan || !jenis) return;
+	const key = `${jabatan}|${jenis}`;
+	let agg = skdByJabatanJenis.get(key);
+	if (!agg) {
+		agg = { min: [], med: [], max: [] };
+		skdByJabatanJenis.set(key, agg);
+	}
+	if (min != null) agg.min.push(min);
+	if (med != null) agg.med.push(med);
+	if (max != null) agg.max.push(max);
 }
 
+const formasiUnik2024 = readCsv(join(cleanDir, 'formasi_unik_2024.csv'), (r) => ({
+	formasi_key: r.formasi_key,
+	jabatan: (r.jabatan_norm ?? '').trim().toUpperCase(),
+	jenis: (r.daftar_jenis_formasi ?? '').trim(),
+	min: r.skor_skd_min_lulus,
+	med: r.skor_skd_med_lulus,
+	max: r.skor_skd_max_lulus
+}));
+
+for (const row of formasiUnik2024) {
+	if (!row.formasi_key) continue;
+	if (!jabatanByFormasiKey.has(row.formasi_key)) {
+		jabatanByFormasiKey.set(row.formasi_key, row.jabatan);
+	}
+	// Hanya formasi bertipe tunggal yang bisa dipastikan jenisnya.
+	if (!row.jenis || row.jenis.includes('|')) continue;
+	tambahSkd(row.jabatan, row.jenis, num(row.min), num(row.med), num(row.max));
+}
+
+for (const row of readCsv(join(cleanDir, 'formasi_x_jenis_2024.csv'), (r) => ({
+	formasi_key: r.formasi_key,
+	jenis: (r.jenis_formasi ?? '').trim(),
+	min: r.skor_skd_min_lulus_jenis
+}))) {
+	const jabatan = jabatanByFormasiKey.get(row.formasi_key);
+	const min = num(row.min);
+	if (min != null) tambahSkd(jabatan, row.jenis, min, null, null);
+}
+
+const median = (values) => {
+	if (values.length === 0) return null;
+	const sorted = [...values].sort((a, b) => a - b);
+	const mid = Math.floor(sorted.length / 2);
+	return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
+};
+
+const skdCache = new Map();
+
+function skdLulus(jabatan, jenis) {
+	const key = `${jabatan}|${jenis}`;
+	if (skdCache.has(key)) return skdCache.get(key);
+	const agg = skdByJabatanJenis.get(key);
+	if (!agg || agg.min.length === 0) {
+		skdCache.set(key, null);
+		return null;
+	}
+	const result = {
+		min: Math.min(...agg.min),
+		med: median(agg.med),
+		max: agg.max.length > 0 ? Math.max(...agg.max) : null
+	};
+	skdCache.set(key, result);
+	return result;
+}
+
+const JENIS_2024 = {
+	'PUTRA/PUTRI PAPUA': 'PUTRA/PUTRI PAPUA DAN PAPUA BARAT'
+};
 const formasiRows = readCsv(join(cleanDir, 'formasi_2026_enriched.csv'));
 const jurusanRows = readCsv(join(cleanDir, 'jurusan_x_formasi_2026.csv'), (r) => ({
 	no: r.no,
@@ -324,6 +389,8 @@ for (const r of formasiRows) {
 	const sinyal = r.sinyal_peluang_2026.trim();
 	const zona = zonaFor(sinyal);
 	const kuota = num(r.jumlah_kebutuhan) ?? 0;
+	const jenis = r.jenis_formasi.trim();
+	const skd = skdLulus(r.nama_jabatan.trim().toUpperCase(), JENIS_2024[jenis] ?? jenis);
 
 	let lat = null;
 	let lon = null;
@@ -400,9 +467,9 @@ for (const r of formasiRows) {
 		num(r.est_pendaftar_base),
 		num(r.est_pendaftar_high),
 		r.est_keyakinan.trim(),
-		num(r.skd_ref_min_24),
-		num(r.skd_ref_med_24),
-		maxSkdByJabatan.get(r.nama_jabatan.trim().toUpperCase()) ?? null,
+		skd?.min ?? null,
+		skd?.med ?? null,
+		skd?.max ?? null,
 		round(lat, 5),
 		round(lon, 5),
 		geoSumber,
@@ -417,7 +484,7 @@ for (const r of formasiRows) {
 		estMetode: r.est_metode.trim(),
 		rasioRef: num(r.rasio_saingan_ref),
 		rasioRefSumber: r.rasio_ref_sumber.trim(),
-		skdSumber: r.skd_ref_sumber.trim(),
+		skdSumber: skd ? 'Rentang lulus 2024 per jenis formasi' : '',
 		suplaiNasional: num(r.suplai_lulusan_nasional_u35),
 		suplaiLokal: num(r.suplai_lulusan_lokal_u35),
 		kampusUtama: r.kampus_utama_daerah.trim(),
