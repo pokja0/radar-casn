@@ -1,0 +1,201 @@
+<script lang="ts">
+	import { angka, angka1 } from '#lib/format';
+	import { site } from '#lib/site';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+
+	const c = $derived(data.meta.counts);
+	const geo = $derived(data.meta.eksplorer.geo ?? {});
+	const ds = $derived(data.meta.eksplorer.datasets ?? {});
+
+	const dataset = $derived([
+		{ nama: 'formasi_2026_enriched.csv', baris: ds.formasi_2026_enriched ?? c.formasi_2026_live, isi: 'Formasi 2026 diperkaya estimasi, gaji, dan benchmark historis.' },
+		{ nama: 'jurusan_x_formasi_2026.csv', baris: ds.jurusan_x_formasi_2026 ?? c.jurusan_x_formasi_2026, isi: 'Pemetaan jurusan ke formasi yang menerimanya.' },
+		{ nama: 'ringkasan_instansi_2026.csv', baris: ds.ringkasan_instansi_2026 ?? c.instansi_2026_live, isi: 'Ringkasan kuota, gaji, dan histori per instansi.' },
+		{ nama: 'formasi_unik_2024.csv', baris: ds.formasi_unik_2024 ?? c.formasi_unik_2024, isi: 'Formasi 2024 beserta pelamar, lulus, dan skor SKD.' },
+		{ nama: 'formasi_x_jenis_2024.csv', baris: ds.formasi_x_jenis_2024 ?? c.formasi_jenis_2024, isi: 'Pecahan formasi 2024 per jenis formasi.' },
+		{ nama: 'jurusan_x_formasi_2024.csv', baris: ds.jurusan_x_formasi_2024 ?? c.jurusan_x_formasi_2024, isi: 'Pemetaan jurusan historis 2024.' },
+		{ nama: 'profil_jurusan_2024.csv', baris: ds.profil_jurusan_2024 ?? c.profil_jurusan_2024, isi: 'Performa jurusan: pelamar, lulus, median skor.' },
+		{ nama: 'instansi_2021_2024.csv', baris: ds.instansi_2021_2024 ?? 0, isi: 'Rekap instansi 2021 dan 2024.' },
+		{ nama: 'head_to_head_instansi_2021_2024.csv', baris: ds.head_to_head_instansi_2021_2024 ?? 0, isi: 'Perbandingan langsung instansi 2021 vs 2024.' },
+		{ nama: 'jabatan_2021_vs_2024.csv', baris: ds.jabatan_2021_vs_2024 ?? 0, isi: 'Tren jabatan dan skor acuan SKD.' },
+		{ nama: 'pddikti_lulusan_nasional_prodi.csv', baris: ds.pddikti_lulusan_nasional_prodi ?? 0, isi: 'Suplai lulusan nasional per prodi.' },
+		{ nama: 'pddikti_lulusan_prov_prodi.csv', baris: ds.pddikti_lulusan_prov_prodi ?? 0, isi: 'Suplai lulusan per provinsi.' },
+		{ nama: 'pddikti_top_kampus_prov_prodi.csv', baris: ds.pddikti_top_kampus_prov_prodi ?? 0, isi: 'Kampus penyumbang lulusan per provinsi.' },
+		{ nama: 'tukin_pusat_semua.csv', baris: ds.tukin_pusat_semua ?? 0, isi: 'Tukin pusat per instansi/kelas jabatan.' },
+		{ nama: 'tpp_pemda_552.csv', baris: ds.tpp_pemda_552 ?? 0, isi: 'TPP pemda per wilayah.' },
+		{ nama: 'tukin_instansi_2026.csv', baris: ds.tukin_instansi_2026 ?? 0, isi: 'Tukin instansi 2026 per kelas jabatan.' }
+	]);
+
+	const zona = [
+		{
+			label: 'Peluang tinggi',
+			kelas: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+			arti: 'Histori 2021/2024 longgar, kuota melonjak, atau formasi baru dengan kolam pelamar kecil.'
+		},
+		{
+			label: 'Sedang',
+			kelas: 'bg-amber-50 text-amber-700 border-amber-200',
+			arti: 'Kompetitif secara umum atau instansi baru tanpa histori; perlu cek jabatan dan lokasi.'
+		},
+		{
+			label: 'Ketat',
+			kelas: 'bg-rose-50 text-rose-700 border-rose-200',
+			arti: 'Histori menunjukkan kuota bermasalah atau kursi kosong; perlu kehati-hatian ekstra.'
+		}
+	];
+</script>
+
+<svelte:head>
+	<title>Tentang data & metodologi — Radar Formasi</title>
+	<meta
+		name="description"
+		content="Sumber data, metode estimasi, cakupan geolokasi, dan disclaimer Radar Formasi."
+	/>
+</svelte:head>
+
+<div class="container-page py-5 sm:py-7">
+	<nav class="text-[11px] text-muted" aria-label="Breadcrumb">
+		<a href="/" class="hover:text-ink">Beranda</a>
+		<span class="px-1.5">/</span>
+		<span class="text-ink">Tentang Data</span>
+	</nav>
+
+	<h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Tentang data</h1>
+	<p class="mt-1 max-w-3xl text-sm leading-relaxed text-muted">
+		Radar Formasi membaca hasil pipeline <strong class="text-ink">Scraping CASN</strong>:
+		data resmi SSCASN BKN yang dibersihkan dan diperkaya dengan histori 2021–2024, PDDikti,
+		serta Tukin/TPP. Tidak ada data pribadi pelamar.
+	</p>
+
+	<div class="mt-4 grid gap-2.5 sm:grid-cols-3">
+		<div class="card-base px-4 py-3">
+			<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Snapshot data</p>
+			<p class="mt-1 text-sm font-bold">{data.snapshot.generatedAt || data.meta.sumberGeneratedAt || '—'}</p>
+			<p class="mt-1 text-[10px] text-muted">{data.snapshot.source}</p>
+		</div>
+		<div class="card-base px-4 py-3">
+			<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Kalibrasi estimasi</p>
+			<p class="mt-1 text-sm font-bold">{data.kalibrasi.generated_at ?? '—'}</p>
+		</div>
+		<div class="card-base px-4 py-3">
+			<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Cakupan kuota</p>
+			<p class="mt-1 text-sm font-bold">{data.meta.referensiResmi.cakupan_kuota_persen ?? '—'}%</p>
+		</div>
+	</div>
+
+	<section class="mt-8">
+		<h2 class="text-lg font-extrabold tracking-tight">Sumber data</h2>
+		<p class="mt-1 text-xs text-muted">
+			Semua file berasal dari <code class="rounded bg-paper px-1 py-0.5">produk_lynk_id/clean_data/</code>
+			dan bersifat Non-PII.
+		</p>
+		<div class="mt-3 overflow-x-auto rounded-card border border-line bg-white">
+			<table class="w-full min-w-[620px] border-collapse text-left text-xs">
+				<thead class="border-b border-line bg-paper">
+					<tr>
+						<th class="p-3 font-semibold">Dataset</th>
+						<th class="p-3 text-right font-semibold">Baris</th>
+						<th class="p-3 font-semibold">Isi</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each dataset as item (item.nama)}
+						<tr class="border-b border-line last:border-0">
+							<td class="p-3 font-mono text-[11px] text-ink">{item.nama}</td>
+							<td class="p-3 text-right font-semibold">{angka(item.baris)}</td>
+							<td class="p-3 text-muted">{item.isi}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+		<p class="mt-2 text-[10px] text-muted">
+			Angka baris mengikuti <code>audit_summary.json</code> dan divalidasi ulang setiap
+			<code>bun run sync:data</code>.
+		</p>
+	</section>
+
+	<section class="mt-8">
+		<h2 class="text-lg font-extrabold tracking-tight">Cara estimasi bekerja</h2>
+		<div class="mt-3 grid gap-3 sm:grid-cols-2">
+			<div class="card-base p-4">
+				<h3 class="text-sm font-bold">Sinyal peluang</h3>
+				<p class="mt-1 text-xs leading-relaxed text-muted">
+					Zona tidak dihitung ulang di browser. Pipeline memberi label dari kombinasi histori
+					instansi, rasio kuota 2026 vs 2024, dan kondisi kursi 2024.
+				</p>
+				<ul class="mt-3 space-y-2">
+					{#each zona as z (z.label)}
+						<li class="flex gap-2">
+							<span class="mt-0.5 inline-flex h-fit rounded-full border px-2 py-0.5 text-[10px] font-bold {z.kelas}">{z.label}</span>
+							<span class="text-[11px] leading-relaxed text-muted">{z.arti}</span>
+						</li>
+					{/each}
+				</ul>
+			</div>
+			<div class="card-base p-4">
+				<h3 class="text-sm font-bold">Parameter model</h3>
+				<dl class="mt-2 space-y-1.5 text-[11px]">
+					<div class="flex justify-between gap-2"><dt class="text-muted">Elastisitas kuota (β)</dt><dd class="font-semibold">{data.kalibrasi.beta_kuota_elasticity ?? '—'}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">Suplai regional (γ)</dt><dd class="font-semibold">{data.kalibrasi.gamma_regional_supply ?? '—'}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">Breadth jurusan (α₂)</dt><dd class="font-semibold">{data.kalibrasi.alpha_jur_breadth_t2 ?? '—'}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">Ukuran kolam (α₂)</dt><dd class="font-semibold">{data.kalibrasi.alpha_pool_size_t2 ?? '—'}</dd></div>
+				</dl>
+				<p class="mt-3 text-[10px] leading-relaxed text-muted">
+					Estimasi pendaftar memakai rentang low/base/high per tier. Angka SKD acuan diambil
+					dari histori formasi/jabatan 2024, bukan prediksi.
+				</p>
+			</div>
+		</div>
+
+		<div class="mt-3 grid gap-2.5 sm:grid-cols-4">
+			{#each [{ label: 'Instansi berpasangan', nilai: data.validasi.paired_instansi_n, satuan: '' }, { label: 'MdAPE model', nilai: data.validasi.paired_instansi_mdape_pct, satuan: '%' }, { label: 'MdAPE baseline', nilai: data.validasi.cv_naive_mdape_pct, satuan: '%' }, { label: 'R² model regional', nilai: data.validasi.regional_model_adj_r2, satuan: '' }] as m (m.label)}
+				<div class="card-base px-3 py-2.5">
+					<p class="text-[10px] text-muted">{m.label}</p>
+					<p class="text-sm font-bold">{angka1(m.nilai)}{m.satuan}</p>
+				</div>
+			{/each}
+		</div>
+	</section>
+
+	<section class="mt-8">
+		<h2 class="text-lg font-extrabold tracking-tight">Geolokasi & jarak</h2>
+		<div class="card-base mt-3 p-4">
+			<div class="flex flex-wrap gap-2">
+				<span class="chip">Kota/kabupaten: {angka(geo.kota)} formasi</span>
+				<span class="chip">Provinsi: {angka(geo.provinsi)}</span>
+				<span class="chip">Kantor pusat instansi: {angka(geo.instansi)}</span>
+			</div>
+			<p class="mt-3 text-xs leading-relaxed text-muted">
+				Lokasi dicocokkan dari teks <code>lokasi_penempatan</code>. Jika tidak ada
+				kota/kabupaten, dipakai centroid provinsi; jika masih tidak ada, dipakai koordinat
+				kantor pusat instansi. Jarak dihitung dengan formula Haversine dan selalu diberi tanda
+				“≈” karena titiknya bisa berupa centroid.
+			</p>
+			<p class="mt-2 text-[10px] text-muted">
+				{data.meta.atribusi}. Sumber kota/kabupaten: dataset geocode wilayah Indonesia
+				(OpenStreetMap), 514 kabupaten/kota.
+			</p>
+		</div>
+	</section>
+
+	<section class="mt-8 rounded-card border border-scarlet/20 bg-rose-50/60 p-4">
+		<h2 class="text-sm font-bold text-rose-900">Disclaimer</h2>
+		<p class="mt-1 text-xs leading-relaxed text-rose-900/80">
+			Semua rasio, estimasi pendaftar, dan skor SKD adalah <strong>estimasi</strong> dari data
+			historis, bukan angka resmi. Formasi, syarat, dan lokasi dapat berubah. Selalu
+			verifikasi di pengumuman resmi SSCASN BKN. Radar Formasi tidak berafiliasi dengan BKN.
+		</p>
+	</section>
+
+	<section class="mt-6 flex flex-wrap gap-3">
+		<a href={site.panduasnData} target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">
+			Referensi transparansi data eksternal ↗
+		</a>
+		<a href={site.repo} target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">
+			Kode sumber di GitHub ↗
+		</a>
+	</section>
+</div>

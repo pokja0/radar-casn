@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+/**
+ * Validasi dataset eksplorer sebelum dipublikasikan.
+ * Membandingkan hasil build dengan audit_summary.json dari Scraping CASN.
+ *
+ * Pemakaian: bun run validate:data
+ */
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const casnDir = process.env.CASN_DIR ?? join(root, '..', 'Scraping CASN');
+const cleanDir = join(casnDir, 'produk_lynk_id', 'clean_data');
+const dataDir = join(root, 'src', 'lib', 'data');
+
+const baca = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const errors = [];
+const warnings = [];
+const cek = (kondisi, pesan) => {
+	if (!kondisi) errors.push(pesan);
+};
+
+const audit = baca(join(cleanDir, 'audit_summary.json'));
+const meta = baca(join(dataDir, 'meta.json'));
+const formasi = baca(join(dataDir, 'formasi.json'));
+const detail = baca(join(dataDir, 'formasi-detail.json'));
+const jurusan = baca(join(dataDir, 'jurusan-index.json'));
+const jurusanMap = baca(join(dataDir, 'jurusan-map.json'));
+const instansi = baca(join(dataDir, 'instansi.json'));
+const koordinat = baca(join(root, 'data', 'instansi-koordinat.json'));
+
+const counts = audit.counts ?? {};
+const cols = formasi.cols;
+const rows = formasi.rows;
+const idx = (nama) => cols.indexOf(nama);
+
+// 1. Jumlah vs audit
+cek(rows.length === counts.formasi_2026_live, `formasi ${rows.length} != audit ${counts.formasi_2026_live}`);
+cek(
+	jurusan.length === counts.jurusan_unik_2026,
+	`jurusan ${jurusan.length} != audit ${counts.jurusan_unik_2026}`
+);
+cek(
+	meta.eksplorer.pemetaan === counts.jurusan_x_formasi_2026,
+	`pemetaan ${meta.eksplorer.pemetaan} != audit ${counts.jurusan_x_formasi_2026}`
+);
+cek(instansi.length === counts.instansi_2026_live, `instansi ${instansi.length} != audit ${counts.instansi_2026_live}`);
+
+// 2. Integritas formasi
+const ids = new Set();
+for (const row of rows) {
+	const id = row[idx('id')];
+	cek(Number.isInteger(id) && id > 0, `id formasi tidak valid: ${id}`);
+	cek(!ids.has(id), `id formasi duplikat: ${id}`);
+	ids.add(id);
+	cek(Boolean(row[idx('instansi')]), `instansi kosong pada formasi ${id}`);
+	cek(Boolean(row[idx('jabatan')]), `jabatan kosong pada formasi ${id}`);
+	cek(Boolean(row[idx('provinsi')]), `provinsi kosong pada formasi ${id}`);
+	cek(Number(row[idx('kuota')]) > 0, `kuota tidak valid pada formasi ${id}`);
+}
+cek(Object.keys(detail).length === rows.length, `detail ${Object.keys(detail).length} != formasi ${rows.length}`);
+
+// 3. Integritas jurusan dan pemetaan
+const slugJurusan = new Set(jurusan.map((j) => j.s));
+let totalPemetaan = 0;
+for (const [slug, daftar] of Object.entries(jurusanMap)) {
+	cek(slugJurusan.has(slug), `slug jurusan tidak dikenal: ${slug}`);
+	for (const id of daftar) {
+		cek(ids.has(id), `pemetaan ${slug} menunjuk formasi tidak ada: ${id}`);
+		totalPemetaan++;
+	}
+}
+cek(totalPemetaan === counts.jurusan_x_formasi_2026, `total pemetaan ${totalPemetaan} tidak sesuai audit`);
+
+// 4. Geolokasi
+const geo = { kota: 0, provinsi: 0, instansi: 0 };
+for (const row of rows) geo[row[idx('geoSumber')]] = (geo[row[idx('geoSumber')]] ?? 0) + 1;
+cek(
+	geo.kota + geo.provinsi + geo.instansi === rows.length,
+	'total sumber geolokasi tidak sama dengan jumlah formasi'
+);
+cek(geo.kota > 0, 'tidak ada formasi yang cocok ke kota/kabupaten');
+
+const namaInstansi = new Set(instansi.map((i) => i.nama));
+for (const k of koordinat.instansi) {
+	if (!namaInstansi.has(k.nama)) warnings.push(`koordinat untuk instansi yang tidak dipakai: ${k.nama}`);
+	cek(Number.isFinite(k.lat) && Number.isFinite(k.lon), `koordinat tidak valid: ${k.nama}`);
+}
+for (const i of instansi) {
+	if (i.lat == null || i.lon == null) warnings.push(`instansi tanpa koordinat: ${i.nama}`);
+}
+
+// 5. Zona
+const zona = { tinggi: 0, sedang: 0, ketat: 0 };
+for (const row of rows) zona[row[idx('zona')]]++;
+cek(
+	zona.tinggi + zona.sedang + zona.ketat === rows.length,
+	'jumlah zona tidak sama dengan jumlah formasi'
+);
+
+// 6. Kuota per instansi
+const kuotaPerInstansi = new Map();
+for (const row of rows) {
+	const nama = row[idx('instansi')];
+	kuotaPerInstansi.set(nama, (kuotaPerInstansi.get(nama) ?? 0) + Number(row[idx('kuota')]));
+}
+for (const i of instansi) {
+	const hitung = kuotaPerInstansi.get(i.nama) ?? 0;
+	cek(hitung === i.kuota, `kuota ${i.nama}: ${hitung} != ${i.kuota}`);
+}
+
+// 7. Tidak ada kolom data pribadi
+const terlarang = ['nik', 'nama_pelamar', 'no_hp', 'email', 'alamat_pelamar', 'npwp'];
+for (const kolom of cols) {
+	cek(!terlarang.includes(kolom), `kolom berpotensi PII: ${kolom}`);
+}
+
+// 8. Konsistensi meta
+cek(Math.abs(meta.eksplorer.geoPersenKota - (geo.kota / rows.length) * 100) < 0.2, 'persentase geolokasi tidak konsisten');
+
+console.log('Validasi dataset Radar Formasi');
+console.log(`  formasi     : ${rows.length}`);
+console.log(`  jurusan     : ${jurusan.length}`);
+console.log(`  pemetaan    : ${totalPemetaan}`);
+console.log(`  instansi    : ${instansi.length}`);
+console.log(`  zona        : tinggi=${zona.tinggi} sedang=${zona.sedang} ketat=${zona.ketat}`);
+console.log(
+	`  geolokasi   : kota=${geo.kota} provinsi=${geo.provinsi} instansi=${geo.instansi} (${meta.eksplorer.geoPersenKota}% kota)`
+);
+console.log(`  audit       : ${audit.generated_at}`);
+
+if (warnings.length > 0) {
+	console.log('\nPeringatan:');
+	for (const w of warnings) console.log(`  - ${w}`);
+}
+
+if (errors.length > 0) {
+	console.error('\nGAGAL:');
+	for (const e of errors) console.error(`  - ${e}`);
+	process.exit(1);
+}
+
+console.log('\nOK: dataset konsisten dengan audit_summary.json.');

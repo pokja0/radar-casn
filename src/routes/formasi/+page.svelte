@@ -1,0 +1,258 @@
+<script lang="ts">
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import Autocomplete from '#lib/components/Autocomplete.svelte';
+	import FilterPanel from '#lib/components/FilterPanel.svelte';
+	import FormasiCard from '#lib/components/FormasiCard.svelte';
+	import { angka } from '#lib/format';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+
+	let geoStatus = $state<'idle' | 'memuat' | 'gagal'>('idle');
+
+	let sortAktif = $derived(
+		data.q.sort ?? (data.q.jurusan ? 'peluang' : data.q.wilayah ? 'jarak' : 'kuota')
+	);
+
+	function atur(nama: string, nilai: string | null | undefined) {
+		const params = new URLSearchParams(page.url.search);
+		if (nilai) params.set(nama, nilai);
+		else params.delete(nama);
+		if (nama !== 'page') params.delete('page');
+		const qs = params.toString();
+		goto(`/formasi${qs ? `?${qs}` : ''}`);
+	}
+
+	function aturWilayah(opsi: { value: string; label: string } | null) {
+		const params = new URLSearchParams(page.url.search);
+		params.delete('lat');
+		params.delete('lon');
+		params.delete('page');
+		if (opsi) params.set('wilayah', opsi.value);
+		else params.delete('wilayah');
+		const qs = params.toString();
+		goto(`/formasi${qs ? `?${qs}` : ''}`);
+	}
+
+	function pakaiLokasi() {
+		if (!navigator.geolocation) {
+			geoStatus = 'gagal';
+			return;
+		}
+		geoStatus = 'memuat';
+		navigator.geolocation.getCurrentPosition(
+			(pos) => {
+				const params = new URLSearchParams(page.url.search);
+				params.delete('wilayah');
+				params.delete('page');
+				params.set('lat', pos.coords.latitude.toFixed(4));
+				params.set('lon', pos.coords.longitude.toFixed(4));
+				geoStatus = 'idle';
+				goto(`/formasi?${params.toString()}`);
+			},
+			() => {
+				geoStatus = 'gagal';
+			},
+			{ enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+		);
+	}
+
+	function resetFilter() {
+		const params = new URLSearchParams(page.url.search);
+		for (const key of ['provinsi', 'jenis', 'instansi', 'jenjang', 'rumpun', 'page']) {
+			params.delete(key);
+		}
+		const qs = params.toString();
+		goto(`/formasi${qs ? `?${qs}` : ''}`);
+	}
+
+	function halaman(n: number) {
+		atur('page', String(n));
+		if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+</script>
+
+<svelte:head>
+	<title>Jelajah formasi CPNS 2026 — Radar Formasi</title>
+	<meta
+		name="description"
+		content="Filter formasi CPNS 2026 menurut jurusan, jenjang, provinsi, dan instansi. Lihat estimasi persaingan, SKD acuan, dan jarak."
+	/>
+</svelte:head>
+
+<div class="container-page py-5 sm:py-7">
+	<nav class="text-[11px] text-muted" aria-label="Breadcrumb">
+		<a href="/" class="hover:text-ink">Beranda</a>
+		<span class="px-1.5">/</span>
+		<span class="text-ink">Formasi</span>
+	</nav>
+
+	<div class="mt-2 flex flex-wrap items-end justify-between gap-3">
+		<div>
+			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Jelajah formasi</h1>
+			<p class="mt-1 text-sm text-muted">
+				{angka(data.hasil.total)} formasi
+				{#if data.jurusanTerpilih}
+					untuk jurusan <strong class="text-ink">{data.jurusanTerpilih.n}</strong>
+				{:else}
+					dari 22 instansi
+				{/if}
+			</p>
+		</div>
+		<div class="flex items-center gap-2">
+			<label for="sort" class="text-[11px] font-semibold uppercase tracking-wide text-muted">Urutkan</label>
+			<select
+				id="sort"
+				class="select-field w-auto py-2 text-xs"
+				value={sortAktif}
+				onchange={(event) => atur('sort', event.currentTarget.value)}
+			>
+				<option value="peluang">Peluang terbaik</option>
+				<option value="jarak">Jarak terdekat</option>
+				<option value="kuota">Kuota terbesar</option>
+				<option value="skd">SKD terendah</option>
+			</select>
+		</div>
+	</div>
+
+	<div class="card-base mt-4 p-3 sm:p-4">
+		<div class="grid gap-3 md:grid-cols-2">
+			<div>
+				<label for="cari-jurusan" class="field-label">Jurusan</label>
+				<Autocomplete
+					id="cari-jurusan"
+					tipe="jurusan"
+					placeholder="Cari jurusan…"
+					value={data.jurusanTerpilih?.s ?? ''}
+					label={data.jurusanTerpilih?.n ?? ''}
+					onselect={(opsi) => atur('jurusan', opsi?.value)}
+				/>
+			</div>
+			<div>
+				<div class="flex items-center justify-between">
+					<label for="cari-wilayah" class="field-label">Lokasi saya</label>
+					<button
+						type="button"
+						onclick={pakaiLokasi}
+						class="mb-1 inline-flex items-center gap-1 text-[10px] font-semibold text-scarlet hover:underline disabled:opacity-50"
+						disabled={geoStatus === 'memuat'}
+					>
+						<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+							<circle cx="12" cy="12" r="3" />
+							<path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round" />
+						</svg>
+						{geoStatus === 'memuat' ? 'Mencari…' : 'Pakai lokasi saya'}
+					</button>
+				</div>
+				<Autocomplete
+					id="cari-wilayah"
+					tipe="wilayah"
+					placeholder="Cari kota/kabupaten…"
+					value={data.wilayahTerpilih?.k ?? ''}
+					label={data.wilayahTerpilih?.n ?? ''}
+					onselect={aturWilayah}
+				/>
+				{#if geoStatus === 'gagal'}
+					<p class="mt-1 text-[10px] text-scarlet">
+						Lokasi tidak bisa diambil. Pilih kota/kabupaten manual.
+					</p>
+				{/if}
+			</div>
+		</div>
+
+		{#if data.jurusanTerpilih || data.wilayahTerpilih}
+			<div class="mt-3 flex flex-wrap gap-1.5">
+				{#if data.jurusanTerpilih}
+					<span class="chip chip-active">
+						{data.jurusanTerpilih.n}
+						<button type="button" onclick={() => atur('jurusan', null)} aria-label="Hapus jurusan" class="text-muted hover:text-ink">×</button>
+					</span>
+				{/if}
+				{#if data.wilayahTerpilih}
+					<span class="chip chip-active">
+						{data.wilayahTerpilih.n}
+						<button type="button" onclick={() => aturWilayah(null)} aria-label="Hapus lokasi" class="text-muted hover:text-ink">×</button>
+					</span>
+				{/if}
+			</div>
+		{/if}
+	</div>
+
+	<div class="mt-4 lg:grid lg:grid-cols-[250px_1fr] lg:items-start lg:gap-6">
+		<aside class="hidden lg:sticky lg:top-20 lg:block">
+			<div class="card-base p-4">
+				<FilterPanel idPrefix="desktop" options={data.options} q={data.q} onchange={atur} onreset={resetFilter} />
+			</div>
+		</aside>
+
+		<div class="mt-4 lg:mt-0">
+			<details class="card-base p-3 lg:hidden">
+				<summary class="cursor-pointer text-sm font-bold">Filter lanjutan</summary>
+				<div class="mt-4 border-t border-line pt-4">
+					<FilterPanel idPrefix="mobile" options={data.options} q={data.q} onchange={atur} onreset={resetFilter} />
+				</div>
+			</details>
+
+			<div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+				<p>
+					Menampilkan
+					<strong class="text-ink">{data.hasil.items.length}</strong> dari
+					<strong class="text-ink">{angka(data.hasil.total)}</strong> formasi
+					{#if data.hasil.totalPages > 1}
+						· halaman {data.hasil.page}/{data.hasil.totalPages}
+					{/if}
+				</p>
+				{#if data.hasil.asal}
+					<p>
+						Jarak dari <strong class="text-ink">{data.hasil.asal.label}</strong>
+						<span class="hidden sm:inline">(perkiraan)</span>
+					</p>
+				{:else}
+					<p>Tambahkan lokasi untuk melihat jarak</p>
+				{/if}
+			</div>
+
+			{#if data.hasil.items.length === 0}
+				<div class="card-base mt-3 p-8 text-center">
+					<p class="text-sm font-bold">Tidak ada formasi yang cocok</p>
+					<p class="mt-1 text-xs text-muted">
+						Coba hapus beberapa filter atau ubah jurusan/lokasi.
+					</p>
+					<a href="/formasi" class="btn-secondary mt-4 text-xs">Reset pencarian</a>
+				</div>
+			{:else}
+				<h2 class="sr-only">Hasil formasi</h2>
+				<div class="mt-3 space-y-2.5 pb-4">
+					{#each data.hasil.items as item (item.id)}
+						<FormasiCard {item} query={data.detailQuery} asal={data.hasil.asal} />
+					{/each}
+				</div>
+
+				{#if data.hasil.totalPages > 1}
+					<nav class="flex items-center justify-between gap-3 border-t border-line pt-4" aria-label="Navigasi halaman">
+						<button
+							type="button"
+							class="btn-secondary text-xs"
+							disabled={data.hasil.page <= 1}
+							onclick={() => halaman(data.hasil.page - 1)}
+						>
+							← Sebelumnya
+						</button>
+						<span class="text-[11px] text-muted">
+							Halaman {data.hasil.page} / {data.hasil.totalPages}
+						</span>
+						<button
+							type="button"
+							class="btn-secondary text-xs"
+							disabled={!data.hasil.hasMore}
+							onclick={() => halaman(data.hasil.page + 1)}
+						>
+							Berikutnya →
+						</button>
+					</nav>
+				{/if}
+			{/if}
+		</div>
+	</div>
+</div>

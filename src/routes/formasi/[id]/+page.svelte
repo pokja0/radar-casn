@@ -1,0 +1,250 @@
+<script lang="ts">
+	import CompareToggle from '#lib/components/CompareToggle.svelte';
+	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
+	import {
+		angka,
+		angka1,
+		km,
+		labelJenis,
+		pecahLokasi,
+		persen,
+		rupiah,
+		rupiahRentang
+	} from '#lib/format';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+
+	const f = $derived(data.formasi);
+	const d = $derived(data.detail);
+	const bagianLokasi = $derived(pecahLokasi(f.lokasi));
+	const kualifikasi = $derived(
+		(d.kualifikasi ?? '')
+			.split('|')
+			.map((item) => item.trim())
+			.filter(Boolean)
+	);
+
+	const passingGrade = 311;
+
+	let gajiStat = $derived(
+		f.gajiMin == null
+			? '—'
+			: `Rp${angka1(f.gajiMin / 1e6)}–${angka1((f.gajiMax ?? f.gajiMin) / 1e6)} jt`
+	);
+
+	let bar = $derived([
+		{ label: 'SKD minimum 2024', nilai: f.skdMin, warna: 'bg-langit-strong' },
+		{ label: 'Median lulus 2024', nilai: f.skdMed, warna: 'bg-ink' },
+		{ label: 'Passing grade total', nilai: passingGrade, warna: 'bg-scarlet' }
+	]);
+
+	const skala = 500;
+</script>
+
+<svelte:head>
+	<title>{f.jabatan} — {f.instansi} | Radar Formasi</title>
+	<meta
+		name="description"
+		content="{f.jabatan} di {f.instansi}. Kuota {f.kuota}, estimasi rasio {f.estRasio ?? '—'}, SKD acuan {f.skdMin ?? '—'}."
+	/>
+</svelte:head>
+
+<div class="container-page py-5 sm:py-7">
+	<nav class="text-[11px] text-muted" aria-label="Breadcrumb">
+		<a href="/" class="hover:text-ink">Beranda</a>
+		<span class="px-1.5">/</span>
+		<a href="/formasi{data.kembali ? `?${data.kembali}` : ''}" class="hover:text-ink">Formasi</a>
+		<span class="px-1.5">/</span>
+		<span class="text-ink">Detail</span>
+	</nav>
+
+	<div class="mt-3 flex flex-wrap items-center gap-2">
+		<ZoneBadge zona={f.zona} />
+		<span class="chip">{labelJenis(f.jenis)}</span>
+		{#if f.str}<span class="chip">Butuh STR</span>{/if}
+	</div>
+
+	<h1 class="mt-3 max-w-3xl text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">
+		{f.jabatan}
+	</h1>
+	<p class="mt-1.5 text-sm text-muted">
+		{#if data.instansi}
+			<a href="/formasi?instansi={data.instansi.slug}" class="font-semibold text-ink hover:text-scarlet">
+				{f.instansi}
+			</a>
+		{:else}
+			<span class="font-semibold text-ink">{f.instansi}</span>
+		{/if}
+		<span class="px-1.5">·</span>
+		{f.provinsi === 'NASIONAL' ? 'Penempatan nasional' : f.provinsi}
+	</p>
+
+	<div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}` }, { label: 'Est. pendaftar', nilai: angka(f.estBase) }, { label: 'SKD acuan', nilai: f.skdMin == null ? '—' : angka(f.skdMin) }, { label: 'Jarak', nilai: data.jarak == null ? '—' : `≈ ${km(data.jarak)}` }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
+			<div class="card-base px-3.5 py-3">
+				<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
+				<p class="mt-0.5 text-base font-extrabold tracking-tight">{stat.nilai}</p>
+			</div>
+		{/each}
+	</div>
+
+	<div class="mt-6 grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start">
+		<div class="space-y-4">
+			<section class="card-base p-5">
+				<h2 class="text-sm font-bold">Syarat kualifikasi</h2>
+				<p class="mt-1 text-xs text-muted">
+					{f.jmlJurusan} jurusan diterima. {#if kualifikasi.length > 0}Daftar di bawah dari data SSCASN.{/if}
+				</p>
+				{#if kualifikasi.length === 0}
+					<p class="mt-3 text-xs text-muted">Rincian jurusan tidak tersedia pada snapshot ini.</p>
+				{:else}
+					<ul class="mt-3 flex flex-wrap gap-1.5">
+						{#each kualifikasi.slice(0, 10) as syarat (syarat)}
+							<li class="rounded-lg border border-line bg-paper px-2.5 py-1 text-[11px] font-medium text-muted">
+								{syarat}
+							</li>
+						{/each}
+					</ul>
+					{#if kualifikasi.length > 10}
+						<details class="mt-3">
+							<summary class="cursor-pointer text-xs font-semibold text-scarlet">
+								Lihat {kualifikasi.length - 10} jurusan lainnya
+							</summary>
+							<ul class="mt-3 flex flex-wrap gap-1.5">
+								{#each kualifikasi.slice(10) as syarat (syarat)}
+									<li class="rounded-lg border border-line bg-paper px-2.5 py-1 text-[11px] text-muted">
+										{syarat}
+									</li>
+								{/each}
+							</ul>
+						</details>
+					{/if}
+				{/if}
+			</section>
+
+			<section class="card-base p-5">
+				<h2 class="text-sm font-bold">Lokasi penempatan</h2>
+				<ul class="mt-3 space-y-2">
+					{#each bagianLokasi as lokasi (lokasi)}
+						<li class="flex gap-2 text-xs leading-relaxed text-muted">
+							<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-langit-strong"></span>
+							<span>{lokasi}</span>
+						</li>
+					{/each}
+				</ul>
+				<p class="mt-3 text-[11px] text-muted">
+					Jarak: {#if data.jarak == null}
+						pilih lokasi di halaman formasi untuk menghitung.
+					{:else}
+						≈ <strong class="text-ink">{km(data.jarak)}</strong> dari {data.asal?.label}
+						{#if f.geoSumber !== 'kota'} (perkiraan dari {f.geoNama}){/if}.
+					{/if}
+				</p>
+			</section>
+
+			<section class="card-base p-5">
+				<div class="flex items-center justify-between gap-3">
+					<h2 class="text-sm font-bold">Perbandingan skor SKD</h2>
+					<span class="chip">Acuan 2024</span>
+				</div>
+				<div class="mt-4 space-y-3">
+					{#each bar as item (item.label)}
+						<div>
+							<div class="flex items-center justify-between text-[11px]">
+								<span class="text-muted">{item.label}</span>
+								<span class="font-bold text-ink">{item.nilai == null ? '—' : angka(item.nilai)}</span>
+							</div>
+							<div class="mt-1 h-2.5 overflow-hidden rounded-full bg-paper">
+								<div
+									class="h-full rounded-full {item.warna}"
+									style="width: {item.nilai == null ? 0 : Math.min(100, (item.nilai / skala) * 100)}%"
+								></div>
+							</div>
+						</div>
+					{/each}
+				</div>
+				<p class="mt-3 text-[10px] leading-relaxed text-muted">
+					Passing grade resmi: TWK 65 + TIU 80 + TKP 166 = 311. Bar di atas membandingkan
+					nilai acuan formasi dengan passing grade, bukan distribusi nilai pelamar.
+				</p>
+			</section>
+
+			<section class="grid gap-3 sm:grid-cols-2">
+				<div class="card-base p-5">
+					<h2 class="text-sm font-bold">Histori 2024</h2>
+					<dl class="mt-3 space-y-2 text-xs">
+						<div class="flex justify-between gap-2"><dt class="text-muted">Kuota instansi</dt><dd class="font-semibold">{angka(d.instKuota24)}</dd></div>
+						<div class="flex justify-between gap-2"><dt class="text-muted">Pelamar SKD</dt><dd class="font-semibold">{angka(d.instPelamar24)}</dd></div>
+						<div class="flex justify-between gap-2"><dt class="text-muted">Rasio</dt><dd class="font-semibold">1 : {angka1(d.instRasio24)}</dd></div>
+						<div class="flex justify-between gap-2"><dt class="text-muted">Fill rate</dt><dd class="font-semibold">{persen(d.instFill24)}</dd></div>
+						<div class="flex justify-between gap-2"><dt class="text-muted">Sisa kursi</dt><dd class="font-semibold">{angka(d.instSisa24)}</dd></div>
+					</dl>
+				</div>
+				<div class="card-base p-5">
+					<h2 class="text-sm font-bold">Histori 2021</h2>
+					<dl class="mt-3 space-y-2 text-xs">
+						<div class="flex justify-between gap-2"><dt class="text-muted">Kuota instansi</dt><dd class="font-semibold">{angka(d.instKuota21)}</dd></div>
+						<div class="flex justify-between gap-2"><dt class="text-muted">Rasio</dt><dd class="font-semibold">1 : {angka1(d.instRasio21)}</dd></div>
+						<div class="flex justify-between gap-2"><dt class="text-muted">Fill rate</dt><dd class="font-semibold">{persen(d.instFill21)}</dd></div>
+					</dl>
+					<p class="mt-3 text-[10px] text-muted">
+						Jabatan ini secara nasional 2024: {angka(d.jabKuota24)} kuota,
+						{angka(d.jabPelamar24)} pelamar, rasio 1 : {angka1(d.jabRasio24)}.
+					</p>
+				</div>
+			</section>
+
+			<section class="card-base p-5">
+				<h2 class="text-sm font-bold">Estimasi & ketentuan</h2>
+				<div class="mt-3 grid gap-3 sm:grid-cols-2">
+					<div class="rounded-lg bg-paper p-3">
+						<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Estimasi pendaftar 2026</p>
+						<p class="mt-1 text-sm font-bold">{angka(f.estBase)}</p>
+						<p class="text-[10px] text-muted">Rentang {angka(f.estLow)} – {angka(f.estHigh)} · keyakinan {f.keyakinan || '—'}</p>
+					</div>
+					<div class="rounded-lg bg-paper p-3">
+						<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Gaji & usia</p>
+						<p class="mt-1 text-sm font-bold">{rupiah(f.gajiMin)} – {rupiah(f.gajiMax)}</p>
+						<p class="text-[10px] text-muted">Usia {f.usia || '—'} · {f.str ? 'Wajib STR' : 'Tidak wajib STR'}</p>
+					</div>
+				</div>
+				<p class="mt-3 text-[11px] leading-relaxed text-muted">
+					Metode: {d.estMetode ?? 'estimasi pipeline Scraping CASN'}.
+					{#if d.catatan}<span class="block">{d.catatan}</span>{/if}
+				</p>
+				<p class="mt-2 text-[10px] text-muted">
+					Estimasi memakai parameter kalibrasi dan histori; bukan angka resmi BKN.
+				</p>
+			</section>
+		</div>
+
+		<aside class="space-y-3 lg:sticky lg:top-20">
+			<div class="card-base p-5">
+				<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Ringkasan cepat</p>
+				<dl class="mt-3 space-y-2 text-xs">
+					<div class="flex justify-between gap-2"><dt class="text-muted">Kuota</dt><dd class="font-bold">{angka(f.kuota)}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">Estimasi rasio</dt><dd class="font-bold">{f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}`}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">SKD minimum 2024</dt><dd class="font-bold">{angka(f.skdMin)}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">Jarak</dt><dd class="font-bold">{data.jarak == null ? '—' : `≈ ${km(data.jarak)}`}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">Gaji</dt><dd class="text-right font-bold">{rupiahRentang(f.gajiMin, f.gajiMax)}</dd></div>
+				</dl>
+				<div class="mt-4 flex flex-col gap-2">
+					<CompareToggle id={f.id} />
+					<a href="/bandingkan" class="btn-secondary text-xs">Lihat perbandingan</a>
+					<a href="/formasi{data.kembali ? `?${data.kembali}` : ''}" class="text-center text-xs font-semibold text-muted hover:text-ink">
+						← Kembali ke daftar
+					</a>
+				</div>
+			</div>
+
+			<div class="rounded-card border border-langit-strong/40 bg-langit-soft/60 p-4">
+				<p class="text-xs font-bold">Cek pengumuman resmi</p>
+				<p class="mt-1 text-[11px] leading-relaxed text-muted">
+					Syarat, lokasi, dan kuota bisa berubah. Verifikasi di SSCASN BKN sebelum
+					mendaftar.
+				</p>
+			</div>
+		</aside>
+	</div>
+</div>

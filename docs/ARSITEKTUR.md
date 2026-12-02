@@ -1,0 +1,278 @@
+# Arsitektur Radar Formasi
+
+Dokumen ini menjelaskan rancangan teknis antarmuka publik: alur data, komponen
+halaman `/formasi`, skema koordinat, prosedur pembaruan koordinat, checklist
+validasi, dan rencana integrasi logo/sosial media.
+
+## 1. Ringkasan
+
+- SvelteKit 3 + Svelte 5 (runes) + TypeScript, Vite 8, Bun 1.4.
+- Tailwind CSS 4 untuk styling; Fuse.js untuk autocomplete jurusan/wilayah.
+- SSR di Vercel (`@sveltejs/adapter-vercel`). Dataset besar hanya dibaca di
+  server; browser menerima HTML hasil filter dan dua berkas autocomplete kecil.
+- PWA: manifest, service worker, ikon 192/512.
+
+## 2. Alur data
+
+```
+Scraping CASN/clean_data/*.csv + audit_summary.json
+        │
+        ▼  bun run sync:data
+scripts/sync-snapshot.mjs        → src/lib/casn-snapshot.ts (angka ringkas)
+scripts/build-explorer-data.mjs  → src/lib/data/*.json (dataset eksplorer)
+                                    static/data/*.json (autocomplete)
+scripts/validate-data.mjs        → gagal bila tidak konsisten dengan audit
+        │
+        ▼  SSR (server load)
+src/lib/server/data.ts + detail.ts
+        │
+        ▼
++page.svelte (HTML + data terfilter)
+```
+
+Aturan penting:
+
+- Komponen Svelte **tidak** membaca CSV dan tidak melakukan fetch CSV.
+- Semua angka headline memakai `src/lib/casn-snapshot.ts`.
+- Dataset eksplorer hanya diimpor oleh modul `*.server.ts`.
+- `jurusan_x_formasi_2026.csv` (104 MB) tidak pernah dikirim ke browser.
+
+## 3. Rancangan halaman `/formasi`
+
+### Berkas
+
+| Berkas | Peran |
+|---|---|
+| `src/routes/formasi/+page.server.ts` | Parse query, panggil `cariFormasi`, kirim hasil + opsi filter |
+| `src/routes/formasi/+page.svelte` | Layout hasil, sort, filter, pagination |
+| `src/lib/components/Autocomplete.svelte` | Fuse.js client-side untuk 3.094 jurusan / 514 wilayah |
+| `src/lib/components/FilterPanel.svelte` | Select provinsi, jenis, instansi, jenjang, rumpun |
+| `src/lib/components/FormasiCard.svelte` | Kartu hasil + tombol bandingkan |
+| `src/lib/server/data.ts` | Indeks in-memory, filter, sort, Haversine, facet |
+
+### Kontrak URL
+
+Semua state ada di URL agar bisa dibagikan dan tahan refresh.
+
+| Parameter | Contoh | Arti |
+|---|---|---|
+| `jurusan` | `d-iii-akuntansi` | Slug jurusan; membatasi ke formasi yang menerima jurusan itu |
+| `wilayah` | `35.78` | Kode kota/kabupaten; sumber jarak |
+| `lat`, `lon` | `-7.28`, `112.66` | Lokasi perangkat (mengalahkan `wilayah`) |
+| `jenjang` | `D-III` | Formasi yang menerima minimal satu jurusan jenjang ini |
+| `rumpun` | `Ekonomi, Akuntansi & Manajemen` | Filter rumpun |
+| `provinsi` | `JAWA TIMUR` | Provinsi penempatan (termasuk `NASIONAL`) |
+| `jenis` | `UMUM` | Jenis formasi |
+| `instansi` | `kementerian-keuangan` | Slug instansi |
+| `sort` | `peluang\|jarak\|kuota\|skd` | Urutan hasil |
+| `page` | `2` | Halaman (20 hasil per halaman) |
+
+### Alur server
+
+1. `load` mem-parse query dan memvalidasi nilai.
+2. `cariFormasi` mengambil daftar id formasi dari `jurusan-map.json` (atau
+   seluruh formasi bila tanpa jurusan).
+3. Setiap id di-join ke baris `formasi.json`, lalu difilter jenjang/rumpun
+   (indeks balik `formasi → jurusan`), provinsi, jenis, dan instansi.
+4. Jarak dihitung dengan Haversine bila ada `wilayah`/`lat`/`lon`.
+5. Facet provinsi/jenis dihitung dari hasil terfilter untuk ditampilkan.
+6. Sort: `estRasio` naik, `jarak` naik, `kuota` turun, atau `skdMin` naik; nilai
+   kosong selalu di akhir. Tie-break kuota terbesar lalu nama jabatan.
+7. Potong 20 baris, kirim ke halaman. Tidak ada dataset penuh di payload.
+
+### Alur client
+
+- `Autocomplete` memuat `/data/jurusan-index.json` (356 KB) atau
+  `/data/wilayah.json` (40 KB) saat input pertama kali difokuskan, lalu
+  membangun indeks Fuse. Tidak ada data formasi yang diunduh.
+- Memilih opsi memanggil `goto()` dengan query baru; SvelteKit mengambil HTML
+  hasil filter dari server.
+- Filter memakai `<select>` dan langsung menavigasi; pagination memakai tombol
+  yang menulis `page` ke URL.
+- Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke
+  `/bandingkan?ids=...`.
+
+### Jarak
+
+`haversine(lat1, lon1, lat2, lon2)` di `src/lib/server/data.ts`, radius 6.371 km,
+dibulatkan satu desimal. Titik tujuan berurutan:
+
+1. centroid kota/kabupaten yang terdeteksi pada `lokasi_penempatan`;
+2. centroid provinsi penempatan;
+3. koordinat kantor pusat instansi.
+
+Label UI selalu `≈` karena titik bisa berupa centroid. Jika sumber bukan
+kota/kabupaten, kartu menambahkan “(perkiraan)”.
+
+## 4. Skema koordinat dan join
+
+Aplikasi statis tidak memakai database runtime. Skema berikut adalah model
+logis yang diterapkan sebagai JSON hasil build.
+
+```sql
+CREATE TABLE instansi (
+  slug            TEXT PRIMARY KEY,
+  nama            TEXT NOT NULL UNIQUE,
+  kuota_2026      INTEGER,
+  formasi_2026    INTEGER
+);
+
+CREATE TABLE instansi_koordinat (
+  instansi_slug   TEXT PRIMARY KEY REFERENCES instansi(slug),
+  latitude        REAL NOT NULL,
+  longitude       REAL NOT NULL,
+  akurasi         TEXT NOT NULL,   -- 'kantor pusat' | 'perkiraan'
+  sumber          TEXT NOT NULL,   -- 'OSM way 123', 'Nominatim', ...
+  diperiksa_pada  TEXT NOT NULL
+);
+
+CREATE TABLE wilayah (
+  kode            TEXT PRIMARY KEY, -- '35.78'
+  nama            TEXT NOT NULL,    -- 'Surabaya'
+  provinsi        TEXT NOT NULL,
+  latitude        REAL NOT NULL,
+  longitude       REAL NOT NULL
+);
+
+CREATE TABLE formasi (
+  id              INTEGER PRIMARY KEY,
+  instansi_slug   TEXT REFERENCES instansi(slug),
+  jabatan         TEXT NOT NULL,
+  provinsi        TEXT NOT NULL,
+  kuota           INTEGER NOT NULL
+);
+
+CREATE TABLE formasi_geo (
+  formasi_id      INTEGER PRIMARY KEY REFERENCES formasi(id),
+  wilayah_kode    TEXT REFERENCES wilayah(kode),
+  latitude        REAL NOT NULL,
+  longitude       REAL NOT NULL,
+  sumber          TEXT NOT NULL CHECK (sumber IN ('kota','provinsi','instansi')),
+  label           TEXT NOT NULL,
+  perkiraan       INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE jurusan (
+  slug            TEXT PRIMARY KEY,
+  nama            TEXT NOT NULL UNIQUE,
+  jenjang         TEXT NOT NULL,
+  rumpun          TEXT NOT NULL
+);
+
+CREATE TABLE formasi_jurusan (
+  formasi_id      INTEGER REFERENCES formasi(id),
+  jurusan_slug    TEXT REFERENCES jurusan(slug),
+  PRIMARY KEY (formasi_id, jurusan_slug)
+);
+```
+
+Join yang dipakai:
+
+```sql
+-- formasi + jurusan
+SELECT f.* FROM formasi f
+JOIN formasi_jurusan fj ON fj.formasi_id = f.id
+WHERE fj.jurusan_slug = :slug;
+
+-- titik jarak
+SELECT fg.latitude, fg.longitude, fg.sumber, fg.label
+FROM formasi_geo fg WHERE fg.formasi_id = :id;
+```
+
+Padanan JSON:
+
+| Tabel | Berkas |
+|---|---|
+| `instansi` + `instansi_koordinat` | `src/lib/data/instansi.json`, `data/instansi-koordinat.json` |
+| `wilayah` | `src/lib/data/wilayah.json` |
+| `formasi` + `formasi_geo` | `src/lib/data/formasi.json` (kolom `lat`, `lon`, `geoSumber`, `geoNama`) |
+| `formasi_jurusan` | `src/lib/data/jurusan-map.json` |
+| `jurusan` | `src/lib/data/jurusan-index.json` |
+
+`scripts/build-explorer-data.mjs` melakukan join ini sekali saat build data,
+sehingga request tidak perlu join lagi.
+
+## 5. Pengambilan koordinat
+
+Sumber yang dipakai:
+
+- **OpenStreetMap/Overpass** untuk kantor pemerintah:
+  `nwr["government"="ministry"]` di area Indonesia.
+- **Nominatim** untuk verifikasi kantor pusat per instansi (satu request per
+  instansi, User-Agent jelas, jeda ≥1 detik).
+- **Dataset kota/kabupaten**: `data/wilayah-kota.csv` (514 wilayah, koordinat
+  OSM) dan `data/provinsi.json` (38 provinsi).
+
+Prosedur pembaruan:
+
+1. Jalankan query Overpass, simpan hasil mentah di luar repo.
+2. Cocokkan nama instansi; prioritaskan hasil di Jakarta untuk kantor pusat.
+3. Verifikasi manual untuk instansi yang OSM-nya ambigu (contoh: Kementerian
+   Kehutanan → Gedung Manggala Wanabakti; BSSN → Jl. Sawangan, Depok).
+4. Tulis hasil final ke `data/instansi-koordinat.json` dengan `sumber` dan
+   `akurasi`.
+5. Jalankan `bun run sync:data` untuk mem-join ulang ke formasi.
+
+Fallback berlapis:
+
+| Kondisi | Titik | Label UI |
+|---|---|---|
+| Nama kota/kabupaten ditemukan di `lokasi_penempatan` | centroid kota | `≈ jarak` |
+| Nama provinsi ditemukan / kolom provinsi terisi | centroid provinsi | `≈ jarak (perkiraan)` |
+| `NASIONAL` tanpa kota/provinsi | kantor pusat instansi | `≈ jarak (perkiraan)` |
+
+Catatan: koordinat OSM bisa tidak lengkap untuk instansi daerah. Jangan
+menghapus label “perkiraan” hanya karena hasilnya terlihat masuk akal.
+
+## 6. Checklist validasi data
+
+Otomatis (`bun run validate:data`):
+
+- [ ] Jumlah formasi = `audit_summary.counts.formasi_2026_live`.
+- [ ] Jumlah jurusan = `counts.jurusan_unik_2026`.
+- [ ] Jumlah pemetaan = `counts.jurusan_x_formasi_2026`.
+- [ ] Jumlah instansi = `counts.instansi_2026_live`.
+- [ ] Tidak ada id formasi duplikat; semua pemetaan menunjuk id valid.
+- [ ] Kuota per instansi sama dengan `ringkasan_instansi_2026.csv`.
+- [ ] Total sumber geolokasi = jumlah formasi.
+- [ ] Tidak ada kolom PII (`nik`, `email`, `no_hp`, dst.).
+- [ ] `meta.json` konsisten dengan hasil hitung ulang.
+
+Manual sebelum publikasi:
+
+- [ ] `bun run check` 0 error, `bun run build` sukses.
+- [ ] Angka banner = `audit_summary.json` dan `src/lib/casn-snapshot.ts`.
+- [ ] Cakupan 22/24 instansi dan 86% kuota ditampilkan di `/instansi`.
+- [ ] Tiga formasi diuji: satu match kota, satu provinsi, satu `NASIONAL`.
+- [ ] Jarak Surabaya → Jakarta masuk akal (≈ 650–700 km).
+- [ ] Cek `/formasi`, `/formasi/[id]`, `/bandingkan`, `/instansi` di Safari iOS
+      dan Chrome Android.
+- [ ] Lighthouse mobile: performance/accessibility/best-practices/SEO ≥ 90.
+- [ ] Service worker tidak menyajikan HTML lama setelah deploy.
+
+## 7. Logo dan sosial media
+
+1. Ganti `static/logo.svg` dengan berkas final (viewBox persegi).
+2. Jalankan `bun run build:icons` untuk menghasilkan 192/512, maskable, dan
+   apple-touch-icon.
+3. Isi URL di `src/lib/site.ts`:
+
+```ts
+socials: {
+  instagram: 'https://instagram.com/...',
+  youtube: 'https://youtube.com/@...'
+}
+```
+
+4. Ikon otomatis muncul di header, footer, menu mobile, dan `/tentang`.
+   Selama URL kosong, tautan disembunyikan agar tidak ada tautan mati.
+
+## 8. Catatan performa
+
+- Dataset server ±27 MB (formasi + detail + pemetaan) tidak masuk bundle client.
+- JS client terbesar ±54 KB (Fuse.js + runtime SvelteKit), CSS ±39 KB.
+- Font Plus Jakarta Sans di-self-host (satu berkas woff2 ±27 KB).
+- Autocomplete dimuat saat fokus, bukan saat first paint.
+- Hasil Lighthouse mobile lokal: 100 performance, 100 accessibility,
+  100 best practices, 100 SEO pada halaman utama, formasi, detail, instansi,
+  dan bandingkan.

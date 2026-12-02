@@ -1,0 +1,78 @@
+<script lang="ts">
+	import CompareToggle from '#lib/components/CompareToggle.svelte';
+	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
+	import { angka, angka1, km, labelJenis, pecahLokasi, rupiahSingkat } from '#lib/format';
+	import type { HasilFormasi } from '#lib/types';
+
+	let {
+		item,
+		query = '',
+		asal = null
+	}: {
+		item: HasilFormasi;
+		query?: string;
+		asal?: { label: string } | null;
+	} = $props();
+
+	let bagian = $derived(pecahLokasi(item.lokasi));
+	let href = $derived(`/formasi/${item.id}${query ? `?${query}` : ''}`);
+	let perkiraan = $derived(item.geoSumber !== 'kota');
+</script>
+
+<article class="card-base flex flex-col gap-3 p-4 transition hover:border-langit-strong hover:shadow-sm">
+	<div class="flex items-start justify-between gap-2">
+		<div class="flex flex-wrap items-center gap-1.5">
+			<ZoneBadge zona={item.zona} />
+			{#if item.jenis !== 'UMUM'}
+				<span class="chip">{labelJenis(item.jenis)}</span>
+			{/if}
+		</div>
+		<CompareToggle id={item.id} ringkas />
+	</div>
+
+	<div>
+		<h3 class="text-[15px] font-bold leading-snug text-ink">
+			<a href={href} class="hover:text-scarlet">{item.jabatan}</a>
+		</h3>
+		<p class="mt-0.5 text-xs font-medium text-muted">{item.instansi}</p>
+		<p class="mt-1.5 text-xs leading-relaxed text-muted">
+			{bagian[0] ?? item.lokasi}
+			{#if bagian.length > 1}
+				<span class="text-muted">+{bagian.length - 1} unit</span>
+			{/if}
+		</p>
+	</div>
+
+	<dl class="grid grid-cols-3 gap-2 rounded-lg bg-paper px-3 py-2.5">
+		<div>
+			<dt class="text-[10px] font-semibold uppercase tracking-wide text-muted">Kuota</dt>
+			<dd class="text-sm font-bold text-ink">{angka(item.kuota)}</dd>
+		</div>
+		<div>
+			<dt class="text-[10px] font-semibold uppercase tracking-wide text-muted">Est. rasio</dt>
+			<dd class="text-sm font-bold text-ink">
+				{item.estRasio == null ? '—' : `1 : ${angka1(item.estRasio)}`}
+			</dd>
+		</div>
+		<div>
+			<dt class="text-[10px] font-semibold uppercase tracking-wide text-muted">SKD 2024</dt>
+			<dd class="text-sm font-bold text-ink">{item.skdMin == null ? '—' : angka(item.skdMin)}</dd>
+		</div>
+	</dl>
+
+	<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+		<span class="inline-flex items-center gap-1" title="Perkiraan dari {item.geoNama}">
+			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+				<path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
+				<circle cx="12" cy="10" r="2.5" />
+			</svg>
+			{#if item.jarak == null}
+				Pilih lokasi untuk lihat jarak
+			{:else}
+				≈ {km(item.jarak)}{perkiraan ? ' (perkiraan)' : ''}
+				{#if asal}<span class="hidden sm:inline">dari {asal.label}</span>{/if}
+			{/if}
+		</span>
+		<span>{rupiahSingkat(item.gajiMin)} – {rupiahSingkat(item.gajiMax)}</span>
+	</div>
+</article>

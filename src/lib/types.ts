@@ -1,0 +1,126 @@
+export type Zona = 'tinggi' | 'sedang' | 'ketat';
+export type GeoSumber = 'kota' | 'provinsi' | 'instansi';
+
+export interface Jurusan {
+	/** slug */
+	s: string;
+	/** nama */
+	n: string;
+	/** jenjang */
+	j: string;
+	/** rumpun */
+	r: string;
+	/** jumlah formasi */
+	c: number;
+}
+
+export interface Wilayah {
+	k: string;
+	n: string;
+	p: string;
+	lat: number;
+	lon: number;
+}
+
+export interface Formasi {
+	id: number;
+	instansi: string;
+	jabatan: string;
+	jenis: string;
+	kuota: number;
+	lokasi: string;
+	provinsi: string;
+	jmlJurusan: number;
+	gajiMin: number | null;
+	gajiMax: number | null;
+	usia: string;
+	str: boolean;
+	zona: Zona;
+	estRasio: number | null;
+	estLow: number | null;
+	estBase: number | null;
+	estHigh: number | null;
+	keyakinan: string;
+	skdMin: number | null;
+	skdMed: number | null;
+	lat: number;
+	lon: number;
+	geoSumber: GeoSumber;
+	geoNama: string;
+}
+
+export interface FormasiDetail {
+	sinyal?: string;
+	kualifikasi?: string;
+	catatan?: string;
+	estMetode?: string;
+	rasioRef?: number;
+	rasioRefSumber?: string;
+	skdSumber?: string;
+	suplaiNasional?: number;
+	suplaiLokal?: number;
+	kampusUtama?: string;
+	faktorRegional?: number;
+	instKuota21?: number;
+	instRasio21?: number;
+	instFill21?: number;
+	instKuota24?: number;
+	instPelamar24?: number;
+	instRasio24?: number;
+	instFill24?: number;
+	instSisa24?: number;
+	jabKuota24?: number;
+	jabPelamar24?: number;
+	jabRasio24?: number;
+	jabFill24?: number;
+	jabSkdMin24?: number;
+	jabSkdMed24?: number;
+}
+
+export interface HasilFormasi extends Formasi {
+	jarak: number | null;
+}
+
+export interface Instansi {
+	slug: string;
+	nama: string;
+	kuota: number;
+	formasi: number;
+	kuotaResmi: number | null;
+	gajiMin: number | null;
+	gajiMax: number | null;
+	catatan: string;
+	sinyal: string;
+	zona: Zona;
+	kuota21: number | null;
+	rasio21: number | null;
+	fill21: number | null;
+	kuota24: number | null;
+	pelamar24: number | null;
+	rasio24: number | null;
+	fill24: number | null;
+	sisa24: number | null;
+	estLow: number | null;
+	estBase: number | null;
+	estHigh: number | null;
+	estRasio: number | null;
+	lat: number | null;
+	lon: number | null;
+	geoAkurasi: string;
+}
+
+export type SortKey = 'peluang' | 'jarak' | 'kuota' | 'skd';
+
+export interface QueryFormasi {
+	jurusan?: string;
+	wilayah?: string;
+	lat?: number;
+	lon?: number;
+	jenjang?: string;
+	rumpun?: string;
+	provinsi?: string;
+	jenis?: string;
+	instansi?: string;
+	sort?: SortKey;
+	page?: number;
+}

@@ -4,19 +4,15 @@
 
 ## Tujuan
 
-Situs web publik untuk menjelajah peluang formasi CPNS 2026: instansi, jabatan,
-jurusan, lokasi penempatan, dan estimasi persaingan. Proyek ini adalah
-**konsumen data** dari proyek `../Scraping CASN`, bukan pipeline data.
-
-Tahap sekarang: kerangka hello world (SvelteKit + Bun) yang sudah menampilkan
-ringkasan angka CASN tersinkron, siap disambungkan ke GitHub dan Vercel.
-Explorer penuh (filter, tabel, unduhan) belum dibangun.
+Situs publik mobile-first untuk menjelajah peluang formasi CPNS 2026: cari
+menurut jurusan dan lokasi, lihat estimasi persaingan, SKD acuan, jarak, lalu
+bandingkan 2–4 formasi. Proyek ini adalah **konsumen data** dari
+`../Scraping CASN`, bukan pipeline data.
 
 ## Stack
 
-SvelteKit 3 + Svelte 5 (runes), TypeScript, Vite 8, Bun 1.4, adapter-vercel.
-Runtime produksi di Vercel memakai Node.js; Bun hanya untuk development/build
-lokal.
+SvelteKit 3 + Svelte 5 (runes), TypeScript, Vite 8, Tailwind CSS 4, Fuse.js,
+Bun 1.4, adapter-vercel. PWA dengan manifest + service worker.
 
 ## Perintah
 
@@ -27,109 +23,117 @@ Jalankan dari root proyek (path berisi spasi, selalu kutip).
 | Jalankan dev | `bun run dev` | Default `http://localhost:5173` |
 | Cek tipe | `bun run check` | Harus 0 error sebelum commit |
 | Build produksi | `bun run build` | Memakai adapter-vercel |
-| Pratinjau hasil build | `bun run preview` | |
-| Sinkron angka CASN | `bun run sync:data` | Butuh folder `../Scraping CASN` |
-| Sinkron dari path lain | `CASN_DIR="/path/Scraping CASN" bun run sync:data` | |
+| Pratinjau build | `bun run preview` | |
+| Sinkron data | `bun run sync:data` | Snapshot + dataset + validasi |
+| Validasi saja | `bun run validate:data` | Gagal bila tidak cocok audit |
+| Regenerasi ikon | `bun run build:icons` | Butuh `static/logo.svg` |
+| Sumber data lain | `CASN_DIR="/path/Scraping CASN" bun run sync:data` | |
 
 ## Struktur
 
 ```
-src/routes/+page.svelte        # halaman hello world + ringkasan angka
-src/routes/+layout.svelte      # favicon, meta, CSS global
-src/lib/casn-snapshot.ts       # HASIL GENERATE, jangan edit manual
-src/lib/styles/app.css         # token warna, komponen dasar
-scripts/sync-snapshot.mjs      # pembaca audit_summary.json -> snapshot TS
-vite.config.ts                 # konfigurasi SvelteKit + adapter-vercel
+src/routes/+page.svelte            # beranda + pencarian cepat
+src/routes/formasi/                # daftar + filter + sorting + pagination
+src/routes/formasi/[id]/           # detail formasi
+src/routes/bandingkan/             # perbandingan 2-4 formasi
+src/routes/instansi/               # ringkasan 22 instansi
+src/routes/tentang-data/           # sumber, metodologi, disclaimer
+src/lib/components/                # Header, Footer, Autocomplete, FilterPanel, FormasiCard
+src/lib/server/data.ts             # indeks, filter, sort, Haversine (server-only)
+src/lib/server/detail.ts           # detail formasi (server-only)
+src/lib/stores/compare.svelte.ts   # pilihan bandingkan di localStorage
+src/lib/data/*.json                # HASIL GENERATE, jangan edit manual
+src/lib/casn-snapshot.ts           # HASIL GENERATE, angka headline
+static/data/*.json                 # autocomplete jurusan/wilayah
+data/                              # referensi wilayah + koordinat instansi
+scripts/                           # sync-snapshot, build-explorer-data, validate, icons
+docs/ARSITEKTUR.md                 # kontrak URL, skema koordinat, checklist
 ```
 
-Tidak ada `svelte.config.js`: SvelteKit 3 menaruh opsi adapter di
-`vite.config.ts` dalam `sveltekit({ adapter })`.
+## Sumber data
 
-## Sumber data: proyek Scraping CASN
+Semua angka berasal dari `../Scraping CASN`:
 
-Semua angka berasal dari `../Scraping CASN` (Python 3.14 + R 4.6). Yang relevan:
+- `produk_lynk_id/clean_data/formasi_2026_enriched.csv` — 21.429 formasi, 55 kolom.
+- `produk_lynk_id/clean_data/jurusan_x_formasi_2026.csv` — 187.517 pemetaan.
+- `produk_lynk_id/clean_data/ringkasan_instansi_2026.csv` — 22 instansi.
+- `produk_lynk_id/clean_data/audit_summary.json` — sumber kebenaran angka.
+- `produk_lynk_id/clean_data/calibration_params.json` — parameter estimasi.
 
-- `produk_lynk_id/clean_data/audit_summary.json` — sumber tunggal angka situs.
-- `produk_lynk_id/clean_data/ringkasan_instansi_2026.csv` — per instansi: kuota,
-  gaji, rasio historis, estimasi pendaftar.
-- `produk_lynk_id/clean_data/formasi_2026_enriched.csv` — 21.429 baris formasi
-  (jabatan, jenis, lokasi, kualifikasi, estimasi gaji, sinyal peluang).
-- `produk_lynk_id/clean_data/jurusan_x_formasi_2026.csv` — pemetaan jurusan
-  (104 MB, jangan disalin ke repo ini).
-- `produk_lynk_id/02_Aplikasi_Web_Interaktif/CASN_Formasi_Explorer.html` —
-  Explorer lengkap lama (data di-gzip + base64). Bisa jadi acuan fitur.
+Snapshot 2 Des 2026: 22 instansi, 21.429 formasi, 132.498 kursi, 3.094 jurusan.
+Resmi 24 instansi/154.052 kursi (86%); Kemdiktisaintek dan Kemenpora belum
+tayang. Histori 2024: 45.154 formasi, 1.921.627 pelamar SKD, 123.274 lulus.
 
-Pipeline Scraping CASN: `scrape_casn.py` → `06` (Tukin/TPP) → `01` (ETL +
-estimasi) → `02`/`03`/`04`/`05` (Excel, web, grafik, cover). Jangan jalankan
-ulang pipeline dari proyek ini; cukup minta/pastikan hasilnya sudah baru.
+Dataset referensi lokal:
 
-Snapshot terverifikasi 2 Des 2026 (dari `audit_summary.json`):
-
-- Live API: **22 instansi, 21.429 formasi, 132.498 kursi**, 3.094 jurusan unik,
-  187.517 pemetaan jurusan × formasi.
-- Resmi: **24 instansi, 154.052 kursi**; cakupan 86%.
-- Belum tayang di API: Kemdiktisaintek (10.456 kursi) dan Kemenpora.
-- Histori 2024: 45.154 formasi, 1.921.627 pelamar SKD, 123.274 lulus.
+- `data/wilayah-kota.csv` — 514 kabupaten/kota + koordinat (OSM).
+- `data/provinsi.json` — 38 provinsi.
+- `data/instansi-koordinat.json` — 22 kantor pusat + sumber OSM.
 
 ## Alur data
 
-1. Scraping CASN menghasilkan `clean_data/` dan `audit_summary.json`.
-2. `bun run sync:data` membaca JSON itu, memvalidasi field wajib, lalu menulis
-   ulang `src/lib/casn-snapshot.ts` (bertipe, `satisfies CasnSnapshot`).
-3. Halaman mengimpor `casnSnapshot` lewat alias `#lib`; angka diformat
-   `Intl.NumberFormat('id-ID')`.
-4. `bun run build` menghasilkan fungsi Vercel. Build Vercel **tidak** punya
-   akses ke folder `../Scraping CASN`, jadi snapshot harus sudah di-commit.
-5. Deploy: push ke GitHub → Vercel meng-import repo → build `bun run build`.
-   Setelah proyek terhubung, setiap push ke `main` memicu deploy produksi;
-   branch/PR lain mendapat preview URL.
+1. `bun run sync:data` menjalankan tiga skrip berurutan.
+2. `sync-snapshot.mjs` menulis `src/lib/casn-snapshot.ts` dari audit summary.
+3. `build-explorer-data.mjs` membaca CSV, mencocokkan lokasi ke kota/provinsi/
+   instansi, lalu menulis `src/lib/data/*.json` + `static/data/*.json`.
+4. `validate-data.mjs` mencocokkan jumlah, join, kuota, zona, dan geolokasi
+   dengan audit summary; keluar 1 bila gagal.
+5. Halaman memakai `src/lib/server/data.ts` (SSR) dan hanya mengirim hasil
+   terfilter ke browser. Autocomplete memuat JSON statis saat fokus.
+6. `bun run build` menghasilkan fungsi Vercel. Build Vercel **tidak** membaca
+   `../Scraping CASN`; dataset hasil sync harus sudah di-commit.
 
 ## Konvensi
 
 - Bahasa Indonesia ringkas untuk UI dan dokumentasi.
-- Svelte 5 runes (`$props`, `$state`, `$derived`); jangan gaya Svelte 4.
-- Satu sumber angka: `casnSnapshot`. Jangan menulis angka CASN langsung di
-  komponen.
-- Semua data yang tampil harus Non-PII (agregat), tidak boleh data pelamar.
-- Alias impor `#lib/*` (package.json `imports` + tsconfig `paths`).
-- Perubahan warna/tipe teks lewat token di `src/lib/styles/app.css`.
+- Svelte 5 runes; jangan gaya Svelte 4.
+- Alias impor proyek adalah `#lib/*` (SvelteKit 3), bukan `$lib/*`.
+- Dataset besar hanya diimpor dari `#lib/server/*`; jangan pernah dari
+  komponen client.
+- Semua state filter ada di URL agar bisa dibagikan.
+- Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
+- Data yang tampil harus Non-PII (agregat).
+- Warna dan tipografi lewat token `@theme` di `src/app.css`.
 
 ## Jebakan
 
-- **`src/lib/casn-snapshot.ts` generated.** Edit `scripts/sync-snapshot.mjs`,
+- **SvelteKit 3 berbeda dari tutorial SvelteKit 2.** Modul env adalah
+  `$app/env` (bukan `$app/environment`); `goto` memakai opsi `replace`, bukan
+  `keepFocus`; opsi adapter ada di `vite.config.ts`, bukan `svelte.config.js`.
+- **`src/lib/data/*.json` dan `casn-snapshot.ts` generated.** Edit skripnya,
   lalu jalankan `bun run sync:data`. Jangan tambal angka manual.
+- **Dataset eksplorer ±27 MB** (`formasi.json` 8 MB, `formasi-detail.json`
+  17 MB, `jurusan-map.json` 1 MB). Jangan impor ke komponen client.
+- **`jurusan_x_formasi_2026.csv` 104 MB.** Jangan pernah dikirim ke browser.
 - **`audit_summary.json` bisa lebih tua dari scrape terbaru.** Bandingkan
   `generated_at` dengan `scraped_at_utc` di `output/` Scraping CASN.
-- **Jangan klaim cakupan 100%.** API baru memuat 22 dari 24 instansi sampai
-  Kemdiktisaintek dan Kemenpora tayang.
-- **Nama instansi 2026 tidak selalu sama dengan 2024** (Kemendukbangga vs BKKBN,
-  Kemenkop vs Kemenkop UKM). Cocokkan lewat kode, bukan nama.
-- **Folder proyek berisi spasi.** Selalu kutip path di shell; path default
-  `sync:data` mengasumsikan folder saudara bernama `Scraping CASN`.
-- **Jangan salin CSV besar** (`jurusan_x_formasi_2026.csv` 104 MB) ke repo.
-  Untuk Explorer, ekstrak agregat yang dibutuhkan saja.
-- **`adapter-auto` sudah diganti `adapter-vercel`.** Jangan mengembalikannya
-  tanpa alasan; itu membuat build Vercel bergantung deteksi otomatis.
-- **`scripts/*.mjs` tidak ikut `svelte-check`** karena `tsconfig.include` hanya
-  `src` dan `vite.config.ts`. Uji skrip dengan menjalankannya langsung.
-- **Data 2026 masih bergerak.** Saat dua instansi tayang, jalankan ulang
-  pipeline Scraping CASN lalu `bun run sync:data`; jangan edit snapshot manual.
+- **Jangan klaim cakupan 100%.** API baru memuat 22 dari 24 instansi.
+- **Jarak selalu perkiraan.** 60,2% formasi cocok ke kota, sisanya provinsi atau
+  kantor pusat instansi. Jangan hapus label `≈`/“perkiraan”.
+- **Koordinat OSM bisa salah/ambigu.** Kementerian Kehutanan, Kemenag, dan BSSN
+  sudah di-override manual di `data/instansi-koordinat.json`.
+- **Sosial media kosong secara default.** Isi `socials` di `src/lib/site.ts`;
+  jangan mengarang URL.
+- **Service worker punya versi cache.** Naikkan `VERSION` di `static/sw.js` bila
+  strategi cache berubah, agar pengguna tidak tertahan versi lama.
+- **`bun run sync:data` butuh folder saudara `Scraping CASN`.** Di CI/Vercel
+  jangan jalankan sync; cukup pakai data yang sudah di-commit.
+- **Skrip `.mjs` tidak ikut `svelte-check`.** Uji dengan menjalankannya langsung.
+- **Folder proyek berisi spasi.** Selalu kutip path di shell.
 
 ## Definition of done
 
 - [ ] `bun run check` 0 error dan `bun run build` sukses.
-- [ ] `bun run sync:data` dijalankan bila data Scraping CASN berubah.
-- [ ] Angka di halaman sama dengan `audit_summary.json`.
-- [ ] Tidak ada data PII atau CSV mentah besar yang masuk repo.
-- [ ] `AGENTS.md` diperbarui bila perintah, struktur, atau alur data berubah.
+- [ ] `bun run sync:data` dijalankan bila data Scraping CASN berubah; validasi OK.
+- [ ] Angka headline sama dengan `audit_summary.json`.
+- [ ] Tidak ada PII atau CSV besar yang masuk repo.
+- [ ] Lighthouse mobile ≥ 90 untuk performance, accessibility, best practices,
+      dan SEO pada beranda, formasi, detail, instansi, dan bandingkan.
+- [ ] Diuji di viewport 390 px tanpa overflow horizontal.
+- [ ] `AGENTS.md` dan `docs/ARSITEKTUR.md` diperbarui bila alur berubah.
 
 ## Pemeliharaan
 
-Perbarui file ini pada perubahan yang sama bila:
-
-- perintah jalankan/build/uji berubah;
-- dependensi atau versi stack berubah;
-- struktur folder atau alur data berubah;
-- ditemukan jebakan baru.
-
-Ubah baris `Terakhir diverifikasi` setiap kali memverifikasi ulang.
+Perbarui file ini pada perubahan yang sama bila perintah, dependensi, struktur,
+alur data, atau jebakan berubah. Ubah baris `Terakhir diverifikasi` setiap kali
+memverifikasi ulang.

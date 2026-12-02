@@ -1,0 +1,119 @@
+<script lang="ts">
+	import { page } from '$app/state';
+	import { onMount } from 'svelte';
+	import Logo from '#lib/components/Logo.svelte';
+	import SocialLinks from '#lib/components/SocialLinks.svelte';
+	import { site } from '#lib/site';
+	import { compare } from '#lib/stores/compare.svelte';
+
+	const nav = [
+		{ href: '/formasi', label: 'Formasi' },
+		{ href: '/instansi', label: 'Instansi' },
+		{ href: '/bandingkan', label: 'Bandingkan' },
+		{ href: '/tentang-data', label: 'Tentang Data' }
+	];
+
+	let buka = $state(false);
+	let jumlah = $derived(compare.ids.length);
+
+	onMount(() => compare.muat());
+
+	$effect(() => {
+		page.url.pathname;
+		buka = false;
+	});
+
+	function aktif(href: string): boolean {
+		const path = page.url.pathname;
+		return path === href || (href !== '/' && path.startsWith(`${href}/`));
+	}
+</script>
+
+<header class="sticky top-0 z-30 border-b border-line/80 bg-white/90 backdrop-blur">
+	<div class="container-page flex h-16 items-center justify-between gap-3">
+		<Logo />
+
+		<nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+			{#each nav as item (item.href)}
+				<a
+					href={item.href}
+					class="rounded-lg px-3 py-2 text-sm font-medium transition {aktif(item.href)
+						? 'bg-langit-soft text-ink'
+						: 'text-muted hover:bg-paper hover:text-ink'}"
+				>
+					{item.label}
+				</a>
+			{/each}
+		</nav>
+
+		<div class="flex items-center gap-2">
+			<a
+				href="/bandingkan"
+				class="hidden items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink transition hover:border-langit-strong hover:bg-langit-soft sm:flex"
+			>
+				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<path d="M4 7h16M4 12h10M4 17h7" stroke-linecap="round" />
+				</svg>
+				<span class="hidden sm:inline">Bandingkan</span>
+				{#if jumlah > 0}
+					<span class="rounded-full bg-scarlet px-1.5 py-0.5 text-[10px] font-bold text-white">
+						{jumlah}
+					</span>
+				{/if}
+			</a>
+
+			<div class="hidden lg:block">
+				<SocialLinks />
+			</div>
+
+			<button
+				type="button"
+				class="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-ink md:hidden"
+				aria-expanded={buka}
+				aria-controls="menu-mobile"
+				aria-label={buka ? 'Tutup menu' : 'Buka menu'}
+				onclick={() => (buka = !buka)}
+			>
+				{#if buka}
+					<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+					</svg>
+				{:else}
+					<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+					</svg>
+				{/if}
+			</button>
+		</div>
+	</div>
+
+	{#if buka}
+		<div id="menu-mobile" class="border-t border-line bg-white md:hidden">
+			<nav class="container-page flex flex-col py-2" aria-label="Navigasi seluler">
+				{#each nav as item (item.href)}
+					<a
+						href={item.href}
+						class="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-semibold {aktif(
+							item.href
+						)
+							? 'bg-langit-soft text-ink'
+							: 'text-muted'}"
+					>
+						{item.label}
+						{#if item.href === '/bandingkan' && jumlah > 0}
+							<span class="rounded-full bg-scarlet px-2 py-0.5 text-[10px] font-bold text-white">
+								{jumlah}
+							</span>
+						{/if}
+					</a>
+				{/each}
+				{#if site.socials.instagram || site.socials.youtube}
+					<div class="mt-2 flex items-center justify-between border-t border-line px-3 py-3">
+						<span class="text-xs text-muted">Ikuti Radar Formasi</span>
+						<SocialLinks />
+					</div>
+				{/if}
+			</nav>
+		</div>
+	{/if}
+</header>

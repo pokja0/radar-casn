@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Radar Formasi">
+	<rect width="512" height="512" rx="112" fill="#c2e1f6" />
+	<g fill="none" stroke="#0f172a" stroke-linecap="round">
+		<circle cx="256" cy="256" r="150" stroke-width="20" opacity="0.22" />
+		<circle cx="256" cy="256" r="96" stroke-width="20" opacity="0.4" />
+		<path d="M256 256 366 146" stroke-width="22" />
+	</g>
+	<circle cx="256" cy="256" r="26" fill="#cf2330" />
+	<circle cx="366" cy="146" r="18" fill="#0f172a" />
+</svg>

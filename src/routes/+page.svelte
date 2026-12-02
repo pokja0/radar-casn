@@ -1,443 +1,237 @@
 <script lang="ts">
-	import { casnSnapshot } from '#lib/casn-snapshot';
+	import { goto } from '$app/navigation';
+	import Autocomplete from '#lib/components/Autocomplete.svelte';
+	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
+	import { angka, angka1, persen } from '#lib/format';
+	import type { PageData } from './$types';
 
-	const nf = new Intl.NumberFormat('id-ID');
+	let { data }: { data: PageData } = $props();
 
-	const stats = [
+	interface Pilihan {
+		value: string;
+		label: string;
+	}
+
+	let jurusan = $state<Pilihan | null>(null);
+	let wilayah = $state<Pilihan | null>(null);
+
+	function cari(event: SubmitEvent) {
+		event.preventDefault();
+		const params = new URLSearchParams();
+		if (jurusan) params.set('jurusan', jurusan.value);
+		if (wilayah) params.set('wilayah', wilayah.value);
+		goto(`/formasi${params.size ? `?${params}` : ''}`);
+	}
+
+	const langkah = [
 		{
-			label: 'Instansi tayang',
-			value: casnSnapshot.live.instansi,
-			note: `dari ${casnSnapshot.resmi.instansi} instansi resmi`
+			judul: 'Pilih jurusan',
+			isi: 'Ketik jurusanmu. 3.094 jurusan sudah dipetakan ke formasi yang menerimanya.'
 		},
 		{
-			label: 'Formasi live',
-			value: casnSnapshot.live.formasi,
-			note: 'hasil scrape SSCASN BKN'
+			judul: 'Tentukan lokasi',
+			isi: 'Pilih kota/kabupaten untuk melihat perkiraan jarak ke lokasi penempatan.'
 		},
 		{
-			label: 'Kursi tersedia',
-			value: casnSnapshot.live.kuota,
-			note: `cakupan ${casnSnapshot.resmi.cakupanPersen}% kuota nasional`
-		},
-		{
-			label: 'Jurusan unik',
-			value: casnSnapshot.live.jurusanUnik,
-			note: `${nf.format(casnSnapshot.live.pemetaanJurusanFormasi)} pemetaan jurusan × formasi`
+			judul: 'Bandingkan',
+			isi: 'Urutkan menurut peluang, jarak, kuota, atau skor SKD. Simpan 2–4 formasi favorit.'
 		}
-	];
-
-	const status = [
-		{ state: 'selesai', title: 'Kerangka SvelteKit + Bun', detail: 'Halaman hello world, TypeScript, adapter Vercel.' },
-		{ state: 'selesai', title: 'Sinkronisasi angka CASN', detail: 'bun run sync:data menarik audit_summary.json dari Scraping CASN.' },
-		{ state: 'berjalan', title: 'Repo GitHub + deploy Vercel', detail: 'Push pertama dan import proyek di dashboard Vercel.' },
-		{ state: 'berikutnya', title: 'Explorer formasi 2026', detail: 'Filter instansi, jabatan, jurusan, dan lokasi penempatan.' },
-		{ state: 'nanti', title: 'Estimasi peluang & ekspor', detail: 'Rasio pendaftar, skor historis, dan unduhan Excel.' }
 	];
 </script>
 
 <svelte:head>
-	<title>Radar Formasi — Hello World</title>
+	<title>{data.ringkas.formasi.toLocaleString('id-ID')} formasi CPNS 2026 — Radar Formasi</title>
 </svelte:head>
 
-<header class="topbar">
-	<div class="wrap topbar__inner">
-		<div class="brand">
-			<span class="brand__dot" aria-hidden="true"></span>
-			<span>Radar Formasi</span>
-		</div>
-		<div class="topbar__tags">
-			<span class="tag">v0.1 · hello world</span>
-			<span class="tag tag--live">SvelteKit + Bun</span>
-		</div>
-	</div>
-</header>
+<section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-langit-soft via-white to-paper">
+	<div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-langit-strong/30"></div>
+	<div class="pointer-events-none absolute -right-10 top-10 h-64 w-64 rounded-full border border-langit-strong/25"></div>
+	<div class="pointer-events-none absolute right-24 top-32 h-24 w-24 rounded-full border border-scarlet/30"></div>
 
-<main class="wrap">
-	<section class="hero">
-		<p class="eyebrow">CASN 2026 · purwarupa</p>
-		<h1>Halo, dunia.<br /><span class="hero__accent">Ini Radar Formasi.</span></h1>
-		<p class="hero__lead">
-			Kerangka awal situs untuk membaca peluang formasi CPNS 2026 dari data resmi
-			SSCASN BKN. Halaman ini sengaja masih sederhana: fokusnya menyiapkan fondasi
-			SvelteKit, Bun, GitHub, dan Vercel.
+	<div class="container-page relative py-12 sm:py-16 lg:py-20">
+		<p class="text-xs font-bold uppercase tracking-[0.16em] text-scarlet">
+			CPNS 2026 · Data SSCASN BKN
+		</p>
+		<h1 class="mt-3 max-w-3xl text-[32px] font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+			Cari formasi CPNS yang <span class="text-scarlet">cocok</span> dengan jurusan dan lokasimu.
+		</h1>
+		<p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+			Bandingkan kuota, estimasi persaingan, skor SKD acuan, dan jarak ke lokasi penempatan.
+			Semua dari {angka(data.ringkas.formasi)} formasi live dan {angka(data.ringkas.kuota)} kursi.
 		</p>
 
-		<div class="hero__actions">
-			<a class="btn btn--primary" href="https://github.com/pokja0/radar-formasi">Repo GitHub</a>
-			<a class="btn" href="https://svelte.dev/docs/kit">Dokumentasi SvelteKit</a>
+		<form onsubmit={cari} class="card-base mt-7 p-3 shadow-sm sm:p-4">
+			<div class="grid gap-3 md:grid-cols-[1fr_1fr_auto]">
+				<div>
+					<label for="cari-jurusan" class="field-label">Jurusan saya</label>
+					<Autocomplete
+						id="cari-jurusan"
+						tipe="jurusan"
+						placeholder="Contoh: Akuntansi"
+						onselect={(opsi) => (jurusan = opsi)}
+					/>
+				</div>
+				<div>
+					<label for="cari-wilayah" class="field-label">Lokasi saya</label>
+					<Autocomplete
+						id="cari-wilayah"
+						tipe="wilayah"
+						placeholder="Contoh: Surabaya"
+						onselect={(opsi) => (wilayah = opsi)}
+					/>
+				</div>
+				<div class="flex items-end">
+					<button type="submit" class="btn-primary h-[46px] w-full md:w-auto md:px-6">
+						Cari formasi
+						<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+							<path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</button>
+				</div>
+			</div>
+			<p class="mt-3 px-1 text-[11px] text-muted">
+				Mulai dari jurusan saja, atau tambahkan lokasi untuk melihat jarak. Tidak perlu daftar akun.
+			</p>
+		</form>
+
+		<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-muted">
+			<span class="inline-flex items-center gap-1.5">
+				<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Data resmi SSCASN BKN
+			</span>
+			<span class="inline-flex items-center gap-1.5">
+				<span class="h-1.5 w-1.5 rounded-full bg-langit-strong"></span> Estimasi transparan
+			</span>
+			<span class="inline-flex items-center gap-1.5">
+				<span class="h-1.5 w-1.5 rounded-full bg-scarlet"></span> Non-PII, tanpa data pelamar
+			</span>
 		</div>
+	</div>
+</section>
 
-		<dl class="meta">
-			<div>
-				<dt>Sumber data</dt>
-				<dd>{casnSnapshot.source}</dd>
+<section class="container-page -mt-5">
+	<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+		{#each [{ label: 'Formasi live', nilai: data.ringkas.formasi }, { label: 'Kursi tersedia', nilai: data.ringkas.kuota }, { label: 'Instansi', nilai: data.ringkas.instansi }, { label: 'Jurusan unik', nilai: data.ringkas.jurusan }] as stat (stat.label)}
+			<div class="card-base px-4 py-3.5">
+				<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
+				<p class="mt-0.5 text-xl font-extrabold tracking-tight sm:text-2xl">{angka(stat.nilai)}</p>
 			</div>
-			<div>
-				<dt>Snapshot</dt>
-				<dd>{casnSnapshot.generatedAt}</dd>
-			</div>
-		</dl>
-	</section>
-
-	<section class="stats" aria-label="Ringkasan data CASN 2026">
-		{#each stats as stat (stat.label)}
-			<article class="card stat">
-				<p class="stat__label">{stat.label}</p>
-				<p class="stat__value">{nf.format(stat.value)}</p>
-				<p class="stat__note">{stat.note}</p>
-			</article>
 		{/each}
-	</section>
-
-	<section class="grid">
-		<article class="card panel">
-			<h2>Cakupan data</h2>
-			<p>
-				Total resmi <strong>{casnSnapshot.resmi.instansi} instansi</strong> dengan
-				<strong>{nf.format(casnSnapshot.resmi.kuota)} kursi</strong>. API SSCASN
-				baru memuat {casnSnapshot.live.instansi} instansi
-				({casnSnapshot.resmi.cakupanPersen}% kuota), jadi angka di situs ini belum
-				boleh diklaim 100%.
-			</p>
-			<ul class="list">
-				{#each casnSnapshot.resmi.instansiBelumTayang as instansi (instansi)}
-					<li><span class="tag tag--warn">belum tayang</span> {instansi}</li>
-				{/each}
-			</ul>
-			<p class="fine">
-				Histori 2024 sebagai pembanding: {nf.format(casnSnapshot.historis.formasiUnik2024)}
-				formasi, {nf.format(casnSnapshot.historis.pelamarSkd2024)} pelamar SKD,
-				{nf.format(casnSnapshot.historis.lulus2024)} lulus.
-			</p>
-		</article>
-
-		<article class="card panel">
-			<h2>Status pembangunan</h2>
-			<ol class="steps">
-				{#each status as item, i (item.title)}
-					<li class="step step--{item.state}">
-						<span class="step__index">{i + 1}</span>
-						<span>
-							<strong>{item.title}</strong>
-							<span class="step__detail">{item.detail}</span>
-						</span>
-					</li>
-				{/each}
-			</ol>
-		</article>
-	</section>
-
-	<section class="card panel note">
-		<h2>Cara data mengalir</h2>
-		<pre class="flow">SSCASN BKN → Scraping CASN → clean_data/ → src/lib/casn-snapshot.ts → halaman ini</pre>
-		<p class="fine">
-			Halaman tidak pernah membaca data pribadi pelamar. Semua angka berasal dari
-			agregat Non-PII di proyek Scraping CASN dan diperbarui lewat
-			<code>bun run sync:data</code>, bukan diketik manual.
-		</p>
-	</section>
-</main>
-
-<footer class="footer">
-	<div class="wrap footer__inner">
-		<p>Radar Formasi · Svelte 5 + SvelteKit 3 + Bun</p>
-		<p class="muted">Snapshot data {casnSnapshot.syncedAt} · Non-PII</p>
 	</div>
-</footer>
+</section>
 
-<style>
-	.topbar {
-		border-bottom: 1px solid var(--line);
-		background: color-mix(in oklab, var(--surface) 75%, transparent);
-		backdrop-filter: blur(10px);
-		position: sticky;
-		top: 0;
-		z-index: 10;
-	}
+<section class="container-page mt-4 grid gap-3 sm:grid-cols-3">
+	<div class="card-base flex items-center gap-3 px-4 py-3">
+		<span class="rounded-lg bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700">
+			{angka(data.zona.tinggi)}
+		</span>
+		<p class="text-xs text-muted"><strong class="text-ink">Peluang tinggi</strong> menurut histori</p>
+	</div>
+	<div class="card-base flex items-center gap-3 px-4 py-3">
+		<span class="rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700">
+			{angka(data.zona.sedang)}
+		</span>
+		<p class="text-xs text-muted"><strong class="text-ink">Persaingan sedang</strong> dan formasi baru</p>
+	</div>
+	<div class="card-base flex items-center gap-3 px-4 py-3">
+		<span class="rounded-lg bg-rose-50 px-2 py-1 text-xs font-bold text-rose-700">
+			{angka(data.zona.ketat)}
+		</span>
+		<p class="text-xs text-muted"><strong class="text-ink">Perlu waspada</strong> kuota/lokasi</p>
+	</div>
+</section>
 
-	.topbar__inner {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding-block: 0.9rem;
-	}
+<section class="container-page mt-12">
+	<div class="flex items-end justify-between gap-4">
+		<div>
+			<p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Mulai cepat</p>
+			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Jurusan paling banyak formasinya</h2>
+		</div>
+		<a href="/formasi" class="hidden text-sm font-semibold text-scarlet hover:underline sm:block">
+			Lihat semua jurusan
+		</a>
+	</div>
+	<div class="mt-4 flex flex-wrap gap-2">
+		{#each data.populer as j (j.s)}
+			<a
+				href="/formasi?jurusan={j.s}"
+				class="chip transition hover:border-langit-strong hover:bg-langit-soft hover:text-ink"
+			>
+				{j.n}
+				<span class="text-[10px] text-muted">{angka(j.c)}</span>
+			</a>
+		{/each}
+	</div>
+</section>
 
-	.brand {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		font-weight: 700;
-		letter-spacing: -0.01em;
-	}
+<section class="container-page mt-12">
+	<div class="flex items-end justify-between gap-4">
+		<div>
+			<p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Instansi</p>
+			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Kuota terbesar 2026</h2>
+		</div>
+		<a href="/instansi" class="text-sm font-semibold text-scarlet hover:underline">Semua instansi</a>
+	</div>
 
-	.brand__dot {
-		width: 0.65rem;
-		height: 0.65rem;
-		border-radius: 999px;
-		background: var(--accent);
-		box-shadow: 0 0 0 5px color-mix(in oklab, var(--accent) 18%, transparent);
-	}
+	<div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+		{#each data.instansi as inst (inst.slug)}
+			<a
+				href="/formasi?instansi={inst.slug}"
+				class="card-base group flex flex-col gap-3 p-4 transition hover:border-langit-strong hover:shadow-sm"
+			>
+				<div class="flex items-start justify-between gap-2">
+					<p class="text-sm font-bold leading-snug text-ink group-hover:text-scarlet">
+						{inst.nama}
+					</p>
+					<ZoneBadge zona={inst.zona} ringkas />
+				</div>
+				<div class="grid grid-cols-3 gap-2 text-center">
+					<div>
+						<p class="text-[10px] uppercase tracking-wide text-muted">Kursi</p>
+						<p class="text-sm font-bold">{angka(inst.kuota)}</p>
+					</div>
+					<div>
+						<p class="text-[10px] uppercase tracking-wide text-muted">Formasi</p>
+						<p class="text-sm font-bold">{angka(inst.formasi)}</p>
+					</div>
+					<div>
+						<p class="text-[10px] uppercase tracking-wide text-muted">Terisi 2024</p>
+						<p class="text-sm font-bold">{persen(inst.fill24)}</p>
+					</div>
+				</div>
+				<p class="text-[11px] text-muted">
+					Rasio 2024{' '}<strong class="text-ink">1 : {angka1(inst.rasio24)}</strong> · estimasi 2026{' '}
+					<strong class="text-ink">1 : {angka1(inst.estRasio)}</strong>
+				</p>
+			</a>
+		{/each}
+	</div>
+</section>
 
-	.topbar__tags {
-		display: flex;
-		gap: 0.4rem;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-	}
+<section class="container-page mt-12">
+	<div class="card-base overflow-hidden">
+		<div class="grid gap-0 sm:grid-cols-3">
+			{#each langkah as item, i (item.judul)}
+				<div class="border-b border-line p-5 last:border-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
+					<span class="flex h-8 w-8 items-center justify-center rounded-full bg-langit-soft text-sm font-extrabold text-ink">
+						{i + 1}
+					</span>
+					<h3 class="mt-3 text-sm font-bold">{item.judul}</h3>
+					<p class="mt-1 text-xs leading-relaxed text-muted">{item.isi}</p>
+				</div>
+			{/each}
+		</div>
+	</div>
+</section>
 
-	.hero {
-		padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem;
-	}
-
-	h1 {
-		margin: 0;
-		font-size: clamp(2.3rem, 6vw, 4rem);
-		line-height: 1.05;
-		letter-spacing: -0.035em;
-	}
-
-	.hero__accent {
-		color: var(--accent);
-	}
-
-	.hero__lead {
-		max-width: 60ch;
-		margin: 1.25rem 0 0;
-		font-size: 1.05rem;
-		color: var(--muted);
-	}
-
-	.hero__actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
-		margin-top: 1.5rem;
-	}
-
-	.btn {
-		display: inline-flex;
-		align-items: center;
-		padding: 0.6rem 1.05rem;
-		border-radius: 10px;
-		border: 1px solid var(--line);
-		background: var(--surface);
-		color: var(--text);
-		font-weight: 600;
-		font-size: 0.92rem;
-		text-decoration: none;
-		transition:
-			transform 0.15s ease,
-			border-color 0.15s ease;
-	}
-
-	.btn:hover {
-		transform: translateY(-1px);
-		border-color: var(--accent);
-	}
-
-	.btn--primary {
-		background: var(--accent);
-		border-color: var(--accent);
-		color: #04140f;
-	}
-
-	.meta {
-		display: grid;
-		gap: 0.9rem;
-		margin: 2rem 0 0;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-	}
-
-	.meta div {
-		border-left: 2px solid var(--line);
-		padding-left: 0.8rem;
-	}
-
-	.meta dt {
-		font-size: 0.74rem;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		color: var(--muted);
-		font-weight: 700;
-	}
-
-	.meta dd {
-		margin: 0.15rem 0 0;
-		font-size: 0.9rem;
-		overflow-wrap: anywhere;
-	}
-
-	.stats {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-		gap: 0.9rem;
-	}
-
-	.stat {
-		padding: 1.1rem 1.15rem;
-	}
-
-	.stat__label {
-		margin: 0;
-		font-size: 0.8rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--muted);
-	}
-
-	.stat__value {
-		margin: 0.45rem 0 0.2rem;
-		font-size: clamp(1.6rem, 3vw, 2.1rem);
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.stat__note {
-		margin: 0;
-		font-size: 0.82rem;
-		color: var(--muted);
-	}
-
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-		gap: 0.9rem;
-		margin-top: 0.9rem;
-	}
-
-	.panel {
-		padding: 1.35rem 1.4rem;
-	}
-
-	.panel h2 {
-		margin: 0 0 0.7rem;
-		font-size: 1.05rem;
-		letter-spacing: -0.01em;
-	}
-
-	.panel p {
-		margin: 0 0 0.75rem;
-	}
-
-	.list {
-		list-style: none;
-		margin: 0 0 0.75rem;
-		padding: 0;
-		display: grid;
-		gap: 0.45rem;
-		font-size: 0.9rem;
-	}
-
-	.list li {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.5rem;
-	}
-
-	.list .tag {
-		flex: none;
-		margin-top: 0.1rem;
-	}
-
-	.fine {
-		font-size: 0.84rem;
-		color: var(--muted);
-		margin: 0;
-	}
-
-	.steps {
-		list-style: none;
-		counter-reset: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		gap: 0.75rem;
-	}
-
-	.step {
-		display: flex;
-		gap: 0.7rem;
-		font-size: 0.92rem;
-	}
-
-	.step__index {
-		flex: none;
-		width: 1.5rem;
-		height: 1.5rem;
-		display: grid;
-		place-items: center;
-		border-radius: 999px;
-		border: 1px solid var(--line);
-		font-size: 0.75rem;
-		font-weight: 700;
-		color: var(--muted);
-	}
-
-	.step--selesai .step__index {
-		background: var(--accent-soft);
-		border-color: color-mix(in oklab, var(--accent) 40%, var(--line));
-		color: var(--accent);
-	}
-
-	.step--berjalan .step__index {
-		background: var(--warn-soft);
-		border-color: color-mix(in oklab, var(--warn) 40%, var(--line));
-		color: var(--warn);
-	}
-
-	.step__detail {
-		display: block;
-		color: var(--muted);
-		font-size: 0.84rem;
-	}
-
-	.note {
-		margin-top: 0.9rem;
-		margin-bottom: 3rem;
-	}
-
-	.flow {
-		margin: 0 0 0.75rem;
-		padding: 0.8rem 0.9rem;
-		background: var(--surface-2);
-		border-radius: 10px;
-		border: 1px solid var(--line);
-		font-size: 0.82rem;
-		overflow-x: auto;
-		white-space: pre;
-	}
-
-	code {
-		font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
-		font-size: 0.88em;
-		background: var(--surface-2);
-		padding: 0.1rem 0.35rem;
-		border-radius: 6px;
-	}
-
-	.footer {
-		border-top: 1px solid var(--line);
-		padding-block: 1.2rem;
-	}
-
-	.footer__inner {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1rem;
-		justify-content: space-between;
-		font-size: 0.84rem;
-	}
-
-	.footer p {
-		margin: 0;
-	}
-
-	@media (max-width: 560px) {
-		.topbar__tags .tag:not(.tag--live) {
-			display: none;
-		}
-	}
-</style>
+<section class="container-page mt-10 mb-4">
+	<div class="rounded-card border border-langit-strong/40 bg-langit-soft/60 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+		<div>
+			<h2 class="text-sm font-bold">Angka estimasi, bukan janji</h2>
+			<p class="mt-1 max-w-2xl text-xs leading-relaxed text-muted">
+				Rasio persaingan dan skor SKD dihitung dari histori 2021–2024 dengan metode yang
+				didokumentasikan. Selalu cek pengumuman resmi SSCASN sebelum mendaftar.
+			</p>
+		</div>
+		<a href="/tentang-data" class="btn-secondary mt-4 shrink-0 text-xs sm:mt-0">Baca metodologi</a>
+	</div>
+</section>

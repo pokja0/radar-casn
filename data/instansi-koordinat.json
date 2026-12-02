@@ -1,0 +1,161 @@
+{
+	"sumber": "OpenStreetMap via Nominatim/Overpass (© OpenStreetMap contributors, ODbL)",
+	"diperiksa": "2026-12-02",
+	"catatan": "Titik adalah perkiraan kantor pusat. Formasi dengan penempatan daerah memakai centroid kota/kabupaten dari lokasi_penempatan bila terdeteksi, lalu centroid provinsi.",
+	"instansi": [
+		{
+			"nama": "Kementerian Kehutanan",
+			"lat": -6.2074965,
+			"lon": 106.7996665,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 496025644 (Gedung Manggala Wanabakti)"
+		},
+		{
+			"nama": "Kementerian Kesehatan",
+			"lat": -6.2301947,
+			"lon": 106.8325655,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 28715161"
+		},
+		{
+			"nama": "Kementerian Imigrasi dan Pemasyarakatan",
+			"lat": -6.2228986,
+			"lon": 106.8318925,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 484502576 (kompleks Kemenkumham)"
+		},
+		{
+			"nama": "Badan Pusat Statistik",
+			"lat": -6.1652252,
+			"lon": 106.8372921,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 520217562"
+		},
+		{
+			"nama": "Kementerian Agama",
+			"lat": -6.1719568,
+			"lon": 106.8333805,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM/Nominatim (Jl. Lapangan Banteng Barat)"
+		},
+		{
+			"nama": "Mahkamah Agung RI",
+			"lat": -6.170367,
+			"lon": 106.8264562,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 28703035"
+		},
+		{
+			"nama": "Kementerian Pendidikan Dasar dan Menengah",
+			"lat": -6.2252237,
+			"lon": 106.8018603,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 122159938 (kompleks Senayan)"
+		},
+		{
+			"nama": "Kementerian Pertanian",
+			"lat": -6.2962309,
+			"lon": 106.8232822,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM/Nominatim (Jl. RM Harsono)"
+		},
+		{
+			"nama": "Kementerian Kelautan dan Perikanan",
+			"lat": -6.1790995,
+			"lon": 106.8345523,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 497570488"
+		},
+		{
+			"nama": "Badan Pengawasan Keuangan dan Pembangunan",
+			"lat": -6.1925847,
+			"lon": 106.871331,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 493861689"
+		},
+		{
+			"nama": "Kementerian Keuangan",
+			"lat": -6.1706232,
+			"lon": 106.8381327,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM relation 8723991"
+		},
+		{
+			"nama": "Kejaksaan Republik Indonesia",
+			"lat": -6.240931,
+			"lon": 106.7978644,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 28715532"
+		},
+		{
+			"nama": "Badan Gizi Nasional",
+			"lat": -6.1829091,
+			"lon": 106.8329232,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM node 13195356007"
+		},
+		{
+			"nama": "Kementerian Hukum",
+			"lat": -6.2228986,
+			"lon": 106.8318925,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 484502576 (kompleks Kemenkumham)"
+		},
+		{
+			"nama": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+			"lat": -6.2549346,
+			"lon": 106.8814787,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 496846579 (BKKBN)"
+		},
+		{
+			"nama": "Kementerian Hak Asasi Manusia",
+			"lat": -6.2228986,
+			"lon": 106.8318925,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 484502576 (kompleks Kemenkumham)"
+		},
+		{
+			"nama": "Kementerian Koperasi",
+			"lat": -6.2191708,
+			"lon": 106.8305993,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM/Nominatim (Jl. H.R. Rasuna Said)"
+		},
+		{
+			"nama": "Badan Pemeriksa Keuangan",
+			"lat": -6.205593,
+			"lon": 106.8028366,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 505527809"
+		},
+		{
+			"nama": "Kepolisian Negara",
+			"lat": -6.2393705,
+			"lon": 106.801586,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM node 6948483690 (Mabes Polri)"
+		},
+		{
+			"nama": "Badan Intelijen Negara",
+			"lat": -6.2684439,
+			"lon": 106.8525577,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM way 912445329"
+		},
+		{
+			"nama": "Kementerian Luar Negeri",
+			"lat": -6.1744274,
+			"lon": 106.8339135,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM/Nominatim (Jl. Pejambon)"
+		},
+		{
+			"nama": "Badan Siber dan Sandi Negara",
+			"lat": -6.4091069,
+			"lon": 106.7419336,
+			"akurasi": "kantor pusat",
+			"sumber": "OSM/Nominatim (Jl. Sawangan, Depok)"
+		}
+	]
+}

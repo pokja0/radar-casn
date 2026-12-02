@@ -1,8 +1,20 @@
 # Radar Formasi
 
-Situs untuk menjelajah peluang formasi CPNS 2026 dari data resmi SSCASN BKN.
-Tahap ini masih kerangka hello world: fokus pada fondasi SvelteKit + Bun,
-GitHub, dan Vercel, dengan ringkasan angka CASN yang sudah tersinkron.
+Situs mobile-first untuk menjelajah peluang formasi CPNS 2026 menurut jurusan,
+lokasi, dan estimasi persaingan. Dibangun dengan SvelteKit 3, Svelte 5, Bun, dan
+Tailwind CSS 4; data berasal dari pipeline **Scraping CASN** (Non-PII).
+
+## Halaman
+
+| Rute | Isi |
+|---|---|
+| `/` | Hero, pencarian jurusan + lokasi, ringkasan angka, instansi terbesar |
+| `/formasi` | Daftar hasil dengan filter, sorting, jarak, dan pagination |
+| `/formasi/[id]` | Detail formasi, kualifikasi, histori, SKD acuan, jarak |
+| `/bandingkan` | Perbandingan 2–4 formasi side-by-side |
+| `/instansi` | Ringkasan 22 instansi + histori 2021/2024 |
+| `/tentang-data` | Sumber dataset, metode estimasi, geolokasi, disclaimer |
+| `/tentang` | Profil proyek dan tautan sosial |
 
 ## Jalankan
 
@@ -13,19 +25,28 @@ bun run dev
 
 Buka `http://localhost:5173`.
 
-## Sinkron angka data
-
-Angka di halaman berasal dari proyek `Scraping CASN` (folder saudara):
+## Sinkron data
 
 ```bash
 bun run sync:data
 ```
 
-Perintah ini membaca `produk_lynk_id/clean_data/audit_summary.json` lalu menulis
-ulang `src/lib/casn-snapshot.ts`. Bila foldernya bukan `../Scraping CASN`:
+Perintah ini menjalankan tiga langkah:
+
+1. `scripts/sync-snapshot.mjs` → `src/lib/casn-snapshot.ts`
+2. `scripts/build-explorer-data.mjs` → `src/lib/data/*.json` dan `static/data/*.json`
+3. `scripts/validate-data.mjs` → membandingkan hasil dengan `audit_summary.json`
+
+Sumber default: folder saudara `../Scraping CASN`. Bila berbeda:
 
 ```bash
 CASN_DIR="/path/ke/Scraping CASN" bun run sync:data
+```
+
+Validasi saja:
+
+```bash
+bun run validate:data
 ```
 
 ## Uji dan build
@@ -36,22 +57,40 @@ bun run build
 bun run preview
 ```
 
+## Ikon PWA
+
+Ganti `static/logo.svg` lalu:
+
+```bash
+bun run build:icons
+```
+
+Menghasilkan ikon 192/512, maskable, dan apple-touch-icon.
+
 ## Deploy ke Vercel
 
 1. Push repo ini ke GitHub.
-2. Di Vercel: **Add New → Project**, import repo `radar-formasi`.
-3. Framework terdeteksi **SvelteKit**; build `bun run build`, install
-   `bun install` (Vercel membaca `bun.lock`).
-4. Tidak perlu environment variable untuk tahap hello world.
+2. Vercel: **Add New → Project**, import repo.
+3. Framework SvelteKit; build `bun run build`, install `bun install`.
+4. Tidak ada environment variable yang dibutuhkan.
 
-Setelah proyek terhubung, setiap push ke `main` otomatis memicu deploy
-produksi, dan branch lain mendapat preview URL. Jadi progres terbaru langsung
-tampil di domain Vercel tanpa langkah manual.
+Build Vercel tidak membaca folder `../Scraping CASN`, jadi dataset hasil
+`sync:data` harus sudah di-commit. Setiap push ke `main` memicu deploy produksi.
 
-Build Vercel tidak membaca folder `../Scraping CASN`, jadi snapshot angka harus
-sudah di-commit sebelum push.
+## Sosial media
 
-## Data
+Isi URL di `src/lib/site.ts` pada `socials.instagram` dan `socials.youtube`.
+Ikon akan muncul di header, footer, menu mobile, dan `/tentang`. Selama kosong,
+tautan disembunyikan.
 
-Seluruh data bersifat Non-PII (agregat). Sumber dan rincian pipeline ada di
-`AGENTS.md` dan proyek `Scraping CASN`.
+## Dokumentasi teknis
+
+- `docs/ARSITEKTUR.md` — alur data, kontrak URL `/formasi`, skema koordinat,
+  prosedur Overpass/fallback, checklist validasi, rencana logo/sosial.
+- `data/README.md` — atribusi dataset wilayah dan koordinat.
+
+## Atribusi
+
+- Data peta: © OpenStreetMap contributors (ODbL).
+- Data formasi & estimasi: pipeline Scraping CASN, bersumber dari SSCASN BKN.
+- Estimasi bukan angka resmi. Selalu cek pengumuman SSCASN.

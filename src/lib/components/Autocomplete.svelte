@@ -1,0 +1,227 @@
+<script lang="ts">
+	import Fuse from 'fuse.js';
+	import type { Jurusan, Wilayah } from '#lib/types';
+
+	interface Opsi {
+		value: string;
+		label: string;
+		sub?: string;
+		lat?: number;
+		lon?: number;
+	}
+
+	let {
+		tipe = 'jurusan',
+		value = '',
+		label = '',
+		placeholder,
+		id = 'autocomplete',
+		onselect
+	}: {
+		tipe?: 'jurusan' | 'wilayah';
+		value?: string;
+		label?: string;
+		placeholder?: string;
+		id?: string;
+		onselect: (opsi: Opsi | null) => void;
+	} = $props();
+
+	// Nilai awal dari server; sinkronisasi berikutnya lewat $effect di bawah.
+	// svelte-ignore state_referenced_locally
+	let teks = $state(label);
+	let buka = $state(false);
+	let aktif = $state(-1);
+	let semua = $state<Opsi[]>([]);
+	let fuse = $state<Fuse<Opsi> | null>(null);
+	let memuat = $state(false);
+	let siap = $state(false);
+	let gagal = $state(false);
+
+	$effect(() => {
+		teks = label;
+	});
+
+	async function pastikanData() {
+		if (siap || memuat) return;
+		memuat = true;
+		gagal = false;
+		try {
+			const url = tipe === 'jurusan' ? '/data/jurusan-index.json' : '/data/wilayah.json';
+			const res = await fetch(url);
+			if (!res.ok) throw new Error(`HTTP ${res.status}`);
+			const raw = (await res.json()) as unknown;
+			semua =
+				tipe === 'jurusan'
+					? (raw as Jurusan[]).map((j) => ({ value: j.s, label: j.n, sub: j.j }))
+					: (raw as Wilayah[]).map((w) => ({
+							value: w.k,
+							label: w.n,
+							sub: w.p,
+							lat: w.lat,
+							lon: w.lon
+						}));
+			fuse = new Fuse(semua, {
+				keys: [
+					{ name: 'label', weight: 0.8 },
+					{ name: 'sub', weight: 0.2 }
+				],
+				threshold: 0.34,
+				ignoreLocation: true,
+				minMatchCharLength: 2
+			});
+			siap = true;
+		} catch {
+			gagal = true;
+		} finally {
+			memuat = false;
+		}
+	}
+
+	let hasil = $derived.by(() => {
+		const q = teks === label ? '' : teks.trim();
+		if (!fuse) return [];
+		if (q === '') return semua.slice(0, 8);
+		return fuse.search(q, { limit: 8 }).map((r) => r.item);
+	});
+
+	function pilih(opsi: Opsi) {
+		teks = opsi.label;
+		buka = false;
+		aktif = -1;
+		onselect(opsi);
+	}
+
+	function bersihkan() {
+		teks = '';
+		buka = false;
+		aktif = -1;
+		onselect(null);
+	}
+
+	function oninput(event: Event) {
+		teks = (event.currentTarget as HTMLInputElement).value;
+		buka = true;
+		aktif = -1;
+		pastikanData();
+	}
+
+	function onkeydown(event: KeyboardEvent) {
+		if (event.key === 'Escape') {
+			buka = false;
+			return;
+		}
+		if (!buka) {
+			if (event.key === 'ArrowDown') {
+				buka = true;
+				pastikanData();
+			}
+			return;
+		}
+		if (event.key === 'ArrowDown') {
+			event.preventDefault();
+			aktif = hasil.length === 0 ? -1 : (aktif + 1) % hasil.length;
+		} else if (event.key === 'ArrowUp') {
+			event.preventDefault();
+			aktif = hasil.length === 0 ? -1 : (aktif - 1 + hasil.length) % hasil.length;
+		} else if (event.key === 'Enter' && aktif >= 0 && hasil[aktif]) {
+			event.preventDefault();
+			pilih(hasil[aktif]);
+		}
+	}
+</script>
+
+<div class="relative">
+	<div class="relative">
+		<svg
+			viewBox="0 0 24 24"
+			class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			aria-hidden="true"
+		>
+			<circle cx="11" cy="11" r="7" />
+			<path d="m16.5 16.5 4 4" stroke-linecap="round" />
+		</svg>
+		<input
+			{id}
+			type="text"
+			role="combobox"
+			aria-expanded={buka}
+			aria-controls="{id}-list"
+			aria-autocomplete="list"
+			aria-activedescendant={aktif >= 0 ? `${id}-opsi-${aktif}` : undefined}
+			autocomplete="off"
+			class="w-full rounded-xl border border-line bg-white py-3 pl-10 pr-10 text-sm text-ink placeholder:text-muted/70 focus:border-langit-strong focus:outline-none"
+			placeholder={placeholder ?? (tipe === 'jurusan' ? 'Cari jurusan…' : 'Cari kota/kabupaten…')}
+			value={teks}
+			oninput={oninput}
+			onkeydown={onkeydown}
+			onfocus={(event) => {
+				pastikanData();
+				buka = true;
+				event.currentTarget.select();
+			}}
+			onblur={() => {
+				setTimeout(() => {
+					buka = false;
+					aktif = -1;
+				}, 150);
+			}}
+		/>
+		{#if teks}
+			<button
+				type="button"
+				onclick={bersihkan}
+				class="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
+				aria-label="Hapus pilihan"
+			>
+				<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+					<path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+				</svg>
+			</button>
+		{/if}
+	</div>
+
+	{#if buka}
+		<div
+			id="{id}-list"
+			role="listbox"
+			class="absolute z-40 mt-1.5 max-h-72 w-full overflow-auto rounded-xl border border-line bg-white py-1 shadow-xl"
+		>
+			{#if memuat}
+				<p class="px-3 py-2 text-xs text-muted">Memuat data…</p>
+			{:else if gagal}
+				<p class="px-3 py-2 text-xs text-scarlet">Gagal memuat. Coba lagi.</p>
+			{:else if hasil.length === 0}
+				<p class="px-3 py-2 text-xs text-muted">Tidak ada hasil. Coba kata kunci lain.</p>
+			{:else}
+				{#each hasil as opsi, i (opsi.value)}
+					<button
+						type="button"
+						id="{id}-opsi-{i}"
+						role="option"
+						aria-selected={i === aktif}
+						onmousedown={(event) => event.preventDefault()}
+						onclick={() => pilih(opsi)}
+						class="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm transition {i === aktif
+							? 'bg-langit-soft'
+							: 'hover:bg-paper'}"
+					>
+						<span class="min-w-0">
+							<span class="block truncate font-medium text-ink">{opsi.label}</span>
+							{#if opsi.sub}
+								<span class="block truncate text-[11px] text-muted">{opsi.sub}</span>
+							{/if}
+						</span>
+						{#if value === opsi.value}
+							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-scarlet" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+								<path d="m5 12 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+						{/if}
+					</button>
+				{/each}
+			{/if}
+		</div>
+	{/if}
+</div>

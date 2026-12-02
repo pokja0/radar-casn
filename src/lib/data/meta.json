@@ -1,0 +1,104 @@
+{
+ "generatedAt": "2026-12-02T12:58:14.827Z",
+ "sumberGeneratedAt": "2026-12-02 19:46:13 WITA",
+ "kalibrasiGeneratedAt": "2026-11-29 13:33:45 WITA",
+ "counts": {
+  "instansi_2026_live": 22,
+  "formasi_2026_live": 21429,
+  "kuota_2026_live": 132498,
+  "jurusan_unik_2026": 3094,
+  "jurusan_x_formasi_2026": 187517,
+  "formasi_unik_2024": 45154,
+  "formasi_jenis_2024": 42386,
+  "profil_jurusan_2024": 3015,
+  "jurusan_x_formasi_2024": 115168,
+  "instansi_2021": 375,
+  "instansi_2024": 255,
+  "instansi_paired_21_24": 199,
+  "total_pelamar_skd_2024_clean": 1921627,
+  "total_lulus_2024": 123274,
+  "total_lulus_opt_2024": 9463,
+  "formasi_kosong_total_2024": 507,
+  "formasi_kurang_kuota_2024": 5018,
+  "total_sisa_kursi_2024": 18494
+ },
+ "referensiResmi": {
+  "sumber": "BKN Surat 7758/B-KS.04.01/SD/K/2026; daftar Bakom 15 kementerian + 9 lembaga",
+  "instansi_total": 24,
+  "kuota_total": 154052,
+  "instansi_live": 22,
+  "kuota_live": 132498,
+  "cakupan_kuota_persen": 86,
+  "instansi_belum_tayang": [
+   "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+   "Kementerian Pemuda dan Olahraga"
+  ],
+  "kuota_kemdiktisaintek": 10456,
+  "kuota_belum_tayang_total": 21554
+ },
+ "kalibrasi": {
+  "generated_at": "2026-11-29 13:33:45 WITA",
+  "beta_kuota_elasticity": 0.565,
+  "gamma_regional_supply": 0.16,
+  "alpha_jur_breadth_t2": 0.65,
+  "alpha_pool_size_t2": 0.08,
+  "t2_center_mult": 0.872,
+  "t3_center_mult": 0.866,
+  "tier1_low_mult": 0.47,
+  "tier1_high_mult": 1.74,
+  "tier2_low_mult": 0.33,
+  "tier2_high_mult": 2.8,
+  "tier3_low_mult": 0.32,
+  "tier3_high_mult": 3.43,
+  "path_multipliers": {
+   "UMUM": 1,
+   "PUTRA_PUTRI_KALIMANTAN": 0.63,
+   "LULUSAN_TERBAIK": 0.38,
+   "PENYANDANG_DISABILITAS": 0.25,
+   "PUTRA_PUTRI_PAPUA": 0.25
+  },
+  "validation_metrics": {
+   "paired_instansi_n": 86,
+   "paired_instansi_mdape_pct": 40.3,
+   "regional_model_adj_r2": 0.56,
+   "cv_naive_log_rmse": 1.234,
+   "cv_full_log_rmse": 0.96,
+   "cv_naive_mdape_pct": 88.8,
+   "cv_full_mdape_pct": 65.2,
+   "coverage_tier1_pct": 69.8,
+   "coverage_tier2_pct": 70,
+   "coverage_tier3_pct": 70.1
+  }
+ },
+ "eksplorer": {
+  "formasi": 21429,
+  "jurusan": 3094,
+  "pemetaan": 187517,
+  "instansi": 22,
+  "geo": {
+   "kota": 12896,
+   "provinsi": 4645,
+   "instansi": 3888
+  },
+  "geoPersenKota": 60.2,
+  "datasets": {
+   "formasi_2026_enriched": 21429,
+   "jurusan_x_formasi_2026": 187517,
+   "ringkasan_instansi_2026": 22,
+   "formasi_unik_2024": 45154,
+   "formasi_x_jenis_2024": 42386,
+   "jurusan_x_formasi_2024": 115168,
+   "profil_jurusan_2024": 3015,
+   "instansi_2021_2024": 630,
+   "head_to_head_instansi_2021_2024": 431,
+   "jabatan_2021_vs_2024": 1930,
+   "pddikti_lulusan_nasional_prodi": 2917,
+   "pddikti_lulusan_prov_prodi": 10514,
+   "pddikti_top_kampus_prov_prodi": 17984,
+   "tukin_pusat_semua": 125,
+   "tpp_pemda_552": 552,
+   "tukin_instansi_2026": 22
+  }
+ },
+ "atribusi": "Data peta © OpenStreetMap contributors (ODbL)"
+}

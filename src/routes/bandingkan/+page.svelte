@@ -1,0 +1,161 @@
+<script lang="ts">
+	import { goto } from '$app/navigation';
+	import { onMount } from 'svelte';
+	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
+	import { angka, angka1, km, labelJenis, persen, rupiahRentang } from '#lib/format';
+	import { compare } from '#lib/stores/compare.svelte';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+
+	type Item = PageData['items'][number];
+
+	onMount(() => {
+		compare.muat();
+		if (data.items.length === 0 && compare.ids.length > 0) {
+			goto(`/bandingkan?ids=${compare.ids.join(',')}`, { replaceState: true });
+		}
+	});
+
+	function hapus(id: number) {
+		compare.hapus(id);
+		const sisa = data.items.filter((item) => item.formasi.id !== id).map((item) => item.formasi.id);
+		goto(sisa.length > 0 ? `/bandingkan?ids=${sisa.join(',')}` : '/bandingkan', {
+			replaceState: true
+		});
+	}
+
+	function bersihkan() {
+		compare.bersihkan();
+		goto('/bandingkan', { replaceState: true });
+	}
+
+	const baris: { label: string; nilai: (item: Item) => string }[] = [
+		{ label: 'Instansi', nilai: (item) => item.formasi.instansi },
+		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota) },
+		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`) },
+		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase) },
+		{ label: 'SKD min 2024', nilai: (item) => angka(item.formasi.skdMin) },
+		{ label: 'SKD median 2024', nilai: (item) => angka(item.formasi.skdMed) },
+		{ label: 'Jarak', nilai: (item) => (item.jarak == null ? '—' : `≈ ${km(item.jarak)}`) },
+		{ label: 'Gaji', nilai: (item) => rupiahRentang(item.formasi.gajiMin, item.formasi.gajiMax) },
+		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—' },
+		{ label: 'Provinsi', nilai: (item) => (item.formasi.provinsi === 'NASIONAL' ? 'Nasional' : item.formasi.provinsi) },
+		{ label: 'Jenis', nilai: (item) => labelJenis(item.formasi.jenis) },
+		{ label: 'Fill rate 2024', nilai: (item) => persen(item.instansi?.fill24) },
+		{ label: 'Lokasi', nilai: (item) => item.formasi.lokasi }
+	];
+
+	let detailSuffix = $derived(
+		data.wilayah ? `?wilayah=${data.wilayah.k}` : ''
+	);
+</script>
+
+<svelte:head>
+	<title>Bandingkan formasi CPNS 2026 — Radar Formasi</title>
+</svelte:head>
+
+<div class="container-page py-5 sm:py-7">
+	<nav class="text-[11px] text-muted" aria-label="Breadcrumb">
+		<a href="/" class="hover:text-ink">Beranda</a>
+		<span class="px-1.5">/</span>
+		<span class="text-ink">Bandingkan</span>
+	</nav>
+
+	<div class="mt-2 flex flex-wrap items-end justify-between gap-3">
+		<div>
+			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Bandingkan formasi</h1>
+			<p class="mt-1 text-sm text-muted">
+				{#if data.items.length > 0}
+					{data.items.length} formasi dipilih
+					{#if data.wilayah}· jarak dari {data.wilayah.n}{/if}
+				{:else}
+					Pilih 2–4 formasi untuk dibandingkan berdampingan.
+				{/if}
+			</p>
+		</div>
+		{#if data.items.length > 0}
+			<button type="button" onclick={bersihkan} class="text-xs font-semibold text-scarlet hover:underline">
+				Hapus semua
+			</button>
+		{/if}
+	</div>
+
+	{#if data.items.length === 0}
+		<div class="card-base mt-5 p-8 text-center">
+			<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-langit-soft">
+				<svg viewBox="0 0 24 24" class="h-6 w-6 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<path d="M4 7h16M4 12h10M4 17h7" stroke-linecap="round" />
+				</svg>
+			</div>
+			<p class="mt-3 text-sm font-bold">Belum ada formasi yang dipilih</p>
+			<p class="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted">
+				Buka daftar formasi, lalu tekan tombol “Bandingkan” pada kartu yang menarik.
+				Pilihan tersimpan di perangkat ini.
+			</p>
+			<a href="/formasi" class="btn-primary mt-4 text-xs">Cari formasi</a>
+		</div>
+	{:else}
+		<p class="mt-4 text-[11px] text-muted sm:hidden">Geser tabel ke samping untuk melihat formasi lain →</p>
+		<div class="mt-2 overflow-x-auto rounded-card border border-line bg-white sm:mt-5">
+			<table class="w-full min-w-[760px] border-collapse text-left">
+				<thead>
+					<tr class="border-b border-line">
+						<th scope="col" class="sticky left-0 z-10 w-36 bg-white p-3 text-[10px] font-semibold uppercase tracking-wide text-muted">
+							Formasi
+						</th>
+						{#each data.items as item (item.formasi.id)}
+							<th scope="col" class="min-w-[170px] border-l border-line p-3 align-top">
+								<div class="flex items-start justify-between gap-2">
+									<div>
+										<a href="/formasi/{item.formasi.id}{detailSuffix}" class="text-xs font-bold leading-snug text-ink hover:text-scarlet">
+											{item.formasi.jabatan}
+										</a>
+										<p class="mt-1 text-[10px] font-medium text-muted">{item.formasi.instansi}</p>
+									</div>
+									<button
+										type="button"
+										onclick={() => hapus(item.formasi.id)}
+										class="rounded-full p-1 text-muted hover:bg-paper hover:text-scarlet"
+										aria-label="Hapus {item.formasi.jabatan} dari perbandingan"
+									>
+										<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+											<path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+										</svg>
+									</button>
+								</div>
+								<div class="mt-2"><ZoneBadge zona={item.formasi.zona} ringkas /></div>
+							</th>
+						{/each}
+					</tr>
+				</thead>
+				<tbody>
+					{#each baris as row (row.label)}
+						<tr class="border-b border-line last:border-0">
+							<th scope="row" class="sticky left-0 z-10 bg-white p-3 text-[11px] font-semibold text-muted">
+								{row.label}
+							</th>
+							{#each data.items as item (item.formasi.id)}
+								<td class="border-l border-line p-3 text-[11px] leading-relaxed text-ink">
+									{row.nilai(item)}
+								</td>
+							{/each}
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+
+		<p class="mt-3 text-[10px] leading-relaxed text-muted">
+			Baris “Jarak” dihitung dari {data.asal?.label ?? 'lokasi yang dipilih'} dan bisa berupa
+			perkiraan centroid. Angka rasio, pendaftar, dan SKD adalah estimasi, bukan angka resmi.
+		</p>
+
+		<div class="mt-4 flex flex-wrap gap-2">
+			<a href="/formasi" class="btn-secondary text-xs">Tambah formasi lain</a>
+			{#if data.items.length < 2}
+				<span class="chip">Tambahkan minimal satu formasi lagi</span>
+			{/if}
+		</div>
+	{/if}
+</div>

@@ -1,0 +1,101 @@
+<script lang="ts">
+	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
+	import { angka, angka1, persen, rupiahSingkat } from '#lib/format';
+	import type { PageData } from './$types';
+
+	let { data }: { data: PageData } = $props();
+</script>
+
+<svelte:head>
+	<title>Ringkasan instansi CPNS 2026 — Radar Formasi</title>
+	<meta
+		name="description"
+		content="Kuota, formasi, rasio, dan fill rate 22 instansi CPNS 2026 beserta estimasi pendaftar."
+	/>
+</svelte:head>
+
+<div class="container-page py-5 sm:py-7">
+	<nav class="text-[11px] text-muted" aria-label="Breadcrumb">
+		<a href="/" class="hover:text-ink">Beranda</a>
+		<span class="px-1.5">/</span>
+		<span class="text-ink">Instansi</span>
+	</nav>
+
+	<h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Ringkasan instansi</h1>
+	<p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
+		{angka(data.instansi.length)} instansi live dengan {angka(data.totalFormasi)} formasi dan
+		{angka(data.totalKuota)} kursi. Bandingkan kuota 2026 dengan histori 2021 dan 2024.
+	</p>
+
+	{#if data.referensi.instansi_belum_tayang && data.referensi.instansi_belum_tayang.length > 0}
+		<div class="mt-4 rounded-card border border-amber-200 bg-amber-50 p-4">
+			<p class="text-xs font-bold text-amber-800">Cakupan belum penuh</p>
+			<p class="mt-1 text-[11px] leading-relaxed text-amber-800">
+				Total resmi {data.referensi.instansi_total} instansi /
+				{angka(data.referensi.kuota_total)} kursi. API SSCASN baru memuat
+				{data.instansi.length} instansi ({data.referensi.cakupan_kuota_persen}%).
+				Belum tayang:
+				{data.referensi.instansi_belum_tayang.join(' dan ')}.
+			</p>
+		</div>
+	{/if}
+
+	<div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+		{#each data.instansi as inst (inst.slug)}
+			<article class="card-base flex flex-col gap-3 p-4">
+				<div class="flex items-start justify-between gap-2">
+					<h2 class="text-sm font-bold leading-snug">
+						<a href="/formasi?instansi={inst.slug}" class="hover:text-scarlet">{inst.nama}</a>
+					</h2>
+					<ZoneBadge zona={inst.zona} ringkas />
+				</div>
+
+				<div class="grid grid-cols-3 gap-2 rounded-lg bg-paper px-3 py-2.5 text-center">
+					<div>
+						<p class="text-[10px] uppercase tracking-wide text-muted">Kursi</p>
+						<p class="text-sm font-bold">{angka(inst.kuota)}</p>
+					</div>
+					<div>
+						<p class="text-[10px] uppercase tracking-wide text-muted">Formasi</p>
+						<p class="text-sm font-bold">{angka(inst.formasi)}</p>
+					</div>
+					<div>
+						<p class="text-[10px] uppercase tracking-wide text-muted">Est. rasio</p>
+						<p class="text-sm font-bold">1 : {angka1(inst.estRasio)}</p>
+					</div>
+				</div>
+
+				<dl class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px]">
+					<div class="flex justify-between gap-1">
+						<dt class="text-muted">Kuota 2024</dt>
+						<dd class="font-semibold">{angka(inst.kuota24)}</dd>
+					</div>
+					<div class="flex justify-between gap-1">
+						<dt class="text-muted">Fill 2024</dt>
+						<dd class="font-semibold">{persen(inst.fill24)}</dd>
+					</div>
+					<div class="flex justify-between gap-1">
+						<dt class="text-muted">Rasio 2024</dt>
+						<dd class="font-semibold">1 : {angka1(inst.rasio24)}</dd>
+					</div>
+					<div class="flex justify-between gap-1">
+						<dt class="text-muted">Est. pendaftar</dt>
+						<dd class="font-semibold">{angka(inst.estBase)}</dd>
+					</div>
+				</dl>
+
+				<div class="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3 text-[11px] text-muted">
+					<span>{rupiahSingkat(inst.gajiMin)} – {rupiahSingkat(inst.gajiMax)}</span>
+					<a href="/formasi?instansi={inst.slug}" class="font-semibold text-scarlet hover:underline">
+						Lihat formasi →
+					</a>
+				</div>
+			</article>
+		{/each}
+	</div>
+
+	<p class="mt-5 text-[10px] text-muted">
+		Snapshot data {data.generatedAt}. Estimasi dihitung oleh pipeline Scraping CASN, bukan angka
+		resmi BKN.
+	</p>
+</div>
