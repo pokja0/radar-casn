@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import fontLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 	import { onMount } from 'svelte';
 	import CompareBar from '#lib/components/CompareBar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
@@ -18,6 +19,7 @@
 
 <svelte:head>
 	<link rel="icon" href="/favicon.png" type="image/png" />
+	<link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<link rel="manifest" href="/manifest.webmanifest" />
 	<meta name="theme-color" content="#EFEAD2" />
@@ -31,7 +33,7 @@
 
 <a
 	href="#konten"
-	class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+	class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-base focus:text-white"
 >
 	Lompat ke konten
 </a>

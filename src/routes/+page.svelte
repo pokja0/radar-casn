@@ -56,13 +56,13 @@
 	<div class="pointer-events-none absolute right-24 top-32 h-24 w-24 rounded-full border border-brand/30"></div>
 
 	<div class="container-page relative py-12 sm:py-16 lg:py-20">
-		<p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-deep">
+		<p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-deep">
 			CPNS 2026 · Data SSCASN BKN
 		</p>
 		<h1 class="mt-3 max-w-3xl text-[32px] font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
 			Cari formasi CPNS yang <span class="text-brand-deep">pas</span> buat jurusan dan lokasimu.
 		</h1>
-		<p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+		<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
 			Kami bantu bandingin kuota, estimasi persaingan, skor SKD acuan, dan jarak—biar kamu nggak cuma ikut-ikutan. Datanya dari {angka(data.ringkas.formasi)} formasi live dan {angka(data.ringkas.kuota)} kursi.
 		</p>
 
@@ -99,14 +99,14 @@
 				</div>
 			</div>
 			{#if errorJurusan}
-				<p class="mt-2 px-1 text-[11px] font-semibold text-brick" role="alert">{errorJurusan}</p>
+				<p class="mt-2 px-1 text-[13px] font-semibold text-brick" role="alert">{errorJurusan}</p>
 			{/if}
-			<p class="mt-3 px-1 text-[11px] text-muted">
+			<p class="mt-3 px-1 text-[13px] text-muted">
 				Jurusan wajib dipilih. Tambahin lokasi kalau mau lihat jarak. Nggak perlu bikin akun, kok.
 			</p>
 		</form>
 
-		<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-muted">
+		<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-muted">
 			<span class="inline-flex items-center gap-1.5">
 				<span class="h-1.5 w-1.5 rounded-full bg-brand"></span> Data resmi SSCASN BKN
 			</span>
@@ -127,10 +127,10 @@
 <section class="container-page mt-12">
 	<div class="flex items-end justify-between gap-4">
 		<div>
-			<p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Mulai dari sini</p>
-			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Jurusan dengan formasi terbanyak</h2>
+			<p class="text-sm font-bold uppercase tracking-[0.14em] text-muted">Mulai dari sini</p>
+			<h2 class="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Jurusan dengan formasi terbanyak</h2>
 		</div>
-		<a href="/formasi" class="hidden text-sm font-semibold text-brand-deep hover:underline sm:block">
+		<a href="/formasi" class="hidden text-base font-semibold text-brand-deep hover:underline sm:block">
 			Lihat semua
 		</a>
 	</div>
@@ -141,7 +141,7 @@
 				class="chip transition hover:border-brand-line hover:bg-brand-soft hover:text-ink"
 			>
 				{j.n}
-				<span class="text-[10px] text-muted">{angka(j.c)}</span>
+				<span class="text-[12px] text-muted">{angka(j.c)}</span>
 			</a>
 		{/each}
 	</div>
@@ -153,24 +153,24 @@
 		class="card-base flex flex-wrap items-center justify-between gap-3 p-5 transition hover:border-brand-line hover:shadow-sm sm:flex-nowrap"
 	>
 		<div>
-			<h2 class="text-sm font-bold">Mau lihat per instansi?</h2>
-			<p class="mt-1 text-xs text-muted">
-				22 instansi, lengkap dengan kuota, fill rate, dan estimasi pendapatan.
+			<h2 class="text-base font-bold">Mau lihat per instansi?</h2>
+			<p class="mt-1 text-sm text-muted">
+				22 instansi, lengkap dengan kuota, kursi terisi, dan estimasi pendapatan.
 			</p>
 		</div>
-		<span class="shrink-0 text-sm font-semibold text-brand-deep">Kenalan →</span>
+		<span class="shrink-0 text-base font-semibold text-brand-deep">Kenalan →</span>
 	</a>
 </section>
 
 <section class="container-page mt-10 mb-4">
 	<div class="rounded-card border border-brand-line/40 bg-brand-soft/60 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
 		<div>
-			<h2 class="text-sm font-bold">Angka ini estimasi, bukan ramalan</h2>
-			<p class="mt-1 max-w-2xl text-xs leading-relaxed text-muted">
+			<h2 class="text-base font-bold">Angka ini estimasi, bukan ramalan</h2>
+			<p class="mt-1 max-w-2xl text-sm leading-relaxed text-muted">
 				Rasio persaingan dan skor SKD dihitung dari histori 2021–2024. Anggap aja kompas,
 				bukan vonis. Tetap cek pengumuman resmi SSCASN sebelum mendaftar.
 			</p>
 		</div>
-		<a href="/tentang-data" class="btn-secondary mt-4 shrink-0 text-xs sm:mt-0">Baca metodologi</a>
+		<a href="/tentang-data" class="btn-secondary mt-4 shrink-0 text-sm sm:mt-0">Baca metodologi</a>
 	</div>
 </section>

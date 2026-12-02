@@ -56,14 +56,14 @@
 </svelte:head>
 
 <div class="container-page py-5 sm:py-7">
-	<nav class="text-[11px] text-muted" aria-label="Breadcrumb">
+	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
 		<a href="/" class="hover:text-ink">Beranda</a>
 		<span class="px-1.5">/</span>
 		<span class="text-ink">Tentang Data</span>
 	</nav>
 
-	<h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">Dari mana angka ini datang?</h1>
-	<p class="mt-1 max-w-3xl text-sm leading-relaxed text-muted">
+	<h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Dari mana angka ini datang?</h1>
+	<p class="mt-1 max-w-3xl text-base leading-relaxed text-muted">
 		Radar Formasi membaca hasil pipeline <strong class="text-ink">Scraping CASN</strong>:
 		data resmi SSCASN BKN yang dibersihkan dan diperkaya dengan histori 2021–2024, PDDikti,
 		serta Tukin/TPP. Jadi angka di sini bukan hasil ketik manual, ya. Nggak ada data pribadi
@@ -72,23 +72,23 @@
 
 	<div class="mt-4 grid gap-2.5 sm:grid-cols-3">
 		<div class="card-base px-4 py-3">
-			<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Snapshot data</p>
-			<p class="mt-1 text-sm font-bold">{data.snapshot.generatedAt || data.meta.sumberGeneratedAt || '—'}</p>
-			<p class="mt-1 text-[10px] text-muted">{data.snapshot.source}</p>
+			<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">Snapshot data</p>
+			<p class="mt-1 text-base font-bold">{data.snapshot.generatedAt || data.meta.sumberGeneratedAt || '—'}</p>
+			<p class="mt-1 text-[12px] text-muted">{data.snapshot.source}</p>
 		</div>
 		<div class="card-base px-4 py-3">
-			<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Kalibrasi estimasi</p>
-			<p class="mt-1 text-sm font-bold">{data.kalibrasi.generated_at ?? '—'}</p>
+			<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">Kalibrasi estimasi</p>
+			<p class="mt-1 text-base font-bold">{data.kalibrasi.generated_at ?? '—'}</p>
 		</div>
 		<div class="card-base px-4 py-3">
-			<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Cakupan kuota</p>
-			<p class="mt-1 text-sm font-bold">{data.meta.referensiResmi.cakupan_kuota_persen ?? '—'}%</p>
+			<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">Cakupan kuota</p>
+			<p class="mt-1 text-base font-bold">{data.meta.referensiResmi.cakupan_kuota_persen ?? '—'}%</p>
 		</div>
 	</div>
 
 	<section class="mt-8">
-		<h2 class="text-lg font-extrabold tracking-tight">Sumber data</h2>
-		<p class="mt-1 text-xs text-muted">
+		<h2 class="text-xl font-extrabold tracking-tight">Sumber data</h2>
+		<p class="mt-1 text-sm text-muted">
 			Semua file berasal dari <code class="rounded bg-paper px-1 py-0.5">produk_lynk_id/clean_data/</code>
 			dan bersifat Non-PII.
 		</p>
@@ -96,16 +96,16 @@
 			{#each dataset as item (item.nama)}
 				<div class="card-base p-3">
 					<div class="flex items-start justify-between gap-2">
-						<p class="min-w-0 break-all font-mono text-[11px] font-semibold text-ink">{item.nama}</p>
-						<span class="shrink-0 rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-bold text-brand-deep">{angka(item.baris)}</span>
+						<p class="min-w-0 break-all font-mono text-[13px] font-semibold text-ink">{item.nama}</p>
+						<span class="shrink-0 rounded-full bg-brand-soft px-2 py-0.5 text-[12px] font-bold text-brand-deep">{angka(item.baris)}</span>
 					</div>
-					<p class="mt-1 text-[11px] leading-relaxed text-muted">{item.isi}</p>
+					<p class="mt-1 text-[13px] leading-relaxed text-muted">{item.isi}</p>
 				</div>
 			{/each}
 		</div>
 
 		<div class="mt-3 hidden overflow-x-auto rounded-card border border-line bg-surface sm:block">
-			<table class="w-full min-w-[620px] border-collapse text-left text-xs">
+			<table class="w-full min-w-[620px] border-collapse text-left text-sm">
 				<thead class="border-b border-line bg-paper">
 					<tr>
 						<th class="p-3 font-semibold">Dataset</th>
@@ -116,7 +116,7 @@
 				<tbody>
 					{#each dataset as item (item.nama)}
 						<tr class="border-b border-line last:border-0">
-							<td class="p-3 font-mono text-[11px] text-ink">{item.nama}</td>
+							<td class="p-3 font-mono text-[13px] text-ink">{item.nama}</td>
 							<td class="p-3 text-right font-semibold">{angka(item.baris)}</td>
 							<td class="p-3 text-muted">{item.isi}</td>
 						</tr>
@@ -124,18 +124,18 @@
 				</tbody>
 			</table>
 		</div>
-		<p class="mt-2 text-[10px] text-muted">
+		<p class="mt-2 text-[12px] text-muted">
 			Angka baris mengikuti <code>audit_summary.json</code> dan divalidasi ulang setiap
 			<code>bun run sync:data</code>.
 		</p>
 	</section>
 
 	<section class="mt-8">
-		<h2 class="text-lg font-extrabold tracking-tight">Gimana estimasi ini bekerja?</h2>
+		<h2 class="text-xl font-extrabold tracking-tight">Gimana estimasi ini bekerja?</h2>
 		<div class="mt-3 grid gap-3 sm:grid-cols-2">
 			<div class="card-base p-4">
-				<h3 class="text-sm font-bold">Sinyal peluang</h3>
-				<p class="mt-1 text-xs leading-relaxed text-muted">
+				<h3 class="text-base font-bold">Sinyal peluang</h3>
+				<p class="mt-1 text-sm leading-relaxed text-muted">
 					Zona <strong class="text-ink">bukan</strong> estimasi rasio 2026. Pipeline kasih
 					label dari kombinasi histori instansi, rasio kuota 2026 vs 2024, dan kondisi kursi
 					2024. Makanya formasi dengan estimasi 1 : 3 bisa “Waspada” kalau kuotanya turun
@@ -144,21 +144,21 @@
 				<ul class="mt-3 space-y-2">
 					{#each zona as z (z.label)}
 						<li class="flex gap-2">
-							<span class="mt-0.5 inline-flex h-fit rounded-full border px-2 py-0.5 text-[10px] font-bold {z.kelas}">{z.label}</span>
-							<span class="text-[11px] leading-relaxed text-muted">{z.arti}</span>
+							<span class="mt-0.5 inline-flex h-fit rounded-full border px-2 py-0.5 text-[12px] font-bold {z.kelas}">{z.label}</span>
+							<span class="text-[13px] leading-relaxed text-muted">{z.arti}</span>
 						</li>
 					{/each}
 				</ul>
 			</div>
 			<div class="card-base p-4">
-				<h3 class="text-sm font-bold">Parameter model</h3>
-				<dl class="mt-2 space-y-1.5 text-[11px]">
+				<h3 class="text-base font-bold">Parameter model</h3>
+				<dl class="mt-2 space-y-1.5 text-[13px]">
 					<div class="flex justify-between gap-2"><dt class="text-muted">Elastisitas kuota (β)</dt><dd class="font-semibold">{data.kalibrasi.beta_kuota_elasticity ?? '—'}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Suplai regional (γ)</dt><dd class="font-semibold">{data.kalibrasi.gamma_regional_supply ?? '—'}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Breadth jurusan (α₂)</dt><dd class="font-semibold">{data.kalibrasi.alpha_jur_breadth_t2 ?? '—'}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Ukuran kolam (α₂)</dt><dd class="font-semibold">{data.kalibrasi.alpha_pool_size_t2 ?? '—'}</dd></div>
 				</dl>
-				<p class="mt-3 text-[10px] leading-relaxed text-muted">
+				<p class="mt-3 text-[12px] leading-relaxed text-muted">
 					Estimasi pendaftar memakai rentang low/base/high per tier. Angka SKD acuan diambil
 					dari histori formasi/jabatan 2024, bukan prediksi.
 				</p>
@@ -168,13 +168,13 @@
 		<div class="mt-3 grid gap-2.5 sm:grid-cols-4">
 			{#each [{ label: 'Instansi berpasangan', nilai: data.validasi.paired_instansi_n, satuan: '' }, { label: 'MdAPE model', nilai: data.validasi.paired_instansi_mdape_pct, satuan: '%' }, { label: 'MdAPE baseline', nilai: data.validasi.cv_naive_mdape_pct, satuan: '%' }, { label: 'R² model regional', nilai: data.validasi.regional_model_adj_r2, satuan: '' }] as m (m.label)}
 				<div class="card-base px-3 py-2.5">
-					<p class="text-[10px] text-muted">{m.label}</p>
-					<p class="text-sm font-bold">{angka1(m.nilai)}{m.satuan}</p>
+					<p class="text-[12px] text-muted">{m.label}</p>
+					<p class="text-base font-bold">{angka1(m.nilai)}{m.satuan}</p>
 				</div>
 			{/each}
 		</div>
 
-		<p class="mt-3 text-[10px] leading-relaxed text-muted">
+		<p class="mt-3 text-[12px] leading-relaxed text-muted">
 			<strong class="text-ink">Rentang SKD lulus</strong> = nilai minimum–maksimum peserta
 			yang lulus SKD 2024 pada jabatan yang sama (agregat nasional). Ini acuan, bukan
 			jaminan lolos, ya.
@@ -182,20 +182,20 @@
 	</section>
 
 	<section class="mt-8">
-		<h2 class="text-lg font-extrabold tracking-tight">Jaraknya dihitung dari mana?</h2>
+		<h2 class="text-xl font-extrabold tracking-tight">Jaraknya dihitung dari mana?</h2>
 		<div class="card-base mt-3 p-4">
 			<div class="flex flex-wrap gap-2">
 				<span class="chip">Kota/kabupaten: {angka(geo.kota)} formasi</span>
 				<span class="chip">Provinsi: {angka(geo.provinsi)}</span>
 				<span class="chip">Kantor pusat instansi: {angka(geo.instansi)}</span>
 			</div>
-			<p class="mt-3 text-xs leading-relaxed text-muted">
+			<p class="mt-3 text-sm leading-relaxed text-muted">
 				Kami cocokkan nama kota/kabupaten dari teks <code>lokasi_penempatan</code>. Kalau nggak
 				ketemu, dipakai titik tengah provinsi; kalau masih nggak ada, dipakai kantor pusat
 				instansi. Jaraknya dihitung pakai Haversine dan selalu dikasih tanda “≈” karena
 				titiknya bisa berupa perkiraan.
 			</p>
-			<p class="mt-2 text-[10px] text-muted">
+			<p class="mt-2 text-[12px] text-muted">
 				{data.meta.atribusi}. Sumber kota/kabupaten: dataset geocode wilayah Indonesia
 				(OpenStreetMap), 514 kabupaten/kota.
 			</p>
@@ -203,8 +203,8 @@
 	</section>
 
 	<section class="mt-8 rounded-card border border-brand/20 bg-brick-soft p-4">
-		<h2 class="text-sm font-bold text-brick">Disclaimer</h2>
-		<p class="mt-1 text-xs leading-relaxed text-brick">
+		<h2 class="text-base font-bold text-brick">Disclaimer</h2>
+		<p class="mt-1 text-sm leading-relaxed text-brick">
 			Semua rasio, estimasi pendaftar, dan skor SKD adalah <strong>estimasi</strong> dari data
 			historis—anggap aja rambu, bukan vonis. Formasi, syarat, dan lokasi bisa berubah. Selalu
 			verifikasi di pengumuman resmi SSCASN BKN. Radar Formasi tidak berafiliasi dengan BKN.
@@ -212,10 +212,10 @@
 	</section>
 
 	<section class="mt-6 flex flex-wrap gap-3">
-		<a href={site.panduasnData} target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">
+		<a href={site.panduasnData} target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm">
 			Referensi transparansi data eksternal ↗
 		</a>
-		<a href={site.repo} target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs">
+		<a href={site.repo} target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm">
 			Kode sumber di GitHub ↗
 		</a>
 	</section>

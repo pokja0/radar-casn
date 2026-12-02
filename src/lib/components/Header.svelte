@@ -33,11 +33,11 @@
 	<div class="container-page flex h-16 items-center justify-between gap-3">
 		<Logo />
 
-		<nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi utama">
+		<nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
 			{#each nav as item (item.href)}
 				<a
 					href={item.href}
-					class="rounded-lg px-3 py-2 text-sm font-medium transition {aktif(item.href)
+					class="rounded-lg px-3 py-2 text-base font-medium transition {aktif(item.href)
 						? 'bg-brand-soft text-ink'
 						: 'text-muted hover:bg-paper hover:text-ink'}"
 				>
@@ -49,26 +49,26 @@
 		<div class="flex items-center gap-2">
 			<a
 				href="/bandingkan"
-				class="hidden items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft sm:flex"
+				class="hidden items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-base font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft sm:flex"
 			>
 				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 					<path d="M4 7h16M4 12h10M4 17h7" stroke-linecap="round" />
 				</svg>
 				<span class="hidden sm:inline">Bandingkan</span>
 				{#if jumlah > 0}
-					<span class="rounded-full bg-brand-strong px-1.5 py-0.5 text-[10px] font-bold text-white">
+					<span class="rounded-full bg-brand-strong px-1.5 py-0.5 text-[12px] font-bold text-white">
 						{jumlah}
 					</span>
 				{/if}
 			</a>
 
-			<div class="hidden lg:block">
+			<div class="hidden xl:block">
 				<SocialLinks />
 			</div>
 
 			<button
 				type="button"
-				class="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-ink md:hidden"
+				class="flex h-10 w-10 items-center justify-center rounded-lg border border-line text-ink lg:hidden"
 				aria-expanded={buka}
 				aria-controls="menu-mobile"
 				aria-label={buka ? 'Tutup menu' : 'Buka menu'}
@@ -88,12 +88,12 @@
 	</div>
 
 	{#if buka}
-		<div id="menu-mobile" class="border-t border-line bg-surface md:hidden">
+		<div id="menu-mobile" class="border-t border-line bg-surface lg:hidden">
 			<nav class="container-page flex flex-col py-2" aria-label="Navigasi seluler">
 				{#each nav as item (item.href)}
 					<a
 						href={item.href}
-						class="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-semibold {aktif(
+						class="flex items-center justify-between rounded-lg px-3 py-3 text-base font-semibold {aktif(
 							item.href
 						)
 							? 'bg-brand-soft text-ink'
@@ -101,7 +101,7 @@
 					>
 						{item.label}
 						{#if item.href === '/bandingkan' && jumlah > 0}
-							<span class="rounded-full bg-brand-strong px-2 py-0.5 text-[10px] font-bold text-white">
+							<span class="rounded-full bg-brand-strong px-2 py-0.5 text-[12px] font-bold text-white">
 								{jumlah}
 							</span>
 						{/if}
@@ -109,7 +109,7 @@
 				{/each}
 				{#if site.socials.instagram || site.socials.youtube}
 					<div class="mt-2 flex items-center justify-between border-t border-line px-3 py-3">
-						<span class="text-xs text-muted">Ikuti Radar Formasi</span>
+						<span class="text-sm text-muted">Ikuti Radar Formasi</span>
 						<SocialLinks />
 					</div>
 				{/if}

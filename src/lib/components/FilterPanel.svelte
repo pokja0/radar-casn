@@ -35,16 +35,16 @@
 
 <div class="space-y-4">
 	<div class="flex items-center justify-between">
-		<h2 class="text-sm font-bold">
+		<h2 class="text-base font-bold">
 			Filter
 			{#if jumlahAktif > 0}
-				<span class="ml-1 rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-bold text-ink">
+				<span class="ml-1 rounded-full bg-brand-soft px-2 py-0.5 text-[12px] font-bold text-ink">
 					{jumlahAktif}
 				</span>
 			{/if}
 		</h2>
 		{#if jumlahAktif > 0}
-			<button type="button" onclick={onreset} class="text-[11px] font-semibold text-brand-deep hover:underline">
+			<button type="button" onclick={onreset} class="text-[13px] font-semibold text-brand-deep hover:underline">
 				Bersihin filter
 			</button>
 		{/if}
@@ -108,7 +108,7 @@
 				<option value={jenjang}>{jenjang}</option>
 			{/each}
 		</select>
-		<p class="mt-1 text-[10px] text-muted">Berlaku buat formasi yang menerima minimal satu jurusan di jenjang ini.</p>
+		<p class="mt-1 text-[12px] text-muted">Berlaku buat formasi yang menerima minimal satu jurusan di jenjang ini.</p>
 	</div>
 
 	<div>

@@ -82,7 +82,7 @@
 </svelte:head>
 
 <div class="container-page py-5 sm:py-7">
-	<nav class="text-[11px] text-muted" aria-label="Breadcrumb">
+	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
 		<a href="/" class="hover:text-ink">Beranda</a>
 		<span class="px-1.5">/</span>
 		<span class="text-ink">Formasi</span>
@@ -90,8 +90,8 @@
 
 	<div class="mt-2 flex flex-wrap items-end justify-between gap-3">
 		<div>
-			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Cari formasi yang pas</h1>
-			<p class="mt-1 text-sm text-muted">
+			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Cari formasi yang pas</h1>
+			<p class="mt-1 text-base text-muted">
 				{#if data.wajibJurusan}
 					Pilih jurusan dulu buat mulai
 				{:else}
@@ -104,10 +104,10 @@
 		</div>
 		{#if !data.wajibJurusan}
 			<div class="flex items-center gap-2">
-				<label for="sort" class="text-[11px] font-semibold uppercase tracking-wide text-muted">Urutkan</label>
+				<label for="sort" class="text-[13px] font-semibold uppercase tracking-wide text-muted">Urutkan</label>
 				<select
 					id="sort"
-					class="select-field w-auto py-2 text-xs"
+					class="select-field w-auto py-2 text-sm"
 					value={sortAktif}
 					onchange={(event) => atur('sort', event.currentTarget.value)}
 				>
@@ -139,7 +139,7 @@
 					<button
 						type="button"
 						onclick={pakaiLokasi}
-						class="mb-1 inline-flex items-center gap-1 text-[10px] font-semibold text-brand-deep hover:underline disabled:opacity-50"
+						class="mb-1 inline-flex items-center gap-1 text-[12px] font-semibold text-brand-deep hover:underline disabled:opacity-50"
 						disabled={geoStatus === 'memuat'}
 					>
 						<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -158,7 +158,7 @@
 					onselect={aturWilayah}
 				/>
 				{#if geoStatus === 'gagal'}
-					<p class="mt-1 text-[10px] text-brand-deep">
+					<p class="mt-1 text-[12px] text-brand-deep">
 						Lokasi nggak bisa diambil. Pilih kota/kabupaten manual, ya.
 					</p>
 				{/if}
@@ -185,17 +185,17 @@
 
 		{#if data.wajibJurusan}
 		<div class="card-base mt-4 p-6 text-center sm:p-8">
-			<p class="text-sm font-bold">Pilih jurusan dulu, ya</p>
-			<p class="mx-auto mt-1 max-w-md text-xs leading-relaxed text-muted">
+			<p class="text-base font-bold">Pilih jurusan dulu, ya</p>
+			<p class="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted">
 				Kami saring formasi yang benar-benar menerima jurusanmu. Kalau tanpa jurusan,
 				daftarnya bisa 21 ribu dan malah bikin bingung.
 			</p>
 			{#if data.q.instansi || data.q.provinsi || data.q.jenis || data.q.jenjang || data.q.rumpun}
-				<p class="mt-2 text-[11px] text-muted">
+				<p class="mt-2 text-[13px] text-muted">
 					Filter yang sudah kamu pilih tetap aktif setelah jurusan dipilih.
 				</p>
 			{/if}
-			<p class="mt-4 text-[10px] font-semibold uppercase tracking-wide text-muted">
+			<p class="mt-4 text-[12px] font-semibold uppercase tracking-wide text-muted">
 				Mulai dari jurusan populer
 			</p>
 			<div class="mt-2 flex flex-wrap justify-center gap-1.5">
@@ -219,13 +219,13 @@
 
 		<div class="mt-4 lg:mt-0">
 			<details class="card-base p-3 lg:hidden">
-				<summary class="cursor-pointer text-sm font-bold">Filter tambahan</summary>
+				<summary class="cursor-pointer text-base font-bold">Filter tambahan</summary>
 				<div class="mt-4 border-t border-line pt-4">
 					<FilterPanel idPrefix="mobile" options={data.options} q={data.q} onchange={atur} onreset={resetFilter} />
 				</div>
 			</details>
 
-			<div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+			<div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
 				<p>
 					Nampilin
 					<strong class="text-ink">{data.hasil.items.length}</strong> dari
@@ -244,18 +244,18 @@
 				{/if}
 			</div>
 
-			<p class="mt-2 rounded-lg border border-line bg-surface-2 px-3 py-2 text-[10px] leading-relaxed text-muted">
+			<p class="mt-2 rounded-lg border border-line bg-surface-2 px-3 py-2 text-[12px] leading-relaxed text-muted">
 				<strong class="text-ink">Zona peluang</strong> itu bukan nilai rapor persaingan, lho.
 				Dia sinyal dari histori dan perubahan kuota. <a href="/tentang-data" class="font-semibold text-brand-deep hover:underline">Cek cara hitungnya →</a>
 			</p>
 
 			{#if data.hasil.items.length === 0}
 				<div class="card-base mt-3 p-8 text-center">
-					<p class="text-sm font-bold">Belum ada yang cocok, nih</p>
-					<p class="mt-1 text-xs text-muted">
+					<p class="text-base font-bold">Belum ada yang cocok, nih</p>
+					<p class="mt-1 text-sm text-muted">
 						Coba longgarin filter atau ganti jurusan/lokasi.
 					</p>
-					<a href="/formasi" class="btn-secondary mt-4 text-xs">Ulangi dari awal</a>
+					<a href="/formasi" class="btn-secondary mt-4 text-sm">Ulangi dari awal</a>
 				</div>
 			{:else}
 				<h2 class="sr-only">Hasil formasi</h2>
@@ -269,18 +269,18 @@
 					<nav class="flex items-center justify-between gap-3 border-t border-line pt-4" aria-label="Navigasi halaman">
 						<button
 							type="button"
-							class="btn-secondary text-xs"
+							class="btn-secondary text-sm"
 							disabled={data.hasil.page <= 1}
 							onclick={() => halaman(data.hasil.page - 1)}
 						>
 							← Sebelumnya
 						</button>
-						<span class="text-[11px] text-muted">
+						<span class="text-[13px] text-muted">
 							Halaman {data.hasil.page} / {data.hasil.totalPages}
 						</span>
 						<button
 							type="button"
-							class="btn-secondary text-xs"
+							class="btn-secondary text-sm"
 							disabled={!data.hasil.hasMore}
 							onclick={() => halaman(data.hasil.page + 1)}
 						>

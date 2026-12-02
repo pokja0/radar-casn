@@ -27,20 +27,20 @@
 	>
 		<div class="container-page flex items-center justify-between gap-3 py-2.5">
 			<div class="min-w-0">
-				<p class="text-xs font-semibold text-ink">
+				<p class="text-sm font-semibold text-ink">
 					{compare.ids.length} formasi dipilih
 				</p>
-				<p class="truncate text-[11px] text-muted">Maksimal 4, ya</p>
+				<p class="truncate text-[13px] text-muted">Maksimal 4, ya</p>
 			</div>
 			<div class="flex items-center gap-2">
 				<button
 					type="button"
 					onclick={() => compare.bersihkan()}
-					class="rounded-lg px-2.5 py-2 text-xs font-semibold text-muted hover:text-ink"
+					class="rounded-lg px-2.5 py-2 text-sm font-semibold text-muted hover:text-ink"
 				>
 					Kosongkan
 				</button>
-				<a href={href} class="btn-primary px-3 py-2 text-xs">Lihat perbandingan</a>
+				<a href={href} class="btn-primary px-3 py-2 text-sm">Lihat perbandingan</a>
 			</div>
 		</div>
 	</div>

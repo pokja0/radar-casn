@@ -13,9 +13,9 @@
 		class="h-9 w-9 rounded-[10px] bg-surface-2 object-contain p-1"
 	/>
 	<span class="flex flex-col leading-tight">
-		<span class="text-[15px] font-extrabold tracking-tight text-ink">{site.name}</span>
+		<span class="text-[17px] font-extrabold tracking-tight text-ink">{site.name}</span>
 		{#if !compact}
-			<span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+			<span class="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
 				by Pitu Labs
 			</span>
 		{/if}

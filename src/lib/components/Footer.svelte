@@ -14,22 +14,22 @@
 					alt="Pitu Labs"
 					width="868"
 					height="782"
-					class="h-16 w-auto"
+					class="aspect-[868/782] h-16 w-auto"
 				/>
 			</a>
-			<p class="mt-2 text-sm font-extrabold tracking-tight">{site.name}</p>
-			<p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
+			<p class="mt-2 text-base font-extrabold tracking-tight">{site.name}</p>
+			<p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
 				Produk Pitu Labs
 			</p>
-			<p class="mt-3 max-w-xs text-sm leading-relaxed text-muted">{site.description}</p>
+			<p class="mt-3 max-w-xs text-base leading-relaxed text-muted">{site.description}</p>
 			<div class="mt-4">
 				<SocialLinks />
 			</div>
 		</div>
 
 		<div>
-			<h2 class="text-xs font-bold uppercase tracking-[0.12em] text-muted">Jelajahi</h2>
-			<ul class="mt-3 space-y-2 text-sm">
+			<h2 class="text-sm font-bold uppercase tracking-[0.12em] text-muted">Jelajahi</h2>
+			<ul class="mt-3 space-y-2 text-base">
 				<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
 				<li><a class="text-ink hover:text-brand-deep" href="/instansi">Kenalan sama instansi</a></li>
 				<li><a class="text-ink hover:text-brand-deep" href="/bandingkan">Adu formasi</a></li>
@@ -37,8 +37,8 @@
 		</div>
 
 		<div>
-			<h2 class="text-xs font-bold uppercase tracking-[0.12em] text-muted">Data</h2>
-			<ul class="mt-3 space-y-2 text-sm">
+			<h2 class="text-sm font-bold uppercase tracking-[0.12em] text-muted">Data</h2>
+			<ul class="mt-3 space-y-2 text-base">
 				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi</a></li>
 				<li>
 					<a
@@ -60,8 +60,8 @@
 		</div>
 
 		<div>
-			<h2 class="text-xs font-bold uppercase tracking-[0.12em] text-muted">Catatan</h2>
-			<p class="mt-3 text-xs leading-relaxed text-muted">
+			<h2 class="text-sm font-bold uppercase tracking-[0.12em] text-muted">Catatan</h2>
+			<p class="mt-3 text-sm leading-relaxed text-muted">
 				Angka persaingan dan SKD itu <strong class="text-ink">estimasi</strong>, bukan angka resmi
 				BKN. Anggap rambu, bukan vonis. Tetap cek pengumuman resmi SSCASN, ya.
 			</p>
@@ -70,7 +70,7 @@
 
 	<div class="border-t border-line">
 		<div
-			class="container-page flex flex-col gap-2 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
+			class="container-page flex flex-col gap-2 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
 		>
 			<p>© {tahun} {site.name}. Data Non-PII.</p>
 			<p>

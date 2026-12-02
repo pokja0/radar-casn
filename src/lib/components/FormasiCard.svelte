@@ -31,11 +31,11 @@
 	</div>
 
 	<div>
-		<h3 class="text-[15px] font-bold leading-snug text-ink">
+		<h3 class="text-[17px] font-bold leading-snug text-ink">
 			<a href={href} class="hover:text-brand-deep">{item.jabatan}</a>
 		</h3>
-		<p class="mt-0.5 text-xs font-medium text-muted">{item.instansi}</p>
-		<p class="mt-1.5 text-xs leading-relaxed text-muted">
+		<p class="mt-0.5 text-sm font-medium text-muted">{item.instansi}</p>
+		<p class="mt-1.5 text-sm leading-relaxed text-muted">
 			{bagian[0] ?? item.lokasi}
 			{#if bagian.length > 1}
 				<span class="text-muted">+{bagian.length - 1} unit</span>
@@ -45,22 +45,22 @@
 
 	<dl class="grid grid-cols-3 gap-2 rounded-lg bg-paper px-3 py-2.5">
 		<div>
-			<dt class="text-[10px] font-semibold uppercase tracking-wide text-muted">Kuota</dt>
-			<dd class="text-sm font-bold text-ink">{angka(item.kuota)}</dd>
+			<dt class="text-[12px] font-semibold uppercase tracking-wide text-muted">Kuota</dt>
+			<dd class="text-base font-bold text-ink">{angka(item.kuota)}</dd>
 		</div>
 		<div>
-			<dt class="text-[10px] font-semibold uppercase tracking-wide text-muted">Est. rasio</dt>
-			<dd class="text-sm font-bold text-ink">
+			<dt class="text-[12px] font-semibold uppercase tracking-wide text-muted">Est. rasio</dt>
+			<dd class="text-base font-bold text-ink">
 				{item.estRasio == null ? '—' : `1 : ${angka1(item.estRasio)}`}
 			</dd>
 		</div>
 		<div>
-			<dt class="text-[10px] font-semibold uppercase tracking-wide text-muted" title="Rentang nilai SKD peserta yang lulus 2024">SKD lulus</dt>
-			<dd class="text-sm font-bold text-ink">{rentangSkd(item.skdMin, item.skdMax)}</dd>
+			<dt class="text-[12px] font-semibold uppercase tracking-wide text-muted" title="Rentang nilai SKD peserta yang lulus 2024">SKD lulus</dt>
+			<dd class="text-base font-bold text-ink">{rentangSkd(item.skdMin, item.skdMax)}</dd>
 		</div>
 	</dl>
 
-	<div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+	<div class="flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
 		<span class="inline-flex items-center gap-1" title="Perkiraan dari {item.geoNama}">
 			<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 				<path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />

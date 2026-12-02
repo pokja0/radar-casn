@@ -32,6 +32,7 @@
 
 	const baris: { label: string; nilai: (item: Item) => string }[] = [
 		{ label: 'Instansi', nilai: (item) => item.formasi.instansi },
+		{ label: 'Lokasi', nilai: (item) => item.formasi.lokasi },
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota) },
 		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`) },
 		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase) },
@@ -42,8 +43,7 @@
 		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—' },
 		{ label: 'Provinsi', nilai: (item) => (item.formasi.provinsi === 'NASIONAL' ? 'Nasional' : item.formasi.provinsi) },
 		{ label: 'Jenis', nilai: (item) => labelJenis(item.formasi.jenis) },
-		{ label: 'Fill rate 2024', nilai: (item) => persen(item.instansi?.fill24) },
-		{ label: 'Lokasi', nilai: (item) => item.formasi.lokasi }
+		{ label: 'Kursi terisi 2024', nilai: (item) => persen(item.instansi?.fill24) }
 	];
 
 	let detailSuffix = $derived(
@@ -56,7 +56,7 @@
 </svelte:head>
 
 <div class="container-page py-5 sm:py-7">
-	<nav class="text-[11px] text-muted" aria-label="Breadcrumb">
+	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
 		<a href="/" class="hover:text-ink">Beranda</a>
 		<span class="px-1.5">/</span>
 		<span class="text-ink">Bandingkan</span>
@@ -64,8 +64,8 @@
 
 	<div class="mt-2 flex flex-wrap items-end justify-between gap-3">
 		<div>
-			<h1 class="text-2xl font-extrabold tracking-tight sm:text-3xl">Adu formasi</h1>
-			<p class="mt-1 text-sm text-muted">
+			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Adu formasi</h1>
+			<p class="mt-1 text-base text-muted">
 				{#if data.items.length > 0}
 					{data.items.length} formasi dipilih
 					{#if data.wilayah}· jarak dari {data.wilayah.n}{/if}
@@ -75,7 +75,7 @@
 			</p>
 		</div>
 		{#if data.items.length > 0}
-			<button type="button" onclick={bersihkan} class="text-xs font-semibold text-brand-deep hover:underline">
+			<button type="button" onclick={bersihkan} class="text-sm font-semibold text-brand-deep hover:underline">
 				Hapus semua
 			</button>
 		{/if}
@@ -88,30 +88,30 @@
 					<path d="M4 7h16M4 12h10M4 17h7" stroke-linecap="round" />
 				</svg>
 			</div>
-			<p class="mt-3 text-sm font-bold">Masih kosong, nih</p>
-			<p class="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-muted">
+			<p class="mt-3 text-base font-bold">Masih kosong, nih</p>
+			<p class="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-muted">
 				Buka daftar formasi, lalu tekan tombol “Bandingkan” di kartu yang menarik.
 				Pilihanmu disimpan di perangkat ini, kok.
 			</p>
-			<a href="/formasi" class="btn-primary mt-4 text-xs">Cari formasi</a>
+			<a href="/formasi" class="btn-primary mt-4 text-sm">Cari formasi</a>
 		</div>
 	{:else}
-		<p class="mt-4 text-[11px] text-muted sm:hidden">Geser tabel ke samping untuk melihat formasi lain →</p>
+		<p class="mt-4 text-[13px] text-muted sm:hidden">Geser tabel ke samping untuk melihat formasi lain →</p>
 		<div class="mt-2 overflow-x-auto rounded-card border border-line bg-surface sm:mt-5">
 			<table class="w-full min-w-[760px] border-collapse text-left">
 				<thead>
 					<tr class="border-b border-line">
-						<th scope="col" class="sticky left-0 z-10 w-36 bg-surface p-3 text-[10px] font-semibold uppercase tracking-wide text-muted">
+						<th scope="col" class="sticky left-0 z-10 w-36 bg-surface p-3 text-[12px] font-semibold uppercase tracking-wide text-muted">
 							Formasi
 						</th>
 						{#each data.items as item (item.formasi.id)}
 							<th scope="col" class="min-w-[170px] border-l border-line p-3 align-top">
 								<div class="flex items-start justify-between gap-2">
 									<div>
-										<a href="/formasi/{item.formasi.id}{detailSuffix}" class="text-xs font-bold leading-snug text-ink hover:text-brand-deep">
+										<a href="/formasi/{item.formasi.id}{detailSuffix}" class="text-sm font-bold leading-snug text-ink hover:text-brand-deep">
 											{item.formasi.jabatan}
 										</a>
-										<p class="mt-1 text-[10px] font-medium text-muted">{item.formasi.instansi}</p>
+										<p class="mt-1 text-[12px] font-medium text-muted">{item.formasi.instansi}</p>
 									</div>
 									<button
 										type="button"
@@ -132,11 +132,11 @@
 				<tbody>
 					{#each baris as row (row.label)}
 						<tr class="border-b border-line last:border-0">
-							<th scope="row" class="sticky left-0 z-10 bg-surface p-3 text-[11px] font-semibold text-muted">
+							<th scope="row" class="sticky left-0 z-10 bg-surface p-3 text-[13px] font-semibold text-muted">
 								{row.label}
 							</th>
 							{#each data.items as item (item.formasi.id)}
-								<td class="border-l border-line p-3 text-[11px] leading-relaxed text-ink">
+								<td class="border-l border-line p-3 text-[13px] leading-relaxed text-ink">
 									{row.nilai(item)}
 								</td>
 							{/each}
@@ -146,13 +146,13 @@
 			</table>
 		</div>
 
-		<p class="mt-3 text-[10px] leading-relaxed text-muted">
+		<p class="mt-3 text-[12px] leading-relaxed text-muted">
 			Jarak dihitung dari {data.asal?.label ?? 'lokasi yang kamu pilih'} dan bisa berupa
 			perkiraan. Angka rasio, pendaftar, dan SKD juga estimasi—bukan angka resmi.
 		</p>
 
 		<div class="mt-4 flex flex-wrap gap-2">
-			<a href="/formasi" class="btn-secondary text-xs">Tambah formasi lagi</a>
+			<a href="/formasi" class="btn-secondary text-sm">Tambah formasi lagi</a>
 			{#if data.items.length < 2}
 				<span class="chip">Isi minimal 2 formasi biar bisa dibandingin</span>
 			{/if}

@@ -61,23 +61,23 @@
 	}
 
 	.btn-primary {
-		@apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-strong px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-deep active:scale-[0.99];
+		@apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-strong px-4 py-2.5 text-base font-semibold text-white transition hover:bg-brand-deep active:scale-[0.99];
 	}
 
 	.btn-secondary {
-		@apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft;
+		@apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-base font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft;
 	}
 
 	.field-label {
-		@apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted;
+		@apply mb-1 block text-sm font-semibold uppercase tracking-wide text-muted;
 	}
 
 	.select-field {
-		@apply w-full appearance-none rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-brand-strong focus:outline-none;
+		@apply w-full appearance-none rounded-lg border border-line bg-surface px-3 py-2.5 text-base text-ink focus:border-brand-strong focus:outline-none;
 	}
 
 	.chip {
-		@apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted;
+		@apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-medium text-muted;
 	}
 
 	.chip-active {

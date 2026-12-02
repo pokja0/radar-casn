@@ -176,7 +176,7 @@
 			spellcheck="false"
 			inputmode="search"
 			enterkeyhint="search"
-			class="w-full rounded-xl border border-line bg-surface py-3 pl-10 pr-10 text-sm text-ink placeholder:text-muted/70 focus:border-brand-line focus:outline-none"
+			class="w-full rounded-xl border border-line bg-surface py-3 pl-10 pr-10 text-base text-ink placeholder:text-muted/70 focus:border-brand-line focus:outline-none"
 			placeholder={placeholder ?? (tipe === 'jurusan' ? 'Ketik jurusan…' : 'Ketik kota/kabupaten…')}
 			bind:this={inputEl}
 			defaultValue={label}
@@ -216,11 +216,11 @@
 			class="absolute z-40 mt-1.5 max-h-72 w-full overflow-auto rounded-xl border border-line bg-surface py-1 shadow-xl"
 		>
 			{#if memuat}
-				<p class="px-3 py-2 text-xs text-muted">Sebentar, lagi dimuat…</p>
+				<p class="px-3 py-2 text-sm text-muted">Sebentar, lagi dimuat…</p>
 			{:else if gagal}
-				<p class="px-3 py-2 text-xs text-brand-deep">Gagal memuat. Coba lagi, ya.</p>
+				<p class="px-3 py-2 text-sm text-brand-deep">Gagal memuat. Coba lagi, ya.</p>
 			{:else if hasil.length === 0}
-				<p class="px-3 py-2 text-xs text-muted">Nggak ketemu. Coba kata kunci lain, ya.</p>
+				<p class="px-3 py-2 text-sm text-muted">Nggak ketemu. Coba kata kunci lain, ya.</p>
 			{:else}
 				{#each hasil as opsi, i (opsi.value)}
 					<button
@@ -231,14 +231,14 @@
 						onmousedown={(event) => event.preventDefault()}
 						onpointerdown={(event) => event.preventDefault()}
 						onclick={() => pilih(opsi)}
-						class="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm transition {i === aktif
+						class="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-base transition {i === aktif
 							? 'bg-brand-soft'
 							: 'hover:bg-paper'}"
 					>
 						<span class="min-w-0">
 							<span class="block truncate font-medium text-ink">{opsi.label}</span>
 							{#if opsi.sub}
-								<span class="block truncate text-[11px] text-muted">{opsi.sub}</span>
+								<span class="block truncate text-[13px] text-muted">{opsi.sub}</span>
 							{/if}
 						</span>
 						{#if value === opsi.value}

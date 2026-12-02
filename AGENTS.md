@@ -97,7 +97,9 @@ Dataset referensi lokal:
 - Semua state filter ada di URL agar bisa dibagikan.
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
 - Data yang tampil harus Non-PII (agregat).
-- Warna dan tipografi lewat token `@theme` di `src/app.css`.
+- Warna dan tipografi lewat token `@theme` di `src/app.css`. Ukuran body
+  dinaikkan: minimal `text-sm` (14 px) untuk teks baca, `text-[12px]` untuk
+  label kecil; jangan menurunkan paragraf ke `text-xs`.
 - Palet: Krim `#EFEAD2` (paper), Espresso `#2B1B13` (ink), Hijau Pandan
   `#2F9B46` (brand). Turunan ada di `@theme`; jangan memakai warna Tailwind
   default (emerald/amber/rose) untuk UI baru.
@@ -137,6 +139,8 @@ Dataset referensi lokal:
   ke `value={label}`; itu menghapus teks yang diketik sebelum hidrasi selesai.
 - **Logo resmi Pitu Labs** ada di `static/pitulabs-icon.png` (ikon 7 node) dan
   `static/pitulabs-logo.png` (wordmark). Jangan mewarnai ulang logo brand.
+- **Istilah UI “fill rate” diganti “kursi terisi”.** “Fill rate” hanya boleh
+  muncul di kode/nama kolom internal, bukan di teks yang dibaca pengguna.
 - **Folder proyek berisi spasi.** Selalu kutip path di shell.
 
 ## Definition of done

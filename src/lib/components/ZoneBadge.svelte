@@ -6,7 +6,7 @@
 </script>
 
 <span
-	class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold {zonaMeta[
+	class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[13px] font-semibold {zonaMeta[
 		zona
 	].kelas}"
 	title={zonaMeta[zona].label}
