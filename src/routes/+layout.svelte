@@ -13,6 +13,13 @@
 		name="description"
 		content="Radar Formasi: peta peluang formasi CPNS 2026 dari data resmi SSCASN BKN."
 	/>
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Radar Formasi — peta peluang CPNS 2026" />
+	<meta
+		property="og:description"
+		content="Ringkasan formasi CPNS 2026 dari data resmi SSCASN BKN, disinkronkan dari pipeline Scraping CASN."
+	/>
+	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
 {@render children()}

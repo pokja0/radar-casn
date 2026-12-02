@@ -81,6 +81,8 @@ Snapshot terverifikasi 2 Des 2026 (dari `audit_summary.json`):
 4. `bun run build` menghasilkan fungsi Vercel. Build Vercel **tidak** punya
    akses ke folder `../Scraping CASN`, jadi snapshot harus sudah di-commit.
 5. Deploy: push ke GitHub → Vercel meng-import repo → build `bun run build`.
+   Setelah proyek terhubung, setiap push ke `main` memicu deploy produksi;
+   branch/PR lain mendapat preview URL.
 
 ## Konvensi
 

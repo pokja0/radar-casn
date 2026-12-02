@@ -44,6 +44,10 @@ bun run preview
    `bun install` (Vercel membaca `bun.lock`).
 4. Tidak perlu environment variable untuk tahap hello world.
 
+Setelah proyek terhubung, setiap push ke `main` otomatis memicu deploy
+produksi, dan branch lain mendapat preview URL. Jadi progres terbaru langsung
+tampil di domain Vercel tanpa langkah manual.
+
 Build Vercel tidak membaca folder `../Scraping CASN`, jadi snapshot angka harus
 sudah di-commit sebelum push.
 

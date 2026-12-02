@@ -331,6 +331,17 @@
 		font-size: 0.9rem;
 	}
 
+	.list li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	.list .tag {
+		flex: none;
+		margin-top: 0.1rem;
+	}
+
 	.fine {
 		font-size: 0.84rem;
 		color: var(--muted);
