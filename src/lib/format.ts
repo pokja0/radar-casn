@@ -39,20 +39,20 @@ export const zonaMeta: Record<Zona, { label: string; singkat: string; kelas: str
 	tinggi: {
 		label: 'Peluang tinggi',
 		singkat: 'Peluang tinggi',
-		kelas: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-		dot: 'bg-emerald-500'
+		kelas: 'border-brand-line bg-brand-soft text-brand-deep',
+		dot: 'bg-brand'
 	},
 	sedang: {
 		label: 'Persaingan sedang',
 		singkat: 'Sedang',
-		kelas: 'border-amber-200 bg-amber-50 text-amber-700',
-		dot: 'bg-amber-500'
+		kelas: 'border-ochre-line bg-ochre-soft text-ochre',
+		dot: 'bg-ochre'
 	},
 	ketat: {
 		label: 'Persaingan ketat',
 		singkat: 'Ketat',
-		kelas: 'border-rose-200 bg-rose-50 text-rose-700',
-		dot: 'bg-rose-500'
+		kelas: 'border-brick-line bg-brick-soft text-brick',
+		dot: 'bg-brick'
 	}
 };
 

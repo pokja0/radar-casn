@@ -31,17 +31,17 @@
 	const zona = [
 		{
 			label: 'Peluang tinggi',
-			kelas: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+			kelas: 'bg-brand-soft text-brand-deep border-brand-line',
 			arti: 'Histori 2021/2024 longgar, kuota melonjak, atau formasi baru dengan kolam pelamar kecil.'
 		},
 		{
 			label: 'Sedang',
-			kelas: 'bg-amber-50 text-amber-700 border-amber-200',
+			kelas: 'bg-ochre-soft text-ochre border-ochre-line',
 			arti: 'Kompetitif secara umum atau instansi baru tanpa histori; perlu cek jabatan dan lokasi.'
 		},
 		{
 			label: 'Ketat',
-			kelas: 'bg-rose-50 text-rose-700 border-rose-200',
+			kelas: 'bg-brick-soft text-brick border-brick-line',
 			arti: 'Histori menunjukkan kuota bermasalah atau kursi kosong; perlu kehati-hatian ekstra.'
 		}
 	];
@@ -91,7 +91,19 @@
 			Semua file berasal dari <code class="rounded bg-paper px-1 py-0.5">produk_lynk_id/clean_data/</code>
 			dan bersifat Non-PII.
 		</p>
-		<div class="mt-3 overflow-x-auto rounded-card border border-line bg-white">
+		<div class="mt-3 space-y-2 sm:hidden">
+			{#each dataset as item (item.nama)}
+				<div class="card-base p-3">
+					<div class="flex items-start justify-between gap-2">
+						<p class="min-w-0 break-all font-mono text-[11px] font-semibold text-ink">{item.nama}</p>
+						<span class="shrink-0 rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-bold text-brand-deep">{angka(item.baris)}</span>
+					</div>
+					<p class="mt-1 text-[11px] leading-relaxed text-muted">{item.isi}</p>
+				</div>
+			{/each}
+		</div>
+
+		<div class="mt-3 hidden overflow-x-auto rounded-card border border-line bg-surface sm:block">
 			<table class="w-full min-w-[620px] border-collapse text-left text-xs">
 				<thead class="border-b border-line bg-paper">
 					<tr>
@@ -181,9 +193,9 @@
 		</div>
 	</section>
 
-	<section class="mt-8 rounded-card border border-scarlet/20 bg-rose-50/60 p-4">
-		<h2 class="text-sm font-bold text-rose-900">Disclaimer</h2>
-		<p class="mt-1 text-xs leading-relaxed text-rose-900/80">
+	<section class="mt-8 rounded-card border border-brand/20 bg-brick-soft p-4">
+		<h2 class="text-sm font-bold text-brick">Disclaimer</h2>
+		<p class="mt-1 text-xs leading-relaxed text-brick">
 			Semua rasio, estimasi pendaftar, dan skor SKD adalah <strong>estimasi</strong> dari data
 			historis, bukan angka resmi. Formasi, syarat, dan lokasi dapat berubah. Selalu
 			verifikasi di pengumuman resmi SSCASN BKN. Radar Formasi tidak berafiliasi dengan BKN.

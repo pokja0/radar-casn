@@ -29,7 +29,7 @@
 	}
 </script>
 
-<header class="sticky top-0 z-30 border-b border-line/80 bg-white/90 backdrop-blur">
+<header class="sticky top-0 z-30 border-b border-line/80 bg-surface/90 backdrop-blur">
 	<div class="container-page flex h-16 items-center justify-between gap-3">
 		<Logo />
 
@@ -38,7 +38,7 @@
 				<a
 					href={item.href}
 					class="rounded-lg px-3 py-2 text-sm font-medium transition {aktif(item.href)
-						? 'bg-langit-soft text-ink'
+						? 'bg-brand-soft text-ink'
 						: 'text-muted hover:bg-paper hover:text-ink'}"
 				>
 					{item.label}
@@ -49,14 +49,14 @@
 		<div class="flex items-center gap-2">
 			<a
 				href="/bandingkan"
-				class="hidden items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink transition hover:border-langit-strong hover:bg-langit-soft sm:flex"
+				class="hidden items-center gap-1.5 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft sm:flex"
 			>
 				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 					<path d="M4 7h16M4 12h10M4 17h7" stroke-linecap="round" />
 				</svg>
 				<span class="hidden sm:inline">Bandingkan</span>
 				{#if jumlah > 0}
-					<span class="rounded-full bg-scarlet px-1.5 py-0.5 text-[10px] font-bold text-white">
+					<span class="rounded-full bg-brand-strong px-1.5 py-0.5 text-[10px] font-bold text-white">
 						{jumlah}
 					</span>
 				{/if}
@@ -88,7 +88,7 @@
 	</div>
 
 	{#if buka}
-		<div id="menu-mobile" class="border-t border-line bg-white md:hidden">
+		<div id="menu-mobile" class="border-t border-line bg-surface md:hidden">
 			<nav class="container-page flex flex-col py-2" aria-label="Navigasi seluler">
 				{#each nav as item (item.href)}
 					<a
@@ -96,12 +96,12 @@
 						class="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-semibold {aktif(
 							item.href
 						)
-							? 'bg-langit-soft text-ink'
+							? 'bg-brand-soft text-ink'
 							: 'text-muted'}"
 					>
 						{item.label}
 						{#if item.href === '/bandingkan' && jumlah > 0}
-							<span class="rounded-full bg-scarlet px-2 py-0.5 text-[10px] font-bold text-white">
+							<span class="rounded-full bg-brand-strong px-2 py-0.5 text-[10px] font-bold text-white">
 								{jumlah}
 							</span>
 						{/if}

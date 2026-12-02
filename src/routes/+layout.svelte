@@ -20,7 +20,7 @@
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<link rel="manifest" href="/manifest.webmanifest" />
-	<meta name="theme-color" content="#c2e1f6" />
+	<meta name="theme-color" content="#EFEAD2" />
 	<meta name="description" content={site.description} />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content={site.name} />

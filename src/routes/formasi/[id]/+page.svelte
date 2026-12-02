@@ -34,9 +34,9 @@
 	);
 
 	let bar = $derived([
-		{ label: 'SKD minimum 2024', nilai: f.skdMin, warna: 'bg-langit-strong' },
+		{ label: 'SKD minimum 2024', nilai: f.skdMin, warna: 'bg-brand-strong' },
 		{ label: 'Median lulus 2024', nilai: f.skdMed, warna: 'bg-ink' },
-		{ label: 'Passing grade total', nilai: passingGrade, warna: 'bg-scarlet' }
+		{ label: 'Passing grade total', nilai: passingGrade, warna: 'bg-brand-strong' }
 	]);
 
 	const skala = 500;
@@ -70,7 +70,7 @@
 	</h1>
 	<p class="mt-1.5 text-sm text-muted">
 		{#if data.instansi}
-			<a href="/formasi?instansi={data.instansi.slug}" class="font-semibold text-ink hover:text-scarlet">
+			<a href="/formasi?instansi={data.instansi.slug}" class="font-semibold text-ink hover:text-brand-deep">
 				{f.instansi}
 			</a>
 		{:else}
@@ -108,7 +108,7 @@
 					</ul>
 					{#if kualifikasi.length > 10}
 						<details class="mt-3">
-							<summary class="cursor-pointer text-xs font-semibold text-scarlet">
+							<summary class="cursor-pointer text-xs font-semibold text-brand-deep">
 								Lihat {kualifikasi.length - 10} jurusan lainnya
 							</summary>
 							<ul class="mt-3 flex flex-wrap gap-1.5">
@@ -128,7 +128,7 @@
 				<ul class="mt-3 space-y-2">
 					{#each bagianLokasi as lokasi (lokasi)}
 						<li class="flex gap-2 text-xs leading-relaxed text-muted">
-							<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-langit-strong"></span>
+							<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sand-strong"></span>
 							<span>{lokasi}</span>
 						</li>
 					{/each}
@@ -238,7 +238,7 @@
 				</div>
 			</div>
 
-			<div class="rounded-card border border-langit-strong/40 bg-langit-soft/60 p-4">
+			<div class="rounded-card border border-brand-line/40 bg-brand-soft/60 p-4">
 				<p class="text-xs font-bold">Cek pengumuman resmi</p>
 				<p class="mt-1 text-[11px] leading-relaxed text-muted">
 					Syarat, lokasi, dan kuota bisa berubah. Verifikasi di SSCASN BKN sebelum

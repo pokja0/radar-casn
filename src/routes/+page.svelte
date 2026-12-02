@@ -43,17 +43,17 @@
 	<title>{data.ringkas.formasi.toLocaleString('id-ID')} formasi CPNS 2026 — Radar Formasi</title>
 </svelte:head>
 
-<section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-langit-soft via-white to-paper">
-	<div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-langit-strong/30"></div>
-	<div class="pointer-events-none absolute -right-10 top-10 h-64 w-64 rounded-full border border-langit-strong/25"></div>
-	<div class="pointer-events-none absolute right-24 top-32 h-24 w-24 rounded-full border border-scarlet/30"></div>
+<section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-surface-2 via-surface to-paper">
+	<div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-brand-line/30"></div>
+	<div class="pointer-events-none absolute -right-10 top-10 h-64 w-64 rounded-full border border-brand-line/25"></div>
+	<div class="pointer-events-none absolute right-24 top-32 h-24 w-24 rounded-full border border-brand/30"></div>
 
 	<div class="container-page relative py-12 sm:py-16 lg:py-20">
-		<p class="text-xs font-bold uppercase tracking-[0.16em] text-scarlet">
+		<p class="text-xs font-bold uppercase tracking-[0.16em] text-brand-deep">
 			CPNS 2026 · Data SSCASN BKN
 		</p>
 		<h1 class="mt-3 max-w-3xl text-[32px] font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-			Cari formasi CPNS yang <span class="text-scarlet">cocok</span> dengan jurusan dan lokasimu.
+			Cari formasi CPNS yang <span class="text-brand-deep">cocok</span> dengan jurusan dan lokasimu.
 		</h1>
 		<p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
 			Bandingkan kuota, estimasi persaingan, skor SKD acuan, dan jarak ke lokasi penempatan.
@@ -96,13 +96,13 @@
 
 		<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-muted">
 			<span class="inline-flex items-center gap-1.5">
-				<span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Data resmi SSCASN BKN
+				<span class="h-1.5 w-1.5 rounded-full bg-brand"></span> Data resmi SSCASN BKN
 			</span>
 			<span class="inline-flex items-center gap-1.5">
-				<span class="h-1.5 w-1.5 rounded-full bg-langit-strong"></span> Estimasi transparan
+				<span class="h-1.5 w-1.5 rounded-full bg-sand-strong"></span> Estimasi transparan
 			</span>
 			<span class="inline-flex items-center gap-1.5">
-				<span class="h-1.5 w-1.5 rounded-full bg-scarlet"></span> Non-PII, tanpa data pelamar
+				<span class="h-1.5 w-1.5 rounded-full bg-brand-strong"></span> Non-PII, tanpa data pelamar
 			</span>
 		</div>
 	</div>
@@ -121,19 +121,19 @@
 
 <section class="container-page mt-4 grid gap-3 sm:grid-cols-3">
 	<div class="card-base flex items-center gap-3 px-4 py-3">
-		<span class="rounded-lg bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-700">
+		<span class="rounded-lg bg-brand-soft px-2 py-1 text-xs font-bold text-brand-deep">
 			{angka(data.zona.tinggi)}
 		</span>
 		<p class="text-xs text-muted"><strong class="text-ink">Peluang tinggi</strong> menurut histori</p>
 	</div>
 	<div class="card-base flex items-center gap-3 px-4 py-3">
-		<span class="rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700">
+		<span class="rounded-lg bg-ochre-soft px-2 py-1 text-xs font-bold text-ochre">
 			{angka(data.zona.sedang)}
 		</span>
 		<p class="text-xs text-muted"><strong class="text-ink">Persaingan sedang</strong> dan formasi baru</p>
 	</div>
 	<div class="card-base flex items-center gap-3 px-4 py-3">
-		<span class="rounded-lg bg-rose-50 px-2 py-1 text-xs font-bold text-rose-700">
+		<span class="rounded-lg bg-brick-soft px-2 py-1 text-xs font-bold text-brick">
 			{angka(data.zona.ketat)}
 		</span>
 		<p class="text-xs text-muted"><strong class="text-ink">Perlu waspada</strong> kuota/lokasi</p>
@@ -146,7 +146,7 @@
 			<p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Mulai cepat</p>
 			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Jurusan paling banyak formasinya</h2>
 		</div>
-		<a href="/formasi" class="hidden text-sm font-semibold text-scarlet hover:underline sm:block">
+		<a href="/formasi" class="hidden text-sm font-semibold text-brand-deep hover:underline sm:block">
 			Lihat semua jurusan
 		</a>
 	</div>
@@ -154,7 +154,7 @@
 		{#each data.populer as j (j.s)}
 			<a
 				href="/formasi?jurusan={j.s}"
-				class="chip transition hover:border-langit-strong hover:bg-langit-soft hover:text-ink"
+				class="chip transition hover:border-brand-line hover:bg-brand-soft hover:text-ink"
 			>
 				{j.n}
 				<span class="text-[10px] text-muted">{angka(j.c)}</span>
@@ -169,17 +169,17 @@
 			<p class="text-xs font-bold uppercase tracking-[0.14em] text-muted">Instansi</p>
 			<h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Kuota terbesar 2026</h2>
 		</div>
-		<a href="/instansi" class="text-sm font-semibold text-scarlet hover:underline">Semua instansi</a>
+		<a href="/instansi" class="text-sm font-semibold text-brand-deep hover:underline">Semua instansi</a>
 	</div>
 
 	<div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
 		{#each data.instansi as inst (inst.slug)}
 			<a
 				href="/formasi?instansi={inst.slug}"
-				class="card-base group flex flex-col gap-3 p-4 transition hover:border-langit-strong hover:shadow-sm"
+				class="card-base group flex flex-col gap-3 p-4 transition hover:border-brand-line hover:shadow-sm"
 			>
 				<div class="flex items-start justify-between gap-2">
-					<p class="text-sm font-bold leading-snug text-ink group-hover:text-scarlet">
+					<p class="text-sm font-bold leading-snug text-ink group-hover:text-brand-deep">
 						{inst.nama}
 					</p>
 					<ZoneBadge zona={inst.zona} ringkas />
@@ -212,7 +212,7 @@
 		<div class="grid gap-0 sm:grid-cols-3">
 			{#each langkah as item, i (item.judul)}
 				<div class="border-b border-line p-5 last:border-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
-					<span class="flex h-8 w-8 items-center justify-center rounded-full bg-langit-soft text-sm font-extrabold text-ink">
+					<span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-sm font-extrabold text-ink">
 						{i + 1}
 					</span>
 					<h3 class="mt-3 text-sm font-bold">{item.judul}</h3>
@@ -224,7 +224,7 @@
 </section>
 
 <section class="container-page mt-10 mb-4">
-	<div class="rounded-card border border-langit-strong/40 bg-langit-soft/60 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+	<div class="rounded-card border border-brand-line/40 bg-brand-soft/60 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
 		<div>
 			<h2 class="text-sm font-bold">Angka estimasi, bukan janji</h2>
 			<p class="mt-1 max-w-2xl text-xs leading-relaxed text-muted">

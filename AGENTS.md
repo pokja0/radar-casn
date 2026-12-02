@@ -94,6 +94,9 @@ Dataset referensi lokal:
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
 - Data yang tampil harus Non-PII (agregat).
 - Warna dan tipografi lewat token `@theme` di `src/app.css`.
+- Palet: Krim `#EFEAD2` (paper), Espresso `#2B1B13` (ink), Hijau Pandan
+  `#2F9B46` (brand). Turunan ada di `@theme`; jangan memakai warna Tailwind
+  default (emerald/amber/rose) untuk UI baru.
 
 ## Jebakan
 

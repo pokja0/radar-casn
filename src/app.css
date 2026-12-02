@@ -5,15 +5,29 @@
 	--font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
 		sans-serif;
 
-	--color-langit: #c2e1f6;
-	--color-langit-soft: #eaf5fd;
-	--color-langit-strong: #7cc3ea;
-	--color-scarlet: #cf2330;
-	--color-scarlet-dark: #a81a25;
-	--color-paper: #f7f7f7;
-	--color-ink: #0f172a;
-	--color-muted: #5b6579;
-	--color-line: #e2e8f0;
+	/* Palet utama: Krim, Espresso Brown, Hijau Pandan */
+	--color-paper: #efead2;
+	--color-surface: #fbf8ec;
+	--color-surface-2: #f4eedb;
+	--color-ink: #2b1b13;
+	--color-muted: #6b5748;
+	--color-line: #dbd1b4;
+
+	--color-brand: #2f9b46;
+	--color-brand-strong: #237c36;
+	--color-brand-deep: #1e6b2d;
+	--color-brand-soft: #e1f0df;
+	--color-brand-line: #8fcb9b;
+
+	/* Turunan pendukung: pasir, ochre, brick */
+	--color-sand: #e5dcc1;
+	--color-sand-strong: #c9bc97;
+	--color-ochre: #7a5a1f;
+	--color-ochre-soft: #f3e8cc;
+	--color-ochre-line: #d8be8a;
+	--color-brick: #9c3a26;
+	--color-brick-soft: #f5e2db;
+	--color-brick-line: #d9a99b;
 
 	--radius-card: 12px;
 }
@@ -29,11 +43,11 @@
 	}
 
 	::selection {
-		@apply bg-langit text-ink;
+		@apply bg-brand-soft text-ink;
 	}
 
 	:focus-visible {
-		@apply outline-2 outline-offset-2 outline-scarlet;
+		@apply outline-2 outline-offset-2 outline-brand-strong;
 	}
 }
 
@@ -43,15 +57,15 @@
 	}
 
 	.card-base {
-		@apply rounded-card border border-line bg-white;
+		@apply rounded-card border border-line bg-surface;
 	}
 
 	.btn-primary {
-		@apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-scarlet px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-scarlet-dark active:scale-[0.99];
+		@apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-strong px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-deep active:scale-[0.99];
 	}
 
 	.btn-secondary {
-		@apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-langit-strong hover:bg-langit-soft;
+		@apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft;
 	}
 
 	.field-label {
@@ -59,15 +73,15 @@
 	}
 
 	.select-field {
-		@apply w-full appearance-none rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink focus:border-langit-strong focus:outline-none;
+		@apply w-full appearance-none rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-brand-strong focus:outline-none;
 	}
 
 	.chip {
-		@apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-medium text-muted;
+		@apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted;
 	}
 
 	.chip-active {
-		@apply border-langit-strong bg-langit-soft text-ink;
+		@apply border-brand-line bg-brand-soft text-ink;
 	}
 }
 

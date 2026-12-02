@@ -19,7 +19,7 @@
 	let perkiraan = $derived(item.geoSumber !== 'kota');
 </script>
 
-<article class="card-base flex flex-col gap-3 p-4 transition hover:border-langit-strong hover:shadow-sm">
+<article class="card-base flex flex-col gap-3 p-4 transition hover:border-brand-line hover:shadow-sm">
 	<div class="flex items-start justify-between gap-2">
 		<div class="flex flex-wrap items-center gap-1.5">
 			<ZoneBadge zona={item.zona} />
@@ -32,7 +32,7 @@
 
 	<div>
 		<h3 class="text-[15px] font-bold leading-snug text-ink">
-			<a href={href} class="hover:text-scarlet">{item.jabatan}</a>
+			<a href={href} class="hover:text-brand-deep">{item.jabatan}</a>
 		</h3>
 		<p class="mt-0.5 text-xs font-medium text-muted">{item.instansi}</p>
 		<p class="mt-1.5 text-xs leading-relaxed text-muted">

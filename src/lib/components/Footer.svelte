@@ -5,7 +5,7 @@
 	const tahun = new Date().getFullYear();
 </script>
 
-<footer class="mt-16 border-t border-line bg-white">
+<footer class="mt-16 border-t border-line bg-surface">
 	<div class="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
 		<div class="sm:col-span-2 lg:col-span-1">
 			<a href="/" class="flex items-center gap-2.5">
@@ -21,20 +21,20 @@
 		<div>
 			<h2 class="text-xs font-bold uppercase tracking-[0.12em] text-muted">Jelajahi</h2>
 			<ul class="mt-3 space-y-2 text-sm">
-				<li><a class="text-ink hover:text-scarlet" href="/formasi">Cari formasi</a></li>
-				<li><a class="text-ink hover:text-scarlet" href="/instansi">Ringkasan instansi</a></li>
-				<li><a class="text-ink hover:text-scarlet" href="/bandingkan">Bandingkan formasi</a></li>
-				<li><a class="text-ink hover:text-scarlet" href="/formasi?sort=jarak">Formasi terdekat</a></li>
+				<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
+				<li><a class="text-ink hover:text-brand-deep" href="/instansi">Ringkasan instansi</a></li>
+				<li><a class="text-ink hover:text-brand-deep" href="/bandingkan">Bandingkan formasi</a></li>
+				<li><a class="text-ink hover:text-brand-deep" href="/formasi?sort=jarak">Formasi terdekat</a></li>
 			</ul>
 		</div>
 
 		<div>
 			<h2 class="text-xs font-bold uppercase tracking-[0.12em] text-muted">Data</h2>
 			<ul class="mt-3 space-y-2 text-sm">
-				<li><a class="text-ink hover:text-scarlet" href="/tentang-data">Sumber & metodologi</a></li>
+				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi</a></li>
 				<li>
 					<a
-						class="text-ink hover:text-scarlet"
+						class="text-ink hover:text-brand-deep"
 						href={site.panduasnData}
 						target="_blank"
 						rel="noopener noreferrer">Referensi transparansi data</a
@@ -42,7 +42,7 @@
 				</li>
 				<li>
 					<a
-						class="text-ink hover:text-scarlet"
+						class="text-ink hover:text-brand-deep"
 						href={site.repo}
 						target="_blank"
 						rel="noopener noreferrer">Repo GitHub</a

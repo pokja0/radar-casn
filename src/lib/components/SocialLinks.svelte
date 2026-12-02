@@ -9,7 +9,7 @@
 				href={site.socials.instagram}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted transition hover:border-langit-strong hover:text-ink"
+				class="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:border-brand-line hover:text-ink"
 				aria-label="Instagram Radar Formasi"
 			>
 				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -24,7 +24,7 @@
 				href={site.socials.youtube}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted transition hover:border-langit-strong hover:text-ink"
+				class="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:border-brand-line hover:text-ink"
 				aria-label="YouTube Radar Formasi"
 			>
 				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

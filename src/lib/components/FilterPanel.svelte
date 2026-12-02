@@ -38,13 +38,13 @@
 		<h2 class="text-sm font-bold">
 			Filter
 			{#if jumlahAktif > 0}
-				<span class="ml-1 rounded-full bg-langit-soft px-2 py-0.5 text-[10px] font-bold text-ink">
+				<span class="ml-1 rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-bold text-ink">
 					{jumlahAktif}
 				</span>
 			{/if}
 		</h2>
 		{#if jumlahAktif > 0}
-			<button type="button" onclick={onreset} class="text-[11px] font-semibold text-scarlet hover:underline">
+			<button type="button" onclick={onreset} class="text-[11px] font-semibold text-brand-deep hover:underline">
 				Hapus filter
 			</button>
 		{/if}

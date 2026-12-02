@@ -16,7 +16,7 @@ await sharp(sumber).resize(180, 180).png().toFile(join(root, 'static', 'apple-to
 
 // Maskable: logo diperkecil agar aman di dalam safe zone 80%.
 const latar = await sharp({
-	create: { width: 512, height: 512, channels: 4, background: '#c2e1f6' }
+	create: { width: 512, height: 512, channels: 4, background: '#EFEAD2' }
 })
 	.png()
 	.toBuffer();

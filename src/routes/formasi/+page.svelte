@@ -135,7 +135,7 @@
 					<button
 						type="button"
 						onclick={pakaiLokasi}
-						class="mb-1 inline-flex items-center gap-1 text-[10px] font-semibold text-scarlet hover:underline disabled:opacity-50"
+						class="mb-1 inline-flex items-center gap-1 text-[10px] font-semibold text-brand-deep hover:underline disabled:opacity-50"
 						disabled={geoStatus === 'memuat'}
 					>
 						<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -154,7 +154,7 @@
 					onselect={aturWilayah}
 				/>
 				{#if geoStatus === 'gagal'}
-					<p class="mt-1 text-[10px] text-scarlet">
+					<p class="mt-1 text-[10px] text-brand-deep">
 						Lokasi tidak bisa diambil. Pilih kota/kabupaten manual.
 					</p>
 				{/if}

@@ -152,7 +152,7 @@
 			aria-autocomplete="list"
 			aria-activedescendant={aktif >= 0 ? `${id}-opsi-${aktif}` : undefined}
 			autocomplete="off"
-			class="w-full rounded-xl border border-line bg-white py-3 pl-10 pr-10 text-sm text-ink placeholder:text-muted/70 focus:border-langit-strong focus:outline-none"
+			class="w-full rounded-xl border border-line bg-surface py-3 pl-10 pr-10 text-sm text-ink placeholder:text-muted/70 focus:border-brand-line focus:outline-none"
 			placeholder={placeholder ?? (tipe === 'jurusan' ? 'Cari jurusan…' : 'Cari kota/kabupaten…')}
 			value={teks}
 			oninput={oninput}
@@ -187,12 +187,12 @@
 		<div
 			id="{id}-list"
 			role="listbox"
-			class="absolute z-40 mt-1.5 max-h-72 w-full overflow-auto rounded-xl border border-line bg-white py-1 shadow-xl"
+			class="absolute z-40 mt-1.5 max-h-72 w-full overflow-auto rounded-xl border border-line bg-surface py-1 shadow-xl"
 		>
 			{#if memuat}
 				<p class="px-3 py-2 text-xs text-muted">Memuat data…</p>
 			{:else if gagal}
-				<p class="px-3 py-2 text-xs text-scarlet">Gagal memuat. Coba lagi.</p>
+				<p class="px-3 py-2 text-xs text-brand-deep">Gagal memuat. Coba lagi.</p>
 			{:else if hasil.length === 0}
 				<p class="px-3 py-2 text-xs text-muted">Tidak ada hasil. Coba kata kunci lain.</p>
 			{:else}
@@ -205,7 +205,7 @@
 						onmousedown={(event) => event.preventDefault()}
 						onclick={() => pilih(opsi)}
 						class="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm transition {i === aktif
-							? 'bg-langit-soft'
+							? 'bg-brand-soft'
 							: 'hover:bg-paper'}"
 					>
 						<span class="min-w-0">
@@ -215,7 +215,7 @@
 							{/if}
 						</span>
 						{#if value === opsi.value}
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-scarlet" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-brand-deep" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
 								<path d="m5 12 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
 							</svg>
 						{/if}

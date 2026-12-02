@@ -41,10 +41,10 @@
 			<section class="card-base p-5">
 				<h2 class="text-sm font-bold">Prinsip</h2>
 				<ul class="mt-2 space-y-2 text-xs text-muted">
-					<li class="flex gap-2"><span class="text-scarlet">•</span> Tunjukkan angka apa adanya, termasuk cakupan data yang belum 100%.</li>
-					<li class="flex gap-2"><span class="text-scarlet">•</span> Setiap estimasi diberi label dan dijelaskan metodenya.</li>
-					<li class="flex gap-2"><span class="text-scarlet">•</span> Tidak ada data pribadi, tidak ada pendaftaran akun, tidak ada iklan.</li>
-					<li class="flex gap-2"><span class="text-scarlet">•</span> Selalu arahkan pengguna ke pengumuman resmi SSCASN BKN.</li>
+					<li class="flex gap-2"><span class="text-brand-deep">•</span> Tunjukkan angka apa adanya, termasuk cakupan data yang belum 100%.</li>
+					<li class="flex gap-2"><span class="text-brand-deep">•</span> Setiap estimasi diberi label dan dijelaskan metodenya.</li>
+					<li class="flex gap-2"><span class="text-brand-deep">•</span> Tidak ada data pribadi, tidak ada pendaftaran akun, tidak ada iklan.</li>
+					<li class="flex gap-2"><span class="text-brand-deep">•</span> Selalu arahkan pengguna ke pengumuman resmi SSCASN BKN.</li>
 				</ul>
 			</section>
 
@@ -67,18 +67,18 @@
 			<div class="card-base p-4">
 				<p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Tautan</p>
 				<ul class="mt-2 space-y-2 text-xs">
-					<li><a class="text-ink hover:text-scarlet" href="/tentang-data">Sumber & metodologi data</a></li>
-					<li><a class="text-ink hover:text-scarlet" href="/formasi">Jelajah formasi</a></li>
-					<li><a class="text-ink hover:text-scarlet" href="/instansi">Ringkasan instansi</a></li>
+					<li><a class="text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi data</a></li>
+					<li><a class="text-ink hover:text-brand-deep" href="/formasi">Jelajah formasi</a></li>
+					<li><a class="text-ink hover:text-brand-deep" href="/instansi">Ringkasan instansi</a></li>
 					<li>
-						<a class="text-ink hover:text-scarlet" href={site.repo} target="_blank" rel="noopener noreferrer">
+						<a class="text-ink hover:text-brand-deep" href={site.repo} target="_blank" rel="noopener noreferrer">
 							Repo GitHub ↗
 						</a>
 					</li>
 				</ul>
 			</div>
 
-			<div class="rounded-card border border-langit-strong/40 bg-langit-soft/60 p-4">
+			<div class="rounded-card border border-brand-line/40 bg-brand-soft/60 p-4">
 				<p class="text-xs font-bold">Bukan situs resmi</p>
 				<p class="mt-1 text-[11px] leading-relaxed text-muted">
 					Radar Formasi tidak berafiliasi dengan BKN atau instansi mana pun. Informasi resmi

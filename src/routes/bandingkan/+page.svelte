@@ -75,7 +75,7 @@
 			</p>
 		</div>
 		{#if data.items.length > 0}
-			<button type="button" onclick={bersihkan} class="text-xs font-semibold text-scarlet hover:underline">
+			<button type="button" onclick={bersihkan} class="text-xs font-semibold text-brand-deep hover:underline">
 				Hapus semua
 			</button>
 		{/if}
@@ -83,7 +83,7 @@
 
 	{#if data.items.length === 0}
 		<div class="card-base mt-5 p-8 text-center">
-			<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-langit-soft">
+			<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft">
 				<svg viewBox="0 0 24 24" class="h-6 w-6 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 					<path d="M4 7h16M4 12h10M4 17h7" stroke-linecap="round" />
 				</svg>
@@ -97,18 +97,18 @@
 		</div>
 	{:else}
 		<p class="mt-4 text-[11px] text-muted sm:hidden">Geser tabel ke samping untuk melihat formasi lain →</p>
-		<div class="mt-2 overflow-x-auto rounded-card border border-line bg-white sm:mt-5">
+		<div class="mt-2 overflow-x-auto rounded-card border border-line bg-surface sm:mt-5">
 			<table class="w-full min-w-[760px] border-collapse text-left">
 				<thead>
 					<tr class="border-b border-line">
-						<th scope="col" class="sticky left-0 z-10 w-36 bg-white p-3 text-[10px] font-semibold uppercase tracking-wide text-muted">
+						<th scope="col" class="sticky left-0 z-10 w-36 bg-surface p-3 text-[10px] font-semibold uppercase tracking-wide text-muted">
 							Formasi
 						</th>
 						{#each data.items as item (item.formasi.id)}
 							<th scope="col" class="min-w-[170px] border-l border-line p-3 align-top">
 								<div class="flex items-start justify-between gap-2">
 									<div>
-										<a href="/formasi/{item.formasi.id}{detailSuffix}" class="text-xs font-bold leading-snug text-ink hover:text-scarlet">
+										<a href="/formasi/{item.formasi.id}{detailSuffix}" class="text-xs font-bold leading-snug text-ink hover:text-brand-deep">
 											{item.formasi.jabatan}
 										</a>
 										<p class="mt-1 text-[10px] font-medium text-muted">{item.formasi.instansi}</p>
@@ -116,7 +116,7 @@
 									<button
 										type="button"
 										onclick={() => hapus(item.formasi.id)}
-										class="rounded-full p-1 text-muted hover:bg-paper hover:text-scarlet"
+										class="rounded-full p-1 text-muted hover:bg-paper hover:text-brand-deep"
 										aria-label="Hapus {item.formasi.jabatan} dari perbandingan"
 									>
 										<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -132,7 +132,7 @@
 				<tbody>
 					{#each baris as row (row.label)}
 						<tr class="border-b border-line last:border-0">
-							<th scope="row" class="sticky left-0 z-10 bg-white p-3 text-[11px] font-semibold text-muted">
+							<th scope="row" class="sticky left-0 z-10 bg-surface p-3 text-[11px] font-semibold text-muted">
 								{row.label}
 							</th>
 							{#each data.items as item (item.formasi.id)}

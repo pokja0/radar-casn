@@ -276,3 +276,22 @@ socials: {
 - Hasil Lighthouse mobile lokal: 100 performance, 100 accessibility,
   100 best practices, 100 SEO pada halaman utama, formasi, detail, instansi,
   dan bandingkan.
+
+## 9. Palet warna
+
+| Token | Nilai | Pemakaian |
+|---|---|---|
+| `--color-paper` | `#EFEAD2` | Latar halaman (Krim) |
+| `--color-surface` | `#FBF8EC` | Kartu, header, dropdown |
+| `--color-ink` | `#2B1B13` | Teks utama (Espresso Brown) |
+| `--color-muted` | `#6B5748` | Teks sekunder |
+| `--color-brand` | `#2F9B46` | Aksen visual (Hijau Pandan) |
+| `--color-brand-strong` | `#237C36` | Tombol/CTA dengan teks putih |
+| `--color-brand-deep` | `#1E6B2D` | Teks tautan & hover |
+| `--color-brand-soft` | `#E1F0DF` | Badge/latar aksen |
+| `--color-ochre` | `#7A5A1F` | Badge persaingan sedang |
+| `--color-brick` | `#9C3A26` | Badge peringatan/ketat |
+
+Turunan lain (`surface-2`, `sand`, `brand-line`, `ochre-soft`, `brick-soft`, dan
+`*-line`) didefinisikan di `src/app.css`. Ikon PWA dan `theme-color` memakai
+Krim/Espresso yang sama.

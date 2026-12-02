@@ -28,9 +28,9 @@
 	</p>
 
 	{#if data.referensi.instansi_belum_tayang && data.referensi.instansi_belum_tayang.length > 0}
-		<div class="mt-4 rounded-card border border-amber-200 bg-amber-50 p-4">
-			<p class="text-xs font-bold text-amber-800">Cakupan belum penuh</p>
-			<p class="mt-1 text-[11px] leading-relaxed text-amber-800">
+		<div class="mt-4 rounded-card border border-ochre-line bg-ochre-soft p-4">
+			<p class="text-xs font-bold text-ochre">Cakupan belum penuh</p>
+			<p class="mt-1 text-[11px] leading-relaxed text-ochre">
 				Total resmi {data.referensi.instansi_total} instansi /
 				{angka(data.referensi.kuota_total)} kursi. API SSCASN baru memuat
 				{data.instansi.length} instansi ({data.referensi.cakupan_kuota_persen}%).
@@ -45,7 +45,7 @@
 			<article class="card-base flex flex-col gap-3 p-4">
 				<div class="flex items-start justify-between gap-2">
 					<h2 class="text-sm font-bold leading-snug">
-						<a href="/formasi?instansi={inst.slug}" class="hover:text-scarlet">{inst.nama}</a>
+						<a href="/formasi?instansi={inst.slug}" class="hover:text-brand-deep">{inst.nama}</a>
 					</h2>
 					<ZoneBadge zona={inst.zona} ringkas />
 				</div>
@@ -86,7 +86,7 @@
 
 				<div class="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3 text-[11px] text-muted">
 					<span>{rupiahSingkat(inst.gajiMin)} – {rupiahSingkat(inst.gajiMax)}</span>
-					<a href="/formasi?instansi={inst.slug}" class="font-semibold text-scarlet hover:underline">
+					<a href="/formasi?instansi={inst.slug}" class="font-semibold text-brand-deep hover:underline">
 						Lihat formasi →
 					</a>
 				</div>
