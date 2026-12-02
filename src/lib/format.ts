@@ -71,6 +71,38 @@ export const zonaMeta: Record<Zona, { label: string; singkat: string; kelas: str
 	}
 };
 
+export interface AmbangBatas {
+	label: string;
+	total: number;
+	tiu: number | null;
+	rincian: string;
+}
+
+export function ambangBatas(jenis: string): AmbangBatas {
+	if (jenis === 'LULUSAN TERBAIK') {
+		return {
+			label: 'Khusus cum laude',
+			total: 311,
+			tiu: 85,
+			rincian: 'Nilai kumulatif SKD paling rendah 311 dan TIU paling rendah 85.'
+		};
+	}
+	if (jenis === 'PENYANDANG DISABILITAS' || jenis === 'PUTRA/PUTRI PAPUA') {
+		return {
+			label: 'Khusus disabilitas/Papua',
+			total: 286,
+			tiu: 60,
+			rincian: 'Nilai kumulatif SKD paling rendah 286 dan TIU paling rendah 60.'
+		};
+	}
+	return {
+		label: 'Kebutuhan umum',
+		total: 311,
+		tiu: 80,
+		rincian: 'TWK 65 + TIU 80 + TKP 166 = 311.'
+	};
+}
+
 export function labelJenis(jenis: string): string {
 	switch (jenis) {
 		case 'UMUM':

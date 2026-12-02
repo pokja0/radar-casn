@@ -87,6 +87,7 @@ tautan disembunyikan.
 
 ## Dokumentasi teknis
 
+- `docs/DASAR-HUKUM.md` — rangkuman KepmenPANRB 674/2026 dan ambang batas SKD.
 - `docs/ARSITEKTUR.md` — alur data, kontrak URL `/formasi`, skema koordinat,
   prosedur Overpass/fallback, checklist validasi, rencana logo/sosial.
 - `data/README.md` — atribusi dataset wilayah dan koordinat.

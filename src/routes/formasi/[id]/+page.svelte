@@ -2,6 +2,7 @@
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
+		ambangBatas,
 		angka,
 		angka1,
 		angka2,
@@ -27,7 +28,7 @@
 			.filter(Boolean)
 	);
 
-	const passingGrade = 311;
+	const pg = $derived(ambangBatas(f.jenis));
 
 	let gajiStat = $derived(
 		f.gajiMin == null
@@ -39,10 +40,10 @@
 		{ label: 'SKD minimum lulus', nilai: f.skdMin, warna: 'bg-brand-strong' },
 		{ label: 'Median lulus', nilai: f.skdMed, warna: 'bg-ink' },
 		{ label: 'SKD maksimum lulus', nilai: f.skdMax, warna: 'bg-ochre' },
-		{ label: 'Passing grade total', nilai: passingGrade, warna: 'bg-brick' }
+		{ label: 'Ambang batas total', nilai: pg.total, warna: 'bg-brick' }
 	]);
 
-	const skala = 500;
+	const skala = 550;
 </script>
 
 <svelte:head>
@@ -172,8 +173,8 @@
 					median <strong class="text-ink">{angka(f.skdMed)}</strong>.
 				</p>
 				<p class="mt-2 text-[12px] leading-relaxed text-muted">
-					Passing grade resmi: TWK 65 + TIU 80 + TKP 166 = 311. Bar ini bukan distribusi nilai
-					pelamar, ya—cuma pembanding antara acuan jabatan dan passing grade.
+					Ambang batas {pg.label.toLowerCase()}: {pg.rincian} Skor maksimum SKD 550. Bar ini
+					bukan distribusi nilai pelamar, ya—cuma pembanding.
 				</p>
 			</section>
 

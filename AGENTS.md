@@ -70,6 +70,20 @@ Dataset referensi lokal:
 - `data/provinsi.json` — 38 provinsi.
 - `data/instansi-koordinat.json` — 22 kantor pusat + sumber OSM.
 
+## Dasar hukum
+
+- **KepmenPANRB No. 674 Tahun 2026** (20 November 2026) tentang Mekanisme
+  Seleksi Pengadaan PNS dan Nilai Ambang Batas SKD TA 2026.
+- Ambang batas umum: TWK 65, TIU 80, TKP 166 (total 311).
+- Cum laude/diaspora: kumulatif ≥311 dan TIU ≥85. Disabilitas/Papua:
+  kumulatif ≥286 dan TIU ≥60. Olahragawan: nilai terendah pelamar khusus.
+- SKD: 110 soal (TWK 30, TIU 35, TKP 45), 100 menit (130 untuk disabilitas
+  sensorik netra), skor maksimum 550.
+- Ambang batas ditentukan oleh `jenis_formasi`; jangan hardcode 311 untuk semua
+  formasi. Helper: `ambangBatas()` di `src/lib/format.ts`.
+- Teks lengkap: `site.legalBasis` (PDF), `#dasar-hukum` di `/tentang-data`,
+  dan rangkuman rinci di `docs/DASAR-HUKUM.md`.
+
 ## Alur data
 
 1. `bun run sync:data` menjalankan tiga skrip berurutan.

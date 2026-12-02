@@ -130,6 +130,35 @@
 		</p>
 	</section>
 
+	<section id="dasar-hukum" class="mt-8 scroll-mt-24">
+		<h2 class="text-xl font-extrabold tracking-tight">Dasar hukumnya apa?</h2>
+		<div class="card-base mt-3 p-4">
+			<p class="text-sm leading-relaxed text-ink">
+				<strong>Keputusan Menteri PANRB Nomor 674 Tahun 2026</strong> tentang Mekanisme
+				Seleksi Pengadaan PNS dan Nilai Ambang Batas SKD Tahun Anggaran 2026, ditetapkan
+				20 November 2026.
+			</p>
+			<ul class="mt-3 space-y-1.5 text-[13px] leading-relaxed text-muted">
+				<li>• Ambang batas umum: TWK 65, TIU 80, TKP 166—total 311.</li>
+				<li>• Cum laude dan diaspora: kumulatif minimal 311, TIU minimal 85.</li>
+				<li>• Disabilitas dan putra/putri Papua: kumulatif minimal 286, TIU minimal 60.</li>
+				<li>• SKD: 110 soal, 100 menit (130 menit untuk disabilitas sensorik netra), skor maksimum 550.</li>
+				<li>• Nilai SKD 2024 boleh dipakai bila NIK dan jenjang sama, lulus administrasi 2026, serta memenuhi ambang batas 2026.</li>
+			</ul>
+			<a
+				href={site.legalBasis}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="mt-3 inline-block text-sm font-semibold text-brand-deep hover:underline"
+			>
+				Baca salinan resmi KepmenPANRB 674/2026 (PDF) ↗
+			</a>
+			<p class="mt-2 text-[12px] leading-relaxed text-muted">
+				Ini rangkuman, bukan salinan resmi. Selalu cek JDIH KemenPANRB untuk teks lengkap.
+			</p>
+		</div>
+	</section>
+
 	<section class="mt-8">
 		<h2 class="text-xl font-extrabold tracking-tight">Gimana estimasi ini bekerja?</h2>
 		<div class="mt-3 grid gap-3 sm:grid-cols-2">

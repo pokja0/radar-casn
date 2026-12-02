@@ -40,6 +40,7 @@
 			<h2 class="text-sm font-bold uppercase tracking-[0.12em] text-muted">Data</h2>
 			<ul class="mt-3 space-y-2 text-base">
 				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi</a></li>
+				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data#dasar-hukum">Dasar hukum</a></li>
 				<li>
 					<a
 						class="text-ink hover:text-brand-deep"
