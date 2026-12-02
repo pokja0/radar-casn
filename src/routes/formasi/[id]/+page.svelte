@@ -4,6 +4,7 @@
 	import {
 		angka,
 		angka1,
+		angka2,
 		km,
 		labelJenis,
 		pecahLokasi,
@@ -170,6 +171,29 @@
 				</p>
 			</section>
 
+			<section class="card-base p-5">
+				<div class="flex items-start justify-between gap-3">
+					<h2 class="text-sm font-bold">Kenapa zona ini?</h2>
+					<ZoneBadge zona={f.zona} />
+				</div>
+				<p class="mt-2 text-xs leading-relaxed text-ink">
+					{d.sinyal ?? 'Sinyal histori tidak tersedia untuk formasi ini.'}
+				</p>
+				<p class="mt-2 text-[11px] leading-relaxed text-muted">
+					Zona berasal dari sinyal histori pipeline Scraping CASN, bukan dari estimasi rasio
+					1 : {angka1(f.estRasio)}.
+					{#if d.kuotaVs2024 != null}
+						Kuota 2026 sekitar <strong class="text-ink">{angka2(d.kuotaVs2024)}×</strong> kuota 2024.
+					{/if}
+					{#if data.instansi?.fill24 != null}
+						Fill rate instansi 2024 <strong class="text-ink">{persen(data.instansi.fill24)}</strong>.
+					{/if}
+				</p>
+				<a href="/tentang-data" class="mt-2 inline-block text-[11px] font-semibold text-brand-deep hover:underline">
+					Pelajari metodologi →
+				</a>
+			</section>
+
 			<section class="grid gap-3 sm:grid-cols-2">
 				<div class="card-base p-5">
 					<h2 class="text-sm font-bold">Histori 2024</h2>
@@ -178,7 +202,7 @@
 						<div class="flex justify-between gap-2"><dt class="text-muted">Pelamar SKD</dt><dd class="font-semibold">{angka(d.instPelamar24)}</dd></div>
 						<div class="flex justify-between gap-2"><dt class="text-muted">Rasio</dt><dd class="font-semibold">1 : {angka1(d.instRasio24)}</dd></div>
 						<div class="flex justify-between gap-2"><dt class="text-muted">Fill rate</dt><dd class="font-semibold">{persen(d.instFill24)}</dd></div>
-						<div class="flex justify-between gap-2"><dt class="text-muted">Sisa kursi</dt><dd class="font-semibold">{angka(d.instSisa24)}</dd></div>
+						<div class="flex justify-between gap-2"><dt class="text-muted">Sisa kursi</dt><dd class="font-semibold">{angka(data.instansi?.sisa24)}</dd></div>
 					</dl>
 				</div>
 				<div class="card-base p-5">

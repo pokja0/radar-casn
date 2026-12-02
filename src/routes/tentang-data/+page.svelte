@@ -32,17 +32,17 @@
 		{
 			label: 'Peluang tinggi',
 			kelas: 'bg-brand-soft text-brand-deep border-brand-line',
-			arti: 'Histori 2021/2024 longgar, kuota melonjak, atau formasi baru dengan kolam pelamar kecil.'
+			arti: 'Sinyal “Peluang Sangat Ramah”, “Peluang Menarik”, atau “Kuota Melonjak Drastis” dari histori 2021/2024.'
 		},
 		{
 			label: 'Sedang',
 			kelas: 'bg-ochre-soft text-ochre border-ochre-line',
-			arti: 'Kompetitif secara umum atau instansi baru tanpa histori; perlu cek jabatan dan lokasi.'
+			arti: 'Sinyal “Kompetitif” atau instansi baru tanpa histori; perlu cek jabatan dan lokasi.'
 		},
 		{
-			label: 'Ketat',
+			label: 'Waspada kuota/lokasi',
 			kelas: 'bg-brick-soft text-brick border-brick-line',
-			arti: 'Histori menunjukkan kuota bermasalah atau kursi kosong; perlu kehati-hatian ekstra.'
+			arti: 'Sinyal “Waspada Kuota”: kuota turun tajam atau histori menunjukkan kursi kosong, meskipun estimasi rasio terlihat rendah.'
 		}
 	];
 </script>
@@ -135,8 +135,10 @@
 			<div class="card-base p-4">
 				<h3 class="text-sm font-bold">Sinyal peluang</h3>
 				<p class="mt-1 text-xs leading-relaxed text-muted">
-					Zona tidak dihitung ulang di browser. Pipeline memberi label dari kombinasi histori
-					instansi, rasio kuota 2026 vs 2024, dan kondisi kursi 2024.
+					Zona <strong class="text-ink">bukan</strong> estimasi rasio 2026. Pipeline memberi
+					label dari kombinasi histori instansi, rasio kuota 2026 vs 2024, dan kondisi kursi
+					2024. Karena itu formasi dengan estimasi 1 : 3 bisa “Waspada” bila kuotanya turun
+					tajam, sementara 1 : 4 bisa “Peluang tinggi” bila kuota melonjak.
 				</p>
 				<ul class="mt-3 space-y-2">
 					{#each zona as z (z.label)}

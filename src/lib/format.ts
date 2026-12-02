@@ -10,6 +10,11 @@ export const angka1 = (value: number | null | undefined): string =>
 		? '—'
 		: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }).format(value);
 
+export const angka2 = (value: number | null | undefined): string =>
+	value == null || !Number.isFinite(value)
+		? '—'
+		: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(value);
+
 export const persen = (value: number | null | undefined): string =>
 	value == null || !Number.isFinite(value) ? '—' : `${angka1(value)}%`;
 
@@ -49,8 +54,8 @@ export const zonaMeta: Record<Zona, { label: string; singkat: string; kelas: str
 		dot: 'bg-ochre'
 	},
 	ketat: {
-		label: 'Persaingan ketat',
-		singkat: 'Ketat',
+		label: 'Waspada kuota/lokasi',
+		singkat: 'Waspada',
 		kelas: 'border-brick-line bg-brick-soft text-brick',
 		dot: 'bg-brick'
 	}

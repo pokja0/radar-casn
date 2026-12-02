@@ -69,6 +69,7 @@ export interface FormasiDetail {
 	instRasio24?: number;
 	instFill24?: number;
 	instSisa24?: number;
+	kuotaVs2024?: number;
 	jabKuota24?: number;
 	jabPelamar24?: number;
 	jabRasio24?: number;

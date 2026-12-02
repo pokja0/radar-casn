@@ -291,7 +291,7 @@ socials: {
 | `--color-brand-deep` | `#1E6B2D` | Teks tautan & hover |
 | `--color-brand-soft` | `#E1F0DF` | Badge/latar aksen |
 | `--color-ochre` | `#7A5A1F` | Badge persaingan sedang |
-| `--color-brick` | `#9C3A26` | Badge peringatan/ketat |
+| `--color-brick` | `#9C3A26` | Badge waspada kuota/lokasi |
 
 Turunan lain (`surface-2`, `sand`, `brand-line`, `ochre-soft`, `brick-soft`, dan
 `*-line`) didefinisikan di `src/app.css`. Ikon PWA dan `theme-color` memakai

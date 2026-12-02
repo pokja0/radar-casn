@@ -388,6 +388,7 @@ for (const r of formasiRows) {
 		instRasio24: num(r.inst_rasio_2024),
 		instFill24: num(r.inst_fill_2024),
 		instSisa24: num(r.inst_sisa_2024),
+		kuotaVs2024: num(r.rasio_kuota_26_vs_24),
 		jabKuota24: num(r.jab_kuota_nasional_2024),
 		jabPelamar24: num(r.jab_pelamar_nasional_2024),
 		jabRasio24: num(r.jab_rasio_nasional_2024),

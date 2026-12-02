@@ -213,6 +213,11 @@
 				{/if}
 			</div>
 
+			<p class="mt-2 rounded-lg border border-line bg-surface-2 px-3 py-2 text-[10px] leading-relaxed text-muted">
+				<strong class="text-ink">Zona peluang</strong> berasal dari sinyal histori dan perubahan kuota,
+				bukan dari estimasi rasio. <a href="/tentang-data" class="font-semibold text-brand-deep hover:underline">Pelajari metodologi →</a>
+			</p>
+
 			{#if data.hasil.items.length === 0}
 				<div class="card-base mt-3 p-8 text-center">
 					<p class="text-sm font-bold">Tidak ada formasi yang cocok</p>
