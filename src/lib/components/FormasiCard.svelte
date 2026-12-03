@@ -1,7 +1,15 @@
 <script lang="ts">
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { angka, angka1, km, labelJenis, pecahLokasi, rentangSkd, rupiahSingkat } from '#lib/format';
+	import {
+		angka,
+		angka1,
+		km,
+		labelJenis,
+		lokasiTanpaInstansi,
+		rentangSkd,
+		rupiahSingkat
+	} from '#lib/format';
 	import type { HasilFormasi } from '#lib/types';
 
 	let {
@@ -14,7 +22,14 @@
 		asal?: { label: string; titik?: string } | null;
 	} = $props();
 
-	let bagian = $derived(pecahLokasi(item.lokasi));
+	let lokasiBagian = $derived(lokasiTanpaInstansi(item.lokasi, item.instansi));
+	let lokasiTeks = $derived(
+		lokasiBagian.length > 0
+			? lokasiBagian.join(' · ')
+			: item.provinsi === 'NASIONAL'
+				? 'Penempatan nasional'
+				: item.provinsi
+	);
 	let href = $derived(`/formasi/${item.id}${query ? `?${query}` : ''}`);
 	let perkiraan = $derived(item.geoAkurasi !== 'kantor');
 	let titikLabel = $derived(
@@ -38,12 +53,7 @@
 			<a href={href} class="hover:text-brand-deep">{item.jabatan}</a>
 		</h3>
 		<p class="mt-0.5 text-sm font-medium text-muted">{item.instansi}</p>
-		<p class="mt-1.5 text-sm leading-relaxed text-muted">
-			{bagian[0] ?? item.lokasi}
-			{#if bagian.length > 1}
-				<span class="text-muted">+{bagian.length - 1} unit</span>
-			{/if}
-		</p>
+		<p class="mt-1.5 break-words text-sm leading-relaxed text-muted">{lokasiTeks}</p>
 	</div>
 
 	<dl class="grid grid-cols-3 gap-2 rounded-lg bg-paper px-3 py-2.5">

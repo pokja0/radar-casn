@@ -125,6 +125,12 @@ export function pecahLokasi(lokasi: string): string[] {
 		.filter(Boolean);
 }
 
+export function lokasiTanpaInstansi(lokasi: string, instansi: string): string[] {
+	const bagian = pecahLokasi(lokasi);
+	const target = instansi.trim().toLowerCase();
+	return bagian.filter((part) => part.trim().toLowerCase() !== target);
+}
+
 export function singkatInstansi(nama: string, maks = 44): string {
 	if (nama.length <= maks) return nama;
 	const pengganti: Record<string, string> = {

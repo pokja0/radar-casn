@@ -116,6 +116,8 @@ Dataset referensi lokal:
 - Alias impor proyek adalah `#lib/*` (SvelteKit 3), bukan `$lib/*`.
 - Dataset besar hanya diimpor dari `#lib/server/*`; jangan pernah dari
   komponen client.
+- Lokasi penempatan ditampilkan lengkap; jangan memakai “+N unit” atau
+  mengulang nama instansi yang sudah ada di atas kartu.
 - Semua state filter ada di URL agar bisa dibagikan. Instansi, jabatan, dan
   jurusan saling mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi
   statis tanpa mempertimbangkan filter lain.

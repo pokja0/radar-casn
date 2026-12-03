@@ -2,7 +2,16 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { angka, angka1, km, labelJenis, persen, rentangSkd, rupiahRentang } from '#lib/format';
+	import {
+		angka,
+		angka1,
+		km,
+		labelJenis,
+		lokasiTanpaInstansi,
+		persen,
+		rentangSkd,
+		rupiahRentang
+	} from '#lib/format';
 	import { compare } from '#lib/stores/compare.svelte';
 	import type { PageData } from './$types';
 
@@ -56,7 +65,14 @@
 
 	const baris: Baris[] = [
 		{ label: 'Instansi', nilai: (item) => item.formasi.instansi },
-		{ label: 'Lokasi', nilai: (item) => item.formasi.lokasi },
+		{ label: 'Lokasi', nilai: (item) => {
+			const bagian = lokasiTanpaInstansi(item.formasi.lokasi, item.formasi.instansi);
+			return bagian.length > 0
+				? bagian.join(' · ')
+				: item.formasi.provinsi === 'NASIONAL'
+					? 'Penempatan nasional'
+					: item.formasi.provinsi;
+		} },
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota), skor: (item) => item.formasi.kuota, arah: 'tinggi' },
 		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`), rincian: skenarioRasio, skor: (item) => item.formasi.estRasio, arah: 'rendah' },
 		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase), rincian: (item) => `skenario ${angka(item.formasi.estLow)}–${angka(item.formasi.estHigh)}`, skor: (item) => item.formasi.estBase, arah: 'rendah' },

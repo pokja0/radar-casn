@@ -8,7 +8,7 @@
 		angka2,
 		km,
 		labelJenis,
-		pecahLokasi,
+		lokasiTanpaInstansi,
 		persen,
 		rentangSkd,
 		rupiah,
@@ -20,7 +20,12 @@
 
 	const f = $derived(data.formasi);
 	const d = $derived(data.detail);
-	const bagianLokasi = $derived(pecahLokasi(f.lokasi));
+	const bagianLokasi = $derived(lokasiTanpaInstansi(f.lokasi, f.instansi));
+	const lokasiTampil = $derived(
+		bagianLokasi.length > 0
+			? bagianLokasi
+			: [f.provinsi === 'NASIONAL' ? 'Penempatan nasional' : f.provinsi]
+	);
 	const kualifikasi = $derived(
 		(d.kualifikasi ?? '')
 			.split('|')
@@ -130,7 +135,7 @@
 			<section class="card-base p-5">
 				<h2 class="text-base font-bold">Nanti ditempatkan di mana?</h2>
 				<ul class="mt-3 space-y-2">
-					{#each bagianLokasi as lokasi (lokasi)}
+					{#each lokasiTampil as lokasi (lokasi)}
 						<li class="flex gap-2 text-sm leading-relaxed text-muted">
 							<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sand-strong"></span>
 							<span>{lokasi}</span>
