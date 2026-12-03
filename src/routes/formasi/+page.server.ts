@@ -45,7 +45,17 @@ export const load = ({ url }: { url: URL }) => {
 		page: Number(qp.get('page') ?? 1)
 	};
 
-	const hasil = cariFormasi(q);
+	const tampilan = qp.get('tampilan') === 'tabel' ? 'tabel' : 'kartu';
+	const hasil = cariFormasi(q, tampilan === 'tabel' ? 100 : 20);
+	const perluBatas = Boolean(
+		q.instansi?.length ||
+			q.jabatan?.length ||
+			q.provinsi ||
+			q.jenis ||
+			q.jenjang ||
+			q.rumpun
+	);
+	const opsi = getOpsiCascading(q, { jurusan: perluBatas });
 
 	const detail = new URLSearchParams();
 	if (q.wilayah) detail.set('wilayah', q.wilayah);
@@ -56,8 +66,10 @@ export const load = ({ url }: { url: URL }) => {
 
 	return {
 		hasil,
+		tampilan,
 		options: getFilterOptions(),
-		opsi: getOpsiCascading(q),
+		opsi: { instansi: opsi.instansi, jabatan: opsi.jabatan },
+		batasJurusan: opsi.jurusan,
 		q,
 		queryString: url.searchParams.toString(),
 		detailQuery: detail.toString(),

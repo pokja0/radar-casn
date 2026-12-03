@@ -108,10 +108,12 @@ const PROVINSI = [...new Set([...FORMASI.values()].map((f) => f.provinsi))]
 const JENIS = [...new Set([...FORMASI.values()].map((f) => f.jenis))].filter(Boolean).sort();
 
 const normalJabatan = (nama: string) => nama.trim().toLowerCase().replace(/\s+/g, ' ');
+const NORM_BY_ID = new Map<number, string>();
 const JABATAN_BY_NORM = new Map<string, string>();
 const JABATAN_PER_INSTANSI = new Map<string, Set<string>>();
 for (const formasi of FORMASI.values()) {
 	const key = normalJabatan(formasi.jabatan);
+	NORM_BY_ID.set(formasi.id, key);
 	if (!JABATAN_BY_NORM.has(key)) JABATAN_BY_NORM.set(key, formasi.jabatan);
 	let set = JABATAN_PER_INSTANSI.get(formasi.instansi);
 	if (!set) {
@@ -223,7 +225,40 @@ export interface HasilPencarian {
 	};
 }
 
+const CACHE_MAX = 64;
+const cachePencarian = new Map<string, HasilPencarian>();
+const cacheOpsi = new Map<string, OpsiCascading>();
+
+function kunciParams(params: QueryFormasi): string {
+	return JSON.stringify({
+		...params,
+		instansi: params.instansi ? [...params.instansi].sort() : undefined,
+		jabatan: params.jabatan ? [...params.jabatan].sort() : undefined
+	});
+}
+
+function bacaCache<T>(cache: Map<string, T>, key: string): T | undefined {
+	const value = cache.get(key);
+	if (value === undefined) return undefined;
+	// Pindahkan ke ujung supaya entri yang jarang dipakai terbuang lebih dulu.
+	cache.delete(key);
+	cache.set(key, value);
+	return value;
+}
+
+function tulisCache<T>(cache: Map<string, T>, key: string, value: T) {
+	if (cache.size >= CACHE_MAX) {
+		const tertua = cache.keys().next().value;
+		if (tertua !== undefined) cache.delete(tertua);
+	}
+	cache.set(key, value);
+}
+
 export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian {
+	const kunci = `${pageSize}|${kunciParams(params)}`;
+	const tersimpan = bacaCache(cachePencarian, kunci);
+	if (tersimpan) return tersimpan;
+
 	const jurusan = params.jurusan ? (JURUSAN_BY_SLUG.get(params.jurusan) ?? null) : null;
 	const asal = asalJarak(params);
 
@@ -247,7 +282,8 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		if (params.provinsi && formasi.provinsi !== params.provinsi) continue;
 		if (params.jenis && formasi.jenis !== params.jenis) continue;
 		if (instansiNamaSet.size > 0 && !instansiNamaSet.has(formasi.instansi)) continue;
-		if (jabatanSet.size > 0 && !jabatanSet.has(normalJabatan(formasi.jabatan))) continue;
+		if (jabatanSet.size > 0 && !jabatanSet.has(NORM_BY_ID.get(id) ?? normalJabatan(formasi.jabatan)))
+			continue;
 
 		facetProvinsi[formasi.provinsi] = (facetProvinsi[formasi.provinsi] ?? 0) + 1;
 		facetJenis[formasi.jenis] = (facetJenis[formasi.jenis] ?? 0) + 1;
@@ -278,7 +314,7 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 	const page = Math.min(Math.max(1, Math.floor(params.page ?? 1)), totalPages);
 	const awal = (page - 1) * pageSize;
 
-	return {
+	const hasilPencarian: HasilPencarian = {
 		items: hasil.slice(awal, awal + pageSize),
 		total,
 		page,
@@ -289,15 +325,31 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		jurusan,
 		facets: { provinsi: facetProvinsi, jenis: facetJenis },
 	};
+	tulisCache(cachePencarian, kunci, hasilPencarian);
+	return hasilPencarian;
 }
 
 export interface OpsiCascading {
 	instansi: { slug: string; nama: string; formasi: number }[];
 	jabatan: string[];
-	jurusan: string[];
+	jurusan?: string[];
 }
 
-export function getOpsiCascading(params: QueryFormasi): OpsiCascading {
+export function getOpsiCascading(
+	params: QueryFormasi,
+	opsi: { jurusan?: boolean } = {}
+): OpsiCascading {
+	const perluJurusan = opsi.jurusan !== false;
+	const paramsOpsi = { ...params };
+	delete paramsOpsi.page;
+	delete paramsOpsi.sort;
+	delete paramsOpsi.wilayah;
+	delete paramsOpsi.lat;
+	delete paramsOpsi.lon;
+	const kunci = `${perluJurusan}|${kunciParams(paramsOpsi)}`;
+	const tersimpan = bacaCache(cacheOpsi, kunci);
+	if (tersimpan) return tersimpan;
+
 	const instansiSet = new Set(params.instansi ?? []);
 	const instansiNamaSet = new Set(
 		[...instansiSet]
@@ -313,7 +365,11 @@ export function getOpsiCascading(params: QueryFormasi): OpsiCascading {
 	const cocok = (formasi: Formasi, id: number, skip: 'instansi' | 'jabatan' | 'jurusan') => {
 		if (skip !== 'instansi' && instansiNamaSet.size > 0 && !instansiNamaSet.has(formasi.instansi))
 			return false;
-		if (skip !== 'jabatan' && jabatanSet.size > 0 && !jabatanSet.has(normalJabatan(formasi.jabatan)))
+		if (
+			skip !== 'jabatan' &&
+			jabatanSet.size > 0 &&
+			!jabatanSet.has(NORM_BY_ID.get(id) ?? normalJabatan(formasi.jabatan))
+		)
 			return false;
 		if (skip !== 'jurusan' && jurusanSet && !jurusanSet.has(id)) return false;
 		if (params.jenjang && !FORMASI_JENJANG.get(id)?.has(params.jenjang)) return false;
@@ -328,7 +384,7 @@ export function getOpsiCascading(params: QueryFormasi): OpsiCascading {
 			instansiOpsi.set(formasi.instansi, (instansiOpsi.get(formasi.instansi) ?? 0) + 1);
 		}
 		if (cocok(formasi, id, 'jabatan')) jabatanOpsi.add(formasi.jabatan);
-		if (cocok(formasi, id, 'jurusan')) {
+		if (perluJurusan && cocok(formasi, id, 'jurusan')) {
 			for (const slug of FORMASI_JURUSAN.get(id) ?? []) jurusanOpsi.add(slug);
 		}
 	}
@@ -348,13 +404,17 @@ export function getOpsiCascading(params: QueryFormasi): OpsiCascading {
 		.filter((x): x is { slug: string; nama: string; formasi: number } => x !== null)
 		.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
 
-	return {
+	const hasil: OpsiCascading = {
 		instansi,
 		jabatan: [...jabatanOpsi].sort((a, b) => a.localeCompare(b, 'id')),
-		jurusan: [...jurusanOpsi].sort((a, b) =>
-			(JURUSAN_BY_SLUG.get(a)?.n ?? a).localeCompare(JURUSAN_BY_SLUG.get(b)?.n ?? b, 'id')
-		)
+		jurusan: perluJurusan
+			? [...jurusanOpsi].sort((a, b) =>
+					(JURUSAN_BY_SLUG.get(a)?.n ?? a).localeCompare(JURUSAN_BY_SLUG.get(b)?.n ?? b, 'id')
+				)
+			: undefined
 	};
+	tulisCache(cacheOpsi, kunci, hasil);
+	return hasil;
 }
 
 export function hitungZona(): Record<Zona, number> {

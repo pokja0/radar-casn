@@ -102,7 +102,15 @@
 				<p class="mt-2 px-1 text-[13px] font-semibold text-brick" role="alert">{errorJurusan}</p>
 			{/if}
 			<p class="mt-3 px-1 text-[13px] text-muted">
-				Jurusan wajib dipilih. Tambahin lokasi kalau mau urutkan dari yang terdekat. Nggak perlu bikin akun, kok.
+				Jurusan wajib dipilih di sini. Tambahin lokasi kalau mau urutkan dari yang terdekat.
+				Nggak perlu bikin akun, kok.
+				<a href="/formasi" class="font-semibold text-brand-deep hover:underline">
+					Jelajahi semua formasi
+				</a>
+				atau
+				<a href="/formasi?tampilan=tabel" class="font-semibold text-brand-deep hover:underline">
+					lihat tabel lengkap →
+				</a>
 			</p>
 		</form>
 

@@ -122,6 +122,8 @@ Dataset referensi lokal:
   diulang di URL, maksimal 4 tiap filter. Instansi, jabatan, dan jurusan saling
   mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi statis tanpa
   mempertimbangkan filter lain.
+- `/formasi?tampilan=tabel` menampilkan tabel 100 baris per halaman. Jangan
+  merender 21.429 baris sekaligus; tetap pakai pagination server.
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
 - Data yang tampil harus Non-PII (agregat).
 - Warna dan tipografi lewat token `@theme` di `src/app.css`. Ukuran body
@@ -134,8 +136,9 @@ Dataset referensi lokal:
 ## Jebakan
 
 - **SvelteKit 3 berbeda dari tutorial SvelteKit 2.** Modul env adalah
-  `$app/env` (bukan `$app/environment`); `goto` memakai opsi `replace`, bukan
-  `keepFocus`; opsi adapter ada di `vite.config.ts`, bukan `svelte.config.js`.
+  `$app/env` (bukan `$app/environment`); `goto` memakai `replace` dan
+  `reset: false` (bukan `keepFocus`/`noScroll`); opsi adapter ada di
+  `vite.config.ts`, bukan `svelte.config.js`.
 - **`src/lib/data/*.json` dan `casn-snapshot.ts` generated.** Edit skripnya,
   lalu jalankan `bun run sync:data`. Jangan tambal angka manual.
 - **Dataset eksplorer ±27 MB** (`formasi.json` 8 MB, `formasi-detail.json`
@@ -145,8 +148,17 @@ Dataset referensi lokal:
   `generated_at` dengan `scraped_at_utc` di `output/` Scraping CASN.
 - **Jangan klaim cakupan 100%.** API baru memuat 22 dari 24 instansi.
 - **Jurusan tidak wajib di `/formasi`.** Tanpa jurusan, halaman menampilkan
-  semua formasi secara berpaginasi (20 per halaman) supaya pengguna bisa
-  menjelajah lewat instansi/jabatan. Jangan memblokir daftar lagi.
+  semua formasi secara berpaginasi (20 kartu atau 100 baris tabel per halaman)
+  supaya pengguna bisa menjelajah lewat instansi/jabatan. Jangan memblokir
+  daftar lagi.
+- **Jangan biarkan filter mereset scroll.** Semua `goto()` dari filter memakai
+  `{ reset: false }`; tanpa itu pengguna terlempar ke atas setiap memilih opsi.
+- **Panel MultiSelect dirender hanya saat terbuka.** Jangan mengembalikan
+  ratusan checkbox ke DOM saat panel tertutup. Pilihan lokal di-debounce 180 ms
+  sebelum navigasi, lalu di-flush saat panel ditutup.
+- **Cache server 64 entri** menyimpan hasil `cariFormasi()` dan
+  `getOpsiCascading()`. Dataset statis per deploy; jangan menambahkan invalidasi
+  manual tanpa alasan.
 - **Rentang SKD lulus akhir dipisah per jenis formasi dan hybrid instansi.**
   Jangan mencampur UMUM dengan disabilitas/Papua/cum laude—nilai UMUM tidak
   boleh di bawah 311. Pakai acuan instansi hanya bila `n >= 20`; selain itu

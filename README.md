@@ -9,7 +9,7 @@ Tailwind CSS 4; data berasal dari pipeline **Scraping CASN** (Non-PII).
 | Rute | Isi |
 |---|---|
 | `/` | Hero, pencarian jurusan + lokasi, ringkasan angka, instansi terbesar |
-| `/formasi` | Daftar hasil dengan filter, sorting (termasuk jarak), dan pagination |
+| `/formasi` | Daftar hasil dengan filter, sorting (termasuk jarak), tampilan kartu/tabel, dan pagination |
 | `/formasi/[id]` | Detail formasi, kualifikasi, histori, dan SKD acuan |
 | `/bandingkan` | Perbandingan 2–4 formasi side-by-side |
 | `/instansi` | Ringkasan 22 instansi + histori 2021/2024 |

@@ -47,10 +47,10 @@ Aturan penting:
 
 | Berkas | Peran |
 |---|---|
-| `src/routes/formasi/+page.server.ts` | Parse query, panggil `cariFormasi`, kirim hasil + opsi filter |
-| `src/routes/formasi/+page.svelte` | Layout hasil, sort, filter, pagination |
+| `src/routes/formasi/+page.server.ts` | Parse query, panggil `cariFormasi`, kirim hasil + opsi filter; pilih 20 kartu atau 100 baris tabel |
+| `src/routes/formasi/+page.svelte` | Layout hasil, sort, filter, pagination, toggle kartu/tabel |
 | `src/lib/components/Autocomplete.svelte` | Fuse.js client-side untuk 3.094 jurusan / 514 wilayah |
-| `src/lib/components/MultiSelect.svelte` | Instansi/jabatan multi-pilih, maksimal 4 |
+| `src/lib/components/MultiSelect.svelte` | Instansi/jabatan multi-pilih, maksimal 4; panel lazy, pilihan lokal, debounce 180 ms |
 | `src/lib/components/FilterPanel.svelte` | Select provinsi, jenis, jenjang, rumpun |
 | `src/lib/components/FormasiCard.svelte` | Kartu hasil + tombol bandingkan |
 | `src/lib/server/data.ts` | Indeks in-memory, filter, sort, Haversine, facet |
@@ -73,33 +73,48 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 | `instansi` | `kementerian-keuangan` (boleh diulang) | Slug instansi; maksimal 4 |
 | `jabatan` | `Statistisi Ahli Pertama` (boleh diulang) | Nama jabatan; maksimal 4; opsi mengikuti instansi/jurusan |
 | `sort` | `peluang\|jarak\|kuota\|skd` | Urutan hasil |
-| `page` | `2` | Halaman (20 hasil per halaman) |
+| `tampilan` | `tabel` | Mode tabel 100 baris; tanpa ini kartu 20 per halaman |
+| `page` | `2` | Halaman (20 kartu atau 100 baris tabel) |
 
 ### Alur server
 
 1. `load` mem-parse query dan memvalidasi nilai.
 2. `cariFormasi` mengambil daftar id formasi dari `jurusan-map.json`; bila
-   `jurusan` kosong, dipakai seluruh formasi dan hasil dipotong 20 per halaman.
+   `jurusan` kosong, dipakai seluruh formasi. Ukuran halaman 20 untuk kartu dan
+   100 untuk `tampilan=tabel`.
 3. Setiap id di-join ke baris `formasi.json`, lalu difilter jenjang/rumpun
    (indeks balik `formasi → jurusan`), provinsi, jenis, dan instansi.
 4. Jarak dihitung dengan Haversine bila ada `wilayah`/`lat`/`lon`.
 5. Facet provinsi/jenis dihitung dari hasil terfilter untuk ditampilkan.
 6. Sort: `estRasio` naik, `jarak` naik, `kuota` turun, atau `skdMin` naik; nilai
    kosong selalu di akhir. Tie-break kuota terbesar lalu nama jabatan.
-7. Potong 20 baris, kirim ke halaman. Tidak ada dataset penuh di payload.
+7. Potong sesuai ukuran halaman, kirim ke halaman. Tidak ada dataset penuh di
+   payload.
+8. Hasil `cariFormasi()` dan `getOpsiCascading()` di-cache maksimal 64 entri di
+   memori proses. Kunci mengabaikan `page`/`sort` untuk opsi, dan
+   `wilayah`/`lat`/`lon` karena opsi tidak bergantung lokasi.
 
 ### Alur client
 
 - `Autocomplete` memuat `/data/jurusan-index.json` (356 KB) atau
   `/data/wilayah.json` (40 KB) saat input pertama kali difokuskan, lalu
   membangun indeks Fuse. Tidak ada data formasi yang diunduh.
-- Memilih opsi memanggil `goto()` dengan query baru; SvelteKit mengambil HTML
-  hasil filter dari server.
+- Memilih opsi memanggil `goto()` dengan query baru dan `{ reset: false }` agar
+  posisi scroll tidak melompat; SvelteKit mengambil HTML hasil filter dari server.
+- `MultiSelect` menyimpan pilihan lokal supaya checkbox langsung berubah, lalu
+  mengirim satu navigasi setelah 180 ms. Panel baru dirender saat dibuka, jadi
+  tidak ada ratusan checkbox di DOM saat tertutup. Klik luar/Escape/Selesai
+  mem-flush pilihan dan menutup panel.
+- Whitelist jurusan (`batasJurusan`) hanya dikirim bila ada filter yang
+  mempersempit jurusan; tanpa filter, Autocomplete memakai daftar penuh dari
+  `/data/jurusan-index.json`.
 - Filter Instansi/Jabatan/Jurusan saling mengunci: opsi instansi dihitung tanpa
   filter instansi, opsi jabatan tanpa filter jabatan, dan whitelist jurusan tanpa
   filter jurusan. `getOpsiCascading()` di server menghitungnya dari dataset.
 - Filter memakai `<select>` dan langsung menavigasi; pagination memakai tombol
-  yang menulis `page` ke URL.
+  yang menulis `page` ke URL. Mode tabel menampilkan 100 baris dengan kolom
+  formasi, jenis, kuota, estimasi rasio, SKD, gaji, dan zona; kolom pertama
+  sticky saat digeser di layar kecil.
 - Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke
   `/bandingkan?ids=...`.
 
