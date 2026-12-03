@@ -30,21 +30,54 @@
 		goto('/bandingkan', { replaceState: true });
 	}
 
-	const baris: { label: string; nilai: (item: Item) => string }[] = [
+	interface Baris {
+		label: string;
+		nilai: (item: Item) => string;
+		skor?: (item: Item) => number | null;
+		arah?: 'tinggi' | 'rendah';
+	}
+
+	function usiaMaks(usia: string): number | null {
+		const angka = [...usia.matchAll(/\d+/g)].map((m) => Number(m[0]));
+		return angka.length > 0 ? Math.max(...angka) : null;
+	}
+
+	const baris: Baris[] = [
 		{ label: 'Instansi', nilai: (item) => item.formasi.instansi },
 		{ label: 'Lokasi', nilai: (item) => item.formasi.lokasi },
-		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota) },
-		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`) },
-		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase) },
-		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax) },
-		{ label: 'Median SKD 2024', nilai: (item) => angka(item.formasi.skdMed) },
-		{ label: 'Jarak', nilai: (item) => (item.jarak == null ? '—' : `≈ ${km(item.jarak)}`) },
-		{ label: 'Gaji', nilai: (item) => rupiahRentang(item.formasi.gajiMin, item.formasi.gajiMax) },
-		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—' },
+		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota), skor: (item) => item.formasi.kuota, arah: 'tinggi' },
+		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`), skor: (item) => item.formasi.estRasio, arah: 'rendah' },
+		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase), skor: (item) => item.formasi.estBase, arah: 'rendah' },
+		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax), skor: (item) => item.formasi.skdMin, arah: 'rendah' },
+		{ label: 'Median SKD 2024', nilai: (item) => angka(item.formasi.skdMed), skor: (item) => item.formasi.skdMed, arah: 'rendah' },
+		{ label: 'Jarak', nilai: (item) => (item.jarak == null ? '—' : `≈ ${km(item.jarak)}`), skor: (item) => item.jarak, arah: 'rendah' },
+		{ label: 'Gaji', nilai: (item) => rupiahRentang(item.formasi.gajiMin, item.formasi.gajiMax), skor: (item) => item.formasi.gajiMax, arah: 'tinggi' },
+		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—', skor: (item) => usiaMaks(item.formasi.usia), arah: 'tinggi' },
 		{ label: 'Provinsi', nilai: (item) => (item.formasi.provinsi === 'NASIONAL' ? 'Nasional' : item.formasi.provinsi) },
 		{ label: 'Jenis', nilai: (item) => labelJenis(item.formasi.jenis) },
-		{ label: 'Kursi terisi 2024', nilai: (item) => persen(item.instansi?.fill24) }
+		{ label: 'Kursi terisi 2024', nilai: (item) => persen(item.instansi?.fill24), skor: (item) => item.instansi?.fill24 ?? null, arah: 'rendah' }
 	];
+
+	function skorBaris(row: Baris, item: Item): number | null {
+		const nilai = row.skor?.(item);
+		return typeof nilai === 'number' && Number.isFinite(nilai) ? nilai : null;
+	}
+
+	function nilaiTerbaik(row: Baris): number | null {
+		if (!row.skor) return null;
+		const nilai = data.items.map((item) => skorBaris(row, item)).filter((v): v is number => v != null);
+		if (nilai.length < 2) return null;
+		if (nilai.every((v) => v === nilai[0])) return null;
+		return row.arah === 'tinggi' ? Math.max(...nilai) : Math.min(...nilai);
+	}
+
+	let terbaik = $derived(new Map(baris.map((row) => [row.label, nilaiTerbaik(row)])));
+
+	function unggul(row: Baris, item: Item): boolean {
+		const nilai = skorBaris(row, item);
+		const best = terbaik.get(row.label);
+		return nilai != null && best != null && Math.abs(nilai - best) < 0.0001;
+	}
 
 	let detailSuffix = $derived(
 		data.wilayah ? `?wilayah=${data.wilayah.k}` : ''
@@ -97,6 +130,11 @@
 		</div>
 	{:else}
 		<p class="mt-4 text-[13px] text-muted sm:hidden">Geser tabel ke samping untuk melihat formasi lain →</p>
+		<p class="mt-3 flex items-center gap-2 text-[12px] text-muted">
+			<span class="inline-block h-3 w-3 rounded-sm border border-brand-line bg-brand-soft"></span>
+			Hijau = angka paling menguntungkan untuk pelamar di baris itu.
+		</p>
+
 		<div class="mt-2 overflow-x-auto rounded-card border border-line bg-surface sm:mt-5">
 			<table class="w-full min-w-[760px] border-collapse text-left">
 				<thead>
@@ -136,8 +174,16 @@
 								{row.label}
 							</th>
 							{#each data.items as item (item.formasi.id)}
-								<td class="border-l border-line p-3 text-[13px] leading-relaxed text-ink">
+								<td
+									class="border-l border-line p-3 text-[13px] leading-relaxed text-ink {unggul(
+										row,
+										item
+									)
+										? 'bg-brand-soft font-semibold'
+										: ''}"
+								>
 									{row.nilai(item)}
+									{#if unggul(row, item)}<span class="sr-only"> (nilai paling menguntungkan)</span>{/if}
 								</td>
 							{/each}
 						</tr>
