@@ -304,8 +304,10 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 	}[sort];
 
 	hasil.sort((a, b) => {
-		const selisih = nilai(a) - nilai(b);
-		if (Number.isFinite(selisih) && selisih !== 0) return selisih;
+		const va = nilai(a);
+		const vb = nilai(b);
+		// Bandingkan langsung supaya nilai kosong (Infinity) tetap di akhir.
+		if (va !== vb) return va < vb ? -1 : 1;
 		return b.kuota - a.kuota || a.jabatan.localeCompare(b.jabatan, 'id');
 	});
 

@@ -90,6 +90,29 @@
 		animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 	}
 
+	.panel-pop {
+		transform-origin: top;
+		animation: panel-pop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	.bar-slide-up {
+		animation: bar-slide-up 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	@media (hover: hover) {
+		.lift {
+			transition:
+				transform 0.22s ease,
+				box-shadow 0.22s ease,
+				border-color 0.22s ease;
+		}
+
+		.lift:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 22px rgba(43, 27, 19, 0.08);
+		}
+	}
+
 	/* Stabilo untuk kata kunci di judul; tetap sentence case agar tidak teriak. */
 	.hl {
 		@apply -mx-[0.08em] px-[0.08em] text-brand-deep;
@@ -109,6 +132,19 @@
 @keyframes bar-grow {
 	from {
 		transform: scaleX(0);
+	}
+}
+
+@keyframes panel-pop {
+	from {
+		opacity: 0;
+		transform: translateY(-4px) scale(0.99);
+	}
+}
+
+@keyframes bar-slide-up {
+	from {
+		transform: translateY(100%);
 	}
 }
 

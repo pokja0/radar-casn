@@ -387,7 +387,7 @@
 <section class="container-page mt-10">
 	<a
 		href="/instansi"
-		class="card-base flex flex-wrap items-center justify-between gap-3 p-5 transition hover:border-brand-line hover:shadow-sm sm:flex-nowrap"
+		class="card-base lift flex flex-wrap items-center justify-between gap-3 p-5 transition hover:border-brand-line hover:shadow-sm sm:flex-nowrap"
 	>
 		<div>
 			<h2 class="text-base font-bold">Mau lihat per instansi?</h2>

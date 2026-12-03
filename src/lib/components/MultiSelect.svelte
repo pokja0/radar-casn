@@ -164,7 +164,7 @@
 		</summary>
 
 		{#if terbuka}
-		<div class="absolute z-50 mt-1 w-full rounded-xl border border-line bg-surface p-2 shadow-xl">
+		<div class="panel-pop absolute z-50 mt-1 w-full rounded-xl border border-line bg-surface p-2 shadow-xl">
 			<input
 				type="search"
 				class="mb-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-brand-strong focus:outline-none"

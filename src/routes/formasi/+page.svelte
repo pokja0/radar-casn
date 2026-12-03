@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
+	import CompareToggle from '#lib/components/CompareToggle.svelte';
 	import FilterPanel from '#lib/components/FilterPanel.svelte';
 	import MultiSelect from '#lib/components/MultiSelect.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -467,6 +468,9 @@
 												<span class="mt-0.5 block text-[12px] text-muted">
 													{lokasiTabel(item.lokasi, item.instansi, item.provinsi)}
 												</span>
+												<div class="mt-2">
+													<CompareToggle id={item.id} />
+												</div>
 											</th>
 											<td class="px-3 py-3 text-[13px] text-muted">{labelJenis(item.jenis)}</td>
 											<td class="px-3 py-3 text-right font-semibold">{angka(item.kuota)}</td>

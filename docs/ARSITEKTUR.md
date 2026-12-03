@@ -66,7 +66,7 @@ Aturan penting:
 | `src/lib/components/MultiSelect.svelte` | Instansi/jabatan multi-pilih, maksimal 4; panel lazy, pilihan lokal, debounce 180 ms |
 | `src/lib/components/FilterPanel.svelte` | Select provinsi, jenis, jenjang, rumpun |
 | `src/lib/components/Seo.svelte` | Title, description, OG/Twitter, dan gambar preview per halaman |
-| `src/lib/components/ShareButton.svelte` | Web Share API + fallback salin tautan |
+| `src/lib/components/ShareButton.svelte` | Web Share API + fallback salin tautan; tombol ada di formasi, detail, bandingkan, footer |
 | `src/lib/components/FormasiCard.svelte` | Kartu hasil + tombol bandingkan |
 | `src/lib/server/data.ts` | Indeks in-memory, filter, sort, Haversine, facet |
 
@@ -127,11 +127,22 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
   filter instansi, opsi jabatan tanpa filter jabatan, dan whitelist jurusan tanpa
   filter jurusan. `getOpsiCascading()` di server menghitungnya dari dataset.
 - Filter memakai `<select>` dan langsung menavigasi; pagination memakai tombol
-  yang menulis `page` ke URL. Mode tabel menampilkan 100 baris dengan kolom
-  formasi, jenis, kuota, estimasi rasio, SKD, gaji, dan zona; kolom pertama
-  sticky saat digeser di layar kecil.
+  prev/next dan nomor halaman yang menulis `page` ke URL. Mode
+  tabel menampilkan 100 baris dengan kolom formasi, jenis, kuota, estimasi
+  rasio, SKD, gaji, dan zona; kolom pertama sticky saat digeser di layar kecil
+  dan berisi tombol Bandingkan.
+- Sort membandingkan nilai secara langsung, bukan selisih `Infinity`; nilai
+  kosong selalu di akhir. Ini juga berlaku untuk SKD dan jarak.
 - Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke
   `/bandingkan?ids=...`.
+
+### Animasi
+
+- Bar chart beranda tumbuh dengan `bar-grow`; kartu yang bisa diklik memakai
+  `lift` hanya pada perangkat ber-hover.
+- Panel filter memakai `panel-pop`; bottom bar perbandingan memakai
+  `bar-slide-up`.
+- Semua animasi dimatikan/dipercepat oleh aturan `prefers-reduced-motion`.
 
 ### Share & preview
 

@@ -30,7 +30,7 @@
 	let href = $derived(`/formasi/${item.id}${query ? `?${query}` : ''}`);
 </script>
 
-<article class="card-base flex flex-col gap-3 p-4 transition hover:border-brand-line hover:shadow-sm">
+<article class="card-base lift flex flex-col gap-3 p-4 transition hover:border-brand-line hover:shadow-sm">
 	<div class="flex items-start justify-between gap-2">
 		<div class="flex flex-wrap items-center gap-1.5">
 			<ZoneBadge zona={item.zona} />

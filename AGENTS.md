@@ -123,7 +123,8 @@ Dataset referensi lokal:
   mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi statis tanpa
   mempertimbangkan filter lain.
 - `/formasi?tampilan=tabel` menampilkan tabel 100 baris per halaman. Jangan
-  merender 21.429 baris sekaligus; tetap pakai pagination server.
+  merender 21.429 baris sekaligus; tetap pakai pagination server. Tombol
+  Bandingkan ada di kolom formasi yang sticky supaya tetap terjangkau di HP.
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
 - Data yang tampil harus Non-PII (agregat).
 - Grafik beranda memakai SVG/CSS tanpa library chart. Agregat dihitung di server
@@ -174,8 +175,15 @@ Dataset referensi lokal:
 - **Cache server 64 entri** menyimpan hasil `cariFormasi()` dan
   `getOpsiCascading()`. Dataset statis per deploy; jangan menambahkan invalidasi
   manual tanpa alasan.
+- **Sort nilai kosong jangan pakai `Number.isFinite(selisih)`.** Nilai kosong
+  diwakili `Infinity`, sehingga `Infinity - Infinity = NaN` dan baris tanpa
+  SKD/jarak bisa muncul di atas. Bandingkan `va !== vb` lalu `va < vb`.
 - **OG image memuat angka snapshot.** `static/og-radar-casn.png` harus
   diperbarui bila 22 instansi/21.429 formasi/132.498 kursi berubah.
+- **`Seo.svelte` adalah satu-satunya tempat meta halaman.** Jangan menambah
+  `<title>`/description/OG di halaman baru tanpa lewat komponen ini.
+- **Animasi wajib punya fallback reduced-motion.** Jangan membuat animasi yang
+  menyembunyikan konten permanen bila JavaScript gagal.
 - **Error page ada di `+error.svelte`.** Jangan mengembalikan halaman error
   default tanpa branding/noindex.
 - **Rentang SKD lulus akhir dipisah per jenis formasi dan hybrid instansi.**
