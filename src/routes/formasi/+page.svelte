@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { navigating, page } from '$app/state';
+	import { onMount } from 'svelte';
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
 	import FilterPanel from '#lib/components/FilterPanel.svelte';
@@ -23,6 +24,24 @@
 
 	let geoStatus = $state<'idle' | 'memuat' | 'gagal'>('idle');
 	let sedangMemuat = $derived(navigating.to !== null);
+
+	// svelte-ignore state_referenced_locally
+	let cariTeks = $state(data.q.cari ?? '');
+	// svelte-ignore state_referenced_locally
+	let kunciCari = $state(data.q.cari ?? '');
+	let cariTimer: ReturnType<typeof setTimeout> | undefined;
+
+	$effect(() => {
+		const dariUrl = data.q.cari ?? '';
+		if (dariUrl !== kunciCari && !cariTimer) {
+			kunciCari = dariUrl;
+			cariTeks = dariUrl;
+		}
+	});
+
+	onMount(() => () => {
+		if (cariTimer) clearTimeout(cariTimer);
+	});
 
 	let sortAktif = $derived(
 		data.q.sort ?? (data.q.jurusan ? 'peluang' : data.q.wilayah ? 'jarak' : 'kuota')
@@ -108,6 +127,7 @@
 		const params = new URLSearchParams(page.url.search);
 		for (const key of [
 			'jurusan',
+			'cari',
 			'wilayah',
 			'lat',
 			'lon',
@@ -122,6 +142,42 @@
 			params.delete(key);
 		}
 		terapkan(params);
+	}
+
+	function ubahCari(event: Event) {
+		cariTeks = (event.currentTarget as HTMLInputElement).value;
+		if (cariTimer) clearTimeout(cariTimer);
+		cariTimer = setTimeout(() => {
+			cariTimer = undefined;
+			terapkanCari();
+		}, 350);
+	}
+
+	function terapkanCari() {
+		const params = new URLSearchParams(page.url.search);
+		const nilai = cariTeks.trim();
+		if (nilai) params.set('cari', nilai);
+		else params.delete('cari');
+		params.delete('page');
+		terapkan(params);
+	}
+
+	function hapusCari() {
+		cariTeks = '';
+		if (cariTimer) {
+			clearTimeout(cariTimer);
+			cariTimer = undefined;
+		}
+		terapkanCari();
+	}
+
+	function lompatHalaman(event: SubmitEvent) {
+		event.preventDefault();
+		const form = event.currentTarget as HTMLFormElement;
+		const field = form.elements.namedItem('ke') as HTMLInputElement | null;
+		const nomor = Number(field?.value);
+		if (!Number.isFinite(nomor)) return;
+		halaman(Math.min(Math.max(1, Math.trunc(nomor)), data.hasil.totalPages));
 	}
 
 	function halaman(n: number) {
@@ -379,6 +435,44 @@
 				</div>
 			</details>
 
+			<form
+				onsubmit={(event) => {
+					event.preventDefault();
+					if (cariTimer) clearTimeout(cariTimer);
+					cariTimer = undefined;
+					terapkanCari();
+				}}
+				class="card-base mt-3 flex items-center gap-2 px-3 py-1.5"
+				role="search"
+			>
+				<label for="cari-formasi" class="sr-only">Cari nama instansi atau jabatan</label>
+				<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+					<circle cx="11" cy="11" r="7" />
+					<path d="m16.5 16.5 4 4" stroke-linecap="round" />
+				</svg>
+				<input
+					id="cari-formasi"
+					type="search"
+					value={cariTeks}
+					oninput={ubahCari}
+					placeholder="Cari nama instansi atau jabatan…"
+					autocomplete="off"
+					spellcheck="false"
+					enterkeyhint="search"
+					class="min-w-0 flex-1 bg-transparent py-2 text-base text-ink placeholder:text-muted/70 focus:outline-none"
+				/>
+				{#if cariTeks}
+					<button
+						type="button"
+						onclick={hapusCari}
+						class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
+						aria-label="Hapus pencarian"
+					>
+						×
+					</button>
+				{/if}
+			</form>
+
 			<div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px] text-muted">
 				<p>
 					Nampilin
@@ -530,7 +624,8 @@
 								Berikutnya →
 							</button>
 						</div>
-						<div class="mt-3 flex items-center justify-center gap-1">
+						<div class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+							<div class="flex items-center justify-center gap-1">
 							{#each daftarHalaman(data.hasil.totalPages, data.hasil.page) as nomor, i (i)}
 								{#if nomor === '…'}
 									<span class="px-1 text-[13px] text-muted" aria-hidden="true">…</span>
@@ -548,6 +643,26 @@
 									</button>
 								{/if}
 							{/each}
+							</div>
+							<form onsubmit={lompatHalaman} class="flex items-center gap-1.5">
+								<label for="ke-halaman" class="text-[12px] text-muted">Ke</label>
+								<input
+									id="ke-halaman"
+									name="ke"
+									type="number"
+									min="1"
+									max={data.hasil.totalPages}
+									value={data.hasil.page}
+									inputmode="numeric"
+									class="h-9 w-16 rounded-lg border border-line bg-surface px-2 text-center text-[13px] text-ink focus:border-brand-strong focus:outline-none"
+								/>
+								<button
+									type="submit"
+									class="inline-flex min-h-9 items-center rounded-lg border border-line bg-surface px-2.5 py-2 text-[13px] font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft"
+								>
+									Buka
+								</button>
+							</form>
 						</div>
 					</nav>
 				{/if}

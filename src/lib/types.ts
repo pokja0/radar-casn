@@ -121,6 +121,7 @@ export type SortKey = 'peluang' | 'jarak' | 'kuota' | 'skd';
 
 export interface QueryFormasi {
 	jurusan?: string;
+	cari?: string;
 	wilayah?: string;
 	lat?: number;
 	lon?: number;

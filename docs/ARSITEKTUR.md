@@ -80,6 +80,7 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 | Parameter | Contoh | Arti |
 |---|---|---|
 | `jurusan` | `d-iii-akuntansi` | Slug jurusan; membatasi ke formasi yang menerima jurusan itu |
+| `cari` | `statistisi` | Pencarian teks nama instansi/jabatan; semua kata harus cocok |
 | `wilayah` | `35.78` | Kode kota/kabupaten; sumber jarak |
 | `lat`, `lon` | `-7.28`, `112.66` | Lokasi perangkat (mengalahkan `wilayah`) |
 | `jenjang` | `D-III` | Formasi yang menerima minimal satu jurusan jenjang ini |
@@ -128,10 +129,12 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
   filter instansi, opsi jabatan tanpa filter jabatan, dan whitelist jurusan tanpa
   filter jurusan. `getOpsiCascading()` di server menghitungnya dari dataset.
 - Filter memakai `<select>` dan langsung menavigasi; pagination memakai tombol
-  prev/next dan nomor halaman yang menulis `page` ke URL. Mode
+  prev/next, nomor halaman, dan input “Ke” yang menulis `page` ke URL. Mode
   tabel menampilkan 100 baris dengan kolom formasi, jenis, kuota, estimasi
   rasio, SKD, gaji, dan zona; kolom pertama sticky saat digeser di layar kecil
   dan berisi tombol Bandingkan.
+- Pencarian `cari` memakai debounce 350 ms dan berlaku untuk tampilan kartu
+  maupun tabel. Semua kata kueri harus ada di nama instansi atau jabatan.
 - Sort membandingkan nilai secara langsung, bukan selisih `Infinity`; nilai
   kosong selalu di akhir. Ini juga berlaku untuk SKD dan jarak.
 - Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke

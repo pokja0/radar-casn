@@ -32,6 +32,7 @@ export const load = ({ url }: { url: URL }) => {
 
 	const q: QueryFormasi = {
 		jurusan: teks(qp.get('jurusan')),
+		cari: teks(qp.get('cari')),
 		wilayah: teks(qp.get('wilayah')),
 		lat: Number.isFinite(lat) && Math.abs(lat) <= 90 ? lat : undefined,
 		lon: Number.isFinite(lon) && Math.abs(lon) <= 180 ? lon : undefined,
@@ -50,6 +51,7 @@ export const load = ({ url }: { url: URL }) => {
 	const perluBatas = Boolean(
 		q.instansi?.length ||
 			q.jabatan?.length ||
+			q.cari ||
 			q.provinsi ||
 			q.jenis ||
 			q.jenjang ||

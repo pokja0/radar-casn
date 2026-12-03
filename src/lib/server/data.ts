@@ -108,6 +108,17 @@ const PROVINSI = [...new Set([...FORMASI.values()].map((f) => f.provinsi))]
 const JENIS = [...new Set([...FORMASI.values()].map((f) => f.jenis))].filter(Boolean).sort();
 
 const normalJabatan = (nama: string) => nama.trim().toLowerCase().replace(/\s+/g, ' ');
+const kataCari = (value?: string) =>
+	value
+		? value
+				.trim()
+				.toLowerCase()
+				.split(/\s+/)
+				.filter(Boolean)
+		: [];
+const cocokCari = (formasi: Formasi, kata: string[]) =>
+	kata.length === 0 ||
+	kata.every((k) => `${formasi.instansi} ${formasi.jabatan}`.toLowerCase().includes(k));
 const NORM_BY_ID = new Map<number, string>();
 const JABATAN_BY_NORM = new Map<string, string>();
 const JABATAN_PER_INSTANSI = new Map<string, Set<string>>();
@@ -269,6 +280,7 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 			.filter((nama): nama is string => Boolean(nama))
 	);
 	const jabatanSet = new Set((params.jabatan ?? []).map(normalJabatan));
+	const kata = kataCari(params.cari);
 
 	const facetProvinsi: Record<string, number> = {};
 	const facetJenis: Record<string, number> = {};
@@ -284,6 +296,7 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		if (instansiNamaSet.size > 0 && !instansiNamaSet.has(formasi.instansi)) continue;
 		if (jabatanSet.size > 0 && !jabatanSet.has(NORM_BY_ID.get(id) ?? normalJabatan(formasi.jabatan)))
 			continue;
+		if (!cocokCari(formasi, kata)) continue;
 
 		facetProvinsi[formasi.provinsi] = (facetProvinsi[formasi.provinsi] ?? 0) + 1;
 		facetJenis[formasi.jenis] = (facetJenis[formasi.jenis] ?? 0) + 1;
@@ -359,6 +372,7 @@ export function getOpsiCascading(
 			.filter((nama): nama is string => Boolean(nama))
 	);
 	const jabatanSet = new Set((params.jabatan ?? []).map(normalJabatan));
+	const kata = kataCari(params.cari);
 	const jurusanSet = params.jurusan ? new Set(JURUSAN_MAP[params.jurusan] ?? []) : null;
 	const instansiOpsi = new Map<string, number>();
 	const jabatanOpsi = new Set<string>();
@@ -374,6 +388,7 @@ export function getOpsiCascading(
 		)
 			return false;
 		if (skip !== 'jurusan' && jurusanSet && !jurusanSet.has(id)) return false;
+		if (!cocokCari(formasi, kata)) return false;
 		if (params.jenjang && !FORMASI_JENJANG.get(id)?.has(params.jenjang)) return false;
 		if (params.rumpun && !FORMASI_RUMPUN.get(id)?.has(params.rumpun)) return false;
 		if (params.provinsi && formasi.provinsi !== params.provinsi) return false;

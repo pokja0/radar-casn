@@ -125,6 +125,8 @@ Dataset referensi lokal:
 - `/formasi?tampilan=tabel` menampilkan tabel 100 baris per halaman. Jangan
   merender 21.429 baris sekaligus; tetap pakai pagination server. Tombol
   Bandingkan ada di kolom formasi yang sticky supaya tetap terjangkau di HP.
+- `cari` adalah pencarian teks nama instansi/jabatan yang berlaku untuk kartu
+  dan tabel; gunakan debounce 350 ms dan reset `page` saat berubah.
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
 - Tampilkan angka ramah baca lewat helper `#lib/format`: `rasio()` untuk rasio
   (minimal 1 : 1), `estimasi()`/`rentangEstimasi()` untuk jumlah orang, dan
