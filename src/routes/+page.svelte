@@ -90,10 +90,12 @@
 	path="/"
 />
 
-<section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-surface-2 via-surface to-paper">
-	<div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-brand-line/30"></div>
-	<div class="pointer-events-none absolute -right-10 top-10 h-64 w-64 rounded-full border border-brand-line/25"></div>
-	<div class="pointer-events-none absolute right-24 top-32 h-24 w-24 rounded-full border border-brand/30"></div>
+<section class="relative border-b border-line bg-gradient-to-b from-surface-2 via-surface to-paper">
+	<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+		<div class="absolute -right-24 -top-24 h-96 w-96 rounded-full border border-brand-line/30"></div>
+		<div class="absolute -right-10 top-10 h-64 w-64 rounded-full border border-brand-line/25"></div>
+		<div class="absolute right-24 top-32 h-24 w-24 rounded-full border border-brand/30"></div>
+	</div>
 
 	<div class="container-page relative py-12 sm:py-16 lg:py-20">
 		<p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-deep">

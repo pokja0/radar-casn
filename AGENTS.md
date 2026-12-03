@@ -191,6 +191,9 @@ Dataset referensi lokal:
 - **Loader global ada di `LoadingBar.svelte`.** Jangan menambahkan overlay
   loading per halaman yang menutup konten; biarkan bar tipis di atas dan
   indikator “Memuat…” di hasil filter.
+- **Jangan beri `overflow-hidden` pada section hero beranda.** Dropdown
+  Autocomplete jurusan akan terpotong. Dekorasi lingkaran sudah dibungkus
+  wrapper `absolute inset-0 overflow-hidden` sendiri.
 - **Angka manusia dibulatkan di presentasi, bukan di data.** Jangan mengubah
   nilai mentah di `clean_data`/JSON; gunakan helper format saat render.
 - **Animasi wajib punya fallback reduced-motion.** Jangan membuat animasi yang

@@ -116,6 +116,9 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 - `Autocomplete` memuat `/data/jurusan-index.json` (356 KB) atau
   `/data/wilayah.json` (40 KB) saat input pertama kali difokuskan, lalu
   membangun indeks Fuse. Tidak ada data formasi yang diunduh.
+- Dropdown autocomplete harus bisa keluar dari section hero. Dekorasi hero
+  memakai wrapper overflow sendiri; jangan memasang `overflow-hidden` pada
+  section pembungkus form.
 - Memilih opsi memanggil `goto()` dengan query baru dan `{ reset: false }` agar
   posisi scroll tidak melompat; SvelteKit mengambil HTML hasil filter dari server.
 - `MultiSelect` menyimpan pilihan lokal supaya checkbox langsung berubah, lalu
