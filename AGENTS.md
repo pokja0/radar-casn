@@ -116,7 +116,9 @@ Dataset referensi lokal:
 - Alias impor proyek adalah `#lib/*` (SvelteKit 3), bukan `$lib/*`.
 - Dataset besar hanya diimpor dari `#lib/server/*`; jangan pernah dari
   komponen client.
-- Semua state filter ada di URL agar bisa dibagikan.
+- Semua state filter ada di URL agar bisa dibagikan. Instansi, jabatan, dan
+  jurusan saling mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi
+  statis tanpa mempertimbangkan filter lain.
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
 - Data yang tampil harus Non-PII (agregat).
 - Warna dan tipografi lewat token `@theme` di `src/app.css`. Ukuran body

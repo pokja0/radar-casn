@@ -1,4 +1,11 @@
-import { JURUSAN, cariFormasi, getFilterOptions, getJurusan, getWilayah } from '#lib/server/data';
+import {
+	JURUSAN,
+	cariFormasi,
+	getFilterOptions,
+	getJurusan,
+	getOpsiCascading,
+	getWilayah
+} from '#lib/server/data';
 import type { QueryFormasi, SortKey } from '#lib/types';
 
 const SORT: SortKey[] = ['peluang', 'jarak', 'kuota', 'skd'];
@@ -26,6 +33,7 @@ export const load = ({ url }: { url: URL }) => {
 		rumpun: teks(qp.get('rumpun')),
 		provinsi: teks(qp.get('provinsi')),
 		jenis: teks(qp.get('jenis')),
+		jabatan: teks(qp.get('jabatan')),
 		instansi: teks(qp.get('instansi')),
 		sort,
 		page: Number(qp.get('page') ?? 1)
@@ -50,6 +58,7 @@ export const load = ({ url }: { url: URL }) => {
 		populer,
 		wajibJurusan: !hasil.jurusan,
 		options: getFilterOptions(),
+		opsi: getOpsiCascading(q),
 		q,
 		queryString: url.searchParams.toString(),
 		detailQuery: detail.toString(),

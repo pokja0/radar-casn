@@ -21,9 +21,7 @@
 		onreset: () => void;
 	} = $props();
 
-	let jumlahAktif = $derived(
-		[q.provinsi, q.jenis, q.instansi, q.jenjang, q.rumpun].filter(Boolean).length
-	);
+	let jumlahAktif = $derived([q.provinsi, q.jenis, q.jenjang, q.rumpun].filter(Boolean).length);
 
 	const labelJenis: Record<string, string> = {
 		UMUM: 'Umum',
@@ -76,21 +74,6 @@
 			<option value="">Semua jenis</option>
 			{#each options.jenis as jenis (jenis)}
 				<option value={jenis}>{labelJenis[jenis] ?? jenis}</option>
-			{/each}
-		</select>
-	</div>
-
-	<div>
-		<label for={`${idPrefix}-instansi`} class="field-label">Instansi</label>
-		<select
-			id={`${idPrefix}-instansi`}
-			class="select-field"
-			value={q.instansi ?? ''}
-			onchange={(event) => onchange('instansi', event.currentTarget.value)}
-		>
-			<option value="">Semua instansi</option>
-			{#each options.instansi as inst (inst.slug)}
-				<option value={inst.slug}>{inst.nama}</option>
 			{/each}
 		</select>
 	</div>

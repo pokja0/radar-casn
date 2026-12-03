@@ -17,6 +17,7 @@
 		label = '',
 		placeholder,
 		id = 'autocomplete',
+		batas,
 		onselect
 	}: {
 		tipe?: 'jurusan' | 'wilayah';
@@ -24,6 +25,7 @@
 		label?: string;
 		placeholder?: string;
 		id?: string;
+		batas?: string[];
 		onselect: (opsi: Opsi | null) => void;
 	} = $props();
 
@@ -40,6 +42,7 @@
 	let memuat = $state(false);
 	let siap = $state(false);
 	let gagal = $state(false);
+	let batasSet = $derived(batas ? new Set(batas) : null);
 
 	$effect(() => {
 		if (label !== labelTerakhir) {
@@ -97,8 +100,13 @@
 	let hasil = $derived.by(() => {
 		const q = teks === label ? '' : teks.trim();
 		if (!fuse) return [];
-		if (q === '') return semua.slice(0, 8);
-		return fuse.search(q, { limit: 8 }).map((r) => r.item);
+		const daftar = batasSet ? semua.filter((o) => batasSet.has(o.value)) : semua;
+		if (q === '') return daftar.slice(0, 8);
+		return fuse
+			.search(q)
+			.map((r) => r.item)
+			.filter((o) => !batasSet || batasSet.has(o.value))
+			.slice(0, 8);
 	});
 
 	function pilih(opsi: Opsi) {

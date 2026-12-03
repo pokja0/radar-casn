@@ -106,6 +106,27 @@ const PROVINSI = [...new Set([...FORMASI.values()].map((f) => f.provinsi))]
 
 const JENIS = [...new Set([...FORMASI.values()].map((f) => f.jenis))].filter(Boolean).sort();
 
+const normalJabatan = (nama: string) => nama.trim().toLowerCase().replace(/\s+/g, ' ');
+const JABATAN_BY_NORM = new Map<string, string>();
+const JABATAN_PER_INSTANSI = new Map<string, Set<string>>();
+for (const formasi of FORMASI.values()) {
+	const key = normalJabatan(formasi.jabatan);
+	if (!JABATAN_BY_NORM.has(key)) JABATAN_BY_NORM.set(key, formasi.jabatan);
+	let set = JABATAN_PER_INSTANSI.get(formasi.instansi);
+	if (!set) {
+		set = new Set();
+		JABATAN_PER_INSTANSI.set(formasi.instansi, set);
+	}
+	set.add(formasi.jabatan);
+}
+const JABATAN = [...JABATAN_BY_NORM.values()].sort((a, b) => a.localeCompare(b, 'id'));
+const JABATAN_BY_INSTANSI = new Map(
+	INSTANSI.map((i) => [
+		i.slug,
+		[...(JABATAN_PER_INSTANSI.get(i.nama) ?? [])].sort((a, b) => a.localeCompare(b, 'id'))
+	])
+);
+
 const JENJANG = [...new Set(JURUSAN.map((j) => j.j))].filter(Boolean).sort();
 const RUMPUN = [...new Set(JURUSAN.map((j) => j.r))].filter(Boolean).sort();
 
@@ -114,6 +135,8 @@ export function getFilterOptions() {
 		provinsi: PROVINSI,
 		jenis: JENIS,
 		instansi: INSTANSI.map((i) => ({ slug: i.slug, nama: i.nama })),
+		jabatan: JABATAN,
+		jabatanByInstansi: Object.fromEntries(JABATAN_BY_INSTANSI),
 		jenjang: JENJANG,
 		rumpun: RUMPUN
 	};
@@ -235,6 +258,7 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		if (params.rumpun && !FORMASI_RUMPUN.get(id)?.has(params.rumpun)) continue;
 		if (params.provinsi && formasi.provinsi !== params.provinsi) continue;
 		if (params.jenis && formasi.jenis !== params.jenis) continue;
+		if (params.jabatan && normalJabatan(formasi.jabatan) !== normalJabatan(params.jabatan)) continue;
 		if (instansiNama && formasi.instansi !== instansiNama) continue;
 
 		facetProvinsi[formasi.provinsi] = (facetProvinsi[formasi.provinsi] ?? 0) + 1;
@@ -277,6 +301,67 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		jurusan,
 		facets: { provinsi: facetProvinsi, jenis: facetJenis },
 		wajibJurusan: false
+	};
+}
+
+export interface OpsiCascading {
+	instansi: { slug: string; nama: string; formasi: number }[];
+	jabatan: string[];
+	jurusan: string[];
+}
+
+export function getOpsiCascading(params: QueryFormasi): OpsiCascading {
+	const instansiNama = params.instansi ? INSTANSI_BY_SLUG.get(params.instansi)?.nama : null;
+	const jurusanSet = params.jurusan ? new Set(JURUSAN_MAP[params.jurusan] ?? []) : null;
+	const instansiOpsi = new Map<string, number>();
+	const jabatanOpsi = new Set<string>();
+	const jurusanOpsi = new Set<string>();
+
+	const cocok = (formasi: Formasi, id: number, skip: 'instansi' | 'jabatan' | 'jurusan') => {
+		if (skip !== 'instansi' && instansiNama && formasi.instansi !== instansiNama) return false;
+		if (
+			skip !== 'jabatan' &&
+			params.jabatan &&
+			normalJabatan(formasi.jabatan) !== normalJabatan(params.jabatan)
+		)
+			return false;
+		if (skip !== 'jurusan' && jurusanSet && !jurusanSet.has(id)) return false;
+		if (params.jenjang && !FORMASI_JENJANG.get(id)?.has(params.jenjang)) return false;
+		if (params.rumpun && !FORMASI_RUMPUN.get(id)?.has(params.rumpun)) return false;
+		if (params.provinsi && formasi.provinsi !== params.provinsi) return false;
+		if (params.jenis && formasi.jenis !== params.jenis) return false;
+		return true;
+	};
+
+	for (const [id, formasi] of FORMASI) {
+		if (cocok(formasi, id, 'instansi')) {
+			instansiOpsi.set(formasi.instansi, (instansiOpsi.get(formasi.instansi) ?? 0) + 1);
+		}
+		if (cocok(formasi, id, 'jabatan')) jabatanOpsi.add(formasi.jabatan);
+		if (cocok(formasi, id, 'jurusan')) {
+			for (const slug of FORMASI_JURUSAN.get(id) ?? []) jurusanOpsi.add(slug);
+		}
+	}
+
+	if (instansiNama && !instansiOpsi.has(instansiNama) && INSTANSI_BY_SLUG.has(params.instansi ?? '')) {
+		instansiOpsi.set(instansiNama, 0);
+	}
+	if (params.jabatan && !jabatanOpsi.has(params.jabatan)) jabatanOpsi.add(params.jabatan);
+
+	const instansi = [...instansiOpsi.entries()]
+		.map(([nama, formasi]) => {
+			const found = INSTANSI.find((i) => i.nama === nama);
+			return found ? { slug: found.slug, nama, formasi } : null;
+		})
+		.filter((x): x is { slug: string; nama: string; formasi: number } => x !== null)
+		.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+
+	return {
+		instansi,
+		jabatan: [...jabatanOpsi].sort((a, b) => a.localeCompare(b, 'id')),
+		jurusan: [...jurusanOpsi].sort((a, b) =>
+			(JURUSAN_BY_SLUG.get(a)?.n ?? a).localeCompare(JURUSAN_BY_SLUG.get(b)?.n ?? b, 'id')
+		)
 	};
 }
 

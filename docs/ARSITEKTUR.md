@@ -69,6 +69,7 @@ Semua state ada di URL agar bisa dibagikan dan tahan refresh. Parameter
 | `provinsi` | `JAWA TIMUR` | Provinsi penempatan (termasuk `NASIONAL`) |
 | `jenis` | `UMUM` | Jenis formasi |
 | `instansi` | `kementerian-keuangan` | Slug instansi |
+| `jabatan` | `Statistisi Ahli Pertama` | Nama jabatan; opsi mengikuti instansi/jurusan |
 | `sort` | `peluang\|jarak\|kuota\|skd` | Urutan hasil |
 | `page` | `2` | Halaman (20 hasil per halaman) |
 
@@ -93,6 +94,9 @@ Semua state ada di URL agar bisa dibagikan dan tahan refresh. Parameter
   membangun indeks Fuse. Tidak ada data formasi yang diunduh.
 - Memilih opsi memanggil `goto()` dengan query baru; SvelteKit mengambil HTML
   hasil filter dari server.
+- Filter Instansi/Jabatan/Jurusan saling mengunci: opsi instansi dihitung tanpa
+  filter instansi, opsi jabatan tanpa filter jabatan, dan whitelist jurusan tanpa
+  filter jurusan. `getOpsiCascading()` di server menghitungnya dari dataset.
 - Filter memakai `<select>` dan langsung menavigasi; pagination memakai tombol
   yang menulis `page` ke URL.
 - Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke

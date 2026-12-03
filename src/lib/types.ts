@@ -126,6 +126,7 @@ export interface QueryFormasi {
 	lon?: number;
 	jenjang?: string;
 	rumpun?: string;
+	jabatan?: string;
 	provinsi?: string;
 	jenis?: string;
 	instansi?: string;

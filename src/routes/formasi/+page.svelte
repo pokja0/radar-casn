@@ -15,12 +15,32 @@
 		data.q.sort ?? (data.q.jurusan ? 'peluang' : data.q.wilayah ? 'jarak' : 'kuota')
 	);
 	let butuhLokasi = $derived(sortAktif === 'jarak' && !data.hasil.asal);
+	let jabatanTersedia = $derived(data.opsi.jabatan);
 
 	function atur(nama: string, nilai: string | null | undefined) {
 		const params = new URLSearchParams(page.url.search);
 		if (nilai) params.set(nama, nilai);
 		else params.delete(nama);
 		if (nama !== 'page') params.delete('page');
+		const qs = params.toString();
+		goto(`/formasi${qs ? `?${qs}` : ''}`);
+	}
+
+	function aturInstansi(nilai: string) {
+		const params = new URLSearchParams(page.url.search);
+		if (nilai) params.set('instansi', nilai);
+		else params.delete('instansi');
+		params.delete('jabatan');
+		params.delete('page');
+		const qs = params.toString();
+		goto(`/formasi${qs ? `?${qs}` : ''}`);
+	}
+
+	function aturJabatan(nilai: string) {
+		const params = new URLSearchParams(page.url.search);
+		if (nilai) params.set('jabatan', nilai);
+		else params.delete('jabatan');
+		params.delete('page');
 		const qs = params.toString();
 		goto(`/formasi${qs ? `?${qs}` : ''}`);
 	}
@@ -61,7 +81,7 @@
 
 	function resetFilter() {
 		const params = new URLSearchParams(page.url.search);
-		for (const key of ['provinsi', 'jenis', 'instansi', 'jenjang', 'rumpun', 'page']) {
+		for (const key of ['provinsi', 'jenis', 'instansi', 'jabatan', 'jenjang', 'rumpun', 'page']) {
 			params.delete(key);
 		}
 		const qs = params.toString();
@@ -131,6 +151,7 @@
 					placeholder="Ketik jurusan…"
 					value={data.jurusanTerpilih?.s ?? ''}
 					label={data.jurusanTerpilih?.n ?? ''}
+					batas={data.opsi.jurusan}
 					onselect={(opsi) => atur('jurusan', opsi?.value)}
 				/>
 			</div>
@@ -163,6 +184,37 @@
 						Lokasi nggak bisa diambil. Pilih kota/kabupaten manual, ya.
 					</p>
 				{/if}
+			</div>
+		</div>
+
+		<div class="mt-3 grid gap-3 border-t border-line pt-3 md:grid-cols-2">
+			<div>
+				<label for="filter-instansi" class="field-label">Instansi</label>
+				<select
+					id="filter-instansi"
+					class="select-field"
+					value={data.q.instansi ?? ''}
+					onchange={(event) => aturInstansi(event.currentTarget.value)}
+				>
+					<option value="">Semua instansi</option>
+					{#each data.opsi.instansi as inst (inst.slug)}
+						<option value={inst.slug}>{inst.nama}</option>
+					{/each}
+				</select>
+			</div>
+			<div>
+				<label for="filter-jabatan" class="field-label">Jabatan</label>
+				<select
+					id="filter-jabatan"
+					class="select-field"
+					value={data.q.jabatan ?? ''}
+					onchange={(event) => aturJabatan(event.currentTarget.value)}
+				>
+					<option value="">Semua jabatan</option>
+					{#each jabatanTersedia as jabatan (jabatan)}
+						<option value={jabatan}>{jabatan}</option>
+					{/each}
+				</select>
 			</div>
 		</div>
 
