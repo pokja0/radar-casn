@@ -14,6 +14,7 @@
 	let sortAktif = $derived(
 		data.q.sort ?? (data.q.jurusan ? 'peluang' : data.q.wilayah ? 'jarak' : 'kuota')
 	);
+	let butuhLokasi = $derived(sortAktif === 'jarak' && !data.hasil.asal);
 
 	function atur(nama: string, nilai: string | null | undefined) {
 		const params = new URLSearchParams(page.url.search);
@@ -210,6 +211,43 @@
 			</div>
 		</div>
 	{:else}
+	{#if butuhLokasi && !data.wajibJurusan}
+		<div
+			class="mt-3 flex flex-wrap items-start gap-3 rounded-card border border-ochre-line bg-ochre-soft px-4 py-3"
+			role="alert"
+		>
+			<svg
+				viewBox="0 0 24 24"
+				class="mt-0.5 h-5 w-5 shrink-0 text-ochre"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				aria-hidden="true"
+			>
+				<path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" />
+				<circle cx="12" cy="10" r="2.5" />
+			</svg>
+			<div class="min-w-0 flex-1">
+				<p class="text-sm font-bold text-ochre">Urutan jarak butuh lokasi awal</p>
+				<p class="mt-0.5 text-[13px] leading-relaxed text-ochre">
+					Pilih kota/kabupaten atau pakai lokasi kamu dulu. Tanpa lokasi, semua jarak kosong
+					dan urutan “terdekat” belum bisa dipakai.
+				</p>
+			</div>
+			<button
+				type="button"
+				class="btn-secondary shrink-0 px-3 py-2 text-[13px]"
+				onclick={() => {
+					const el = document.getElementById('cari-wilayah');
+					el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+					el?.focus();
+				}}
+			>
+				Isi lokasi
+			</button>
+		</div>
+	{/if}
+
 	<div class="mt-4 lg:grid lg:grid-cols-[250px_1fr] lg:items-start lg:gap-6">
 		<aside class="hidden lg:sticky lg:top-20 lg:block">
 			<div class="card-base p-4">
