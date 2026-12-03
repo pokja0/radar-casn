@@ -25,6 +25,31 @@
 	let peringatan = $state('');
 	let panel = $state<HTMLDetailsElement | null>(null);
 
+	$effect(() => {
+		if (!panel) return;
+
+		const tutupJikaLuar = (event: PointerEvent) => {
+			if (!panel?.open) return;
+			const target = event.target;
+			if (target instanceof Node && !panel.contains(target)) {
+				panel.open = false;
+			}
+		};
+
+		const tutupDenganEscape = (event: KeyboardEvent) => {
+			if (event.key !== 'Escape' || !panel?.open) return;
+			panel.open = false;
+			panel.querySelector('summary')?.focus();
+		};
+
+		document.addEventListener('pointerdown', tutupJikaLuar, true);
+		document.addEventListener('keydown', tutupDenganEscape);
+		return () => {
+			document.removeEventListener('pointerdown', tutupJikaLuar, true);
+			document.removeEventListener('keydown', tutupDenganEscape);
+		};
+	});
+
 	let labelByValue = $derived(new Map(options.map((o) => [o.value, o.label])));
 	let daftar = $derived(
 		query.trim()
