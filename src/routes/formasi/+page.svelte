@@ -88,7 +88,7 @@
 	<title>Cari formasi CPNS 2026 — Radar CASN</title>
 	<meta
 		name="description"
-		content="Cari formasi CPNS 2026 sesuai jurusan, jenjang, provinsi, dan instansi. Lihat estimasi persaingan, SKD acuan, dan jarak."
+		content="Cari formasi CPNS 2026 sesuai jurusan, jenjang, provinsi, dan instansi. Lihat estimasi persaingan, SKD acuan, dan peluangnya."
 	/>
 </svelte:head>
 
@@ -101,7 +101,9 @@
 
 	<div class="mt-2 flex flex-wrap items-end justify-between gap-3">
 		<div>
-			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Cari formasi yang pas</h1>
+			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+				<span class="hl">Cari</span> formasi <span class="hl">yang pas</span>
+			</h1>
 			<p class="mt-1 text-base text-muted">
 				{angka(data.hasil.total)} formasi
 				{#if data.jurusanTerpilih}
@@ -237,8 +239,8 @@
 			<div class="min-w-0 flex-1">
 				<p class="text-sm font-bold text-ochre">Urutan jarak butuh lokasi awal</p>
 				<p class="mt-0.5 text-[13px] leading-relaxed text-ochre">
-					Pilih kota/kabupaten atau pakai lokasi kamu dulu. Tanpa lokasi, semua jarak kosong
-					dan urutan “terdekat” belum bisa dipakai.
+					Pilih kota/kabupaten atau pakai lokasi kamu dulu. Tanpa lokasi, urutan “terdekat”
+					belum bisa dipakai.
 				</p>
 			</div>
 			<button

@@ -17,6 +17,7 @@
 	--color-brand-strong: #237c36;
 	--color-brand-deep: #1e6b2d;
 	--color-brand-soft: #e1f0df;
+	--color-brand-mark: #c3e0b8;
 	--color-brand-line: #8fcb9b;
 
 	/* Turunan pendukung: pasir, ochre, brick */
@@ -82,6 +83,21 @@
 
 	.chip-active {
 		@apply border-brand-line bg-brand-soft text-ink;
+	}
+
+	/* Stabilo untuk kata kunci di judul; tetap sentence case agar tidak teriak. */
+	.hl {
+		@apply -mx-[0.08em] px-[0.08em] text-brand-deep;
+		white-space: nowrap;
+		background-image: linear-gradient(
+			180deg,
+			transparent 52%,
+			var(--color-brand-mark) 52%,
+			var(--color-brand-mark) 96%,
+			transparent 96%
+		);
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
 	}
 }
 

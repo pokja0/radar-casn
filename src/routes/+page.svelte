@@ -60,7 +60,7 @@
 			CPNS 2026 · Data SSCASN BKN
 		</p>
 		<h1 class="mt-3 max-w-3xl text-[32px] font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
-			<span class="text-brand-deep">Cari</span> formasi CPNS <span class="text-brand-deep">yang pas</span> buat jurusan dan lokasimu.
+			<span class="hl">Cari</span> formasi CPNS <span class="hl">yang pas</span> buat jurusan dan lokasimu.
 		</h1>
 		<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
 			Kami bantu bandingin kuota, estimasi persaingan, dan skor SKD acuan—biar kamu nggak cuma ikut-ikutan. Datanya dari {angka(data.ringkas.formasi)} formasi live dan {angka(data.ringkas.kuota)} kursi.
