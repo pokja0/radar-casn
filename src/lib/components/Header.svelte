@@ -109,7 +109,7 @@
 				{/each}
 				{#if site.socials.instagram || site.socials.youtube}
 					<div class="mt-2 flex items-center justify-between border-t border-line px-3 py-3">
-						<span class="text-sm text-muted">Ikuti Radar Formasi</span>
+						<span class="text-sm text-muted">Ikuti Radar CASN</span>
 						<SocialLinks />
 					</div>
 				{/if}

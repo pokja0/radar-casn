@@ -50,10 +50,10 @@
 </script>
 
 <svelte:head>
-	<title>Tentang data & metodologi — Radar Formasi</title>
+	<title>Tentang data & metodologi — Radar CASN</title>
 	<meta
 		name="description"
-		content="Dari mana angka Radar Formasi datang, gimana estimasinya, dan sejauh mana cakupannya."
+		content="Dari mana angka Radar CASN datang, gimana estimasinya, dan sejauh mana cakupannya."
 	/>
 </svelte:head>
 
@@ -66,7 +66,7 @@
 
 	<h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Dari mana angka ini datang?</h1>
 	<p class="mt-1 max-w-3xl text-base leading-relaxed text-muted">
-		Radar Formasi membaca hasil pipeline <strong class="text-ink">Scraping CASN</strong>:
+		Radar CASN membaca hasil pipeline <strong class="text-ink">Scraping CASN</strong>:
 		data resmi SSCASN BKN yang dibersihkan dan diperkaya dengan histori 2021–2024, PDDikti,
 		serta Tukin/TPP. Jadi angka di sini bukan hasil ketik manual, ya. Nggak ada data pribadi
 		pelamar.
@@ -258,7 +258,7 @@ gubernur/bupati/walikota: OpenStreetMap via Overpass API.
 		<p class="mt-1 text-sm leading-relaxed text-brick">
 			Semua rasio, estimasi pendaftar, dan skor SKD adalah <strong>estimasi</strong> dari data
 			historis—anggap aja rambu, bukan vonis. Formasi, syarat, dan lokasi bisa berubah. Selalu
-			verifikasi di pengumuman resmi SSCASN BKN. Radar Formasi tidak berafiliasi dengan BKN.
+			verifikasi di pengumuman resmi SSCASN BKN. Radar CASN tidak berafiliasi dengan BKN.
 		</p>
 	</section>
 

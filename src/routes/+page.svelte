@@ -37,7 +37,7 @@
 		},
 		{
 			judul: 'Tambahin lokasi',
-			isi: 'Pilih kota/kabupaten buat lihat perkiraan jarak ke lokasi penempatan. Boleh dilewati kalau belum fix.'
+			isi: 'Pilih kota/kabupaten buat mengaktifkan urutan jarak. Boleh dilewati kalau belum fix.'
 		},
 		{
 			judul: 'Adu 2–4 formasi',
@@ -47,7 +47,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.ringkas.formasi.toLocaleString('id-ID')} formasi CPNS 2026 — Radar Formasi</title>
+	<title>{data.ringkas.formasi.toLocaleString('id-ID')} formasi CPNS 2026 — Radar CASN</title>
 </svelte:head>
 
 <section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-surface-2 via-surface to-paper">
@@ -63,7 +63,7 @@
 			<span class="text-brand-deep">Cari</span> formasi CPNS <span class="text-brand-deep">yang pas</span> buat jurusan dan lokasimu.
 		</h1>
 		<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-			Kami bantu bandingin kuota, estimasi persaingan, skor SKD acuan, dan jarak—biar kamu nggak cuma ikut-ikutan. Datanya dari {angka(data.ringkas.formasi)} formasi live dan {angka(data.ringkas.kuota)} kursi.
+			Kami bantu bandingin kuota, estimasi persaingan, dan skor SKD acuan—biar kamu nggak cuma ikut-ikutan. Datanya dari {angka(data.ringkas.formasi)} formasi live dan {angka(data.ringkas.kuota)} kursi.
 		</p>
 
 		<form onsubmit={cari} class="card-base mt-7 p-3 shadow-sm sm:p-4">
@@ -102,7 +102,7 @@
 				<p class="mt-2 px-1 text-[13px] font-semibold text-brick" role="alert">{errorJurusan}</p>
 			{/if}
 			<p class="mt-3 px-1 text-[13px] text-muted">
-				Jurusan wajib dipilih. Tambahin lokasi kalau mau lihat jarak. Nggak perlu bikin akun, kok.
+				Jurusan wajib dipilih. Tambahin lokasi kalau mau urutkan dari yang terdekat. Nggak perlu bikin akun, kok.
 			</p>
 		</form>
 

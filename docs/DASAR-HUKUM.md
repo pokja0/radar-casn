@@ -85,7 +85,7 @@ Anggaran 2026.
   kebutuhan khusus disabilitas dan Papua hanya dapat diisi pelamar dengan
   jenis kebutuhan yang sama.
 
-## 6. Implikasi untuk Radar Formasi
+## 6. Implikasi untuk Radar CASN
 
 - Ambang batas **tidak selalu 311**. Detail formasi harus memilih ambang batas
   berdasarkan `jenis_formasi`: umum 311; cum laude 311 + TIU 85;

@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>Offline — Radar Formasi</title>
+	<title>Offline — Radar CASN</title>
 </svelte:head>
 
 <div class="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">

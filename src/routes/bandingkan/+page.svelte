@@ -115,7 +115,7 @@
 </script>
 
 <svelte:head>
-	<title>Bandingkan formasi CPNS 2026 — Radar Formasi</title>
+	<title>Bandingkan formasi CPNS 2026 — Radar CASN</title>
 </svelte:head>
 
 <div class="container-page py-5 sm:py-7">

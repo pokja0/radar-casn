@@ -172,7 +172,7 @@ for (const kolom of cols) {
 // 9. Konsistensi meta
 cek(Math.abs(meta.eksplorer.geoPersenKota - (geo.kota / rows.length) * 100) < 0.2, 'persentase geolokasi tidak konsisten');
 
-console.log('Validasi dataset Radar Formasi');
+console.log('Validasi dataset Radar CASN');
 console.log(`  formasi     : ${rows.length}`);
 console.log(`  jurusan     : ${jurusan.length}`);
 console.log(`  pemetaan    : ${totalPemetaan}`);

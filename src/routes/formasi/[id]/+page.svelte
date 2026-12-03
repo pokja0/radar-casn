@@ -51,7 +51,7 @@
 </script>
 
 <svelte:head>
-	<title>{f.jabatan} — {f.instansi} | Radar Formasi</title>
+	<title>{f.jabatan} — {f.instansi} | Radar CASN</title>
 	<meta
 		name="description"
 		content="{f.jabatan} di {f.instansi}. Kuota {f.kuota}, estimasi rasio {f.estRasio ?? '—'}, SKD acuan {f.skdMin ?? '—'}."

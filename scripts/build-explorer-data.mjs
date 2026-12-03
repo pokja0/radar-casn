@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Bangun dataset eksplorer Radar Formasi dari hasil pipeline Scraping CASN.
+ * Bangun dataset eksplorer Radar CASN dari hasil pipeline Scraping CASN.
  *
  * Sumber (read-only):
  *   <CASN_DIR>/produk_lynk_id/clean_data/formasi_2026_enriched.csv

@@ -1,6 +1,7 @@
 import { browser } from '$app/env';
 
-const KEY = 'radar-formasi:banding';
+const KEY = 'radar-casn:banding';
+const LEGACY_KEY = 'radar-formasi:banding';
 export const MAKS_BANDING = 4;
 
 class CompareStore {
@@ -10,7 +11,7 @@ class CompareStore {
 	muat() {
 		if (!browser || this.siap) return;
 		try {
-			const raw = localStorage.getItem(KEY);
+			const raw = localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY);
 			const parsed = raw ? (JSON.parse(raw) as unknown) : [];
 			if (Array.isArray(parsed)) {
 				this.ids = parsed

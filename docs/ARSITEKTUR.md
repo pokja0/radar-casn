@@ -1,4 +1,4 @@
-# Arsitektur Radar Formasi
+# Arsitektur Radar CASN
 
 Dokumen ini menjelaskan rancangan teknis antarmuka publik: alur data, komponen
 halaman `/formasi`, skema koordinat, prosedur pembaruan koordinat, checklist

@@ -1,4 +1,4 @@
-# Radar Formasi
+# Radar CASN
 
 Situs mobile-first untuk menjelajah peluang formasi CPNS 2026 menurut jurusan,
 lokasi, dan estimasi persaingan. Dibangun dengan SvelteKit 3, Svelte 5, Bun, dan

@@ -1,6 +1,6 @@
-# Radar Formasi
+# Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-02
+> Status: aktif · Terakhir diverifikasi: 2026-12-03
 
 ## Tujuan
 

@@ -4,8 +4,8 @@
 </script>
 
 <svelte:head>
-	<title>Tentang Radar Formasi</title>
-	<meta name="description" content="Kenalan sama Radar Formasi, produk Pitu Labs untuk cari formasi CPNS 2026." />
+	<title>Tentang Radar CASN</title>
+	<meta name="description" content="Kenalan sama Radar CASN, produk Pitu Labs untuk cari formasi CPNS 2026." />
 </svelte:head>
 
 <div class="container-page py-5 sm:py-7">
@@ -37,7 +37,7 @@
 			<section class="card-base p-5">
 				<h2 class="text-base font-bold">Kenapa kami bikin ini?</h2>
 				<p class="mt-2 text-sm leading-relaxed text-muted">
-					Milih formasi CPNS tuh seringnya cuma nebak. Radar Formasi bikin keputusan itu
+					Milih formasi CPNS tuh seringnya cuma nebak. Radar CASN bikin keputusan itu
 					lebih terukur: berapa kursinya, seberapa ketat menurut histori, skor SKD acuannya,
 					dan seberapa jauh lokasi penempatan dari rumah.
 				</p>
@@ -91,7 +91,7 @@
 			<div class="rounded-card border border-brand-line/40 bg-brand-soft/60 p-4">
 				<p class="text-sm font-bold">Bukan situs resmi</p>
 				<p class="mt-1 text-[13px] leading-relaxed text-muted">
-					Radar Formasi nggak berafiliasi dengan BKN atau instansi mana pun. Info resmi
+					Radar CASN nggak berafiliasi dengan BKN atau instansi mana pun. Info resmi
 					ada di sscasn.bkn.go.id.
 				</p>
 			</div>

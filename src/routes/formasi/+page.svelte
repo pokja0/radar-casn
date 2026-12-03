@@ -85,7 +85,7 @@
 </script>
 
 <svelte:head>
-	<title>Cari formasi CPNS 2026 — Radar Formasi</title>
+	<title>Cari formasi CPNS 2026 — Radar CASN</title>
 	<meta
 		name="description"
 		content="Cari formasi CPNS 2026 sesuai jurusan, jenjang, provinsi, dan instansi. Lihat estimasi persaingan, SKD acuan, dan jarak."

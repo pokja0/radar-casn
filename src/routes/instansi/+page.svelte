@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>Info instansi CPNS 2026 — Radar Formasi</title>
+	<title>Info instansi CPNS 2026 — Radar CASN</title>
 	<meta
 		name="description"
 		content="Kuota, formasi, rasio, dan kursi terisi 22 instansi CPNS 2026, plus estimasi pendaftar."
