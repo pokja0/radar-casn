@@ -11,6 +11,9 @@
 		labelJenis,
 		lokasiTanpaInstansi,
 		persen,
+		estimasi,
+		rasio,
+		rentangEstimasi,
 		rentangSkd,
 		rupiah,
 		rupiahRentang
@@ -54,7 +57,7 @@
 
 <Seo
 	title={`${f.jabatan} — ${f.instansi} | Radar CASN`}
-	description={`${f.jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, estimasi rasio ${f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}`}, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}.`}
+	description={`${f.jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, estimasi rasio ${rasio(f.estRasio)}, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}.`}
 	path={`/formasi/${f.id}`}
 />
 
@@ -97,7 +100,7 @@
 	</div>
 
 	<div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}` }, { label: 'Est. pendaftar', nilai: angka(f.estBase) }, { label: 'SKD lulus akhir', nilai: rentangSkd(f.skdMin, f.skdMax) }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
+		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: rasio(f.estRasio) }, { label: 'Est. pendaftar', nilai: estimasi(f.estBase) }, { label: 'SKD lulus akhir', nilai: rentangSkd(f.skdMin, f.skdMax) }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
 			<div class="card-base px-3.5 py-3">
 				<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
 				<p class="mt-0.5 text-lg font-extrabold tracking-tight">{stat.nilai}</p>
@@ -216,7 +219,7 @@
 				</p>
 				<p class="mt-2 text-[13px] leading-relaxed text-muted">
 					Zona berasal dari sinyal histori pengumuman resmi 2021/2024, bukan dari estimasi rasio
-					1 : {angka1(f.estRasio)}.
+					{rasio(f.estRasio)}.
 					{#if d.kuotaVs2024 != null}
 						Kuota 2026 sekitar <strong class="text-ink">{angka2(d.kuotaVs2024)}×</strong> kuota 2024.
 					{/if}
@@ -235,7 +238,7 @@
 					<dl class="mt-3 space-y-2 text-sm">
 						<div class="flex justify-between gap-2"><dt class="text-muted">Kuota instansi</dt><dd class="font-semibold">{angka(d.instKuota24)}</dd></div>
 						<div class="flex justify-between gap-2"><dt class="text-muted">Pelamar SKD</dt><dd class="font-semibold">{angka(d.instPelamar24)}</dd></div>
-						<div class="flex justify-between gap-2"><dt class="text-muted">Rasio</dt><dd class="font-semibold">1 : {angka1(d.instRasio24)}</dd></div>
+						<div class="flex justify-between gap-2"><dt class="text-muted">Rasio</dt><dd class="font-semibold">{rasio(d.instRasio24)}</dd></div>
 						<div class="flex justify-between gap-2"><dt class="text-muted">Kursi terisi</dt><dd class="font-semibold">{persen(d.instFill24)}</dd></div>
 						<div class="flex justify-between gap-2"><dt class="text-muted">Sisa kursi</dt><dd class="font-semibold">{angka(data.instansi?.sisa24)}</dd></div>
 					</dl>
@@ -244,12 +247,12 @@
 					<h2 class="text-base font-bold">Rekap 2021</h2>
 					<dl class="mt-3 space-y-2 text-sm">
 						<div class="flex justify-between gap-2"><dt class="text-muted">Kuota instansi</dt><dd class="font-semibold">{angka(d.instKuota21)}</dd></div>
-						<div class="flex justify-between gap-2"><dt class="text-muted">Rasio</dt><dd class="font-semibold">1 : {angka1(d.instRasio21)}</dd></div>
+						<div class="flex justify-between gap-2"><dt class="text-muted">Rasio</dt><dd class="font-semibold">{rasio(d.instRasio21)}</dd></div>
 						<div class="flex justify-between gap-2"><dt class="text-muted">Kursi terisi</dt><dd class="font-semibold">{persen(d.instFill21)}</dd></div>
 					</dl>
 					<p class="mt-3 text-[12px] text-muted">
 						Jabatan ini secara nasional 2024: {angka(d.jabKuota24)} kuota,
-						{angka(d.jabPelamar24)} pelamar, rasio 1 : {angka1(d.jabRasio24)}.
+						{angka(d.jabPelamar24)} pelamar, rasio {rasio(d.jabRasio24)}.
 					</p>
 				</div>
 			</section>
@@ -259,8 +262,11 @@
 				<div class="mt-3 grid gap-3 sm:grid-cols-2">
 					<div class="rounded-lg bg-paper p-3">
 						<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">Estimasi pendaftar 2026</p>
-						<p class="mt-1 text-base font-bold">{angka(f.estBase)}</p>
-						<p class="text-[12px] text-muted">Rentang {angka(f.estLow)} – {angka(f.estHigh)} · keyakinan {f.keyakinan || '—'}</p>
+						<p class="mt-1 text-base font-bold">{estimasi(f.estBase)}</p>
+						<p class="text-[12px] text-muted">Rentang {rentangEstimasi(f.estLow, f.estHigh)} · keyakinan {f.keyakinan || '—'}</p>
+						<p class="mt-2 text-[12px] leading-relaxed text-muted">
+							Angka estimasi dan rasio dibulatkan supaya lebih mudah dibaca.
+						</p>
 					</div>
 					<div class="rounded-lg bg-paper p-3">
 						<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">Gaji & usia</p>
@@ -283,7 +289,7 @@
 				<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">Ringkasan cepat</p>
 				<dl class="mt-3 space-y-2 text-sm">
 					<div class="flex justify-between gap-2"><dt class="text-muted">Kuota</dt><dd class="font-bold">{angka(f.kuota)}</dd></div>
-					<div class="flex justify-between gap-2"><dt class="text-muted">Estimasi rasio</dt><dd class="font-bold">{f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}`}</dd></div>
+					<div class="flex justify-between gap-2"><dt class="text-muted">Estimasi rasio</dt><dd class="font-bold">{rasio(f.estRasio)}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">SKD lulus akhir</dt><dd class="font-bold">{rentangSkd(f.skdMin, f.skdMax)}</dd></div>
 					
 					<div class="flex justify-between gap-2"><dt class="text-muted">Gaji</dt><dd class="text-right font-bold">{rupiahRentang(f.gajiMin, f.gajiMax)}</dd></div>

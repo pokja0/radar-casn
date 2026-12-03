@@ -15,8 +15,45 @@ export const angka2 = (value: number | null | undefined): string =>
 		? '—'
 		: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(value);
 
-export const persen = (value: number | null | undefined): string =>
-	value == null || !Number.isFinite(value) ? '—' : `${angka1(value)}%`;
+export const persen = (value: number | null | undefined): string => {
+	if (value == null || !Number.isFinite(value)) return '—';
+	const absolut = Math.abs(value);
+	return absolut > 0 && absolut < 1
+		? `${angka1(value)}%`
+		: `${nf.format(Math.round(value))}%`;
+};
+
+/** Pembulatan jumlah orang: tetap masuk akal dibaca, bukan angka desimal. */
+function bulatOrang(value: number): number {
+	const absolut = Math.abs(value);
+	if (absolut < 100) return Math.round(value);
+	if (absolut < 1_000) return Math.round(value / 10) * 10;
+	if (absolut < 10_000) return Math.round(value / 100) * 100;
+	return Math.round(value / 1_000) * 1_000;
+}
+
+export const angkaEstimasi = (value: number | null | undefined): string =>
+	value == null || !Number.isFinite(value) ? '—' : nf.format(bulatOrang(value));
+
+export const estimasi = (value: number | null | undefined): string =>
+	value == null || !Number.isFinite(value) ? '—' : `≈ ${angkaEstimasi(value)}`;
+
+export function rentangEstimasi(
+	min: number | null | undefined,
+	max: number | null | undefined
+): string {
+	if (min == null && max == null) return '—';
+	if (min == null) return `≤ ${angkaEstimasi(max)}`;
+	if (max == null) return `≥ ${angkaEstimasi(min)}`;
+	return `≈ ${angkaEstimasi(min)}–${angkaEstimasi(max)}`;
+}
+
+/** Rasio orang per kursi, minimal 1 supaya tidak ada “0,5 orang”. */
+export const rasioAngka = (value: number | null | undefined): string =>
+	value == null || !Number.isFinite(value) ? '—' : nf.format(Math.max(1, Math.round(value)));
+
+export const rasio = (value: number | null | undefined): string =>
+	value == null || !Number.isFinite(value) ? '—' : `1 : ${rasioAngka(value)}`;
 
 export const rupiah = (value: number | null | undefined): string =>
 	value == null || !Number.isFinite(value) ? '—' : `Rp ${nf.format(Math.round(value))}`;

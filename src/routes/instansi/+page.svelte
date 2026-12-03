@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { angka, angka1, persen, rupiahSingkat } from '#lib/format';
+	import { angka, estimasi, persen, rasio, rupiahSingkat } from '#lib/format';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -61,7 +61,7 @@
 					</div>
 					<div>
 						<p class="text-[12px] uppercase tracking-wide text-muted">Est. rasio</p>
-						<p class="text-base font-bold">1 : {angka1(inst.estRasio)}</p>
+						<p class="text-base font-bold">{rasio(inst.estRasio)}</p>
 					</div>
 				</div>
 
@@ -76,11 +76,11 @@
 					</div>
 					<div class="flex justify-between gap-1">
 						<dt class="text-muted">Rasio 2024</dt>
-						<dd class="font-semibold">1 : {angka1(inst.rasio24)}</dd>
+						<dd class="font-semibold">{rasio(inst.rasio24)}</dd>
 					</div>
 					<div class="flex justify-between gap-1">
 						<dt class="text-muted">Est. pendaftar</dt>
-						<dd class="font-semibold">{angka(inst.estBase)}</dd>
+						<dd class="font-semibold">{estimasi(inst.estBase)}</dd>
 					</div>
 				</dl>
 
@@ -95,6 +95,6 @@
 	</div>
 
 	<p class="mt-5 text-[12px] text-muted">
-		Data per {data.generatedAt}. Semua estimasi berasal dari data historis, bukan angka resmi BKN.
+		Data per {data.generatedAt}. Semua estimasi berasal dari data historis, bukan angka resmi BKN. Rasio dan estimasi pendaftar dibulatkan ke angka ramah baca.
 	</p>
 </div>

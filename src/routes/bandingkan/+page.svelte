@@ -6,10 +6,13 @@
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		angka,
-		angka1,
 		labelJenis,
 		lokasiTanpaInstansi,
 		persen,
+		estimasi,
+		rasio,
+		rasioAngka,
+		rentangEstimasi,
 		rentangSkd,
 		rupiahRentang
 	} from '#lib/format';
@@ -56,7 +59,7 @@
 	function skenarioRasio(item: Item): string {
 		const q = item.formasi.kuota;
 		if (item.formasi.estLow == null || item.formasi.estHigh == null || q <= 0) return '';
-		return `skenario ${angka1(item.formasi.estLow / q)}–${angka1(item.formasi.estHigh / q)} / kursi`;
+		return `skenario ${rasioAngka(item.formasi.estLow / q)}–${rasioAngka(item.formasi.estHigh / q)} / kursi`;
 	}
 
 	function usiaMaks(usia: string): number | null {
@@ -75,8 +78,8 @@
 					: item.formasi.provinsi;
 		} },
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota), skor: (item) => item.formasi.kuota, arah: 'tinggi' },
-		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`), rincian: skenarioRasio, skor: (item) => item.formasi.estRasio, arah: 'rendah' },
-		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase), rincian: (item) => `skenario ${angka(item.formasi.estLow)}–${angka(item.formasi.estHigh)}`, skor: (item) => item.formasi.estBase, arah: 'rendah' },
+		{ label: 'Est. rasio', nilai: (item) => rasio(item.formasi.estRasio), rincian: skenarioRasio, skor: (item) => item.formasi.estRasio, arah: 'rendah' },
+		{ label: 'Est. pendaftar', nilai: (item) => estimasi(item.formasi.estBase), rincian: (item) => `skenario ${rentangEstimasi(item.formasi.estLow, item.formasi.estHigh)}`, skor: (item) => item.formasi.estBase, arah: 'rendah' },
 		{ label: 'Keyakinan estimasi', nilai: (item) => item.formasi.keyakinan || '—' },
 		{ label: 'Lulusan lokal ≤35', nilai: (item) => angka(item.detail.suplaiLokal) },
 		{ label: 'Kampus utama daerah', nilai: (item) => ringkasKampus(item.detail.kampusUtama) },
@@ -237,7 +240,8 @@
 		<p class="mt-3 text-[12px] leading-relaxed text-muted">
 			Jarak tidak ditampilkan karena koordinat fasilitas spesifik belum tersedia. Angka rasio,
 			pendaftar, dan SKD juga estimasi—bukan angka resmi. Tanda “—” pada SKD berarti belum ada
-			acuan 2024 yang cocok, bukan nilai nol.
+			acuan 2024 yang cocok, bukan nilai nol. Rasio dan estimasi pendaftar dibulatkan
+			ke angka ramah baca.
 		</p>
 
 		<div class="mt-4 flex flex-wrap gap-2">

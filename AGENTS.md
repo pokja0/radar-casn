@@ -126,6 +126,10 @@ Dataset referensi lokal:
   merender 21.429 baris sekaligus; tetap pakai pagination server. Tombol
   Bandingkan ada di kolom formasi yang sticky supaya tetap terjangkau di HP.
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
+- Tampilkan angka ramah baca lewat helper `#lib/format`: `rasio()` untuk rasio
+  (minimal 1 : 1), `estimasi()`/`rentangEstimasi()` untuk jumlah orang, dan
+  `persen()` untuk persentase. Jangan menampilkan `1 : 0,5` atau desimal
+  mentah untuk jumlah orang.
 - Data yang tampil harus Non-PII (agregat).
 - Grafik beranda memakai SVG/CSS tanpa library chart. Agregat dihitung di server
   (`hitungZona()`, `hitungJenis()`); jangan mengirim 21.429 baris ke browser
@@ -182,6 +186,11 @@ Dataset referensi lokal:
   diperbarui bila 22 instansi/21.429 formasi/132.498 kursi berubah.
 - **`Seo.svelte` adalah satu-satunya tempat meta halaman.** Jangan menambah
   `<title>`/description/OG di halaman baru tanpa lewat komponen ini.
+- **Loader global ada di `LoadingBar.svelte`.** Jangan menambahkan overlay
+  loading per halaman yang menutup konten; biarkan bar tipis di atas dan
+  indikator “Memuat…” di hasil filter.
+- **Angka manusia dibulatkan di presentasi, bukan di data.** Jangan mengubah
+  nilai mentah di `clean_data`/JSON; gunakan helper format saat render.
 - **Animasi wajib punya fallback reduced-motion.** Jangan membuat animasi yang
   menyembunyikan konten permanen bila JavaScript gagal.
 - **Error page ada di `+error.svelte`.** Jangan mengembalikan halaman error

@@ -5,6 +5,7 @@
 	import CompareBar from '#lib/components/CompareBar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import Header from '#lib/components/Header.svelte';
+	import LoadingBar from '#lib/components/LoadingBar.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -31,6 +32,7 @@
 	Lompat ke konten
 </a>
 
+<LoadingBar />
 <Header />
 
 <main id="konten" class="min-h-[60vh]">

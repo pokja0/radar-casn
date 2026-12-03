@@ -3,7 +3,7 @@
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		angka,
-		angka1,
+		rasio,
 		labelJenis,
 		lokasiTanpaInstansi,
 		rentangSkd,
@@ -57,7 +57,7 @@
 		<div>
 			<dt class="text-[12px] font-semibold uppercase tracking-wide text-muted">Est. rasio</dt>
 			<dd class="text-base font-bold text-ink">
-				{item.estRasio == null ? '—' : `1 : ${angka1(item.estRasio)}`}
+				{rasio(item.estRasio)}
 			</dd>
 		</div>
 		<div>

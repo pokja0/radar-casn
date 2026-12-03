@@ -66,6 +66,7 @@ Aturan penting:
 | `src/lib/components/MultiSelect.svelte` | Instansi/jabatan multi-pilih, maksimal 4; panel lazy, pilihan lokal, debounce 180 ms |
 | `src/lib/components/FilterPanel.svelte` | Select provinsi, jenis, jenjang, rumpun |
 | `src/lib/components/Seo.svelte` | Title, description, OG/Twitter, dan gambar preview per halaman |
+| `src/lib/components/LoadingBar.svelte` | Bar progres tipis saat navigasi SvelteKit |
 | `src/lib/components/ShareButton.svelte` | Web Share API + fallback salin tautan; tombol ada di formasi, detail, bandingkan, footer |
 | `src/lib/components/FormasiCard.svelte` | Kartu hasil + tombol bandingkan |
 | `src/lib/server/data.ts` | Indeks in-memory, filter, sort, Haversine, facet |
@@ -135,6 +136,23 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
   kosong selalu di akhir. Ini juga berlaku untuk SKD dan jarak.
 - Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke
   `/bandingkan?ids=...`.
+
+### Format angka
+
+- `rasio()` membulatkan rasio ke bilangan bulat minimal 1 : 1; rasio mentah
+  tetap dipakai untuk sorting dan perhitungan zona.
+- `estimasi()` dan `rentangEstimasi()` membulatkan jumlah orang ke puluhan/
+  ratusan/ribuan sesuai besaran.
+- `persen()` membulatkan persentase ≥1% ke bilangan bulat; nilai <1% tetap
+  satu desimal agar tidak hilang.
+- Pembulatan hanya di presentasi; JSON/dataset tidak diubah.
+
+### Loading
+
+- `LoadingBar` membaca `navigating` dari `$app/state` dan menampilkan bar tipis
+  di atas viewport. Halaman `/formasi` juga menampilkan status “Memuat…” di
+  dekat jumlah hasil.
+- Bar tidak menutup konten dan tidak perlu state global tambahan.
 
 ### Animasi
 

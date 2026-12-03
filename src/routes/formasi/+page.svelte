@@ -11,10 +11,10 @@
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		angka,
-		angka1,
 		labelJenis,
 		lokasiTanpaInstansi,
 		rentangSkd,
+		rasio,
 		rupiahSingkat
 	} from '#lib/format';
 	import type { PageData } from './$types';
@@ -475,7 +475,7 @@
 											<td class="px-3 py-3 text-[13px] text-muted">{labelJenis(item.jenis)}</td>
 											<td class="px-3 py-3 text-right font-semibold">{angka(item.kuota)}</td>
 											<td class="px-3 py-3 whitespace-nowrap text-right">
-												{item.estRasio == null ? '—' : `1 : ${angka1(item.estRasio)}`}
+												{rasio(item.estRasio)}
 											</td>
 											<td class="px-3 py-3 whitespace-nowrap text-right">
 												{rentangSkd(item.skdMin, item.skdMax)}
