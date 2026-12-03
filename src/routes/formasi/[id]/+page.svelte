@@ -172,6 +172,12 @@
 					<p class="mt-3 text-sm leading-relaxed text-muted">
 						Data SKD per jenis formasi ini belum tersedia di snapshot 2024.
 					</p>
+					<p class="mt-2 text-[12px] leading-relaxed text-muted">
+						Kenapa kosong? Bisa jadi jabatan ini belum dibuka pada 2024, namanya berubah,
+						atau tidak ada peserta lulus akhir dengan jenis formasi yang sama. Kalau data
+						instansi kurang dari 20 lulusan, sistem mencoba acuan nasional; kalau keduanya
+						kosong, nilainya tidak ditampilkan—bukan dianggap nol.
+					</p>
 				{:else}
 					<p class="mt-3 text-sm leading-relaxed text-muted">
 						Rentang peserta yang lulus akhir 2024 (jenis {labelJenis(f.jenis)}):

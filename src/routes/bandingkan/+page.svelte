@@ -213,7 +213,8 @@
 
 		<p class="mt-3 text-[12px] leading-relaxed text-muted">
 			Jarak dihitung dari {data.asal?.titik ?? 'lokasi yang kamu pilih'} dan bisa berupa
-			perkiraan. Angka rasio, pendaftar, dan SKD juga estimasi—bukan angka resmi.
+			perkiraan. Angka rasio, pendaftar, dan SKD juga estimasi—bukan angka resmi. Tanda
+			“—” pada SKD berarti belum ada acuan 2024 yang cocok, bukan nilai nol.
 		</p>
 
 		<div class="mt-4 flex flex-wrap gap-2">

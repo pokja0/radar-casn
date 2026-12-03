@@ -215,6 +215,11 @@
 			sebaliknya. Minimum, median, dan maksimum berasal dari peserta yang benar-benar lulus
 			akhir—bukan sekadar lolos passing grade. Ini acuan, bukan jaminan lolos, ya.
 		</p>
+		<p class="mt-2 text-[12px] leading-relaxed text-muted">
+			Kalau nilainya kosong, bukan berarti 0. Biasanya jabatan itu belum ada di 2024,
+			namanya berubah, atau tidak ada lulusan akhir yang cocok—dan fallback nasionalnya
+			juga kosong. Kami tidak mencampur dengan jenis formasi lain.
+		</p>
 	</section>
 
 	<section class="mt-8">
