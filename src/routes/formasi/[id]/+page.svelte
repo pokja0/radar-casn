@@ -207,7 +207,7 @@
 					{d.sinyal ?? 'Sinyal histori tidak tersedia untuk formasi ini.'}
 				</p>
 				<p class="mt-2 text-[13px] leading-relaxed text-muted">
-					Zona berasal dari sinyal histori pipeline Scraping CASN, bukan dari estimasi rasio
+					Zona berasal dari sinyal histori pengumuman resmi 2021/2024, bukan dari estimasi rasio
 					1 : {angka1(f.estRasio)}.
 					{#if d.kuotaVs2024 != null}
 						Kuota 2026 sekitar <strong class="text-ink">{angka2(d.kuotaVs2024)}×</strong> kuota 2024.
@@ -261,11 +261,11 @@
 					</div>
 				</div>
 				<p class="mt-3 text-[13px] leading-relaxed text-muted">
-					Metode: {d.estMetode ?? 'estimasi pipeline Scraping CASN'}.
+					Metode: {d.estMetode ?? 'estimasi Radar CASN'}.
 					{#if d.catatan}<span class="block">{d.catatan}</span>{/if}
 				</p>
 				<p class="mt-2 text-[12px] text-muted">
-					Angka ini estimasi dari pipeline Scraping CASN, bukan angka resmi BKN. Tenang, anggap aja rambu—bukan vonis.
+					Angka ini estimasi Radar CASN dari data historis, bukan angka resmi BKN. Tenang, anggap aja rambu—bukan vonis.
 				</p>
 			</section>
 		</div>

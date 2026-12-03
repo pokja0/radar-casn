@@ -8,7 +8,7 @@ Tailwind CSS 4; data berasal dari pipeline **Scraping CASN** (Non-PII).
 
 | Rute | Isi |
 |---|---|
-| `/` | Hero, pencarian jurusan + lokasi, ringkasan angka, instansi terbesar |
+| `/` | Hero, pencarian jurusan + lokasi, grafik ringkasan, instansi terbesar |
 | `/formasi` | Daftar hasil dengan filter, sorting (termasuk jarak), tampilan kartu/tabel, dan pagination |
 | `/formasi/[id]` | Detail formasi, kualifikasi, histori, dan SKD acuan |
 | `/bandingkan` | Perbandingan 2–4 formasi side-by-side |
@@ -109,5 +109,6 @@ tautan disembunyikan.
 
 - Data peta & kantor pemerintah: © OpenStreetMap contributors (ODbL).
 - Koordinat ibu kota fallback: emsifa/api-wilayah-indonesia v2 (BPS).
-- Data formasi & estimasi: pipeline Scraping CASN, bersumber dari SSCASN BKN.
+- Data formasi 2026: portal SSCASN BKN.
+- Histori 2021/2024: PDF pengumuman resmi tiap instansi (formasi, hasil SKD, hasil akhir).
 - Estimasi bukan angka resmi. Selalu cek pengumuman SSCASN.

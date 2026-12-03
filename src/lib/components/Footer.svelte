@@ -47,20 +47,9 @@
 				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi</a></li>
 				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data#dasar-hukum">Dasar hukum</a></li>
 				<li>
-					<a
-						class="text-ink hover:text-brand-deep"
-						href={site.panduasnData}
-						target="_blank"
-						rel="noopener noreferrer">Referensi transparansi data</a
-					>
-				</li>
-				<li>
-					<a
-						class="text-ink hover:text-brand-deep"
-						href={site.repo}
-						target="_blank"
-						rel="noopener noreferrer">Repo GitHub</a
-					>
+					<a class="text-ink hover:text-brand-deep" href="/tentang-data#sumber">
+						Sumber pengumuman resmi
+					</a>
 				</li>
 			</ul>
 		</div>
@@ -80,7 +69,7 @@
 		>
 			<p>© {tahun} {site.name}. Data Non-PII.</p>
 			<p>
-				Peta: © OpenStreetMap contributors (ODbL) · Angka: pipeline Scraping CASN
+				Peta: © OpenStreetMap contributors (ODbL) · Angka: SSCASN BKN & pengumuman instansi
 			</p>
 		</div>
 	</div>

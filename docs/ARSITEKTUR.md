@@ -15,6 +15,19 @@ Angka dan disclaimer tidak dibuat bercanda.
   server; browser menerima HTML hasil filter dan dua berkas autocomplete kecil.
 - PWA: manifest, service worker, ikon 192/512.
 
+### Sumber publik
+
+- **Formasi 2026:** portal SSCASN BKN (`sscasn.bkn.go.id/daftar-formasi`),
+  diambil sebagai snapshot event “Seleksi CASN Nasional 2026”.
+- **Histori 2021/2024:** PDF pengumuman resmi tiap instansi yang memuat
+  formasi, hasil SKD, dan hasil akhir; masing-masing ditandatangani pimpinan
+  instansi. Tidak ada satu PDF nasional untuk seluruh instansi. Arsip portal
+  SSCASN 2024 masih tersedia di `sscasn-2024.bkn.go.id`.
+- **Publikasi:** situs hanya menampilkan agregat Non-PII. PDF mentah dan data
+  pribadi pelamar tidak dipublikasikan.
+- **Jangan tampilkan** tautan repo, path `produk_lynk_id`, atau nama pipeline
+  internal di UI publik.
+
 ## 2. Alur data
 
 ```
@@ -117,6 +130,20 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
   sticky saat digeser di layar kecil.
 - Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke
   `/bandingkan?ids=...`.
+
+### Visualisasi beranda
+
+Bagian “CPNS 2026 dalam angka” di `/` memakai SVG/CSS tanpa library chart:
+
+- kartu angka: instansi, formasi, kursi, jurusan;
+- bar kuota 6 instansi teratas, dihitung dari `INSTANSI` dan total kursi;
+- donut komposisi formasi per jenis dari `hitungJenis()`;
+- bar cakupan kursi resmi dari snapshot (86%);
+- strip zona peluang dari `hitungZona()`.
+
+Semua agregat dihitung di server. Tautan bar mengarah ke `/formasi?instansi=...`;
+tautan sumber mengarah ke `/tentang-data#sumber`. Animasi bar dinonaktifkan
+otomatis oleh aturan `prefers-reduced-motion`.
 
 ### Jarak (hanya untuk sorting)
 

@@ -96,6 +96,6 @@
 	</div>
 
 	<p class="mt-5 text-[12px] text-muted">
-		Data per {data.generatedAt}. Semua estimasi dari pipeline Scraping CASN, bukan angka resmi BKN.
+		Data per {data.generatedAt}. Semua estimasi berasal dari data historis, bukan angka resmi BKN.
 	</p>
 </div>

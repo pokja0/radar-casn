@@ -41,7 +41,7 @@ const need = (value, label) => {
 const snapshot = {
 	generatedAt: String(audit.generated_at ?? ''),
 	syncedAt: new Date().toISOString().slice(0, 10),
-	source: 'Scraping CASN/produk_lynk_id/clean_data/audit_summary.json',
+	source: 'Portal SSCASN BKN & pengumuman resmi instansi',
 	live: {
 		instansi: need(c.instansi_2026_live, 'counts.instansi_2026_live'),
 		formasi: need(c.formasi_2026_live, 'counts.formasi_2026_live'),

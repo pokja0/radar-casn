@@ -422,3 +422,23 @@ export function hitungZona(): Record<Zona, number> {
 	for (const formasi of FORMASI.values()) hasil[formasi.zona]++;
 	return hasil;
 }
+
+export interface RingkasanJenis {
+	jenis: string;
+	formasi: number;
+	kuota: number;
+}
+
+export function hitungJenis(): RingkasanJenis[] {
+	const hasil = new Map<string, RingkasanJenis>();
+	for (const formasi of FORMASI.values()) {
+		let item = hasil.get(formasi.jenis);
+		if (!item) {
+			item = { jenis: formasi.jenis, formasi: 0, kuota: 0 };
+			hasil.set(formasi.jenis, item);
+		}
+		item.formasi++;
+		item.kuota += formasi.kuota;
+	}
+	return [...hasil.values()].sort((a, b) => b.formasi - a.formasi);
+}

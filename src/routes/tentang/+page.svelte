@@ -42,9 +42,9 @@
 					dan seberapa jauh lokasi penempatan dari rumah.
 				</p>
 				<p class="mt-2 text-sm leading-relaxed text-muted">
-					Ini lapisan publik dari proyek <strong class="text-ink">Scraping CASN</strong> yang
-					dikembangkan <strong class="text-ink">Pitu Labs</strong>. Data mentahnya nggak pernah
-					memuat identitas pelamar; semua produk Non-PII.
+					Radar CASN dikembangkan <strong class="text-ink">Pitu Labs</strong> dari data
+					formasi SSCASN BKN dan pengumuman resmi instansi. Data mentahnya nggak pernah
+					memuat identitas pelamar; semua yang tampil adalah agregat Non-PII.
 				</p>
 			</section>
 
@@ -65,9 +65,7 @@
 					<div class="mt-3"><SocialLinks /></div>
 				{:else}
 					<p class="mt-2 text-sm leading-relaxed text-muted">
-						Tautan Instagram dan YouTube belum diatur. Isi
-						<code class="rounded bg-paper px-1 py-0.5">src/lib/site.ts</code> untuk
-						menampilkannya di header, footer, dan halaman ini.
+						Tautan Instagram dan YouTube belum diatur.
 					</p>
 				{/if}
 			</section>
@@ -81,8 +79,8 @@
 					<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
 					<li><a class="text-ink hover:text-brand-deep" href="/instansi">Kenalan sama instansi</a></li>
 					<li>
-						<a class="text-ink hover:text-brand-deep" href={site.repo} target="_blank" rel="noopener noreferrer">
-							Repo GitHub ↗
+						<a class="text-ink hover:text-brand-deep" href="/tentang-data#sumber">
+							Sumber pengumuman resmi
 						</a>
 					</li>
 				</ul>

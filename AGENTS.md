@@ -126,6 +126,12 @@ Dataset referensi lokal:
   merender 21.429 baris sekaligus; tetap pakai pagination server.
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
 - Data yang tampil harus Non-PII (agregat).
+- Grafik beranda memakai SVG/CSS tanpa library chart. Agregat dihitung di server
+  (`hitungZona()`, `hitungJenis()`); jangan mengirim 21.429 baris ke browser
+  hanya untuk menggambar grafik.
+- UI publik tidak boleh menautkan repo GitHub, path dataset internal, atau nama
+  pipeline internal. Halaman “Sumber pengumuman & formasi” memakai label
+  “Portal SSCASN BKN & pengumuman resmi instansi”.
 - Warna dan tipografi lewat token `@theme` di `src/app.css`. Ukuran body
   dinaikkan: minimal `text-sm` (14 px) untuk teks baca, `text-[12px]` untuk
   label kecil; jangan menurunkan paragraf ke `text-xs`.
@@ -147,6 +153,10 @@ Dataset referensi lokal:
 - **`audit_summary.json` bisa lebih tua dari scrape terbaru.** Bandingkan
   `generated_at` dengan `scraped_at_utc` di `output/` Scraping CASN.
 - **Jangan klaim cakupan 100%.** API baru memuat 22 dari 24 instansi.
+- **Sumber 2021/2024 adalah PDF per instansi.** Setiap pengumuman formasi, hasil
+  SKD, dan hasil akhir ditandatangani pimpinan instansi; tidak ada satu PDF
+  nasional untuk semua instansi. Jangan mengarang tautan nasional. Contoh
+  dokumen resmi BKN ada di `/tentang-data#sumber`.
 - **Jurusan tidak wajib di `/formasi`.** Tanpa jurusan, halaman menampilkan
   semua formasi secara berpaginasi (20 kartu atau 100 baris tabel per halaman)
   supaya pengguna bisa menjelajah lewat instansi/jabatan. Jangan memblokir

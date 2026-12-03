@@ -30,6 +30,51 @@
 		{ nama: 'tukin_instansi_2026.csv', baris: ds.tukin_instansi_2026 ?? 0, isi: 'Tukin instansi 2026 per kelas jabatan.' }
 	]);
 
+	const sumber = [
+		{
+			label: 'Formasi CPNS 2026',
+			asal: 'Portal SSCASN BKN',
+			href: 'https://sscasn.bkn.go.id/daftar-formasi',
+			ket: 'Data formasi live yang diambil sebagai snapshot 2026.'
+		},
+		{
+			label: 'Formasi & pengumuman 2024',
+			asal: 'Arsip SSCASN 2024',
+			href: 'https://sscasn-2024.bkn.go.id/',
+			ket: 'Pencarian formasi dan pengumuman seleksi 2024.'
+		},
+		{
+			label: 'Pengumuman & formasi CPNS 2024',
+			asal: 'BKN · contoh PDF resmi',
+			href: 'https://www.bkn.go.id/storage/2024/08/00.-Pengumuman-Seleksi-CPNS-BKN-TA-2024.pdf',
+			ket: 'Contoh dokumen bertanda tangan pimpinan instansi.'
+		},
+		{
+			label: 'Hasil SKD & akhir CPNS 2024',
+			asal: 'BKN',
+			href: 'https://www.bkn.go.id/hasil-akhir-seleksi-cpns-bkn-ta-2024/',
+			ket: 'Dasar agregat SKD dan kelulusan 2024.'
+		},
+		{
+			label: 'Pengumuman & formasi CPNS 2021',
+			asal: 'BKN · contoh PDF resmi',
+			href: 'https://www.bkn.go.id/wp-content/uploads/2021/06/01.-Pengumuman-Seleksi-CPNS-BKN-T.A.-2021.pdf',
+			ket: 'Contoh dokumen bertanda tangan pimpinan instansi.'
+		},
+		{
+			label: 'Hasil SKD & akhir CPNS 2021',
+			asal: 'BKN',
+			href: 'https://www.bkn.go.id/hasil-akhir-seleksi-cpns-bkn-ta-2021/',
+			ket: 'Dasar agregat SKD dan kelulusan 2021.'
+		},
+		{
+			label: 'Arsip pengumuman BKN',
+			asal: 'BKN',
+			href: 'https://www.bkn.go.id/category/publikasi/pengumuman/',
+			ket: 'Pintu masuk pengumuman resmi 2021–2024.'
+		}
+	];
+
 	const zona = [
 		{
 			label: 'Peluang tinggi',
@@ -66,10 +111,11 @@
 
 	<h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Dari mana angka ini datang?</h1>
 	<p class="mt-1 max-w-3xl text-base leading-relaxed text-muted">
-		Radar CASN membaca hasil pipeline <strong class="text-ink">Scraping CASN</strong>:
-		data resmi SSCASN BKN yang dibersihkan dan diperkaya dengan histori 2021–2024, PDDikti,
-		serta Tukin/TPP. Jadi angka di sini bukan hasil ketik manual, ya. Nggak ada data pribadi
-		pelamar.
+		Data formasi 2026 diambil dari <strong class="text-ink">portal SSCASN BKN</strong>.
+		Histori 2021–2024 dihimpun dari <strong class="text-ink">PDF pengumuman resmi tiap
+		instansi</strong>—masing-masing ditandatangani pimpinan instansi—lalu diperkaya dengan
+		PDDikti dan Tukin/TPP. Jadi angka di sini bukan hasil ketik manual, dan nggak ada data
+		pribadi pelamar.
 	</p>
 
 	<div class="mt-4 grid gap-2.5 sm:grid-cols-3">
@@ -88,11 +134,43 @@
 		</div>
 	</div>
 
+	<section id="sumber" class="mt-8 scroll-mt-24">
+		<h2 class="text-xl font-extrabold tracking-tight">Sumber pengumuman & formasi</h2>
+		<p class="mt-1 max-w-3xl text-sm leading-relaxed text-muted">
+			Data formasi 2026 diambil dari portal SSCASN BKN. Untuk 2021 dan 2024, datanya
+			dihimpun dari PDF pengumuman resmi tiap instansi yang memuat formasi, hasil SKD, dan
+			hasil akhir. Tidak ada satu PDF nasional untuk semua instansi; tautan BKN di bawah
+			adalah contoh dokumen resmi sekaligus pintu masuk arsipnya.
+		</p>
+		<div class="mt-3 grid gap-2.5 sm:grid-cols-2">
+			{#each sumber as item (item.href)}
+				<a
+					href={item.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="card-base group flex flex-col p-3.5 transition hover:border-brand-line hover:bg-brand-soft/30"
+				>
+					<span class="flex items-start justify-between gap-2">
+						<span class="text-sm font-bold text-ink group-hover:text-brand-deep">{item.label}</span>
+						<svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</span>
+					<span class="mt-0.5 text-[12px] font-semibold uppercase tracking-wide text-muted">{item.asal}</span>
+					<span class="mt-1.5 text-[13px] leading-relaxed text-muted">{item.ket}</span>
+				</a>
+			{/each}
+		</div>
+		<p class="mt-2 text-[12px] leading-relaxed text-muted">
+			Kami hanya menampilkan agregat Non-PII. Dokumen mentah dan data pribadi pelamar tidak
+			dipublikasikan.
+		</p>
+	</section>
+
 	<section class="mt-8">
-		<h2 class="text-xl font-extrabold tracking-tight">Sumber data</h2>
+		<h2 class="text-xl font-extrabold tracking-tight">Dataset olahan</h2>
 		<p class="mt-1 text-sm text-muted">
-			Semua file berasal dari <code class="rounded bg-paper px-1 py-0.5">produk_lynk_id/clean_data/</code>
-			dan bersifat Non-PII.
+			File di bawah adalah hasil olahan Non-PII, bukan PDF mentah.
 		</p>
 		<div class="mt-3 space-y-2 sm:hidden">
 			{#each dataset as item (item.nama)}
@@ -161,7 +239,7 @@
 		</div>
 	</section>
 
-	<section class="mt-8">
+	<section id="zona" class="mt-8 scroll-mt-24">
 		<h2 class="text-xl font-extrabold tracking-tight">Gimana estimasi ini bekerja?</h2>
 		<div class="mt-3 grid gap-3 sm:grid-cols-2">
 			<div class="card-base p-4">
@@ -263,11 +341,14 @@ gubernur/bupati/walikota: OpenStreetMap via Overpass API.
 	</section>
 
 	<section class="mt-6 flex flex-wrap gap-3">
-		<a href={site.panduasnData} target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm">
-			Referensi transparansi data eksternal ↗
+		<a href="https://sscasn.bkn.go.id/daftar-formasi" target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm">
+			Formasi SSCASN 2026 ↗
 		</a>
-		<a href={site.repo} target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm">
-			Kode sumber di GitHub ↗
+		<a href="https://sscasn-2024.bkn.go.id/" target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm">
+			Arsip SSCASN 2024 ↗
+		</a>
+		<a href="https://www.bkn.go.id/category/publikasi/pengumuman/" target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm">
+			Pengumuman resmi BKN ↗
 		</a>
 	</section>
 </div>

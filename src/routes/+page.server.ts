@@ -1,5 +1,5 @@
 import { casnSnapshot } from '#lib/casn-snapshot';
-import { INSTANSI, JURUSAN, META, hitungZona } from '#lib/server/data';
+import { INSTANSI, JURUSAN, hitungJenis, hitungZona } from '#lib/server/data';
 
 export const load = () => {
 	const zona = hitungZona();
@@ -19,11 +19,12 @@ export const load = () => {
 
 	const populer = [...JURUSAN]
 		.sort((a, b) => b.c - a.c)
-		.slice(0, 8)
+		.slice(0, 6)
 		.map((j) => ({ s: j.s, n: j.n, c: j.c }));
 
 	return {
 		zona,
+		jenis: hitungJenis(),
 		instansi,
 		populer,
 		ringkas: {
@@ -31,6 +32,11 @@ export const load = () => {
 			jurusan: casnSnapshot.live.jurusanUnik,
 			instansi: casnSnapshot.live.instansi,
 			kuota: casnSnapshot.live.kuota,
+			resmi: {
+				kuota: casnSnapshot.resmi.kuota,
+				cakupan: casnSnapshot.resmi.cakupanPersen,
+				belumTayang: casnSnapshot.resmi.instansiBelumTayang.length
+			},
 			generatedAt: casnSnapshot.generatedAt
 		}
 	};
