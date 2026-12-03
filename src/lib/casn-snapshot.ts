@@ -27,7 +27,7 @@ export interface CasnSnapshot {
 
 export const casnSnapshot = {
 	"generatedAt": "2026-12-02 19:46:13 WITA",
-	"syncedAt": "2026-12-02",
+	"syncedAt": "2026-12-03",
 	"source": "Scraping CASN/produk_lynk_id/clean_data/audit_summary.json",
 	"live": {
 		"instansi": 22,

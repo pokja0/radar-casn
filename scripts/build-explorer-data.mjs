@@ -217,13 +217,21 @@ function matchProvince(text, fallbackName) {
 // Dibangun oleh scripts/build-skd-jenis.mjs dari Detail_Final.csv.
 const skdJenisRaw = readJson(join(root, 'data', 'skd-2024-per-jenis.json'));
 const skdJenis = skdJenisRaw.data ?? {};
+const skdInstansiRaw = readJson(join(root, 'data', 'skd-2024-per-instansi.json'));
+const skdInstansi = skdInstansiRaw.data ?? {};
 const JENIS_2024 = {
 	'PUTRA/PUTRI PAPUA': 'PUTRA/PUTRI PAPUA DAN PAPUA BARAT'
 };
 
-function skdLulus(jabatan, jenis) {
-	const row = skdJenis[jabatan]?.[jenis];
-	return row ? { min: row.min, med: row.med, max: row.max } : null;
+function skdLulus(jabatan, jenis, instansi) {
+	const lokal = skdInstansi[instansi]?.[jabatan]?.[jenis];
+	if (lokal && lokal.n >= 20) {
+		return { min: lokal.min, med: lokal.med, max: lokal.max, n: lokal.n, tingkat: 'instansi' };
+	}
+	const nasional = skdJenis[jabatan]?.[jenis];
+	return nasional
+		? { min: nasional.min, med: nasional.med, max: nasional.max, n: nasional.n, tingkat: 'nasional' }
+		: null;
 }
 
 const formasiRows = readCsv(join(cleanDir, 'formasi_2026_enriched.csv'));
@@ -303,6 +311,8 @@ const COLS = [
 	'skdMin',
 	'skdMed',
 	'skdMax',
+	'skdN',
+	'skdTingkat',
 	'lat',
 	'lon',
 	'geoSumber',
@@ -326,7 +336,11 @@ for (const r of formasiRows) {
 	const zona = zonaFor(sinyal);
 	const kuota = num(r.jumlah_kebutuhan) ?? 0;
 	const jenis = r.jenis_formasi.trim();
-	const skd = skdLulus(r.nama_jabatan.trim().toUpperCase(), JENIS_2024[jenis] ?? jenis);
+	const skd = skdLulus(
+		r.nama_jabatan.trim().toUpperCase(),
+		JENIS_2024[jenis] ?? jenis,
+		instansi
+	);
 
 	let lat = null;
 	let lon = null;
@@ -406,6 +420,8 @@ for (const r of formasiRows) {
 		skd?.min ?? null,
 		skd?.med ?? null,
 		skd?.max ?? null,
+		skd?.n ?? null,
+		skd?.tingkat ?? null,
 		round(lat, 5),
 		round(lon, 5),
 		geoSumber,
@@ -420,7 +436,11 @@ for (const r of formasiRows) {
 		estMetode: r.est_metode.trim(),
 		rasioRef: num(r.rasio_saingan_ref),
 		rasioRefSumber: r.rasio_ref_sumber.trim(),
-		skdSumber: skd ? 'BKN 2024 · lulus akhir · per jenis formasi' : '',
+		skdSumber: skd
+			? skd.tingkat === 'instansi'
+				? 'BKN 2024 · lulus akhir · instansi'
+				: 'BKN 2024 · lulus akhir · nasional jabatan'
+			: '',
 		suplaiNasional: num(r.suplai_lulusan_nasional_u35),
 		suplaiLokal: num(r.suplai_lulusan_lokal_u35),
 		kampusUtama: r.kampus_utama_daerah.trim(),

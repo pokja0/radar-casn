@@ -21,6 +21,7 @@ const casnDir = process.env.CASN_DIR ?? join(root, '..', 'Scraping CASN');
 const cleanDir = join(casnDir, 'produk_lynk_id', 'clean_data');
 const finalPath = join(casnDir, 'Hasil CPNS 2021 & 2024', '_Data', 'Detail_Final.csv');
 const outPath = join(root, 'data', 'skd-2024-per-jenis.json');
+const outInstansiPath = join(root, 'data', 'skd-2024-per-instansi.json');
 
 const JENIS_DIPAKAI = new Set([
 	'UMUM',
@@ -100,6 +101,7 @@ function angka(value) {
 }
 
 const kelompok = new Map();
+const kelompokInstansi = new Map();
 let totalBaris = 0;
 let lulus = 0;
 let dipakai = 0;
@@ -148,27 +150,75 @@ for await (const line of stream) {
 		perJabatan[jenis] = agg;
 	}
 	agg.push(nilai);
+
+	const instansi = (row.instansi_nama ?? '').trim();
+	if (instansi) {
+		let perJabatanInst = kelompokInstansi.get(instansi);
+		if (!perJabatanInst) {
+			perJabatanInst = {};
+			kelompokInstansi.set(instansi, perJabatanInst);
+		}
+		let perJenisInst = perJabatanInst[jabatan];
+		if (!perJenisInst) {
+			perJenisInst = {};
+			perJabatanInst[jabatan] = perJenisInst;
+		}
+		let aggInst = perJenisInst[jenis];
+		if (!aggInst) {
+			aggInst = [];
+			perJenisInst[jenis] = aggInst;
+		}
+		aggInst.push(nilai);
+	}
 	dipakai++;
 }
 
-const data = {};
-let jumlahKelompok = 0;
-for (const [jabatan, perJabatan] of [...kelompok.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-	data[jabatan] = {};
-	for (const [jenis, nilai] of Object.entries(perJabatan)) {
-		nilai.sort((a, b) => a - b);
-		const mid = Math.floor(nilai.length / 2);
-		const median =
-			nilai.length % 2 === 0 ? (nilai[mid - 1] + nilai[mid]) / 2 : nilai[mid];
-		data[jabatan][jenis] = {
-			n: nilai.length,
-			min: Math.round(nilai[0] * 10) / 10,
-			med: Math.round(median * 10) / 10,
-			max: Math.round(nilai[nilai.length - 1] * 10) / 10
-		};
-		jumlahKelompok++;
-	}
+function ringkas(nilai) {
+	nilai.sort((a, b) => a - b);
+	const mid = Math.floor(nilai.length / 2);
+	const median = nilai.length % 2 === 0 ? (nilai[mid - 1] + nilai[mid]) / 2 : nilai[mid];
+	return {
+		n: nilai.length,
+		min: Math.round(nilai[0] * 10) / 10,
+		med: Math.round(median * 10) / 10,
+		max: Math.round(nilai[nilai.length - 1] * 10) / 10
+	};
 }
+
+function finalisasi(sumber) {
+	const hasil = {};
+	let jumlah = 0;
+	for (const [jabatan, perJabatan] of [...sumber.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+		hasil[jabatan] = {};
+		for (const [jenis, nilai] of Object.entries(perJabatan)) {
+			hasil[jabatan][jenis] = ringkas(nilai);
+			jumlah++;
+		}
+	}
+	return { data: hasil, jumlah };
+}
+
+const nasional = finalisasi(kelompok);
+
+function finalisasiInstansi(sumber) {
+	const hasil = {};
+	let jumlah = 0;
+	for (const [instansi, perJabatan] of [...sumber.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+		hasil[instansi] = {};
+		for (const [jabatan, perJenis] of Object.entries(perJabatan)) {
+			hasil[instansi][jabatan] = {};
+			for (const [jenis, nilai] of Object.entries(perJenis)) {
+				hasil[instansi][jabatan][jenis] = ringkas(nilai);
+				jumlah++;
+			}
+		}
+	}
+	return { data: hasil, jumlah };
+}
+
+const perInstansi = finalisasiInstansi(kelompokInstansi);
+const data = nasional.data;
+const jumlahKelompok = nasional.jumlah;
 
 const output = {
 	sumber: 'Pengumuman hasil akhir CPNS 2024 (BKN) melalui proyek Scraping CASN',
@@ -186,7 +236,15 @@ const output = {
 };
 
 writeFileSync(outPath, JSON.stringify(output, null, '\t'));
+
+const outputInstansi = {
+	...output,
+	jumlah_kelompok: perInstansi.jumlah,
+	data: perInstansi.data
+};
+writeFileSync(outInstansiPath, JSON.stringify(outputInstansi, null, '\t'));
 console.log('Agregat SKD per jenis ditulis:', outPath);
+console.log('Agregat SKD per instansi ditulis:', outInstansiPath);
 console.log(
 	`  baris=${totalBaris} lulus=${lulus} dipakai=${dipakai} kelompok=${jumlahKelompok} tanpaJabatan=${tanpaJabatan} nilaiInvalid=${nilaiTidakValid}`
 );

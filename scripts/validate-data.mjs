@@ -24,6 +24,7 @@ const cek = (kondisi, pesan) => {
 const audit = baca(join(cleanDir, 'audit_summary.json'));
 const meta = baca(join(dataDir, 'meta.json'));
 const skdSumber = baca(join(root, 'data', 'skd-2024-per-jenis.json'));
+const skdInstansi = baca(join(root, 'data', 'skd-2024-per-instansi.json'));
 const formasi = baca(join(dataDir, 'formasi.json'));
 const detail = baca(join(dataDir, 'formasi-detail.json'));
 const jurusan = baca(join(dataDir, 'jurusan-index.json'));
@@ -62,6 +63,8 @@ for (const row of rows) {
 	const skdMin = row[idx('skdMin')];
 	const skdMed = row[idx('skdMed')];
 	const skdMax = row[idx('skdMax')];
+	const skdN = row[idx('skdN')];
+	const skdTingkat = row[idx('skdTingkat')];
 	if (skdMin != null && skdMax != null) {
 		cek(skdMax >= skdMin, `rentang SKD terbalik pada formasi ${id}: ${skdMin}–${skdMax}`);
 	}
@@ -70,6 +73,14 @@ for (const row of rows) {
 		if (skdMax != null) cek(skdMed <= skdMax, `median SKD di atas maksimum pada formasi ${id}`);
 	}
 	if (skdMax != null) cek(skdMax <= 550, `SKD maksimum melebihi 550 pada formasi ${id}`);
+	if (skdMin != null) {
+		cek(skdN != null && skdN > 0, `jumlah sampel SKD kosong pada formasi ${id}`);
+		cek(
+			skdTingkat === 'instansi' || skdTingkat === 'nasional',
+			`tingkat acuan SKD tidak valid pada formasi ${id}: ${skdTingkat}`
+		);
+		if (skdTingkat === 'instansi') cek(skdN >= 20, `acuan instansi dengan n < 20 pada formasi ${id}`);
+	}
 	if (row[idx('jenis')] === 'UMUM' && skdMin != null) {
 		cek(skdMin >= 311, `SKD UMUM di bawah ambang batas umum pada formasi ${id}: ${skdMin}`);
 	}
@@ -145,6 +156,11 @@ cek(
 cek(
 	meta.skd?.populasi === skdSumber.populasi_lulus && meta.skd?.dipakai === skdSumber.dipakai,
 	'meta SKD tidak sinkron dengan data/skd-2024-per-jenis.json'
+);
+cek(skdInstansi.non_pii === true, 'dataset SKD per instansi belum ditandai Non-PII');
+cek(
+	skdInstansi.populasi_lulus === skdSumber.populasi_lulus,
+	'populasi SKD instansi tidak sama dengan agregat nasional'
 );
 
 // 8. Tidak ada kolom data pribadi

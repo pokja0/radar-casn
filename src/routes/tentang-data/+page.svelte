@@ -209,10 +209,11 @@
 			<strong class="text-ink">Rentang SKD lulus akhir</strong> dihitung dari
 			{angka(data.meta.skd.populasi)} peserta lulus akhir 2024
 			({angka(data.meta.skd.dipakai)} dipakai), dikelompokkan per jabatan +
-			<strong class="text-ink">jenis formasi</strong>. Formasi umum tidak memakai nilai
-			peserta disabilitas/Papua, begitu juga sebaliknya. Minimum, median, dan maksimum
-			berasal dari peserta yang benar-benar lulus akhir—bukan sekadar lolos passing grade.
-			Ini acuan, bukan jaminan lolos, ya.
+			<strong class="text-ink">jenis formasi</strong>. Kalau instansi punya minimal
+			20 lulusan akhir untuk jabatan itu, dipakai acuan instansi; kalau kurang, fallback
+			ke nasional. Formasi umum tidak memakai nilai peserta disabilitas/Papua, begitu juga
+			sebaliknya. Minimum, median, dan maksimum berasal dari peserta yang benar-benar lulus
+			akhir—bukan sekadar lolos passing grade. Ini acuan, bukan jaminan lolos, ya.
 		</p>
 	</section>
 

@@ -33,8 +33,20 @@
 	interface Baris {
 		label: string;
 		nilai: (item: Item) => string;
+		rincian?: (item: Item) => string;
 		skor?: (item: Item) => number | null;
 		arah?: 'tinggi' | 'rendah';
+	}
+
+	function ringkasKampus(teks: string | undefined): string {
+		if (!teks) return '—';
+		return teks.length > 70 ? `${teks.slice(0, 69)}…` : teks;
+	}
+
+	function skenarioRasio(item: Item): string {
+		const q = item.formasi.kuota;
+		if (item.formasi.estLow == null || item.formasi.estHigh == null || q <= 0) return '';
+		return `skenario ${angka1(item.formasi.estLow / q)}–${angka1(item.formasi.estHigh / q)} / kursi`;
 	}
 
 	function usiaMaks(usia: string): number | null {
@@ -46,8 +58,11 @@
 		{ label: 'Instansi', nilai: (item) => item.formasi.instansi },
 		{ label: 'Lokasi', nilai: (item) => item.formasi.lokasi },
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota), skor: (item) => item.formasi.kuota, arah: 'tinggi' },
-		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`), skor: (item) => item.formasi.estRasio, arah: 'rendah' },
-		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase), skor: (item) => item.formasi.estBase, arah: 'rendah' },
+		{ label: 'Est. rasio', nilai: (item) => (item.formasi.estRasio == null ? '—' : `1 : ${angka1(item.formasi.estRasio)}`), rincian: skenarioRasio, skor: (item) => item.formasi.estRasio, arah: 'rendah' },
+		{ label: 'Est. pendaftar', nilai: (item) => angka(item.formasi.estBase), rincian: (item) => `skenario ${angka(item.formasi.estLow)}–${angka(item.formasi.estHigh)}`, skor: (item) => item.formasi.estBase, arah: 'rendah' },
+		{ label: 'Keyakinan estimasi', nilai: (item) => item.formasi.keyakinan || '—' },
+		{ label: 'Lulusan lokal ≤35', nilai: (item) => angka(item.detail.suplaiLokal) },
+		{ label: 'Kampus utama daerah', nilai: (item) => ringkasKampus(item.detail.kampusUtama) },
 		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax), skor: (item) => item.formasi.skdMin, arah: 'rendah' },
 		{ label: 'Median SKD 2024', nilai: (item) => angka(item.formasi.skdMed), skor: (item) => item.formasi.skdMed, arah: 'rendah' },
 		{ label: 'Jarak', nilai: (item) => (item.jarak == null ? '—' : `≈ ${km(item.jarak)}`), skor: (item) => item.jarak, arah: 'rendah' },
@@ -55,6 +70,7 @@
 		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—', skor: (item) => usiaMaks(item.formasi.usia), arah: 'tinggi' },
 		{ label: 'Provinsi', nilai: (item) => (item.formasi.provinsi === 'NASIONAL' ? 'Nasional' : item.formasi.provinsi) },
 		{ label: 'Jenis', nilai: (item) => labelJenis(item.formasi.jenis) },
+		{ label: 'Acuan SKD', nilai: (item) => (item.formasi.skdTingkat === 'instansi' ? 'Instansi' : item.formasi.skdTingkat === 'nasional' ? 'Nasional' : '—') },
 		{ label: 'Kursi terisi 2024', nilai: (item) => persen(item.instansi?.fill24), skor: (item) => item.instansi?.fill24 ?? null, arah: 'rendah' }
 	];
 
@@ -183,6 +199,9 @@
 										: ''}"
 								>
 									{row.nilai(item)}
+									{#if row.rincian}
+										<span class="mt-0.5 block text-[11px] font-normal text-muted">{row.rincian(item)}</span>
+									{/if}
 									{#if unggul(row, item)}<span class="sr-only"> (nilai paling menguntungkan)</span>{/if}
 								</td>
 							{/each}

@@ -47,6 +47,8 @@ export interface Formasi {
 	skdMin: number | null;
 	skdMed: number | null;
 	skdMax: number | null;
+	skdN: number | null;
+	skdTingkat: 'instansi' | 'nasional' | null;
 	lat: number;
 	lon: number;
 	geoSumber: GeoSumber;

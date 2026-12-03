@@ -179,10 +179,12 @@
 						<strong class="text-ink">{angka(f.skdMed)}</strong>.
 						{#if f.skdMax == null}Maksimum belum tersedia.{/if}
 					</p>
-					<p class="mt-1 text-[12px] leading-relaxed text-muted">
-						Sumber: agregat BKN 2024 · {data.skdInfo.populasi.toLocaleString('id-ID')} peserta
-						lulus akhir · Non-PII.
-					</p>
+					{#if f.skdTingkat}
+						<p class="mt-1 text-[12px] leading-relaxed text-muted">
+							Acuan: {f.skdTingkat === 'instansi' ? f.instansi : 'nasional jabatan'} 2024 ·
+							{angka(f.skdN)} peserta lulus akhir · Non-PII.
+						</p>
+					{/if}
 				{/if}
 				<p class="mt-2 text-[12px] leading-relaxed text-muted">
 					Ambang batas {pg.label.toLowerCase()}: {pg.rincian} Skor maksimum SKD 550. Bar ini

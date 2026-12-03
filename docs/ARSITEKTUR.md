@@ -286,8 +286,10 @@ socials: {
 
 - Dataset server ±27 MB (formasi + detail + pemetaan) tidak masuk bundle client.
 - Skor SKD memakai rentang lulus akhir 2024 per **jabatan + jenis formasi**
-  dari `data/skd-2024-per-jenis.json` (dibangun dari `Detail_Final.csv`:
-  123.274 peserta lulus akhir). Tidak boleh dicampur antar jenis.
+  dari `data/skd-2024-per-jenis.json`; hybrid memakai
+  `data/skd-2024-per-instansi.json` bila instansi punya minimal 20 lulusan
+  akhir. Keduanya dibangun dari `Detail_Final.csv` (123.274 lulus akhir).
+  Tidak boleh dicampur antar jenis.
 - JS client terbesar ±54 KB (Fuse.js + runtime SvelteKit), CSS ±39 KB.
 - Font Plus Jakarta Sans di-self-host (satu berkas woff2 ±27 KB).
 - Autocomplete dimuat saat fokus, bukan saat first paint.

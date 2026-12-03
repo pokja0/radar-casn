@@ -42,6 +42,16 @@ geografis pada formasi.
 - Dibangun oleh: `bun run build:skd`.
 - Sifat: agregat Non-PII; tidak memuat nama, NIK, atau nomor peserta.
 
+## `skd-2024-per-instansi.json`
+
+- Isi: agregat nilai SKD 2024 per `instansi_nama` × `jabatan_norm` ×
+  `jenis_formasi` (`n`, `min`, `med`, `max`).
+- Dipakai hybrid: kalau `n >= 20`, website memakai acuan instansi; kalau
+  kurang, fallback ke agregat nasional `skd-2024-per-jenis.json`.
+- Definisi dan sumber sama dengan file per jenis: peserta `is_lulus = 1`
+  (lulus akhir), BKN 2024 via Scraping CASN.
+- Sifat: agregat Non-PII.
+
 ## `instansi-koordinat.json`
 
 - Isi: 22 instansi CPNS 2026, koordinat kantor pusat, akurasi, dan sumber OSM.

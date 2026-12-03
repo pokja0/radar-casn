@@ -57,7 +57,9 @@ bun run build:skd
 
 Perintah ini membaca `Hasil CPNS 2021 & 2024/_Data/Detail_Final.csv`, mengambil
 peserta `is_lulus = 1` (lulus akhir), lalu menulis
-`data/skd-2024-per-jenis.json` (799 kelompok, Non-PII).
+`data/skd-2024-per-jenis.json` dan `data/skd-2024-per-instansi.json`
+(Non-PII). Website memakai acuan instansi bila minimal 20 lulusan akhir,
+selain itu fallback nasional.
 
 ## Uji dan build
 
@@ -98,6 +100,7 @@ tautan disembunyikan.
 ## Dokumentasi teknis
 
 - `docs/DASAR-HUKUM.md` — rangkuman KepmenPANRB 674/2026 dan ambang batas SKD.
+- `docs/MODEL-ESTIMASI.md` — hasil uji model estimasi alternatif dan keputusan model.
 - `docs/ARSITEKTUR.md` — alur data, kontrak URL `/formasi`, skema koordinat,
   prosedur Overpass/fallback, checklist validasi, rencana logo/sosial.
 - `data/README.md` — atribusi dataset wilayah dan koordinat.

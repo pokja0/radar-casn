@@ -27,7 +27,7 @@ Jalankan dari root proyek (path berisi spasi, selalu kutip).
 | Sinkron data | `bun run sync:data` | Snapshot + dataset + validasi |
 | Validasi saja | `bun run validate:data` | Gagal bila tidak cocok audit |
 | Regenerasi ikon | `bun run build:icons` | Butuh `static/pitulabs-icon.png` |
-| Regenerasi SKD | `bun run build:skd` | Butuh `Detail_Final.csv` 148 MB; hasil 799 kelompok |
+| Regenerasi SKD | `bun run build:skd` | Butuh `Detail_Final.csv` 148 MB; hasil nasional + per instansi |
 | Sumber data lain | `CASN_DIR="/path/Scraping CASN" bun run sync:data` | |
 
 ## Struktur
@@ -74,6 +74,8 @@ Dataset referensi lokal:
   ibu kota; titik utama perhitungan jarak.
 - `data/skd-2024-per-jenis.json` — agregat Non-PII SKD lulus akhir 2024 per
   jabatan × jenis formasi, dibangun dari `Detail_Final.csv`.
+- `data/skd-2024-per-instansi.json` — agregat yang sama per instansi; dipakai
+  hybrid bila `n >= 20`, selain itu fallback nasional.
 
 ## Dasar hukum
 
@@ -87,7 +89,8 @@ Dataset referensi lokal:
 - Ambang batas ditentukan oleh `jenis_formasi`; jangan hardcode 311 untuk semua
   formasi. Helper: `ambangBatas()` di `src/lib/format.ts`.
 - Teks lengkap: `site.legalBasis` (PDF), `#dasar-hukum` di `/tentang-data`,
-  dan rangkuman rinci di `docs/DASAR-HUKUM.md`.
+  dan rangkuman rinci di `docs/DASAR-HUKUM.md`. Hasil uji model estimasi
+  alternatif ada di `docs/MODEL-ESTIMASI.md` (model produksi tetap yang lama).
 
 ## Alur data
 
@@ -139,10 +142,12 @@ Dataset referensi lokal:
 - **Jurusan wajib dipilih.** `cariFormasi` sengaja mengembalikan hasil kosong
   tanpa `jurusan`; jangan mengembalikan seluruh 21.429 formasi karena membuat
   halaman berat dan pengguna bingung.
-- **Rentang SKD lulus akhir dipisah per jenis formasi.** Jangan mencampur UMUM
-  dengan disabilitas/Papua/cum laude—nilai UMUM tidak boleh di bawah 311.
-  Sumbernya `data/skd-2024-per-jenis.json` (dari `Detail_Final.csv`, bukan
-  agregat formasi bertipe tunggal). Jangan menampilkannya sebagai jaminan lolos.
+- **Rentang SKD lulus akhir dipisah per jenis formasi dan hybrid instansi.**
+  Jangan mencampur UMUM dengan disabilitas/Papua/cum laude—nilai UMUM tidak
+  boleh di bawah 311. Pakai acuan instansi hanya bila `n >= 20`; selain itu
+  fallback nasional. Sumber: `skd-2024-per-instansi.json` dan
+  `skd-2024-per-jenis.json` (dari `Detail_Final.csv`). Jangan menampilkannya
+  sebagai jaminan lolos.
 - **Jarak memakai kantor pemerintah, bukan centroid.** Urutannya: kantor
   bupati/walikota → ibu kota kabupaten/kota → kantor gubernur → ibu kota
   provinsi → kantor pusat instansi. Jangan mengembalikan ke centroid tanpa
@@ -165,6 +170,9 @@ Dataset referensi lokal:
   `static/pitulabs-logo.png` (wordmark). Jangan mewarnai ulang logo brand.
 - **Istilah UI “fill rate” diganti “kursi terisi”.** “Fill rate” hanya boleh
   muncul di kode/nama kolom internal, bukan di teks yang dibaca pengguna.
+- **Jangan mengganti model estimasi pendaftar tanpa backtest.** RF kuantil dan
+  regresi log-linear sudah diuji dan lebih buruk dari model produksi
+  (`docs/MODEL-ESTIMASI.md`).
 - **Folder proyek berisi spasi.** Selalu kutip path di shell.
 
 ## Definition of done
