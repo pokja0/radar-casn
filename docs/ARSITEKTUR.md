@@ -61,10 +61,12 @@ Aturan penting:
 | Berkas | Peran |
 |---|---|
 | `src/routes/formasi/+page.server.ts` | Parse query, panggil `cariFormasi`, kirim hasil + opsi filter; pilih 20 kartu atau 100 baris tabel |
-| `src/routes/formasi/+page.svelte` | Layout hasil, sort, filter, pagination, toggle kartu/tabel |
+| `src/routes/formasi/+page.svelte` | Layout hasil, sort, filter, pagination bernomor, reset filter, toggle kartu/tabel, share |
 | `src/lib/components/Autocomplete.svelte` | Fuse.js client-side untuk 3.094 jurusan / 514 wilayah |
 | `src/lib/components/MultiSelect.svelte` | Instansi/jabatan multi-pilih, maksimal 4; panel lazy, pilihan lokal, debounce 180 ms |
 | `src/lib/components/FilterPanel.svelte` | Select provinsi, jenis, jenjang, rumpun |
+| `src/lib/components/Seo.svelte` | Title, description, OG/Twitter, dan gambar preview per halaman |
+| `src/lib/components/ShareButton.svelte` | Web Share API + fallback salin tautan |
 | `src/lib/components/FormasiCard.svelte` | Kartu hasil + tombol bandingkan |
 | `src/lib/server/data.ts` | Indeks in-memory, filter, sort, Haversine, facet |
 
@@ -130,6 +132,19 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
   sticky saat digeser di layar kecil.
 - Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke
   `/bandingkan?ids=...`.
+
+### Share & preview
+
+- `ShareButton` memakai `navigator.share` bila tersedia; kalau tidak, menyalin
+  URL ke clipboard. Label berubah menjadi “Tersalin” dan status diumumkan lewat
+  `aria-live`.
+- Tombol share ada di `/formasi` (membawa query filter), detail formasi,
+  halaman bandingkan, dan footer (situs).
+- `Seo.svelte` mengisi title, description, `og:*`, dan `twitter:*` per halaman.
+  Gambar `static/og-radar-casn.png` berukuran 1200×630; angkanya mengikuti
+  snapshot saat dibuat, jadi perbarui bila angka utama berubah.
+- `site.url` di `src/lib/site.ts` dipakai untuk URL absolut preview; ganti bila
+  domain produksi berubah.
 
 ### Visualisasi beranda
 

@@ -24,6 +24,7 @@
 	type="button"
 	onclick={klik}
 	aria-pressed={aktif}
+	aria-label={penuh ? `Bandingkan — maksimal ${MAKS_BANDING} formasi` : aktif ? 'Dipilih — hapus dari perbandingan' : 'Bandingkan formasi ini'}
 	disabled={penuh}
 	title={penuh ? `Maksimal ${MAKS_BANDING} formasi, ya` : aktif ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}
 	class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-semibold transition {aktif

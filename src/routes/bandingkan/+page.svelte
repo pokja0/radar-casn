@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
+	import ShareButton from '#lib/components/ShareButton.svelte';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
@@ -114,9 +116,10 @@
 	);
 </script>
 
-<svelte:head>
-	<title>Bandingkan formasi CPNS 2026 — Radar CASN</title>
-</svelte:head>
+<Seo
+	title="Bandingkan formasi CPNS 2026 — Radar CASN"
+	description="Bandingkan 2–4 formasi CPNS 2026 side-by-side: kuota, estimasi rasio, SKD 2024, gaji, dan zona peluang."
+/>
 
 <div class="container-page py-5 sm:py-7">
 	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
@@ -138,9 +141,15 @@
 			</p>
 		</div>
 		{#if data.items.length > 0}
-			<button type="button" onclick={bersihkan} class="text-sm font-semibold text-brand-deep hover:underline">
-				Hapus semua
-			</button>
+			<div class="flex flex-wrap items-center gap-3">
+				<ShareButton
+					title="Adu formasi CPNS 2026 — Radar CASN"
+					text={`Bandingkan ${data.items.length} formasi CPNS 2026 di Radar CASN.`}
+				/>
+				<button type="button" onclick={bersihkan} class="text-sm font-semibold text-brand-deep hover:underline">
+					Hapus semua
+				</button>
+			</div>
 		{/if}
 	</div>
 

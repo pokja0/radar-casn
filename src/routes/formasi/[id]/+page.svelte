@@ -1,5 +1,7 @@
 <script lang="ts">
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import ShareButton from '#lib/components/ShareButton.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		ambangBatas,
@@ -50,13 +52,11 @@
 	const skala = 550;
 </script>
 
-<svelte:head>
-	<title>{f.jabatan} — {f.instansi} | Radar CASN</title>
-	<meta
-		name="description"
-		content="{f.jabatan} di {f.instansi}. Kuota {f.kuota}, estimasi rasio {f.estRasio ?? '—'}, SKD acuan {f.skdMin ?? '—'}."
-	/>
-</svelte:head>
+<Seo
+	title={`${f.jabatan} — ${f.instansi} | Radar CASN`}
+	description={`${f.jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, estimasi rasio ${f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}`}, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}.`}
+	path={`/formasi/${f.id}`}
+/>
 
 <div class="container-page py-5 sm:py-7">
 	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
@@ -87,6 +87,14 @@
 		<span class="px-1.5">·</span>
 		{f.provinsi === 'NASIONAL' ? 'Penempatan nasional' : f.provinsi}
 	</p>
+
+	<div class="mt-4 flex flex-wrap items-center gap-2">
+		<CompareToggle id={f.id} />
+		<ShareButton
+			title={`${f.jabatan} — ${f.instansi} | Radar CASN`}
+			text={`Cek formasi ${f.jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}.`}
+		/>
+	</div>
 
 	<div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
 		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}` }, { label: 'Est. pendaftar', nilai: angka(f.estBase) }, { label: 'SKD lulus akhir', nilai: rentangSkd(f.skdMin, f.skdMax) }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
@@ -281,7 +289,6 @@
 					<div class="flex justify-between gap-2"><dt class="text-muted">Gaji</dt><dd class="text-right font-bold">{rupiahRentang(f.gajiMin, f.gajiMax)}</dd></div>
 				</dl>
 				<div class="mt-4 flex flex-col gap-2">
-					<CompareToggle id={f.id} />
 					<a href="/bandingkan" class="btn-secondary text-sm">Lihat perbandingan</a>
 					<a href="/formasi{data.kembali ? `?${data.kembali}` : ''}" class="text-center text-sm font-semibold text-muted hover:text-ink">
 						← Kembali ke daftar

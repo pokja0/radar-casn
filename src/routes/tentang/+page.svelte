@@ -1,12 +1,14 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import SocialLinks from '#lib/components/SocialLinks.svelte';
 	import { site, socialsConfigured } from '#lib/site';
 </script>
 
-<svelte:head>
-	<title>Tentang Radar CASN</title>
-	<meta name="description" content="Kenalan sama Radar CASN, produk Pitu Labs untuk cari formasi CPNS 2026." />
-</svelte:head>
+<Seo
+	title="Tentang Radar CASN"
+	description="Kenalan sama Radar CASN, produk Pitu Labs untuk cari formasi CPNS 2026."
+	path="/tentang"
+/>
 
 <div class="container-page py-5 sm:py-7">
 	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
@@ -43,8 +45,8 @@
 				</p>
 				<p class="mt-2 text-sm leading-relaxed text-muted">
 					Radar CASN dikembangkan <strong class="text-ink">Pitu Labs</strong> dari data
-					formasi SSCASN BKN dan pengumuman resmi instansi. Data mentahnya nggak pernah
-					memuat identitas pelamar; semua yang tampil adalah agregat Non-PII.
+					formasi SSCASN BKN dan pengumuman resmi instansi. Data yang kami tampilkan tidak
+					memuat identitas pelamar; semuanya agregat Non-PII.
 				</p>
 			</section>
 

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import { angka, angka1, labelJenis, persen } from '#lib/format';
 	import type { PageData } from './$types';
@@ -83,9 +84,11 @@
 	]);
 </script>
 
-<svelte:head>
-	<title>{data.ringkas.formasi.toLocaleString('id-ID')} formasi CPNS 2026 — Radar CASN</title>
-</svelte:head>
+<Seo
+	title={`${data.ringkas.formasi.toLocaleString('id-ID')} formasi CPNS 2026 — Radar CASN`}
+	description={`Jelajahi ${angka(data.ringkas.formasi)} formasi CPNS 2026 dari ${angka(data.ringkas.instansi)} instansi. Cek estimasi persaingan, SKD 2024, dan bandingkan formasi.`}
+	path="/"
+/>
 
 <section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-surface-2 via-surface to-paper">
 	<div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-brand-line/30"></div>

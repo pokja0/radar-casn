@@ -5,7 +5,6 @@
 	import CompareBar from '#lib/components/CompareBar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import Header from '#lib/components/Header.svelte';
-	import { site } from '#lib/site';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -23,12 +22,6 @@
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<link rel="manifest" href="/manifest.webmanifest" />
 	<meta name="theme-color" content="#EFEAD2" />
-	<meta name="description" content={site.description} />
-	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content={site.name} />
-	<meta property="og:title" content="{site.name} — {site.tagline}" />
-	<meta property="og:description" content={site.description} />
-	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
 <a

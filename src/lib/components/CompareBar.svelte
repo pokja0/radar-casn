@@ -22,25 +22,29 @@
 </script>
 
 {#if tampil}
+	<div class="h-20" aria-hidden="true"></div>
 	<div
 		class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
 	>
 		<div class="container-page flex items-center justify-between gap-3 py-2.5">
 			<div class="min-w-0">
-				<p class="text-sm font-semibold text-ink">
+				<p class="whitespace-nowrap text-sm font-semibold text-ink">
 					{compare.ids.length} formasi dipilih
 				</p>
-				<p class="truncate text-[13px] text-muted">Maksimal 4, ya</p>
+				<p class="whitespace-nowrap text-[12px] text-muted">Maksimal 4, ya</p>
 			</div>
-			<div class="flex items-center gap-2">
+			<div class="flex shrink-0 items-center gap-1.5">
 				<button
 					type="button"
 					onclick={() => compare.bersihkan()}
-					class="rounded-lg px-2.5 py-2 text-sm font-semibold text-muted hover:text-ink"
+					class="whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-semibold text-muted hover:text-ink"
 				>
 					Kosongkan
 				</button>
-				<a href={href} class="btn-primary px-3 py-2 text-sm">Lihat perbandingan</a>
+				<a href={href} class="btn-primary whitespace-nowrap px-3 py-2 text-[13px]">
+					<span class="sm:hidden">Bandingkan</span>
+					<span class="hidden sm:inline">Lihat perbandingan</span>
+				</a>
 			</div>
 		</div>
 	</div>

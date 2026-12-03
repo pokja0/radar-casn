@@ -129,6 +129,11 @@ Dataset referensi lokal:
 - Grafik beranda memakai SVG/CSS tanpa library chart. Agregat dihitung di server
   (`hitungZona()`, `hitungJenis()`); jangan mengirim 21.429 baris ke browser
   hanya untuk menggambar grafik.
+- Share memakai Web Share API dengan fallback salin tautan. Jangan menambahkan
+  skrip analytics/pelacak pengunjung tanpa izin; saat ini situs sengaja tanpa
+  pelacakan.
+- Semua halaman memakai `Seo.svelte`; jangan menaruh title/description/OG
+  langsung di halaman baru. `site.url` harus sesuai domain produksi.
 - UI publik tidak boleh menautkan repo GitHub, path dataset internal, atau nama
   pipeline internal. Halaman “Sumber pengumuman & formasi” memakai label
   “Portal SSCASN BKN & pengumuman resmi instansi”.
@@ -169,6 +174,10 @@ Dataset referensi lokal:
 - **Cache server 64 entri** menyimpan hasil `cariFormasi()` dan
   `getOpsiCascading()`. Dataset statis per deploy; jangan menambahkan invalidasi
   manual tanpa alasan.
+- **OG image memuat angka snapshot.** `static/og-radar-casn.png` harus
+  diperbarui bila 22 instansi/21.429 formasi/132.498 kursi berubah.
+- **Error page ada di `+error.svelte`.** Jangan mengembalikan halaman error
+  default tanpa branding/noindex.
 - **Rentang SKD lulus akhir dipisah per jenis formasi dan hybrid instansi.**
   Jangan mencampur UMUM dengan disabilitas/Papua/cum laude—nilai UMUM tidak
   boleh di bawah 311. Pakai acuan instansi hanya bila `n >= 20`; selain itu

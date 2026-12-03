@@ -4,6 +4,8 @@
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
 	import FilterPanel from '#lib/components/FilterPanel.svelte';
 	import MultiSelect from '#lib/components/MultiSelect.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import ShareButton from '#lib/components/ShareButton.svelte';
 	import FormasiCard from '#lib/components/FormasiCard.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
@@ -25,6 +27,19 @@
 		data.q.sort ?? (data.q.jurusan ? 'peluang' : data.q.wilayah ? 'jarak' : 'kuota')
 	);
 	let butuhLokasi = $derived(sortAktif === 'jarak' && !data.hasil.asal);
+	let adaFilter = $derived(
+		Boolean(
+			data.q.jurusan ||
+				data.q.wilayah ||
+				data.q.lat != null ||
+				data.q.instansi?.length ||
+				data.q.jabatan?.length ||
+				data.q.provinsi ||
+				data.q.jenis ||
+				data.q.jenjang ||
+				data.q.rumpun
+		)
+	);
 
 	function terapkan(params: URLSearchParams) {
 		const qs = params.toString();
@@ -88,9 +103,43 @@
 		terapkan(params);
 	}
 
+	function resetSemua() {
+		const params = new URLSearchParams(page.url.search);
+		for (const key of [
+			'jurusan',
+			'wilayah',
+			'lat',
+			'lon',
+			'provinsi',
+			'jenis',
+			'instansi',
+			'jabatan',
+			'jenjang',
+			'rumpun',
+			'page'
+		]) {
+			params.delete(key);
+		}
+		terapkan(params);
+	}
+
 	function halaman(n: number) {
 		atur('page', String(n));
-		if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+		if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
+	}
+
+	function daftarHalaman(total: number, aktif: number): (number | '…')[] {
+		const nomor = new Set([1, total]);
+		for (let n = aktif - 1; n <= aktif + 1; n++) {
+			if (n >= 1 && n <= total) nomor.add(n);
+		}
+		const urut = [...nomor].sort((a, b) => a - b);
+		const hasil: (number | '…')[] = [];
+		for (let i = 0; i < urut.length; i++) {
+			if (i > 0 && urut[i] - urut[i - 1] > 1) hasil.push('…');
+			hasil.push(urut[i]);
+		}
+		return hasil;
 	}
 
 	function urlTampilan(mode: 'kartu' | 'tabel'): string {
@@ -113,13 +162,10 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{data.tampilan === 'tabel' ? 'Tabel formasi CPNS 2026' : 'Cari formasi CPNS 2026'} — Radar CASN</title>
-	<meta
-		name="description"
-		content="Cari formasi CPNS 2026 sesuai jurusan, jenjang, provinsi, dan instansi. Lihat estimasi persaingan, SKD acuan, dan peluangnya."
-	/>
-</svelte:head>
+<Seo
+	title={`${data.tampilan === 'tabel' ? 'Tabel' : 'Cari'} formasi CPNS 2026 — Radar CASN`}
+	description={`Jelajahi ${angka(data.hasil.total)} formasi CPNS 2026. Filter instansi, jabatan, jurusan, dan lokasi; lihat estimasi persaingan dan SKD 2024.`}
+/>
 
 <div class="container-page py-5 sm:py-7">
 	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
@@ -169,7 +215,7 @@
 					Tabel
 				</a>
 			</div>
-			<label for="sort" class="text-[13px] font-semibold uppercase tracking-wide text-muted">Urutkan</label>
+			<label for="sort" class="sr-only sm:not-sr-only sm:text-[13px] sm:font-semibold sm:uppercase sm:tracking-wide sm:text-muted">Urutkan</label>
 			<select
 				id="sort"
 				class="select-field w-auto py-2 text-sm"
@@ -181,6 +227,11 @@
 				<option value="kuota">Kuota terbesar</option>
 				<option value="skd">SKD terendah</option>
 			</select>
+			<ShareButton
+				title="Formasi CPNS 2026 — Radar CASN"
+				text={`Jelajahi ${angka(data.hasil.total)} formasi CPNS 2026 di Radar CASN.`}
+				kompak
+			/>
 		</div>
 	</div>
 
@@ -341,6 +392,15 @@
 							Memuat…
 						</span>
 					{/if}
+					{#if adaFilter}
+						<button
+							type="button"
+							onclick={resetSemua}
+							class="ml-1 inline-flex min-h-6 items-center font-semibold text-brand-deep hover:underline"
+						>
+							Reset filter
+						</button>
+					{/if}
 				</p>
 				{#if data.hasil.asal}
 					<p>Urutan jarak memakai titik kantor pemerintah/ibu kota</p>
@@ -444,26 +504,47 @@
 				{/if}
 
 				{#if data.hasil.totalPages > 1}
-					<nav class="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4" aria-label="Navigasi halaman">
-						<button
-							type="button"
-							class="btn-secondary text-sm"
-							disabled={data.hasil.page <= 1}
-							onclick={() => halaman(data.hasil.page - 1)}
-						>
-							← Sebelumnya
-						</button>
-						<span class="text-[13px] text-muted">
-							Halaman {data.hasil.page} / {data.hasil.totalPages}
-						</span>
-						<button
-							type="button"
-							class="btn-secondary text-sm"
-							disabled={!data.hasil.hasMore}
-							onclick={() => halaman(data.hasil.page + 1)}
-						>
-							Berikutnya →
-						</button>
+					<nav class="mt-4 border-t border-line pt-4" aria-label="Navigasi halaman">
+						<div class="flex items-center justify-between gap-2">
+							<button
+								type="button"
+								class="inline-flex min-h-9 items-center rounded-lg border border-line bg-surface px-2.5 py-2 text-[13px] font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-40"
+								disabled={data.hasil.page <= 1}
+								onclick={() => halaman(data.hasil.page - 1)}
+							>
+								← Sebelumnya
+							</button>
+							<span class="text-[12px] text-muted sm:text-[13px]">
+								Hal. {data.hasil.page} / {data.hasil.totalPages}
+							</span>
+							<button
+								type="button"
+								class="inline-flex min-h-9 items-center rounded-lg border border-line bg-surface px-2.5 py-2 text-[13px] font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-40"
+								disabled={!data.hasil.hasMore}
+								onclick={() => halaman(data.hasil.page + 1)}
+							>
+								Berikutnya →
+							</button>
+						</div>
+						<div class="mt-3 flex items-center justify-center gap-1">
+							{#each daftarHalaman(data.hasil.totalPages, data.hasil.page) as nomor, i (i)}
+								{#if nomor === '…'}
+									<span class="px-1 text-[13px] text-muted" aria-hidden="true">…</span>
+								{:else}
+									<button
+										type="button"
+										aria-current={nomor === data.hasil.page ? 'page' : undefined}
+										class="min-h-9 min-w-9 rounded-lg px-2 text-[13px] font-semibold transition {nomor ===
+										data.hasil.page
+											? 'bg-brand-strong text-white'
+											: 'text-muted hover:bg-paper hover:text-ink'}"
+										onclick={() => halaman(nomor)}
+									>
+										{nomor}
+									</button>
+								{/if}
+							{/each}
+						</div>
 					</nav>
 				{/if}
 			{/if}

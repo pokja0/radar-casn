@@ -1,5 +1,6 @@
 export const site = {
 	name: 'Radar CASN',
+	url: 'https://radar-casn.vercel.app',
 	tagline: 'Peta peluang formasi CPNS 2026',
 	description:
 		'Cari formasi CPNS 2026 yang pas buat jurusan dan lokasimu. Bandingin kuota, estimasi persaingan, dan SKD acuan—tanpa ribet.',

@@ -38,7 +38,7 @@
 				<span class="chip">{labelJenis(item.jenis)}</span>
 			{/if}
 		</div>
-		<CompareToggle id={item.id} ringkas />
+		<CompareToggle id={item.id} />
 	</div>
 
 	<div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import { angka, angka1, persen, rupiahSingkat } from '#lib/format';
 	import type { PageData } from './$types';
@@ -6,13 +7,11 @@
 	let { data }: { data: PageData } = $props();
 </script>
 
-<svelte:head>
-	<title>Info instansi CPNS 2026 — Radar CASN</title>
-	<meta
-		name="description"
-		content="Kuota, formasi, rasio, dan kursi terisi 22 instansi CPNS 2026, plus estimasi pendaftar."
-	/>
-</svelte:head>
+<Seo
+	title="Info instansi CPNS 2026 — Radar CASN"
+	description={`Kuota, formasi, rasio, dan kursi terisi ${data.instansi.length} instansi CPNS 2026, plus estimasi pendaftar.`}
+	path="/instansi"
+/>
 
 <div class="container-page py-5 sm:py-7">
 	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">

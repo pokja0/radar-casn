@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { site } from '#lib/site';
+	import ShareButton from '#lib/components/ShareButton.svelte';
 	import SocialLinks from '#lib/components/SocialLinks.svelte';
 
 	const tahun = new Date().getFullYear();
@@ -65,12 +66,18 @@
 
 	<div class="border-t border-line">
 		<div
-			class="container-page flex flex-col gap-2 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
+			class="container-page flex flex-col gap-3 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
 		>
 			<p>© {tahun} {site.name}. Data Non-PII.</p>
-			<p>
-				Peta: © OpenStreetMap contributors (ODbL) · Angka: SSCASN BKN & pengumuman instansi
-			</p>
+			<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+				<p>Peta: © OpenStreetMap contributors (ODbL) · Angka: SSCASN BKN & pengumuman instansi</p>
+				<ShareButton
+					title={`${site.name} — ${site.tagline}`}
+					text={site.description}
+					url={site.url}
+					label="Bagikan situs"
+				/>
+			</div>
 		</div>
 	</div>
 </footer>

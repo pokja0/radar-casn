@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { angka, angka1 } from '#lib/format';
 	import { site } from '#lib/site';
 	import type { PageData } from './$types';
@@ -94,13 +95,11 @@
 	];
 </script>
 
-<svelte:head>
-	<title>Tentang data & metodologi — Radar CASN</title>
-	<meta
-		name="description"
-		content="Dari mana angka Radar CASN datang, gimana estimasinya, dan sejauh mana cakupannya."
-	/>
-</svelte:head>
+<Seo
+	title="Tentang data & metodologi — Radar CASN"
+	description="Dari mana angka Radar CASN datang, gimana estimasinya, sumber pengumuman resmi, dan sejauh mana cakupannya."
+	path="/tentang-data"
+/>
 
 <div class="container-page py-5 sm:py-7">
 	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">

@@ -1,9 +1,15 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { site } from '#lib/site';
 </script>
 
+<Seo
+	title="Offline — Radar CASN"
+	description="Radar CASN lagi offline. Coba sambungkan internet dan buka lagi."
+	path="/offline"
+/>
 <svelte:head>
-	<title>Offline — Radar CASN</title>
+	<meta name="robots" content="noindex" />
 </svelte:head>
 
 <div class="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
