@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
 	import FilterPanel from '#lib/components/FilterPanel.svelte';
+	import MultiSelect from '#lib/components/MultiSelect.svelte';
 	import FormasiCard from '#lib/components/FormasiCard.svelte';
 	import { angka } from '#lib/format';
 	import type { PageData } from './$types';
@@ -15,7 +16,6 @@
 		data.q.sort ?? (data.q.jurusan ? 'peluang' : data.q.wilayah ? 'jarak' : 'kuota')
 	);
 	let butuhLokasi = $derived(sortAktif === 'jarak' && !data.hasil.asal);
-	let jabatanTersedia = $derived(data.opsi.jabatan);
 
 	function atur(nama: string, nilai: string | null | undefined) {
 		const params = new URLSearchParams(page.url.search);
@@ -26,20 +26,10 @@
 		goto(`/formasi${qs ? `?${qs}` : ''}`);
 	}
 
-	function aturInstansi(nilai: string) {
+	function aturBanyak(nama: 'instansi' | 'jabatan', values: string[]) {
 		const params = new URLSearchParams(page.url.search);
-		if (nilai) params.set('instansi', nilai);
-		else params.delete('instansi');
-		params.delete('jabatan');
-		params.delete('page');
-		const qs = params.toString();
-		goto(`/formasi${qs ? `?${qs}` : ''}`);
-	}
-
-	function aturJabatan(nilai: string) {
-		const params = new URLSearchParams(page.url.search);
-		if (nilai) params.set('jabatan', nilai);
-		else params.delete('jabatan');
+		params.delete(nama);
+		for (const value of values) params.append(nama, value);
 		params.delete('page');
 		const qs = params.toString();
 		goto(`/formasi${qs ? `?${qs}` : ''}`);
@@ -113,32 +103,28 @@
 		<div>
 			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Cari formasi yang pas</h1>
 			<p class="mt-1 text-base text-muted">
-				{#if data.wajibJurusan}
-					Pilih jurusan dulu buat mulai
-				{:else}
-					{angka(data.hasil.total)} formasi
-					{#if data.jurusanTerpilih}
-						buat jurusan <strong class="text-ink">{data.jurusanTerpilih.n}</strong>
-					{/if}
+				{angka(data.hasil.total)} formasi
+				{#if data.jurusanTerpilih}
+					buat jurusan <strong class="text-ink">{data.jurusanTerpilih.n}</strong>
+				{:else if !(data.q.instansi?.length ?? 0) && !(data.q.jabatan?.length ?? 0)}
+					· pilih jurusan, instansi, atau jabatan buat mempersempit
 				{/if}
 			</p>
 		</div>
-		{#if !data.wajibJurusan}
-			<div class="flex items-center gap-2">
-				<label for="sort" class="text-[13px] font-semibold uppercase tracking-wide text-muted">Urutkan</label>
-				<select
-					id="sort"
-					class="select-field w-auto py-2 text-sm"
-					value={sortAktif}
-					onchange={(event) => atur('sort', event.currentTarget.value)}
-				>
-					<option value="peluang">Peluang terbaik</option>
-					<option value="jarak">Jarak terdekat</option>
-					<option value="kuota">Kuota terbesar</option>
-					<option value="skd">SKD terendah</option>
-				</select>
-			</div>
-		{/if}
+		<div class="flex items-center gap-2">
+			<label for="sort" class="text-[13px] font-semibold uppercase tracking-wide text-muted">Urutkan</label>
+			<select
+				id="sort"
+				class="select-field w-auto py-2 text-sm"
+				value={sortAktif}
+				onchange={(event) => atur('sort', event.currentTarget.value)}
+			>
+				<option value="peluang">Peluang terbaik</option>
+				<option value="jarak">Jarak terdekat</option>
+				<option value="kuota">Kuota terbesar</option>
+				<option value="skd">SKD terendah</option>
+			</select>
+		</div>
 	</div>
 
 	<div class="card-base mt-4 p-3 sm:p-4">
@@ -189,32 +175,28 @@
 
 		<div class="mt-3 grid gap-3 border-t border-line pt-3 md:grid-cols-2">
 			<div>
-				<label for="filter-instansi" class="field-label">Instansi</label>
-				<select
-					id="filter-instansi"
-					class="select-field"
-					value={data.q.instansi ?? ''}
-					onchange={(event) => aturInstansi(event.currentTarget.value)}
-				>
-					<option value="">Semua instansi</option>
-					{#each data.opsi.instansi as inst (inst.slug)}
-						<option value={inst.slug}>{inst.nama}</option>
-					{/each}
-				</select>
+				<span class="field-label">Instansi <span class="normal-case text-muted">(maks. 4)</span></span>
+				<MultiSelect
+					options={data.opsi.instansi.map((inst) => ({
+						value: inst.slug,
+						label: inst.nama,
+						detail: `${angka(inst.formasi)} formasi`
+					}))}
+					values={data.q.instansi ?? []}
+					placeholder="Semua instansi"
+					searchLabel="Cari instansi…"
+					onchange={(values) => aturBanyak('instansi', values)}
+				/>
 			</div>
 			<div>
-				<label for="filter-jabatan" class="field-label">Jabatan</label>
-				<select
-					id="filter-jabatan"
-					class="select-field"
-					value={data.q.jabatan ?? ''}
-					onchange={(event) => aturJabatan(event.currentTarget.value)}
-				>
-					<option value="">Semua jabatan</option>
-					{#each jabatanTersedia as jabatan (jabatan)}
-						<option value={jabatan}>{jabatan}</option>
-					{/each}
-				</select>
+				<span class="field-label">Jabatan <span class="normal-case text-muted">(maks. 4)</span></span>
+				<MultiSelect
+					options={data.opsi.jabatan.map((jabatan) => ({ value: jabatan, label: jabatan }))}
+					values={data.q.jabatan ?? []}
+					placeholder="Semua jabatan"
+					searchLabel="Cari jabatan…"
+					onchange={(values) => aturBanyak('jabatan', values)}
+				/>
 			</div>
 		</div>
 
@@ -236,34 +218,7 @@
 		{/if}
 	</div>
 
-		{#if data.wajibJurusan}
-		<div class="card-base mt-4 p-6 text-center sm:p-8">
-			<p class="text-base font-bold">Pilih jurusan dulu, ya</p>
-			<p class="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted">
-				Kami saring formasi yang benar-benar menerima jurusanmu. Kalau tanpa jurusan,
-				daftarnya bisa 21 ribu dan malah bikin bingung.
-			</p>
-			{#if data.q.instansi || data.q.provinsi || data.q.jenis || data.q.jenjang || data.q.rumpun}
-				<p class="mt-2 text-[13px] text-muted">
-					Filter yang sudah kamu pilih tetap aktif setelah jurusan dipilih.
-				</p>
-			{/if}
-			<p class="mt-4 text-[12px] font-semibold uppercase tracking-wide text-muted">
-				Mulai dari jurusan populer
-			</p>
-			<div class="mt-2 flex flex-wrap justify-center gap-1.5">
-				{#each data.populer as j (j.s)}
-					<a
-						href="/formasi?jurusan={j.s}"
-						class="chip transition hover:border-brand-line hover:bg-brand-soft hover:text-ink"
-					>
-						{j.n}
-					</a>
-				{/each}
-			</div>
-		</div>
-	{:else}
-	{#if butuhLokasi && !data.wajibJurusan}
+			{#if butuhLokasi}
 		<div
 			class="mt-3 flex flex-wrap items-start gap-3 rounded-card border border-ochre-line bg-ochre-soft px-4 py-3"
 			role="alert"
@@ -381,5 +336,4 @@
 			{/if}
 		</div>
 	</div>
-	{/if}
 </div>

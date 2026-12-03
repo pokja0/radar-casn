@@ -50,14 +50,16 @@ Aturan penting:
 | `src/routes/formasi/+page.server.ts` | Parse query, panggil `cariFormasi`, kirim hasil + opsi filter |
 | `src/routes/formasi/+page.svelte` | Layout hasil, sort, filter, pagination |
 | `src/lib/components/Autocomplete.svelte` | Fuse.js client-side untuk 3.094 jurusan / 514 wilayah |
-| `src/lib/components/FilterPanel.svelte` | Select provinsi, jenis, instansi, jenjang, rumpun |
+| `src/lib/components/MultiSelect.svelte` | Instansi/jabatan multi-pilih, maksimal 4 |
+| `src/lib/components/FilterPanel.svelte` | Select provinsi, jenis, jenjang, rumpun |
 | `src/lib/components/FormasiCard.svelte` | Kartu hasil + tombol bandingkan |
 | `src/lib/server/data.ts` | Indeks in-memory, filter, sort, Haversine, facet |
 
 ### Kontrak URL
 
 Semua state ada di URL agar bisa dibagikan dan tahan refresh. Parameter
-`jurusan` **wajib**; tanpa itu halaman hanya menampilkan prompt pemilihan.
+`jurusan` opsional; tanpa itu halaman menampilkan semua formasi secara
+berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 
 | Parameter | Contoh | Arti |
 |---|---|---|
@@ -68,17 +70,16 @@ Semua state ada di URL agar bisa dibagikan dan tahan refresh. Parameter
 | `rumpun` | `Ekonomi, Akuntansi & Manajemen` | Filter rumpun |
 | `provinsi` | `JAWA TIMUR` | Provinsi penempatan (termasuk `NASIONAL`) |
 | `jenis` | `UMUM` | Jenis formasi |
-| `instansi` | `kementerian-keuangan` | Slug instansi |
-| `jabatan` | `Statistisi Ahli Pertama` | Nama jabatan; opsi mengikuti instansi/jurusan |
+| `instansi` | `kementerian-keuangan` (boleh diulang) | Slug instansi; maksimal 4 |
+| `jabatan` | `Statistisi Ahli Pertama` (boleh diulang) | Nama jabatan; maksimal 4; opsi mengikuti instansi/jurusan |
 | `sort` | `peluang\|jarak\|kuota\|skd` | Urutan hasil |
 | `page` | `2` | Halaman (20 hasil per halaman) |
 
 ### Alur server
 
 1. `load` mem-parse query dan memvalidasi nilai.
-2. `cariFormasi` mengambil daftar id formasi dari `jurusan-map.json`. Bila
-   `jurusan` kosong/tidak valid, hasil langsung kosong dengan flag
-   `wajibJurusan`; halaman tidak pernah merender 21.429 formasi sekaligus.
+2. `cariFormasi` mengambil daftar id formasi dari `jurusan-map.json`; bila
+   `jurusan` kosong, dipakai seluruh formasi dan hasil dipotong 20 per halaman.
 3. Setiap id di-join ke baris `formasi.json`, lalu difilter jenjang/rumpun
    (indeks balik `formasi → jurusan`), provinsi, jenis, dan instansi.
 4. Jarak dihitung dengan Haversine bila ada `wilayah`/`lat`/`lon`.

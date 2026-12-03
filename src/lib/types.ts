@@ -126,10 +126,10 @@ export interface QueryFormasi {
 	lon?: number;
 	jenjang?: string;
 	rumpun?: string;
-	jabatan?: string;
+	jabatan?: string[];
 	provinsi?: string;
 	jenis?: string;
-	instansi?: string;
+	instansi?: string[];
 	sort?: SortKey;
 	page?: number;
 }

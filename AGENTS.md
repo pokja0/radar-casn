@@ -97,7 +97,7 @@ Dataset referensi lokal:
 1. `bun run sync:data` menjalankan tiga skrip berurutan.
 2. `sync-snapshot.mjs` menulis `src/lib/casn-snapshot.ts` dari audit summary.
 3. `build-explorer-data.mjs` membaca CSV, mencocokkan lokasi ke kota/provinsi/
-   instansi, mengambil batas atas SKD lulus 2024 per `jabatan_norm`, lalu
+   instansi, mengambil SKD hybrid dari `data/skd-2024-per-*.json`, lalu
    menulis `src/lib/data/*.json` + `static/data/*.json`.
 4. `validate-data.mjs` mencocokkan jumlah, join, kuota, zona, dan geolokasi
    dengan audit summary; keluar 1 bila gagal.
@@ -118,9 +118,10 @@ Dataset referensi lokal:
   komponen client.
 - Lokasi penempatan ditampilkan lengkap; jangan memakai “+N unit” atau
   mengulang nama instansi yang sudah ada di atas kartu.
-- Semua state filter ada di URL agar bisa dibagikan. Instansi, jabatan, dan
-  jurusan saling mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi
-  statis tanpa mempertimbangkan filter lain.
+- Semua state filter ada di URL agar bisa dibagikan. Instansi/jabatan boleh
+  diulang di URL, maksimal 4 tiap filter. Instansi, jabatan, dan jurusan saling
+  mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi statis tanpa
+  mempertimbangkan filter lain.
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
 - Data yang tampil harus Non-PII (agregat).
 - Warna dan tipografi lewat token `@theme` di `src/app.css`. Ukuran body
@@ -143,9 +144,9 @@ Dataset referensi lokal:
 - **`audit_summary.json` bisa lebih tua dari scrape terbaru.** Bandingkan
   `generated_at` dengan `scraped_at_utc` di `output/` Scraping CASN.
 - **Jangan klaim cakupan 100%.** API baru memuat 22 dari 24 instansi.
-- **Jurusan wajib dipilih.** `cariFormasi` sengaja mengembalikan hasil kosong
-  tanpa `jurusan`; jangan mengembalikan seluruh 21.429 formasi karena membuat
-  halaman berat dan pengguna bingung.
+- **Jurusan tidak wajib di `/formasi`.** Tanpa jurusan, halaman menampilkan
+  semua formasi secara berpaginasi (20 per halaman) supaya pengguna bisa
+  menjelajah lewat instansi/jabatan. Jangan memblokir daftar lagi.
 - **Rentang SKD lulus akhir dipisah per jenis formasi dan hybrid instansi.**
   Jangan mencampur UMUM dengan disabilitas/Papua/cum laude—nilai UMUM tidak
   boleh di bawah 311. Pakai acuan instansi hanya bila `n >= 20`; selain itu

@@ -1,5 +1,4 @@
 import {
-	JURUSAN,
 	cariFormasi,
 	getFilterOptions,
 	getJurusan,
@@ -24,6 +23,13 @@ export const load = ({ url }: { url: URL }) => {
 	const lat = latRaw == null ? Number.NaN : Number(latRaw);
 	const lon = lonRaw == null ? Number.NaN : Number(lonRaw);
 
+	const daftar = (key: string) =>
+		qp
+			.getAll(key)
+			.flatMap((value) => value.split(','))
+			.map((value) => value.trim())
+			.filter(Boolean);
+
 	const q: QueryFormasi = {
 		jurusan: teks(qp.get('jurusan')),
 		wilayah: teks(qp.get('wilayah')),
@@ -33,8 +39,8 @@ export const load = ({ url }: { url: URL }) => {
 		rumpun: teks(qp.get('rumpun')),
 		provinsi: teks(qp.get('provinsi')),
 		jenis: teks(qp.get('jenis')),
-		jabatan: teks(qp.get('jabatan')),
-		instansi: teks(qp.get('instansi')),
+		instansi: daftar('instansi'),
+		jabatan: daftar('jabatan'),
 		sort,
 		page: Number(qp.get('page') ?? 1)
 	};
@@ -48,15 +54,8 @@ export const load = ({ url }: { url: URL }) => {
 		detail.set('lon', q.lon.toFixed(4));
 	}
 
-	const populer = [...JURUSAN]
-		.sort((a, b) => b.c - a.c)
-		.slice(0, 6)
-		.map((j) => ({ s: j.s, n: j.n }));
-
 	return {
 		hasil,
-		populer,
-		wajibJurusan: !hasil.jurusan,
 		options: getFilterOptions(),
 		opsi: getOpsiCascading(q),
 		q,

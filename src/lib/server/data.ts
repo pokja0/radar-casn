@@ -34,6 +34,7 @@ const WILAYAH_BY_KODE = new Map(WILAYAH.map((w) => [w.k, w]));
 
 export const INSTANSI: Instansi[] = instansiRaw as Instansi[];
 const INSTANSI_BY_SLUG = new Map(INSTANSI.map((i) => [i.slug, i]));
+const INSTANSI_SLUG_BY_NAME = new Map(INSTANSI.map((i) => [i.nama, i.slug]));
 
 export const META = metaRaw as {
 	generatedAt: string;
@@ -135,8 +136,6 @@ export function getFilterOptions() {
 		provinsi: PROVINSI,
 		jenis: JENIS,
 		instansi: INSTANSI.map((i) => ({ slug: i.slug, nama: i.nama })),
-		jabatan: JABATAN,
-		jabatanByInstansi: Object.fromEntries(JABATAN_BY_INSTANSI),
 		jenjang: JENJANG,
 		rumpun: RUMPUN
 	};
@@ -222,30 +221,19 @@ export interface HasilPencarian {
 		provinsi: Record<string, number>;
 		jenis: Record<string, number>;
 	};
-	wajibJurusan: boolean;
 }
 
 export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian {
 	const jurusan = params.jurusan ? (JURUSAN_BY_SLUG.get(params.jurusan) ?? null) : null;
 	const asal = asalJarak(params);
 
-	if (!jurusan) {
-		return {
-			items: [],
-			total: 0,
-			page: 1,
-			pageSize,
-			totalPages: 1,
-			hasMore: false,
-			asal,
-			jurusan: null,
-			facets: { provinsi: {}, jenis: {} },
-			wajibJurusan: true
-		};
-	}
-
-	const ids: Iterable<number> = JURUSAN_MAP[jurusan.s] ?? [];
-	const instansiNama = params.instansi ? INSTANSI_BY_SLUG.get(params.instansi)?.nama : null;
+	const ids: Iterable<number> = jurusan ? (JURUSAN_MAP[jurusan.s] ?? []) : FORMASI.keys();
+	const instansiNamaSet = new Set(
+		(params.instansi ?? [])
+			.map((slug) => INSTANSI_BY_SLUG.get(slug)?.nama)
+			.filter((nama): nama is string => Boolean(nama))
+	);
+	const jabatanSet = new Set((params.jabatan ?? []).map(normalJabatan));
 
 	const facetProvinsi: Record<string, number> = {};
 	const facetJenis: Record<string, number> = {};
@@ -258,8 +246,8 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		if (params.rumpun && !FORMASI_RUMPUN.get(id)?.has(params.rumpun)) continue;
 		if (params.provinsi && formasi.provinsi !== params.provinsi) continue;
 		if (params.jenis && formasi.jenis !== params.jenis) continue;
-		if (params.jabatan && normalJabatan(formasi.jabatan) !== normalJabatan(params.jabatan)) continue;
-		if (instansiNama && formasi.instansi !== instansiNama) continue;
+		if (instansiNamaSet.size > 0 && !instansiNamaSet.has(formasi.instansi)) continue;
+		if (jabatanSet.size > 0 && !jabatanSet.has(normalJabatan(formasi.jabatan))) continue;
 
 		facetProvinsi[formasi.provinsi] = (facetProvinsi[formasi.provinsi] ?? 0) + 1;
 		facetJenis[formasi.jenis] = (facetJenis[formasi.jenis] ?? 0) + 1;
@@ -300,7 +288,6 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		asal,
 		jurusan,
 		facets: { provinsi: facetProvinsi, jenis: facetJenis },
-		wajibJurusan: false
 	};
 }
 
@@ -311,19 +298,22 @@ export interface OpsiCascading {
 }
 
 export function getOpsiCascading(params: QueryFormasi): OpsiCascading {
-	const instansiNama = params.instansi ? INSTANSI_BY_SLUG.get(params.instansi)?.nama : null;
+	const instansiSet = new Set(params.instansi ?? []);
+	const instansiNamaSet = new Set(
+		[...instansiSet]
+			.map((slug) => INSTANSI_BY_SLUG.get(slug)?.nama)
+			.filter((nama): nama is string => Boolean(nama))
+	);
+	const jabatanSet = new Set((params.jabatan ?? []).map(normalJabatan));
 	const jurusanSet = params.jurusan ? new Set(JURUSAN_MAP[params.jurusan] ?? []) : null;
 	const instansiOpsi = new Map<string, number>();
 	const jabatanOpsi = new Set<string>();
 	const jurusanOpsi = new Set<string>();
 
 	const cocok = (formasi: Formasi, id: number, skip: 'instansi' | 'jabatan' | 'jurusan') => {
-		if (skip !== 'instansi' && instansiNama && formasi.instansi !== instansiNama) return false;
-		if (
-			skip !== 'jabatan' &&
-			params.jabatan &&
-			normalJabatan(formasi.jabatan) !== normalJabatan(params.jabatan)
-		)
+		if (skip !== 'instansi' && instansiNamaSet.size > 0 && !instansiNamaSet.has(formasi.instansi))
+			return false;
+		if (skip !== 'jabatan' && jabatanSet.size > 0 && !jabatanSet.has(normalJabatan(formasi.jabatan)))
 			return false;
 		if (skip !== 'jurusan' && jurusanSet && !jurusanSet.has(id)) return false;
 		if (params.jenjang && !FORMASI_JENJANG.get(id)?.has(params.jenjang)) return false;
@@ -343,10 +333,12 @@ export function getOpsiCascading(params: QueryFormasi): OpsiCascading {
 		}
 	}
 
-	if (instansiNama && !instansiOpsi.has(instansiNama) && INSTANSI_BY_SLUG.has(params.instansi ?? '')) {
-		instansiOpsi.set(instansiNama, 0);
+	for (const nama of instansiNamaSet) {
+		if (!instansiOpsi.has(nama)) instansiOpsi.set(nama, 0);
 	}
-	if (params.jabatan && !jabatanOpsi.has(params.jabatan)) jabatanOpsi.add(params.jabatan);
+	for (const nama of params.jabatan ?? []) {
+		if (!jabatanOpsi.has(nama)) jabatanOpsi.add(nama);
+	}
 
 	const instansi = [...instansiOpsi.entries()]
 		.map(([nama, formasi]) => {
