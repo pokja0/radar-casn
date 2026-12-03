@@ -280,12 +280,9 @@
 					{/if}
 				</p>
 				{#if data.hasil.asal}
-					<p>
-						Jarak dari <strong class="text-ink">{data.hasil.asal.titik}</strong>
-						<span class="hidden sm:inline">(perkiraan)</span>
-					</p>
+					<p>Urutan jarak memakai titik kantor pemerintah/ibu kota</p>
 				{:else}
-					<p>Tambahin lokasi buat lihat jarak</p>
+					<p>Pilih lokasi buat mengaktifkan urutan jarak</p>
 				{/if}
 			</div>
 
@@ -306,7 +303,7 @@
 				<h2 class="sr-only">Hasil formasi</h2>
 				<div class="mt-3 space-y-2.5 pb-4">
 					{#each data.hasil.items as item (item.id)}
-						<FormasiCard {item} query={data.detailQuery} asal={data.hasil.asal} />
+						<FormasiCard {item} query={data.detailQuery} />
 					{/each}
 				</div>
 

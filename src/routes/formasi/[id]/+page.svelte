@@ -6,7 +6,6 @@
 		angka,
 		angka1,
 		angka2,
-		km,
 		labelJenis,
 		lokasiTanpaInstansi,
 		persen,
@@ -89,8 +88,8 @@
 		{f.provinsi === 'NASIONAL' ? 'Penempatan nasional' : f.provinsi}
 	</p>
 
-	<div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}` }, { label: 'Est. pendaftar', nilai: angka(f.estBase) }, { label: 'SKD lulus akhir', nilai: rentangSkd(f.skdMin, f.skdMax) }, { label: 'Jarak', nilai: data.jarak == null ? '—' : `≈ ${km(data.jarak)}` }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
+	<div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}` }, { label: 'Est. pendaftar', nilai: angka(f.estBase) }, { label: 'SKD lulus akhir', nilai: rentangSkd(f.skdMin, f.skdMax) }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
 			<div class="card-base px-3.5 py-3">
 				<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
 				<p class="mt-0.5 text-lg font-extrabold tracking-tight">{stat.nilai}</p>
@@ -142,13 +141,9 @@
 						</li>
 					{/each}
 				</ul>
-				<p class="mt-3 text-[13px] text-muted">
-					Jarak: {#if data.jarak == null}
-						pilih lokasi di halaman formasi buat lihat perkiraannya.
-					{:else}
-						≈ <strong class="text-ink">{km(data.jarak)}</strong> dari {data.asal?.titik}
-						{#if f.geoAkurasi === 'kantor'} (titik: {f.geoNama}){:else} (perkiraan: {f.geoNama}){/if}.
-					{/if}
+				<p class="mt-3 text-[13px] leading-relaxed text-muted">
+					Jarak tidak ditampilkan karena koordinat fasilitas spesifik (mis. puskesmas) belum
+					tersedia. Urutan “jarak terdekat” di daftar memakai titik kantor pemerintah/ibu kota.
 				</p>
 			</section>
 
@@ -282,7 +277,7 @@
 					<div class="flex justify-between gap-2"><dt class="text-muted">Kuota</dt><dd class="font-bold">{angka(f.kuota)}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">Estimasi rasio</dt><dd class="font-bold">{f.estRasio == null ? '—' : `1 : ${angka1(f.estRasio)}`}</dd></div>
 					<div class="flex justify-between gap-2"><dt class="text-muted">SKD lulus akhir</dt><dd class="font-bold">{rentangSkd(f.skdMin, f.skdMax)}</dd></div>
-					<div class="flex justify-between gap-2"><dt class="text-muted">Jarak</dt><dd class="font-bold">{data.jarak == null ? '—' : `≈ ${km(data.jarak)}`}</dd></div>
+					
 					<div class="flex justify-between gap-2"><dt class="text-muted">Gaji</dt><dd class="text-right font-bold">{rupiahRentang(f.gajiMin, f.gajiMax)}</dd></div>
 				</dl>
 				<div class="mt-4 flex flex-col gap-2">

@@ -157,8 +157,11 @@ Dataset referensi lokal:
   bupati/walikota → ibu kota kabupaten/kota → kantor gubernur → ibu kota
   provinsi → kantor pusat instansi. Jangan mengembalikan ke centroid tanpa
   memperbarui `data/kantor-pemerintah.json` dan label `geoAkurasi`.
-- **Jarak selalu perkiraan.** 60,2% formasi cocok ke kota, sisanya provinsi atau
-  kantor pusat instansi. Jangan hapus label `≈`/“perkiraan” dan `geoAkurasi`.
+- **Jarak hanya untuk sorting, tidak ditampilkan.** Koordinat fasilitas spesifik
+  (puskesmas, balai) belum lengkap; titik kantor pemerintah/ibu kota hanya dipakai
+  untuk urutan. Jangan menampilkan angka km atau “0 km” di UI.
+- **Jarak tetap perkiraan.** 60,2% formasi cocok ke kota, sisanya provinsi atau
+  kantor pusat instansi.
 - **Koordinat OSM bisa salah/ambigu.** Kementerian Kehutanan, Kemenag, dan BSSN
   sudah di-override manual di `data/instansi-koordinat.json`.
 - **Sosial media:** Instagram Pitu Labs sudah terisi di `src/lib/site.ts`; YouTube

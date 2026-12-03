@@ -223,7 +223,7 @@
 	</section>
 
 	<section class="mt-8">
-		<h2 class="text-xl font-extrabold tracking-tight">Jaraknya dihitung dari mana?</h2>
+		<h2 class="text-xl font-extrabold tracking-tight">Titik wilayah untuk urutan jarak</h2>
 		<div class="card-base mt-3 p-4">
 			<div class="flex flex-wrap gap-2">
 				<span class="chip">Kota/kabupaten: {angka(geo.kota)} formasi</span>
@@ -241,7 +241,10 @@
 				belum terpetakan, dipakai <strong class="text-ink">ibu kota kabupaten/kota</strong>.
 				Untuk penempatan provinsi, dipakai <strong class="text-ink">kantor gubernur</strong>,
 				lalu ibu kota provinsi. Kalau semuanya nggak tersedia, dipakai kantor pusat instansi.
-				Jaraknya dihitung pakai Haversine dan selalu dikasih tanda “≈”.
+				Titik ini dipakai untuk <strong class="text-ink">sort jarak</strong>, bukan ditampilkan
+				sebagai angka—karena koordinat fasilitas spesifik seperti puskesmas belum lengkap.
+				Kalau ditampilkan, formasi di kantor yang sama bisa terlihat “0 km” padahal lokasi
+				aslinya belum tentu di sana.
 			</p>
 			<p class="mt-2 text-[12px] text-muted">
 				{data.meta.atribusi}. Data ibukota: emsifa/api-wilayah-indonesia (BPS). Kantor

@@ -5,7 +5,6 @@
 	import {
 		angka,
 		angka1,
-		km,
 		labelJenis,
 		lokasiTanpaInstansi,
 		persen,
@@ -81,7 +80,6 @@
 		{ label: 'Kampus utama daerah', nilai: (item) => ringkasKampus(item.detail.kampusUtama) },
 		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax), skor: (item) => item.formasi.skdMin, arah: 'rendah' },
 		{ label: 'Median SKD 2024', nilai: (item) => angka(item.formasi.skdMed), skor: (item) => item.formasi.skdMed, arah: 'rendah' },
-		{ label: 'Jarak', nilai: (item) => (item.jarak == null ? '—' : `≈ ${km(item.jarak)}`), skor: (item) => item.jarak, arah: 'rendah' },
 		{ label: 'Gaji', nilai: (item) => rupiahRentang(item.formasi.gajiMin, item.formasi.gajiMax), skor: (item) => item.formasi.gajiMax, arah: 'tinggi' },
 		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—', skor: (item) => usiaMaks(item.formasi.usia), arah: 'tinggi' },
 		{ label: 'Provinsi', nilai: (item) => (item.formasi.provinsi === 'NASIONAL' ? 'Nasional' : item.formasi.provinsi) },
@@ -133,7 +131,7 @@
 			<p class="mt-1 text-base text-muted">
 				{#if data.items.length > 0}
 					{data.items.length} formasi dipilih
-					{#if data.wilayah}· jarak dari {data.wilayah.n}{/if}
+
 				{:else}
 					Pilih 2–4 formasi, lalu bandingin apple-to-apple.
 				{/if}
@@ -228,9 +226,9 @@
 		</div>
 
 		<p class="mt-3 text-[12px] leading-relaxed text-muted">
-			Jarak dihitung dari {data.asal?.titik ?? 'lokasi yang kamu pilih'} dan bisa berupa
-			perkiraan. Angka rasio, pendaftar, dan SKD juga estimasi—bukan angka resmi. Tanda
-			“—” pada SKD berarti belum ada acuan 2024 yang cocok, bukan nilai nol.
+			Jarak tidak ditampilkan karena koordinat fasilitas spesifik belum tersedia. Angka rasio,
+			pendaftar, dan SKD juga estimasi—bukan angka resmi. Tanda “—” pada SKD berarti belum ada
+			acuan 2024 yang cocok, bukan nilai nol.
 		</p>
 
 		<div class="mt-4 flex flex-wrap gap-2">

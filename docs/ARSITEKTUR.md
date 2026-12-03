@@ -103,7 +103,7 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 - Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke
   `/bandingkan?ids=...`.
 
-### Jarak
+### Jarak (hanya untuk sorting)
 
 `haversine(lat1, lon1, lat2, lon2)` di `src/lib/server/data.ts`, radius 6.371 km,
 dibulatkan satu desimal. Titik tujuan berurutan:
@@ -238,6 +238,8 @@ Urutan titik lokasi:
 
 Cakupan saat ini: 32/38 kantor gubernur dan 312/514 kantor bupati/walikota
 terpetakan langsung. Sisanya memakai ibu kota, bukan centroid kabupaten.
+Titik ini hanya dipakai untuk **sort jarak**; angka jarak tidak ditampilkan di
+kartu/detail karena koordinat fasilitas spesifik (puskesmas, balai) belum lengkap.
 
 Catatan: koordinat OSM bisa tidak lengkap untuk instansi daerah. Jangan
 menghapus label “perkiraan” hanya karena hasilnya terlihat masuk akal.
@@ -263,7 +265,7 @@ Manual sebelum publikasi:
 - [ ] Angka banner = `audit_summary.json` dan `src/lib/casn-snapshot.ts`.
 - [ ] Cakupan 22/24 instansi dan 86% kuota ditampilkan di `/instansi`.
 - [ ] Tiga formasi diuji: satu match kota, satu provinsi, satu `NASIONAL`.
-- [ ] Jarak Surabaya → Jakarta masuk akal (≈ 650–700 km).
+- [ ] Sort jarak berubah saat lokasi diganti; angka km tidak tampil di UI.
 - [ ] Cek `/formasi`, `/formasi/[id]`, `/bandingkan`, `/instansi` di Safari iOS
       dan Chrome Android.
 - [ ] Lighthouse mobile: performance/accessibility/best-practices/SEO ≥ 90.
