@@ -129,7 +129,7 @@
 		</div>
 		<div class="card-base px-4 py-3">
 			<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">Cakupan kuota</p>
-			<p class="mt-1 text-base font-bold">{data.meta.referensiResmi.cakupan_kuota_persen ?? '—'}%</p>
+			<p class="mt-1 text-base font-bold">{data.meta.referensiResmi.cakupan_kuota_persen == null ? '—' : `${angka1(data.meta.referensiResmi.cakupan_kuota_persen)}%`}</p>
 		</div>
 	</div>
 

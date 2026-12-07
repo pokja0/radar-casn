@@ -1,13 +1,13 @@
 {
- "generatedAt": "2026-12-03T02:38:53.159Z",
- "sumberGeneratedAt": "2026-12-02 19:46:13 WITA",
+ "generatedAt": "2026-12-07T11:26:13.107Z",
+ "sumberGeneratedAt": "2026-12-07 19:18:28 WITA",
  "kalibrasiGeneratedAt": "2026-11-29 13:33:45 WITA",
  "counts": {
-  "instansi_2026_live": 22,
-  "formasi_2026_live": 21429,
-  "kuota_2026_live": 132498,
-  "jurusan_unik_2026": 3094,
-  "jurusan_x_formasi_2026": 187517,
+  "instansi_2026_live": 23,
+  "formasi_2026_live": 28683,
+  "kuota_2026_live": 142954,
+  "jurusan_unik_2026": 4464,
+  "jurusan_x_formasi_2026": 205770,
   "formasi_unik_2024": 45154,
   "formasi_jenis_2024": 42386,
   "profil_jurusan_2024": 3015,
@@ -26,15 +26,14 @@
   "sumber": "BKN Surat 7758/B-KS.04.01/SD/K/2026; daftar Bakom 15 kementerian + 9 lembaga",
   "instansi_total": 24,
   "kuota_total": 154052,
-  "instansi_live": 22,
-  "kuota_live": 132498,
-  "cakupan_kuota_persen": 86,
+  "instansi_live": 23,
+  "kuota_live": 142954,
+  "cakupan_kuota_persen": 92.8,
   "instansi_belum_tayang": [
-   "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
    "Kementerian Pemuda dan Olahraga"
   ],
-  "kuota_kemdiktisaintek": 10456,
-  "kuota_belum_tayang_total": 21554
+  "kuota_kemenpora": 11098,
+  "kuota_belum_tayang_total": 11098
  },
  "kalibrasi": {
   "generated_at": "2026-11-29 13:33:45 WITA",
@@ -79,26 +78,26 @@
   "generatedAt": "2026-12-03T02:38:22.877Z"
  },
  "eksplorer": {
-  "formasi": 21429,
-  "jurusan": 3094,
-  "pemetaan": 187517,
-  "instansi": 22,
+  "formasi": 28683,
+  "jurusan": 4464,
+  "pemetaan": 205770,
+  "instansi": 23,
   "geo": {
-   "kota": 12896,
-   "provinsi": 4645,
-   "instansi": 3888
+   "kota": 15951,
+   "provinsi": 5532,
+   "instansi": 7200
   },
   "geoAkurasi": {
-   "kantor": 12393,
-   "ibukota": 5148,
-   "instansi": 3888,
+   "kantor": 15651,
+   "ibukota": 5832,
+   "instansi": 7200,
    "centroid": 0
   },
-  "geoPersenKota": 60.2,
+  "geoPersenKota": 55.6,
   "datasets": {
-   "formasi_2026_enriched": 21429,
-   "jurusan_x_formasi_2026": 187517,
-   "ringkasan_instansi_2026": 22,
+   "formasi_2026_enriched": 28683,
+   "jurusan_x_formasi_2026": 205770,
+   "ringkasan_instansi_2026": 23,
    "formasi_unik_2024": 45154,
    "formasi_x_jenis_2024": 42386,
    "jurusan_x_formasi_2024": 115168,
@@ -111,7 +110,7 @@
    "pddikti_top_kampus_prov_prodi": 17984,
    "tukin_pusat_semua": 125,
    "tpp_pemda_552": 552,
-   "tukin_instansi_2026": 22
+   "tukin_instansi_2026": 23
   }
  },
  "atribusi": "Data peta © OpenStreetMap contributors (ODbL)"

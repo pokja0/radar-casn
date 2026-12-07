@@ -62,7 +62,7 @@ Aturan penting:
 |---|---|
 | `src/routes/formasi/+page.server.ts` | Parse query, panggil `cariFormasi`, kirim hasil + opsi filter; pilih 20 kartu atau 100 baris tabel |
 | `src/routes/formasi/+page.svelte` | Layout hasil, sort, filter, pagination bernomor, reset filter, toggle kartu/tabel, share |
-| `src/lib/components/Autocomplete.svelte` | Fuse.js client-side untuk 3.094 jurusan / 514 wilayah |
+| `src/lib/components/Autocomplete.svelte` | Fuse.js client-side untuk 4.464 jurusan / 514 wilayah |
 | `src/lib/components/MultiSelect.svelte` | Instansi/jabatan multi-pilih, maksimal 4; panel lazy, pilihan lokal, debounce 180 ms |
 | `src/lib/components/FilterPanel.svelte` | Select provinsi, jenis, jenjang, rumpun |
 | `src/lib/components/Seo.svelte` | Title, description, OG/Twitter, dan gambar preview per halaman |
@@ -188,7 +188,7 @@ Bagian “CPNS 2026 dalam angka” di `/` memakai SVG/CSS tanpa library chart:
 - kartu angka: instansi, formasi, kursi, jurusan;
 - bar kuota 6 instansi teratas, dihitung dari `INSTANSI` dan total kursi;
 - donut komposisi formasi per jenis dari `hitungJenis()`;
-- bar cakupan kursi resmi dari snapshot (86%);
+- bar cakupan kursi resmi dari snapshot (92,8%);
 - strip zona peluang dari `hitungZona()`.
 
 Semua agregat dihitung di server. Tautan bar mengarah ke `/formasi?instansi=...`;
@@ -355,7 +355,7 @@ Manual sebelum publikasi:
 
 - [ ] `bun run check` 0 error, `bun run build` sukses.
 - [ ] Angka banner = `audit_summary.json` dan `src/lib/casn-snapshot.ts`.
-- [ ] Cakupan 22/24 instansi dan 86% kuota ditampilkan di `/instansi`.
+- [ ] Cakupan 23/24 instansi dan 92,8% kuota ditampilkan di `/instansi`.
 - [ ] Tiga formasi diuji: satu match kota, satu provinsi, satu `NASIONAL`.
 - [ ] Sort jarak berubah saat lokasi diganti; angka km tidak tampil di UI.
 - [ ] Cek `/formasi`, `/formasi/[id]`, `/bandingkan`, `/instansi` di Safari iOS

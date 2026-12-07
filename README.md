@@ -14,7 +14,7 @@ Tailwind CSS 4; data berasal dari pipeline **Scraping CASN** (Non-PII).
 | `/formasi` | Daftar hasil dengan filter, sorting (termasuk jarak), tampilan kartu/tabel, dan pagination |
 | `/formasi/[id]` | Detail formasi, kualifikasi, histori, dan SKD acuan |
 | `/bandingkan` | Perbandingan 2–4 formasi side-by-side |
-| `/instansi` | Ringkasan 22 instansi + histori 2021/2024 |
+| `/instansi` | Ringkasan 23 instansi + histori 2021/2024 |
 | `/tentang-data` | Sumber dataset, metode estimasi, geolokasi, disclaimer |
 | `/tentang` | Profil proyek dan tautan sosial |
 

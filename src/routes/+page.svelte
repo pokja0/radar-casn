@@ -31,10 +31,10 @@
 		goto(`/formasi?${params.toString()}`);
 	}
 
-	const langkah = [
+	let langkah = $derived([
 		{
 			judul: 'Pilih jurusan',
-			isi: 'Ketik jurusanmu—3.094 jurusan sudah dipetakan ke formasi yang menerimanya. Nggak ketemu? Coba kata kunci yang lebih umum.'
+			isi: `Ketik jurusanmu—${data.ringkas.jurusan.toLocaleString('id-ID')} jurusan sudah dipetakan ke formasi yang menerimanya. Nggak ketemu? Coba kata kunci yang lebih umum.`
 		},
 		{
 			judul: 'Tambahin lokasi',
@@ -44,7 +44,7 @@
 			judul: 'Adu 2–4 formasi',
 			isi: 'Urutkan berdasarkan peluang, jarak, kuota, atau SKD. Simpan formasi favoritmu buat dibandingkan.'
 		}
-	];
+	]);
 
 	const WARNA_JENIS: Record<string, string> = {
 		UMUM: '#2f9b46',
@@ -394,7 +394,7 @@
 		<div>
 			<h2 class="text-base font-bold">Mau lihat per instansi?</h2>
 			<p class="mt-1 text-sm text-muted">
-				22 instansi, lengkap dengan kuota, kursi terisi, dan estimasi pendapatan.
+				{data.ringkas.instansi} instansi, lengkap dengan kuota, kursi terisi, dan estimasi pendapatan.
 			</p>
 		</div>
 		<span class="shrink-0 text-base font-semibold text-brand-deep">Kenalan →</span>

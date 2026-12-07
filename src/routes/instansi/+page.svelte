@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { angka, estimasi, persen, rasio, rupiahSingkat } from '#lib/format';
+	import { angka, angka1, estimasi, persen, rasio, rupiahSingkat } from '#lib/format';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -33,7 +33,7 @@
 			<p class="mt-1 text-[13px] leading-relaxed text-ochre">
 				Total resmi {data.referensi.instansi_total} instansi /
 				{angka(data.referensi.kuota_total)} kursi. API SSCASN baru memuat
-				{data.instansi.length} instansi ({data.referensi.cakupan_kuota_persen}%).
+				{data.instansi.length} instansi ({angka1(data.referensi.cakupan_kuota_persen)}%).
 				Belum tayang:
 				{data.referensi.instansi_belum_tayang.join(' dan ')}. Jadi angka di sini belum 100%, ya.
 			</p>

@@ -1,6 +1,6 @@
 {
 	"sumber": "OpenStreetMap via Nominatim/Overpass (© OpenStreetMap contributors, ODbL)",
-	"diperiksa": "2026-12-02",
+	"diperiksa": "2026-12-07",
 	"catatan": "Titik adalah perkiraan kantor pusat. Formasi dengan penempatan daerah memakai centroid kota/kabupaten dari lokasi_penempatan bila terdeteksi, lalu centroid provinsi.",
 	"instansi": [
 		{
@@ -156,6 +156,13 @@
 			"lon": 106.7419336,
 			"akurasi": "kantor pusat",
 			"sumber": "OSM/Nominatim (Jl. Sawangan, Depok)"
+		},
+		{
+			"nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+			"lat": -6.2239725,
+			"lon": 106.8036153,
+			"akurasi": "kantor pusat",
+			"sumber": "Gedung D, Jl. Jend. Sudirman, Senayan (Wikipedia/OSM)"
 		}
 	]
 }

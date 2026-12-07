@@ -26,24 +26,21 @@ export interface CasnSnapshot {
 }
 
 export const casnSnapshot = {
-	"generatedAt": "2026-12-02 19:46:13 WITA",
-	"syncedAt": "2026-12-03",
+	"generatedAt": "2026-12-07 19:18:28 WITA",
+	"syncedAt": "2026-12-07",
 	"source": "Portal SSCASN BKN & pengumuman resmi instansi",
 	"live": {
-		"instansi": 22,
-		"formasi": 21429,
-		"kuota": 132498,
-		"jurusanUnik": 3094,
-		"pemetaanJurusanFormasi": 187517
+		"instansi": 23,
+		"formasi": 28683,
+		"kuota": 142954,
+		"jurusanUnik": 4464,
+		"pemetaanJurusanFormasi": 205770
 	},
 	"resmi": {
 		"instansi": 24,
 		"kuota": 154052,
-		"cakupanPersen": 86,
-		"instansiBelumTayang": [
-			"Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
-			"Kementerian Pemuda dan Olahraga"
-		]
+		"cakupanPersen": 92.8,
+		"instansiBelumTayang": []
 	},
 	"historis": {
 		"formasiUnik2024": 45154,

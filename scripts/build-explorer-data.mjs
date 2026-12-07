@@ -527,12 +527,20 @@ const datasetRows = {
 	tukin_instansi_2026: countRows('tukin_instansi_2026.csv')
 };
 
+const referensiResmi = { ...(audit.referensi_resmi_2026 ?? {}) };
+const belumTayang = referensiResmi.instansi_belum_tayang;
+referensiResmi.instansi_belum_tayang = Array.isArray(belumTayang)
+	? belumTayang
+	: belumTayang
+		? [belumTayang]
+		: [];
+
 const meta = {
 	generatedAt: new Date().toISOString(),
 	sumberGeneratedAt: audit.generated_at ?? null,
 	kalibrasiGeneratedAt: calibration.generated_at ?? null,
 	counts: audit.counts ?? {},
-	referensiResmi: audit.referensi_resmi_2026 ?? {},
+	referensiResmi,
 	kalibrasi: calibration,
 	skd: {
 		sumber: skdJenisRaw.sumber,

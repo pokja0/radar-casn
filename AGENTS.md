@@ -37,7 +37,7 @@ src/routes/+page.svelte            # beranda + pencarian cepat
 src/routes/formasi/                # daftar + filter + sorting + pagination
 src/routes/formasi/[id]/           # detail formasi
 src/routes/bandingkan/             # perbandingan 2-4 formasi
-src/routes/instansi/               # ringkasan 22 instansi
+src/routes/instansi/               # ringkasan 23 instansi
 src/routes/tentang-data/           # sumber, metodologi, disclaimer
 src/lib/components/                # Header, Footer, Autocomplete, FilterPanel, FormasiCard
 src/lib/server/data.ts             # indeks, filter, sort, Haversine (server-only)
@@ -55,21 +55,21 @@ docs/ARSITEKTUR.md                 # kontrak URL, skema koordinat, checklist
 
 Semua angka berasal dari `../Scraping CASN`:
 
-- `produk_lynk_id/clean_data/formasi_2026_enriched.csv` — 21.429 formasi, 55 kolom.
+- `produk_lynk_id/clean_data/formasi_2026_enriched.csv` — 28.683 formasi, 55 kolom.
 - `produk_lynk_id/clean_data/jurusan_x_formasi_2026.csv` — 187.517 pemetaan.
-- `produk_lynk_id/clean_data/ringkasan_instansi_2026.csv` — 22 instansi.
+- `produk_lynk_id/clean_data/ringkasan_instansi_2026.csv` — 23 instansi.
 - `produk_lynk_id/clean_data/audit_summary.json` — sumber kebenaran angka.
 - `produk_lynk_id/clean_data/calibration_params.json` — parameter estimasi.
 
-Snapshot 2 Des 2026: 22 instansi, 21.429 formasi, 132.498 kursi, 3.094 jurusan.
-Resmi 24 instansi/154.052 kursi (86%); Kemdiktisaintek dan Kemenpora belum
+Snapshot 7 Des 2026: 23 instansi, 28.683 formasi, 142.954 kursi, 4.464 jurusan.
+Resmi 24 instansi/154.052 kursi (92,8%); Kemenpora belum
 tayang. Histori 2024: 45.154 formasi, 1.921.627 pelamar SKD, 123.274 lulus.
 
 Dataset referensi lokal:
 
 - `data/wilayah-kota.csv` — 514 kabupaten/kota + koordinat (OSM).
 - `data/provinsi.json` — 38 provinsi.
-- `data/instansi-koordinat.json` — 22 kantor pusat + sumber OSM.
+- `data/instansi-koordinat.json` — 23 kantor pusat + sumber OSM.
 - `data/kantor-pemerintah.json` — kantor gubernur/bupati/walikota + fallback
   ibu kota; titik utama perhitungan jarak.
 - `data/skd-2024-per-jenis.json` — agregat Non-PII SKD lulus akhir 2024 per
@@ -123,7 +123,7 @@ Dataset referensi lokal:
   mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi statis tanpa
   mempertimbangkan filter lain.
 - `/formasi?tampilan=tabel` menampilkan tabel 100 baris per halaman. Jangan
-  merender 21.429 baris sekaligus; tetap pakai pagination server. Tombol
+  merender seluruh baris sekaligus; tetap pakai pagination server. Tombol
   Bandingkan ada di kolom formasi yang sticky supaya tetap terjangkau di HP.
 - `cari` adalah pencarian teks nama instansi/jabatan yang berlaku untuk kartu
   dan tabel; gunakan debounce 350 ms dan reset `page` saat berubah.
@@ -134,7 +134,7 @@ Dataset referensi lokal:
   mentah untuk jumlah orang.
 - Data yang tampil harus Non-PII (agregat).
 - Grafik beranda memakai SVG/CSS tanpa library chart. Agregat dihitung di server
-  (`hitungZona()`, `hitungJenis()`); jangan mengirim 21.429 baris ke browser
+  (`hitungZona()`, `hitungJenis()`); jangan mengirim seluruh baris ke browser
   hanya untuk menggambar grafik.
 - Share memakai Web Share API dengan fallback salin tautan. Jangan menambahkan
   skrip analytics/pelacak pengunjung tanpa izin; saat ini situs sengaja tanpa
@@ -164,7 +164,7 @@ Dataset referensi lokal:
 - **`jurusan_x_formasi_2026.csv` 104 MB.** Jangan pernah dikirim ke browser.
 - **`audit_summary.json` bisa lebih tua dari scrape terbaru.** Bandingkan
   `generated_at` dengan `scraped_at_utc` di `output/` Scraping CASN.
-- **Jangan klaim cakupan 100%.** API baru memuat 22 dari 24 instansi.
+- **Jangan klaim cakupan 100%.** API baru memuat 23 dari 24 instansi; Kemenpora belum tayang.
 - **Sumber 2021/2024 adalah PDF per instansi.** Setiap pengumuman formasi, hasil
   SKD, dan hasil akhir ditandatangani pimpinan instansi; tidak ada satu PDF
   nasional untuk semua instansi. Jangan mengarang tautan nasional. Contoh
@@ -185,7 +185,7 @@ Dataset referensi lokal:
   diwakili `Infinity`, sehingga `Infinity - Infinity = NaN` dan baris tanpa
   SKD/jarak bisa muncul di atas. Bandingkan `va !== vb` lalu `va < vb`.
 - **OG image memuat angka snapshot.** `static/og-radar-casn.png` harus
-  diperbarui bila 22 instansi/21.429 formasi/132.498 kursi berubah.
+  diperbarui bila 23 instansi/28.683 formasi/142.954 kursi berubah.
 - **`Seo.svelte` adalah satu-satunya tempat meta halaman.** Jangan menambah
   `<title>`/description/OG di halaman baru tanpa lewat komponen ini.
 - **Loader global ada di `LoadingBar.svelte`.** Jangan menambahkan overlay
@@ -213,7 +213,7 @@ Dataset referensi lokal:
 - **Jarak hanya untuk sorting, tidak ditampilkan.** Koordinat fasilitas spesifik
   (puskesmas, balai) belum lengkap; titik kantor pemerintah/ibu kota hanya dipakai
   untuk urutan. Jangan menampilkan angka km atau “0 km” di UI.
-- **Jarak tetap perkiraan.** 60,2% formasi cocok ke kota, sisanya provinsi atau
+- **Jarak tetap perkiraan.** 55,6% formasi cocok ke kota, sisanya provinsi atau
   kantor pusat instansi.
 - **Koordinat OSM bisa salah/ambigu.** Kementerian Kehutanan, Kemenag, dan BSSN
   sudah di-override manual di `data/instansi-koordinat.json`.

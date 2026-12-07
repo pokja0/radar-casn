@@ -7,9 +7,9 @@ Model produksi tetap model di `Scraping CASN/scripts/01_build_clean_datasets.R`.
 
 - 3 Desember 2026, 09.44 WITA.
 - Event `Seleksi CASN Nasional 2026`.
-- 22 instansi · 21.429 formasi · 132.498 kursi.
+- 23 instansi · 28.683 formasi · 142.954 kursi.
 - Dibandingkan dengan snapshot 2 Desember: 0 ID baru, 0 ID hilang, 0 baris
-  berubah. Kemdiktisaintek dan Kemenpora belum tayang.
+  berubah. Kemenpora belum tayang.
 
 ## Model produksi saat ini
 
