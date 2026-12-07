@@ -1,6 +1,6 @@
 # Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-03
+> Status: aktif · Terakhir diverifikasi: 2026-12-07
 
 ## Tujuan
 

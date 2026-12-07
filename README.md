@@ -4,6 +4,8 @@ Situs mobile-first untuk menjelajah peluang formasi CPNS 2026 menurut jurusan,
 lokasi, dan estimasi persaingan. Dibangun dengan SvelteKit 3, Svelte 5, Bun, dan
 Tailwind CSS 4; data berasal dari pipeline **Scraping CASN** (Non-PII).
 
+**Website:** https://radar-casn.vercel.app
+
 ## Halaman
 
 | Rute | Isi |
