@@ -119,17 +119,12 @@
 		}
 	}
 
-	/* Stabilo untuk kata kunci di judul; tetap sentence case agar tidak teriak. */
+	/* Stabilo penuh dengan sudut lembut; tetap sentence case agar tidak teriak. */
 	.hl {
 		@apply -mx-[0.08em] px-[0.08em] text-brand-deep;
 		white-space: nowrap;
-		background-image: linear-gradient(
-			180deg,
-			transparent 52%,
-			var(--color-brand-mark) 52%,
-			var(--color-brand-mark) 96%,
-			transparent 96%
-		);
+		background-image: linear-gradient(180deg, var(--color-brand-soft), var(--color-brand-mark));
+		border-radius: 0.16em;
 		box-decoration-break: clone;
 		-webkit-box-decoration-break: clone;
 	}
