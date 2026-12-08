@@ -196,8 +196,12 @@ Dataset referensi lokal:
   wrapper `absolute inset-0 overflow-hidden` sendiri.
 - **Angka manusia dibulatkan di presentasi, bukan di data.** Jangan mengubah
   nilai mentah di `clean_data`/JSON; gunakan helper format saat render.
-- **Animasi wajib punya fallback reduced-motion.** Jangan membuat animasi yang
+- **Animasi memakai Motion (`motion`).** Action ada di `src/lib/motion.ts`;
+  jangan menambahkan GSAP/Lenis atau library animasi lain tanpa izin. Semua
+  animasi wajib punya fallback `prefers-reduced-motion` dan tidak boleh
   menyembunyikan konten permanen bila JavaScript gagal.
+- **Animasi daftar memakai `{#key}` saat filter/halaman berubah.** Jangan
+  membuat animasi yang menahan hasil baru atau mengubah posisi scroll.
 - **Error page ada di `+error.svelte`.** Jangan mengembalikan halaman error
   default tanpa branding/noindex.
 - **Rentang SKD lulus akhir dipisah per jenis formasi dan hybrid instansi.**

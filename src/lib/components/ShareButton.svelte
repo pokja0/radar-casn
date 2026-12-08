@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
+	import { motionPress } from '#lib/motion';
 
 	let {
 		title,
@@ -66,6 +67,7 @@
 <button
 	type="button"
 	onclick={bagikan}
+	use:motionPress
 	aria-busy={sedang}
 	class="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft disabled:cursor-wait disabled:opacity-60 {kompak
 		? 'px-2.5'

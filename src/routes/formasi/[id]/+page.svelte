@@ -2,6 +2,7 @@
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
+	import { motionGrow, motionReveal, motionStagger } from '#lib/motion';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		ambangBatas,
@@ -99,9 +100,9 @@
 		/>
 	</div>
 
-	<div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+	<div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5" use:motionStagger={{ selector: '[data-motion-item]', y: 10, step: 0.05, amount: 0.1 }}>
 		{#each [{ label: 'Kuota', nilai: angka(f.kuota) }, { label: 'Est. rasio', nilai: rasio(f.estRasio) }, { label: 'Est. pendaftar', nilai: estimasi(f.estBase) }, { label: 'SKD lulus akhir', nilai: rentangSkd(f.skdMin, f.skdMax) }, { label: 'Gaji', nilai: gajiStat }] as stat (stat.label)}
-			<div class="card-base px-3.5 py-3">
+			<div class="card-base px-3.5 py-3" data-motion-item>
 				<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
 				<p class="mt-0.5 text-lg font-extrabold tracking-tight">{stat.nilai}</p>
 			</div>
@@ -110,7 +111,7 @@
 
 	<div class="mt-6 grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start">
 		<div class="space-y-4">
-			<section class="card-base p-5">
+			<section class="card-base p-5" use:motionReveal>
 				<h2 class="text-base font-bold">Siapa yang boleh daftar?</h2>
 				<p class="mt-1 text-sm text-muted">
 					Ada {f.jmlJurusan} jurusan yang diterima. Cek daftar di bawah—siapa tahu jurusanmu masuk.
@@ -158,7 +159,7 @@
 				</p>
 			</section>
 
-			<section class="card-base p-5">
+			<section class="card-base p-5" use:motionReveal>
 				<div class="flex items-center justify-between gap-3">
 					<h2 class="text-base font-bold">SKD-nya harus seberapa tinggi?</h2>
 					<span class="chip">Acuan 2024</span>
@@ -174,6 +175,7 @@
 								<div
 									class="h-full rounded-full {item.warna}"
 									style="width: {item.nilai == null ? 0 : Math.min(100, (item.nilai / skala) * 100)}%"
+									use:motionGrow
 								></div>
 							</div>
 						</div>
@@ -285,7 +287,7 @@
 		</div>
 
 		<aside class="space-y-3 lg:sticky lg:top-20">
-			<div class="card-base p-5">
+			<div class="card-base p-5" use:motionReveal>
 				<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">Ringkasan cepat</p>
 				<dl class="mt-3 space-y-2 text-sm">
 					<div class="flex justify-between gap-2"><dt class="text-muted">Kuota</dt><dd class="font-bold">{angka(f.kuota)}</dd></div>

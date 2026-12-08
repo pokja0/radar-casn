@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import { onMount } from 'svelte';
+	import { motionPress, motionReveal, motionStagger } from '#lib/motion';
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
 	import FilterPanel from '#lib/components/FilterPanel.svelte';
@@ -491,6 +492,7 @@
 						<button
 							type="button"
 							onclick={resetSemua}
+							use:motionPress
 							class="ml-1 inline-flex min-h-6 items-center font-semibold text-brand-deep hover:underline"
 						>
 							Reset filter
@@ -520,7 +522,7 @@
 			{:else}
 				<h2 class="sr-only">Hasil formasi</h2>
 				{#if data.tampilan === 'tabel'}
-					<div class="card-base mt-3 overflow-hidden">
+					<div class="card-base mt-3 overflow-hidden" use:motionReveal={{ y: 6, duration: 0.22 }}>
 						<p class="flex items-center gap-2 border-b border-line bg-surface-2 px-3 py-2 text-[12px] text-muted lg:hidden">
 							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 								<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
@@ -594,11 +596,18 @@
 						</p>
 					</div>
 				{:else}
-					<div class="mt-3 space-y-2.5 pb-4">
-						{#each data.hasil.items as item (item.id)}
-							<FormasiCard {item} query={data.detailQuery} />
-						{/each}
-					</div>
+					{#key `${data.queryString}|${data.hasil.page}`}
+						<div
+							class="mt-3 space-y-2.5 pb-4"
+							use:motionStagger={{ selector: '[data-motion-item]', y: 10, step: 0.04, duration: 0.32, amount: 0.02 }}
+						>
+							{#each data.hasil.items as item (item.id)}
+								<div data-motion-item>
+									<FormasiCard {item} query={data.detailQuery} />
+								</div>
+							{/each}
+						</div>
+					{/key}
 				{/if}
 
 				{#if data.hasil.totalPages > 1}

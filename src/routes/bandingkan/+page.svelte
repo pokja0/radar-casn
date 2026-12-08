@@ -4,6 +4,7 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
+	import { motionStagger } from '#lib/motion';
 	import {
 		angka,
 		labelJenis,
@@ -209,9 +210,9 @@
 						{/each}
 					</tr>
 				</thead>
-				<tbody>
+				<tbody use:motionStagger={{ selector: '[data-motion-item]', y: 6, step: 0.02, duration: 0.28, amount: 0.05 }}>
 					{#each baris as row (row.label)}
-						<tr class="border-b border-line last:border-0">
+						<tr class="border-b border-line last:border-0" data-motion-item>
 							<th scope="row" class="sticky left-0 z-10 bg-surface p-3 text-[13px] font-semibold text-muted">
 								{row.label}
 							</th>

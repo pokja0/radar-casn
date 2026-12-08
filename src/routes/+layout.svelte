@@ -1,7 +1,9 @@
 <script lang="ts">
 	import '../app.css';
 	import fontLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
+	import { animate } from 'motion';
 	import CompareBar from '#lib/components/CompareBar.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import Header from '#lib/components/Header.svelte';
@@ -9,6 +11,17 @@
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	let konten: HTMLElement | null = null;
+
+	afterNavigate(({ from, to }) => {
+		if (!from || !to || from.url.pathname === to.url.pathname || !konten) return;
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		animate(
+			konten,
+			{ opacity: [0.94, 1], transform: ['translateY(4px)', 'translateY(0)'] },
+			{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }
+		);
+	});
 
 	onMount(() => {
 		if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -35,7 +48,7 @@
 <LoadingBar />
 <Header />
 
-<main id="konten" class="min-h-[60vh]">
+<main id="konten" class="min-h-[60vh]" bind:this={konten}>
 	{@render children()}
 </main>
 

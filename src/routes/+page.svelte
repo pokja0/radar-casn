@@ -3,6 +3,7 @@
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
+	import { motionCount, motionGrow, motionPress, motionRadar, motionReveal, motionStagger } from '#lib/motion';
 	import { angka, angka1, labelJenis, persen } from '#lib/format';
 	import type { PageData } from './$types';
 
@@ -95,20 +96,24 @@
 		<div class="absolute -right-24 -top-24 h-96 w-96 rounded-full border border-brand-line/30"></div>
 		<div class="absolute -right-10 top-10 h-64 w-64 rounded-full border border-brand-line/25"></div>
 		<div class="absolute right-24 top-32 h-24 w-24 rounded-full border border-brand/30"></div>
+		<div
+			class="radar-sweep absolute right-[-180px] top-[-170px] hidden h-[540px] w-[540px] rounded-full xl:block"
+			use:motionRadar
+		></div>
 	</div>
 
-	<div class="container-page relative py-12 sm:py-16 lg:py-20">
-		<p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-deep">
+	<div class="container-page relative py-12 sm:py-16 lg:py-20" use:motionStagger={{ selector: '[data-hero]', y: 14, step: 0.07, amount: 0 }}>
+		<p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-deep" data-hero>
 			CPNS 2026 · Data SSCASN BKN
 		</p>
-		<h1 class="mt-3 max-w-3xl text-[32px] font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+		<h1 class="mt-3 max-w-3xl text-[32px] font-extrabold leading-[1.1] tracking-tight sm:text-5xl" data-hero>
 			<span class="hl">Cari</span> formasi CPNS <span class="hl">yang pas</span> buat jurusan dan lokasimu.
 		</h1>
-		<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+		<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg" data-hero>
 			Kami bantu bandingin kuota, estimasi persaingan, dan skor SKD acuan—biar kamu nggak cuma ikut-ikutan. Datanya dari {angka(data.ringkas.formasi)} formasi live dan {angka(data.ringkas.kuota)} kursi.
 		</p>
 
-		<form onsubmit={cari} class="card-base mt-7 p-3 shadow-sm sm:p-4">
+		<form onsubmit={cari} class="card-base mt-7 p-3 shadow-sm sm:p-4" data-hero>
 			<div class="grid gap-3 md:grid-cols-[1fr_1fr_auto]">
 				<div>
 					<label for="cari-jurusan" class="field-label">Jurusan kamu</label>
@@ -132,7 +137,7 @@
 					/>
 				</div>
 				<div class="flex items-end">
-					<button type="submit" class="btn-primary h-[46px] w-full md:w-auto md:px-6">
+					<button type="submit" class="btn-primary h-[46px] w-full md:w-auto md:px-6" use:motionPress>
 						Cari formasi
 						<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 							<path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
@@ -156,7 +161,7 @@
 			</p>
 		</form>
 
-		<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-muted">
+		<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-muted" data-hero>
 			<span class="inline-flex items-center gap-1.5">
 				<span class="h-1.5 w-1.5 rounded-full bg-brand"></span> Data resmi SSCASN BKN
 			</span>
@@ -184,18 +189,18 @@
 		</a>
 	</div>
 
-	<div class="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+	<div class="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4" use:motionStagger={{ selector: '[data-motion-item]', y: 10, step: 0.06, amount: 0.2 }}>
 		{#each statistik as item (item.label)}
-			<div class="card-base px-3.5 py-3">
+			<div class="card-base px-3.5 py-3" data-motion-item>
 				<p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{item.label}</p>
-				<p class="mt-1 text-2xl font-extrabold tracking-tight tabular-nums">{angka(item.nilai)}</p>
+				<p class="mt-1 text-2xl font-extrabold tracking-tight tabular-nums" use:motionCount={{ value: item.nilai }}>{angka(item.nilai)}</p>
 				<p class="mt-0.5 text-[12px] text-muted">{item.ket}</p>
 			</div>
 		{/each}
 	</div>
 
 	<div class="mt-3 grid gap-3 lg:grid-cols-[1.15fr_0.85fr]">
-		<div class="card-base p-4 sm:p-5">
+		<div class="card-base min-w-0 p-4 sm:p-5" use:motionReveal>
 			<div class="flex flex-wrap items-start justify-between gap-2">
 				<div>
 					<h3 class="text-base font-bold">Kuota terbesar</h3>
@@ -212,7 +217,7 @@
 				{#each data.instansi as inst, i (inst.slug)}
 					<a href={`/formasi?instansi=${inst.slug}`} class="group block">
 						<div class="flex items-baseline justify-between gap-2">
-							<span class="truncate text-[13px] font-semibold text-ink group-hover:text-brand-deep">
+							<span class="min-w-0 truncate text-[13px] font-semibold text-ink group-hover:text-brand-deep">
 								{inst.nama}
 							</span>
 							<span class="shrink-0 text-[13px] font-bold tabular-nums">{angka(inst.kuota)}</span>
@@ -220,7 +225,8 @@
 						<div class="mt-1 h-2.5 overflow-hidden rounded-full bg-paper">
 							<div
 								class="bar-grow h-full rounded-full bg-gradient-to-r from-brand to-brand-strong"
-								style="width: {Math.max(1.5, (inst.kuota / kuotaMaks) * 100)}%; animation-delay: {i * 40}ms"
+								style="width: {Math.max(1.5, (inst.kuota / kuotaMaks) * 100)}%"
+								use:motionGrow={{ delay: i * 0.04 }}
 							></div>
 						</div>
 						<div class="mt-1 flex items-center justify-between gap-2 text-[11px] text-muted">
@@ -233,7 +239,7 @@
 		</div>
 
 		<div class="space-y-3">
-			<div class="card-base flex flex-col p-4 sm:p-5">
+			<div class="card-base flex min-w-0 flex-col p-4 sm:p-5" use:motionReveal>
 				<div>
 					<h3 class="text-base font-bold">Komposisi jenis formasi</h3>
 					<p class="mt-0.5 text-[13px] text-muted">Porsi dari jumlah formasi, bukan kursi.</p>
@@ -257,7 +263,7 @@
 						{/each}
 					</svg>
 					<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-						<span class="text-2xl font-extrabold leading-none tabular-nums">{angka(totalJenis)}</span>
+						<span class="text-2xl font-extrabold leading-none tabular-nums" use:motionCount={{ value: totalJenis }}>{angka(totalJenis)}</span>
 						<span class="mt-1 text-[11px] font-semibold uppercase tracking-wide text-muted">formasi</span>
 					</div>
 				</div>
@@ -281,7 +287,7 @@
 				</div>
 			</div>
 
-			<div class="card-base p-4 sm:p-5">
+			<div class="card-base min-w-0 p-4 sm:p-5" use:motionReveal>
 				<div class="flex items-center justify-between gap-3">
 					<div>
 						<h3 class="text-base font-bold">Cakupan data</h3>
@@ -295,6 +301,7 @@
 					<div
 						class="bar-grow h-full rounded-full bg-brand"
 						style="width: {data.ringkas.resmi.cakupan}%"
+						use:motionGrow
 					></div>
 				</div>
 				<p class="mt-2 text-[12px] leading-relaxed text-muted">
@@ -307,7 +314,7 @@
 		</div>
 	</div>
 
-	<div class="card-base mt-3 p-4 sm:p-5">
+	<div class="card-base mt-3 p-4 sm:p-5" use:motionReveal>
 		<div class="flex flex-wrap items-start justify-between gap-2">
 			<div>
 				<h3 class="text-base font-bold">Zona peluang</h3>
@@ -373,10 +380,11 @@
 			Lihat semua
 		</a>
 	</div>
-	<div class="mt-4 flex flex-wrap gap-2">
+	<div class="mt-4 flex flex-wrap gap-2" use:motionStagger={{ selector: '[data-motion-item]', y: 8, step: 0.035, amount: 0.2 }}>
 		{#each data.populer as j (j.s)}
 			<a
 				href="/formasi?jurusan={j.s}"
+				data-motion-item
 				class="chip transition hover:border-brand-line hover:bg-brand-soft hover:text-ink"
 			>
 				{j.n}
@@ -390,6 +398,7 @@
 	<a
 		href="/instansi"
 		class="card-base lift flex flex-wrap items-center justify-between gap-3 p-5 transition hover:border-brand-line hover:shadow-sm sm:flex-nowrap"
+		use:motionReveal
 	>
 		<div>
 			<h2 class="text-base font-bold">Mau lihat per instansi?</h2>

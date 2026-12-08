@@ -87,7 +87,17 @@
 
 	.bar-grow {
 		transform-origin: left;
-		animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	.radar-sweep {
+		background: conic-gradient(
+			from 0deg,
+			transparent 0deg 34deg,
+			rgba(47, 155, 70, 0.18) 58deg,
+			transparent 100deg
+		);
+		opacity: 0.55;
+		will-change: transform;
 	}
 
 	.panel-pop {
@@ -127,12 +137,6 @@
 		border-radius: 0.16em;
 		box-decoration-break: clone;
 		-webkit-box-decoration-break: clone;
-	}
-}
-
-@keyframes bar-grow {
-	from {
-		transform: scaleX(0);
 	}
 }
 

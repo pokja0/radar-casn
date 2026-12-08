@@ -162,10 +162,15 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 
 ### Animasi
 
-- Bar chart beranda tumbuh dengan `bar-grow`; kartu yang bisa diklik memakai
-  `lift` hanya pada perangkat ber-hover.
-- Panel filter memakai `panel-pop`; bottom bar perbandingan memakai
-  `bar-slide-up`.
+- Gunakan **Motion** (`motion`) lewat action di `src/lib/motion.ts`:
+  `motionReveal`, `motionStagger`, `motionPress`, `motionGrow`, `motionCount`,
+  dan `motionRadar`.
+- Bar chart, count-up, reveal section, stagger kartu, dan tombol tekan memakai
+  Motion; `bar-grow` hanya menyisakan `transform-origin`.
+- Panel filter tetap `panel-pop`; bottom bar perbandingan tetap `bar-slide-up`;
+  kartu memakai `lift` CSS hanya pada perangkat ber-hover.
+- Animasi halaman utama memakai fade 220 ms saat pathname berubah; filter
+  dengan pathname sama tidak memicu transisi ini.
 - Semua animasi dimatikan/dipercepat oleh aturan `prefers-reduced-motion`.
 
 ### Share & preview
