@@ -202,6 +202,9 @@ Dataset referensi lokal:
   menyembunyikan konten permanen bila JavaScript gagal.
 - **Animasi daftar memakai `{#key}` saat filter/halaman berubah.** Jangan
   membuat animasi yang menahan hasil baru atau mengubah posisi scroll.
+- **Unduhan adu formasi:** CSV dibuat di client; PNG memakai `html-to-image`.
+  Saat ekspor PNG, tabel sementara diperlebar dan inline style animasi baris
+  dibersihkan agar hasil tidak kosong; pulihkan style di `finally`.
 - **Error page ada di `+error.svelte`.** Jangan mengembalikan halaman error
   default tanpa branding/noindex.
 - **Rentang SKD lulus akhir dipisah per jenis formasi dan hybrid instansi.**

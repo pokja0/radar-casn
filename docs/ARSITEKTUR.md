@@ -173,6 +173,16 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
   dengan pathname sama tidak memicu transisi ini.
 - Semua animasi dimatikan/dipercepat oleh aturan `prefers-reduced-motion`.
 
+### Unduh adu formasi
+
+- `/bandingkan` menyediakan menu **Unduh**:
+  - **Tabel CSV** — satu baris per formasi, semua metrik dari `baris`.
+  - **Gambar PNG** — `html-to-image` mengekspor tabel penuh dengan `pixelRatio: 2`.
+- Sebelum ekspor PNG, tabel diperlebar sementara dan inline style animasi baris
+  dibersihkan; style dikembalikan di `finally`. Jangan mengekspor elemen yang
+  sedang `opacity: 0` karena hasilnya akan kosong.
+- Menu ditutup saat klik di luar; status unduhan diumumkan lewat `role="status"`.
+
 ### Share & preview
 
 - `ShareButton` memakai `navigator.share` bila tersedia; kalau tidak, menyalin

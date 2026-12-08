@@ -4,7 +4,6 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { motionStagger } from '#lib/motion';
 	import {
 		angka,
 		labelJenis,
@@ -30,6 +29,115 @@
 			goto(`/bandingkan?ids=${compare.ids.join(',')}`, { replaceState: true });
 		}
 	});
+
+	let menuUnduh = $state<HTMLDetailsElement | null>(null);
+	let sibukUnduh = $state<'png' | 'csv' | null>(null);
+	let pesanUnduh = $state('');
+	let timerUnduh: ReturnType<typeof setTimeout> | undefined;
+
+	$effect(() => {
+		if (!menuUnduh) return;
+		const tutup = (event: PointerEvent) => {
+			if (menuUnduh?.open && event.target instanceof Node && !menuUnduh.contains(event.target)) {
+				menuUnduh.open = false;
+			}
+		};
+		document.addEventListener('pointerdown', tutup, true);
+		return () => {
+			document.removeEventListener('pointerdown', tutup, true);
+			if (timerUnduh) clearTimeout(timerUnduh);
+		};
+	});
+
+	function kabariUnduh(teks: string) {
+		pesanUnduh = teks;
+		if (timerUnduh) clearTimeout(timerUnduh);
+		timerUnduh = setTimeout(() => {
+			pesanUnduh = '';
+			timerUnduh = undefined;
+		}, 2600);
+	}
+
+	function selCsv(value: string): string {
+		return `"${value.replaceAll('"', '""')}"`;
+	}
+
+	function unduhCsv() {
+		sibukUnduh = 'csv';
+		try {
+			const kepala = ['Formasi', ...baris.map((row) => row.label)];
+			const isi = data.items.map((item) => [
+				item.formasi.jabatan,
+				...baris.map((row) => {
+					const nilai = row.nilai(item);
+					const rincian = row.rincian?.(item);
+					return rincian ? `${nilai} (${rincian})` : nilai;
+				})
+			]);
+			const csv = [kepala, ...isi].map((row) => row.map(selCsv).join(',')).join('\r\n');
+			const blob = new Blob([`﻿${csv}`], { type: 'text/csv;charset=utf-8;' });
+			const url = URL.createObjectURL(blob);
+			const link = document.createElement('a');
+			link.href = url;
+			link.download = `radar-casn-adu-formasi-${new Date().toISOString().slice(0, 10)}.csv`;
+			link.click();
+			URL.revokeObjectURL(url);
+			kabariUnduh('CSV terunduh');
+		} catch {
+			kabariUnduh('Gagal membuat CSV');
+		} finally {
+			sibukUnduh = null;
+			if (menuUnduh) menuUnduh.open = false;
+		}
+	}
+
+	async function unduhPng() {
+		const tabel = document.getElementById('tabel-bandingkan');
+		if (!tabel) return;
+		sibukUnduh = 'png';
+		const gaya = tabel.style.cssText;
+		const barisAnimasi = [...tabel.querySelectorAll<HTMLElement>('[data-motion-item]')];
+		const gayaBaris = barisAnimasi.map((baris) => baris.style.cssText);
+		for (const baris of barisAnimasi) {
+			baris.style.opacity = '1';
+			baris.style.transform = 'none';
+		}
+		tabel.style.position = 'fixed';
+		tabel.style.left = '0';
+		tabel.style.top = '0';
+		tabel.style.zIndex = '9999';
+		tabel.style.width = 'max-content';
+		tabel.style.maxWidth = 'none';
+		tabel.style.maxHeight = 'none';
+		tabel.style.overflow = 'visible';
+		tabel.style.background = '#fbf8ec';
+		tabel.style.pointerEvents = 'none';
+		try {
+			await new Promise((resolve) => requestAnimationFrame(resolve));
+			const { toPng } = await import('html-to-image');
+			const dataUrl = await toPng(tabel, {
+				backgroundColor: '#fbf8ec',
+				cacheBust: true,
+				pixelRatio: 2,
+				width: tabel.scrollWidth,
+				height: tabel.scrollHeight
+			});
+			const link = document.createElement('a');
+			link.href = dataUrl;
+			link.download = `radar-casn-adu-formasi-${new Date().toISOString().slice(0, 10)}.png`;
+			link.click();
+			kabariUnduh('Gambar terunduh');
+		} catch {
+			kabariUnduh('Gagal membuat gambar');
+		} finally {
+			tabel.style.cssText = gaya;
+			barisAnimasi.forEach((baris, i) => {
+				baris.style.cssText = gayaBaris[i];
+			});
+			sibukUnduh = null;
+			if (menuUnduh) menuUnduh.open = false;
+		}
+	}
 
 	function hapus(id: number) {
 		compare.hapus(id);
@@ -146,6 +254,34 @@
 		</div>
 		{#if data.items.length > 0}
 			<div class="flex flex-wrap items-center gap-3">
+				<details bind:this={menuUnduh} class="relative">
+					<summary
+						class="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft [&::-webkit-details-marker]:hidden"
+					>
+						<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+							<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+						{sibukUnduh === 'png' ? 'Menyiapkan…' : sibukUnduh === 'csv' ? 'Menyiapkan…' : 'Unduh'}
+					</summary>
+					<div class="absolute right-0 z-50 mt-1 w-48 rounded-xl border border-line bg-surface p-1.5 shadow-xl">
+						<button
+							type="button"
+							onclick={unduhPng}
+							disabled={sibukUnduh !== null}
+							class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-ink hover:bg-paper disabled:opacity-50"
+						>
+							Gambar PNG
+						</button>
+						<button
+							type="button"
+							onclick={unduhCsv}
+							disabled={sibukUnduh !== null}
+							class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-ink hover:bg-paper disabled:opacity-50"
+						>
+							Tabel CSV
+						</button>
+					</div>
+				</details>
 				<ShareButton
 					title="Adu formasi CPNS 2026 — Radar CASN"
 					text={`Bandingkan ${data.items.length} formasi CPNS 2026 di Radar CASN.`}
@@ -153,6 +289,9 @@
 				<button type="button" onclick={bersihkan} class="text-sm font-semibold text-brand-deep hover:underline">
 					Hapus semua
 				</button>
+				{#if pesanUnduh}
+					<span class="text-[12px] font-semibold text-brand-deep" role="status">{pesanUnduh}</span>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -178,7 +317,7 @@
 			Hijau = angka paling menguntungkan untuk pelamar di baris itu.
 		</p>
 
-		<div class="mt-2 overflow-x-auto rounded-card border border-line bg-surface sm:mt-5">
+		<div id="tabel-bandingkan" class="mt-2 overflow-x-auto rounded-card border border-line bg-surface sm:mt-5">
 			<table class="w-full min-w-[760px] border-collapse text-left">
 				<thead>
 					<tr class="border-b border-line">
@@ -210,9 +349,9 @@
 						{/each}
 					</tr>
 				</thead>
-				<tbody use:motionStagger={{ selector: '[data-motion-item]', y: 6, step: 0.02, duration: 0.28, amount: 0.05 }}>
+				<tbody>
 					{#each baris as row (row.label)}
-						<tr class="border-b border-line last:border-0" data-motion-item>
+						<tr class="border-b border-line last:border-0">
 							<th scope="row" class="sticky left-0 z-10 bg-surface p-3 text-[13px] font-semibold text-muted">
 								{row.label}
 							</th>
