@@ -266,7 +266,7 @@
 		{ label: 'Est. rasio', nilai: (item) => rasio(item.formasi.estRasio), rincian: skenarioRasio, skor: (item) => item.formasi.estRasio, arah: 'rendah' },
 		{ label: 'Est. pendaftar', nilai: (item) => estimasi(item.formasi.estBase), rincian: (item) => `skenario ${rentangEstimasi(item.formasi.estLow, item.formasi.estHigh)}`, skor: (item) => item.formasi.estBase, arah: 'rendah' },
 		{ label: 'Keyakinan estimasi', nilai: (item) => item.formasi.keyakinan || '—' },
-		{ label: 'Lulusan lokal (≤35)', nilai: (item) => angka(item.detail.suplaiLokal) },
+		{ label: 'Lulusan lokal ≤35 thn', nilai: (item) => angka(item.detail.suplaiLokal) },
 		{ label: 'Kampus utama daerah', nilai: (item) => ringkasKampus(item.detail.kampusUtama) },
 		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax), skor: (item) => item.formasi.skdMin, arah: 'rendah' },
 		{ label: 'Median SKD 2024', nilai: (item) => angka(item.formasi.skdMed), skor: (item) => item.formasi.skdMed, arah: 'rendah' },
@@ -431,7 +431,7 @@
 							<th
 								scope="row"
 								class="sticky left-0 z-10 bg-surface p-3 text-[13px] font-semibold text-muted"
-								title={row.label === 'Lulusan lokal (≤35)' ? 'Jumlah lulusan PDDikti TA 2024 berusia maksimal 35 tahun di provinsi penempatan, dari prodi yang diterima formasi. Bukan jumlah pelamar.' : undefined}
+								title={row.label === 'Lulusan lokal ≤35 thn' ? 'Jumlah lulusan PDDikti TA 2024 berusia maksimal 35 tahun di provinsi penempatan, dari prodi yang diterima formasi. Bukan jumlah pelamar.' : undefined}
 							>
 								{row.label}
 							</th>
@@ -460,7 +460,7 @@
 		<div class="mt-3 flex items-start gap-2.5 rounded-lg border border-line bg-surface-2 p-3 text-[12px] leading-relaxed text-muted">
 			<span class="mt-0.5 shrink-0 rounded-full border border-brand-line bg-brand-soft px-2 py-0.5 font-bold text-brand-deep">≤35 th</span>
 			<p>
-				<strong class="text-ink">Lulusan lokal (≤35)</strong> adalah jumlah lulusan PDDikti TA 2024
+				<strong class="text-ink">Lulusan lokal ≤35 thn</strong> adalah jumlah lulusan PDDikti TA 2024
 				yang berusia maksimal 35 tahun di provinsi penempatan, dari program studi yang diterima
 				formasi. Ini <strong class="text-ink">bukan jumlah pelamar</strong> atau kuota.
 			</p>

@@ -175,7 +175,7 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 
 ### Unduh adu formasi
 
-Label **Lulusan lokal (≤35)** berarti lulusan PDDikti TA 2024 berusia maksimal
+Label **Lulusan lokal ≤35 thn** berarti lulusan PDDikti TA 2024 berusia maksimal
 35 tahun di provinsi penempatan, dari prodi yang diterima formasi—bukan jumlah
 pelamar. Keterangan ini tampil di bawah tabel perbandingan.
 

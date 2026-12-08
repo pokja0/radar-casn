@@ -207,7 +207,7 @@ Dataset referensi lokal:
   screenshot karena hasilnya raster/pecah.
 - **Ekspor PDF jangan mengambil style animasi.** Render dari data dan sanitasi
   karakter seperti `≈`, `≤`, `–`, `—` untuk font PDF.
-- **Label `Lulusan lokal (≤35)`** berarti lulusan PDDikti TA 2024 usia maksimal
+- **Label `Lulusan lokal ≤35 thn`** berarti lulusan PDDikti TA 2024 usia maksimal
   35 tahun di provinsi penempatan, bukan jumlah pelamar. Jangan hapus
   keterangannya dari halaman perbandingan.
 - **Error page ada di `+error.svelte`.** Jangan mengembalikan halaman error
