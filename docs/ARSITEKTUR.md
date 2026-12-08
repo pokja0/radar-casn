@@ -176,11 +176,11 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 ### Unduh adu formasi
 
 - `/bandingkan` menyediakan menu **Unduh**:
+  - **PDF** — `jspdf` + `jspdf-autotable`, A4 landscape, tabel vektor dan
+    kredit “Radar CASN by Pitu Labs”.
   - **Tabel CSV** — satu baris per formasi, semua metrik dari `baris`.
-  - **Gambar PNG** — `html-to-image` mengekspor tabel penuh dengan `pixelRatio: 2`.
-- Sebelum ekspor PNG, tabel diperlebar sementara dan inline style animasi baris
-  dibersihkan; style dikembalikan di `finally`. Jangan mengekspor elemen yang
-  sedang `opacity: 0` karena hasilnya akan kosong.
+- Karakter `≈`, `≤`, `–`, `—`, `…` disanitasi sebelum masuk PDF agar tidak
+  menjadi glyph rusak.
 - Menu ditutup saat klik di luar; status unduhan diumumkan lewat `role="status"`.
 
 ### Share & preview

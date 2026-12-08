@@ -31,7 +31,7 @@
 	});
 
 	let menuUnduh = $state<HTMLDetailsElement | null>(null);
-	let sibukUnduh = $state<'png' | 'csv' | null>(null);
+	let sibukUnduh = $state<'pdf' | 'csv' | null>(null);
 	let pesanUnduh = $state('');
 	let timerUnduh: ReturnType<typeof setTimeout> | undefined;
 
@@ -91,49 +91,125 @@
 		}
 	}
 
-	async function unduhPng() {
-		const tabel = document.getElementById('tabel-bandingkan');
-		if (!tabel) return;
-		sibukUnduh = 'png';
-		const gaya = tabel.style.cssText;
-		const barisAnimasi = [...tabel.querySelectorAll<HTMLElement>('[data-motion-item]')];
-		const gayaBaris = barisAnimasi.map((baris) => baris.style.cssText);
-		for (const baris of barisAnimasi) {
-			baris.style.opacity = '1';
-			baris.style.transform = 'none';
-		}
-		tabel.style.position = 'fixed';
-		tabel.style.left = '0';
-		tabel.style.top = '0';
-		tabel.style.zIndex = '9999';
-		tabel.style.width = 'max-content';
-		tabel.style.maxWidth = 'none';
-		tabel.style.maxHeight = 'none';
-		tabel.style.overflow = 'visible';
-		tabel.style.background = '#fbf8ec';
-		tabel.style.pointerEvents = 'none';
+	async function unduhPdf() {
+		sibukUnduh = 'pdf';
 		try {
-			await new Promise((resolve) => requestAnimationFrame(resolve));
-			const { toPng } = await import('html-to-image');
-			const dataUrl = await toPng(tabel, {
-				backgroundColor: '#fbf8ec',
-				cacheBust: true,
-				pixelRatio: 2,
-				width: tabel.scrollWidth,
-				height: tabel.scrollHeight
+			const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+				import('jspdf'),
+				import('jspdf-autotable')
+			]);
+			const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+			const lebar = doc.internal.pageSize.getWidth();
+			const tinggi = doc.internal.pageSize.getHeight();
+			const bersih = (teks: string) =>
+				teks
+					.replaceAll('≈', '~')
+					.replaceAll('≤', '<=')
+					.replaceAll('–', '-')
+					.replaceAll('—', '-')
+					.replaceAll('…', '...');
+			const tanggal = new Intl.DateTimeFormat('id-ID', {
+				day: 'numeric',
+				month: 'long',
+				year: 'numeric'
+			}).format(new Date());
+
+			doc.setProperties({
+				title: 'Radar CASN — Adu Formasi CPNS 2026',
+				author: 'Pitu Labs',
+				subject: 'Perbandingan formasi CPNS 2026'
 			});
-			const link = document.createElement('a');
-			link.href = dataUrl;
-			link.download = `radar-casn-adu-formasi-${new Date().toISOString().slice(0, 10)}.png`;
-			link.click();
-			kabariUnduh('Gambar terunduh');
+			doc.setFillColor(239, 234, 210);
+			doc.rect(0, 0, lebar, tinggi, 'F');
+			doc.setTextColor(43, 27, 19);
+			doc.setFont('helvetica', 'bold');
+			doc.setFontSize(18);
+			doc.text('Radar CASN', 14, 16);
+			doc.setFont('helvetica', 'normal');
+			doc.setFontSize(8);
+			doc.setTextColor(107, 87, 72);
+			doc.text('by Pitu Labs · Peta peluang formasi CPNS 2026', 14, 21);
+			doc.setFont('helvetica', 'bold');
+			doc.setFontSize(13);
+			doc.setTextColor(30, 107, 45);
+			doc.text('Adu Formasi CPNS 2026', 14, 31);
+			doc.setFont('helvetica', 'normal');
+			doc.setFontSize(8);
+			doc.setTextColor(107, 87, 72);
+			doc.text(`Dibuat ${tanggal} · ${data.items.length} formasi`, lebar - 14, 15, { align: 'right' });
+			doc.text('radar-casn.vercel.app', lebar - 14, 21, { align: 'right' });
+
+			const kepala = [
+				'Formasi',
+				...data.items.map((item) => `${bersih(item.formasi.jabatan)}\n${bersih(item.formasi.instansi)}`)
+			];
+			const isi = baris.map((row) => [
+				bersih(row.label),
+				...data.items.map((item) => bersih(row.nilai(item)))
+			]);
+
+			autoTable(doc, {
+				startY: 38,
+				head: [kepala],
+				body: isi,
+				theme: 'grid',
+				margin: { left: 14, right: 14 },
+				tableWidth: 'auto',
+				styles: {
+					font: 'helvetica',
+					fontSize: 6.7,
+					cellPadding: 1.5,
+					textColor: [43, 27, 19],
+					lineColor: [219, 209, 180],
+					lineWidth: 0.2,
+					overflow: 'linebreak'
+				},
+				headStyles: {
+					fillColor: [35, 124, 54],
+					textColor: [255, 255, 255],
+					fontSize: 7,
+					fontStyle: 'bold',
+					valign: 'middle'
+				},
+				bodyStyles: { valign: 'top' },
+				columnStyles: {
+					0: {
+						cellWidth: 27,
+						fontStyle: 'bold',
+						fillColor: [244, 238, 219]
+					}
+				},
+				didParseCell: (hook) => {
+					if (hook.section === 'body' && hook.column.index > 0) {
+						const row = baris[hook.row.index];
+						const item = data.items[hook.column.index - 1];
+						if (row && item && unggul(row, item)) {
+							hook.cell.styles.fillColor = [225, 240, 223];
+							hook.cell.styles.textColor = [30, 107, 45];
+						}
+					}
+				}
+			});
+
+			const totalHalaman = doc.getNumberOfPages();
+			for (let halaman = 1; halaman <= totalHalaman; halaman++) {
+				doc.setPage(halaman);
+				doc.setFont('helvetica', 'normal');
+				doc.setFontSize(7);
+				doc.setTextColor(107, 87, 72);
+				doc.text(
+					'Radar CASN by Pitu Labs · Data formasi: SSCASN BKN · Estimasi, bukan angka resmi BKN.',
+					14,
+					tinggi - 7
+				);
+				doc.text(`${halaman}/${totalHalaman}`, lebar - 14, tinggi - 7, { align: 'right' });
+			}
+
+			doc.save(`radar-casn-adu-formasi-${new Date().toISOString().slice(0, 10)}.pdf`);
+			kabariUnduh('PDF terunduh');
 		} catch {
-			kabariUnduh('Gagal membuat gambar');
+			kabariUnduh('Gagal membuat PDF');
 		} finally {
-			tabel.style.cssText = gaya;
-			barisAnimasi.forEach((baris, i) => {
-				baris.style.cssText = gayaBaris[i];
-			});
 			sibukUnduh = null;
 			if (menuUnduh) menuUnduh.open = false;
 		}
@@ -261,16 +337,16 @@
 						<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 							<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round" />
 						</svg>
-						{sibukUnduh === 'png' ? 'Menyiapkan…' : sibukUnduh === 'csv' ? 'Menyiapkan…' : 'Unduh'}
+						{sibukUnduh ? 'Menyiapkan…' : 'Unduh'}
 					</summary>
 					<div class="absolute right-0 z-50 mt-1 w-48 rounded-xl border border-line bg-surface p-1.5 shadow-xl">
 						<button
 							type="button"
-							onclick={unduhPng}
+							onclick={unduhPdf}
 							disabled={sibukUnduh !== null}
 							class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-ink hover:bg-paper disabled:opacity-50"
 						>
-							Gambar PNG
+							PDF
 						</button>
 						<button
 							type="button"
