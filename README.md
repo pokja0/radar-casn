@@ -71,17 +71,18 @@ bun run build
 bun run preview
 ```
 
-## Ikon PWA
+## Identitas visual dan ikon PWA
 
-Ganti `static/pitulabs-icon.png` (dan `static/pitulabs-logo.png` untuk footer)
-lalu:
+Radar CASN memakai lencana 7 node dan wordmark horizontal arang Pitu Labs.
+Pemakaian warna, tipografi, dan animasi dicatat di [panduan desain](design.md).
+Setelah memperbarui `static/pitulabs-icon.png`, jalankan perintah berikut.
 
 ```bash
 bun run build:icons
 ```
 
-Menghasilkan favicon, ikon 192/512, maskable, dan apple-touch-icon dari logo
-Pitu Labs.
+Perintah ini menghasilkan favicon, ikon 192/512, maskable, dan apple-touch-icon.
+`static/pitulabs-logo.png` menampung wordmark untuk footer dan halaman Tentang.
 
 ## Deploy ke Vercel
 

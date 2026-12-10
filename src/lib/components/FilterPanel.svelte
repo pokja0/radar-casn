@@ -31,8 +31,8 @@
 	};
 </script>
 
-<div class="space-y-4">
-	<div class="flex items-center justify-between">
+<div class="space-y-3">
+	<div class="flex flex-wrap items-center justify-between gap-1 border-b border-line pb-3">
 		<h2 class="text-base font-bold">
 			Filter
 			{#if jumlahAktif > 0}
@@ -42,7 +42,7 @@
 			{/if}
 		</h2>
 		{#if jumlahAktif > 0}
-			<button type="button" onclick={onreset} class="text-[13px] font-semibold text-brand-deep hover:underline">
+			<button type="button" onclick={onreset} class="inline-flex min-h-8 items-center text-sm font-semibold text-brand-deep underline-offset-4 hover:underline">
 				Bersihin filter
 			</button>
 		{/if}
@@ -52,7 +52,7 @@
 		<label for={`${idPrefix}-provinsi`} class="field-label">Provinsi penempatan</label>
 		<select
 			id={`${idPrefix}-provinsi`}
-			class="select-field"
+			class="select-field appearance-auto text-sm"
 			value={q.provinsi ?? ''}
 			onchange={(event) => onchange('provinsi', event.currentTarget.value)}
 		>
@@ -67,7 +67,7 @@
 		<label for={`${idPrefix}-jenis`} class="field-label">Jenis formasi</label>
 		<select
 			id={`${idPrefix}-jenis`}
-			class="select-field"
+			class="select-field appearance-auto text-sm"
 			value={q.jenis ?? ''}
 			onchange={(event) => onchange('jenis', event.currentTarget.value)}
 		>
@@ -82,7 +82,7 @@
 		<label for={`${idPrefix}-jenjang`} class="field-label">Jenjang jurusan</label>
 		<select
 			id={`${idPrefix}-jenjang`}
-			class="select-field"
+			class="select-field appearance-auto text-sm"
 			value={q.jenjang ?? ''}
 			onchange={(event) => onchange('jenjang', event.currentTarget.value)}
 		>
@@ -91,14 +91,14 @@
 				<option value={jenjang}>{jenjang}</option>
 			{/each}
 		</select>
-		<p class="mt-1 text-[12px] text-muted">Berlaku buat formasi yang menerima minimal satu jurusan di jenjang ini.</p>
+		<p class="mt-1 text-sm leading-relaxed text-muted">Berlaku buat formasi yang menerima minimal satu jurusan di jenjang ini.</p>
 	</div>
 
 	<div>
 		<label for={`${idPrefix}-rumpun`} class="field-label">Rumpun jurusan</label>
 		<select
 			id={`${idPrefix}-rumpun`}
-			class="select-field"
+			class="select-field appearance-auto text-sm"
 			value={q.rumpun ?? ''}
 			onchange={(event) => onchange('rumpun', event.currentTarget.value)}
 		>

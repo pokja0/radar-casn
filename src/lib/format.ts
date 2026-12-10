@@ -87,24 +87,21 @@ export function rupiahSingkat(value: number | null | undefined): string {
 	return `Rp${angka(value)}`;
 }
 
-export const zonaMeta: Record<Zona, { label: string; singkat: string; kelas: string; dot: string }> = {
+export const zonaMeta: Record<Zona, { label: string; singkat: string; kelas: string }> = {
 	tinggi: {
 		label: 'Peluang tinggi',
 		singkat: 'Peluang tinggi',
-		kelas: 'border-brand-line bg-brand-soft text-brand-deep',
-		dot: 'bg-brand'
+		kelas: 'border-peluang-line bg-peluang-soft text-peluang'
 	},
 	sedang: {
 		label: 'Persaingan sedang',
 		singkat: 'Sedang',
-		kelas: 'border-ochre-line bg-ochre-soft text-ochre',
-		dot: 'bg-ochre'
+		kelas: 'border-ochre-line bg-ochre-soft text-ochre'
 	},
 	ketat: {
 		label: 'Waspada kuota/lokasi',
 		singkat: 'Waspada',
-		kelas: 'border-brick-line bg-brick-soft text-brick',
-		dot: 'bg-brick'
+		kelas: 'border-brick-line bg-brick-soft text-brick'
 	}
 };
 

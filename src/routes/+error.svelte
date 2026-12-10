@@ -15,21 +15,23 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<div class="container-page flex min-h-[60vh] flex-col items-center justify-center py-16 text-center">
-	<img
-		src="/pitulabs-icon.png"
-		alt="Pitu Labs"
-		width="64"
-		height="64"
-		class="h-16 w-16 rounded-2xl bg-surface-2 object-contain p-2"
-	/>
-	<p class="mt-5 text-sm font-bold uppercase tracking-[0.14em] text-muted">
-		{page.status || 500}
-	</p>
-	<h1 class="mt-1 text-3xl font-extrabold tracking-tight">{judul}</h1>
-	<p class="mt-2 max-w-sm text-base leading-relaxed text-muted">{pesan}</p>
-	<div class="mt-6 flex flex-wrap justify-center gap-2">
-		<a href="/formasi" class="btn-primary text-sm">Cari formasi</a>
-		<a href="/" class="btn-secondary text-sm">Kembali ke beranda</a>
-	</div>
+<div class="container-page py-8 sm:py-14">
+	<section class="grid items-start gap-4 rounded-card bg-surface-2 p-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-7 sm:p-8" aria-labelledby="judul-error">
+		<img
+			src="/pitulabs-icon.png"
+			alt="Pitu Labs"
+			width="64"
+			height="64"
+			class="size-14 object-contain sm:col-start-2 sm:row-start-1 sm:size-16"
+		/>
+		<div class="min-w-0 sm:col-start-1 sm:row-start-1">
+			<h1 id="judul-error" class="page-title [overflow-wrap:break-word]">{judul}</h1>
+			<p class="page-intro mt-2 max-w-[55ch]">{pesan}</p>
+			<div class="mt-5 flex flex-wrap gap-2">
+				<a href="/formasi" class="btn-primary">Cari formasi</a>
+				<a href="/" class="btn-secondary">Kembali ke beranda</a>
+			</div>
+			<p class="mt-4 text-sm text-muted">Kode {page.status || 500}</p>
+		</div>
+	</section>
 </div>

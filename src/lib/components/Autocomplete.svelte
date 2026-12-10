@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Fuse from 'fuse.js';
 	import { onMount } from 'svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import type { Jurusan, Wilayah } from '#lib/types';
 
 	interface Opsi {
@@ -159,17 +160,10 @@
 
 <div class="relative">
 	<div class="relative">
-		<svg
-			viewBox="0 0 24 24"
-			class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.8"
-			aria-hidden="true"
-		>
-			<circle cx="11" cy="11" r="7" />
-			<path d="m16.5 16.5 4 4" stroke-linecap="round" />
-		</svg>
+		<Icon
+			nama={tipe === 'jurusan' ? 'jurusan' : 'lokasi'}
+			class="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-brand"
+		/>
 		<input
 			{id}
 			type="text"
@@ -184,7 +178,7 @@
 			spellcheck="false"
 			inputmode="search"
 			enterkeyhint="search"
-			class="w-full rounded-xl border border-line bg-surface py-3 pl-10 pr-10 text-base text-ink placeholder:text-muted/70 focus:border-brand-line focus:outline-none"
+			class="w-full rounded-control border border-field-line bg-surface py-3 pl-10 pr-10 text-base text-ink placeholder:text-muted focus:border-brand-deep"
 			placeholder={placeholder ?? (tipe === 'jurusan' ? 'Ketik jurusan…' : 'Ketik kota/kabupaten…')}
 			bind:this={inputEl}
 			defaultValue={label}
@@ -207,7 +201,7 @@
 			<button
 				type="button"
 				onclick={bersihkan}
-				class="absolute right-2.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
+				class="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
 				aria-label="Hapus pilihan"
 			>
 				<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -221,7 +215,7 @@
 		<div
 			id="{id}-list"
 			role="listbox"
-			class="absolute z-40 mt-1.5 max-h-[min(22rem,60vh)] w-full overflow-auto overscroll-contain rounded-xl border border-line bg-surface py-1 shadow-xl"
+			class="absolute z-40 mt-1.5 max-h-[min(22rem,60vh)] w-full overflow-auto overscroll-contain rounded-control border border-field-line bg-surface py-1"
 		>
 			{#if memuat}
 				<p class="px-3 py-2 text-sm text-muted">Sebentar, lagi dimuat…</p>
@@ -239,7 +233,7 @@
 						onmousedown={(event) => event.preventDefault()}
 						onpointerdown={(event) => event.preventDefault()}
 						onclick={() => pilih(opsi)}
-						class="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-base transition {i === aktif
+						class="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-base transition-colors {i === aktif
 							? 'bg-brand-soft'
 							: 'hover:bg-paper'}"
 					>

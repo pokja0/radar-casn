@@ -10,91 +10,88 @@
 	path="/tentang"
 />
 
-<div class="container-page py-5 sm:py-7">
-	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
-		<a href="/" class="hover:text-ink">Beranda</a>
-		<span class="px-1.5">/</span>
-		<span class="text-ink">Tentang</span>
-	</nav>
-
-	<div class="mt-2 flex flex-wrap items-center gap-4">
-		<img
-			src="/pitulabs-logo.png"
-			alt="Pitu Labs"
-			width="868"
-			height="782"
-			class="aspect-[868/782] h-20 w-auto"
-		/>
-		<div class="hidden h-12 w-px bg-line sm:block"></div>
-		<div>
-			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{site.name}</h1>
-			<p class="text-sm font-semibold uppercase tracking-[0.14em] text-muted">
-				Produk Pitu Labs · CPNS 2026
-			</p>
+<div class="container-page py-6 sm:py-10">
+	<header class="border-b border-line pb-6 sm:pb-9">
+		<nav class="text-sm text-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-ink hover:underline">Beranda</a>
+			<span class="px-1.5" aria-hidden="true">/</span>
+			<span class="text-ink" aria-current="page">Tentang</span>
+		</nav>
+		<div class="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:mt-7">
+			<div class="min-w-0">
+				<h1 class="font-heading text-4xl leading-tight font-black tracking-tight [overflow-wrap:break-word] sm:text-6xl">
+					{site.name}
+				</h1>
+				<p class="page-intro mt-2">Produk Pitu Labs untuk formasi CPNS 2026.</p>
+			</div>
+			<img
+				src="/pitulabs-logo.png"
+				alt="Pitu Labs"
+				width="1600"
+				height="431"
+				class="col-start-2 h-auto w-24 object-contain sm:w-36"
+			/>
 		</div>
-	</div>
+	</header>
 
-	<div class="mt-6 grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start">
-		<div class="space-y-4">
-			<section class="card-base p-5">
-				<h2 class="text-base font-bold">Kenapa kami bikin ini?</h2>
-				<p class="mt-2 text-sm leading-relaxed text-muted">
-					Milih formasi CPNS tuh seringnya cuma nebak. Radar CASN bikin keputusan itu
-					lebih terukur: berapa kursinya, seberapa ketat menurut histori, skor SKD acuannya,
-					dan seberapa jauh lokasi penempatan dari rumah.
+	<div class="grid gap-8 pt-7 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,0.45fr)] lg:gap-12 lg:pt-9">
+		<article class="min-w-0">
+			<section>
+				<h2 class="text-xl font-extrabold tracking-tight sm:text-2xl">Kenapa kami bikin ini?</h2>
+				<p class="mt-3 max-w-[65ch] text-base leading-relaxed text-muted">
+					Milih formasi CPNS tuh seringnya cuma nebak. Radar CASN bantu kamu membandingkan
+					kuota, <a href="/tentang-data" class="font-semibold text-brand-deep underline underline-offset-2">estimasi persaingan</a>
+					berdasarkan histori, dan skor SKD acuan. Kamu juga bisa mengurutkan formasi dari
+					lokasi penempatan terdekat.
 				</p>
-				<p class="mt-2 text-sm leading-relaxed text-muted">
+				<p class="mt-3 max-w-[65ch] text-base leading-relaxed text-muted">
 					Radar CASN dikembangkan <strong class="text-ink">Pitu Labs</strong> dari data
 					formasi SSCASN BKN dan pengumuman resmi instansi. Data yang kami tampilkan tidak
-					memuat identitas pelamar; semuanya agregat Non-PII.
+					memuat identitas pelamar. Semuanya agregat Non-PII.
 				</p>
 			</section>
 
-			<section class="card-base p-5">
-				<h2 class="text-base font-bold">Prinsip</h2>
-				<ul class="mt-2 space-y-2 text-sm text-muted">
-					<li class="flex gap-2"><span class="text-brand-deep">•</span> Tunjukkan angka apa adanya, termasuk kalau cakupannya belum 100%.</li>
-					<li class="flex gap-2"><span class="text-brand-deep">•</span> Setiap estimasi dikasih label dan dijelasin metodenya.</li>
-					<li class="flex gap-2"><span class="text-brand-deep">•</span> Nggak ada data pribadi, nggak ada akun, nggak ada iklan.</li>
-					<li class="flex gap-2"><span class="text-brand-deep">•</span> Selalu arahin ke pengumuman resmi SSCASN BKN.</li>
+			<section class="mt-7 border-t border-line pt-6">
+				<h2 class="text-xl font-extrabold tracking-tight sm:text-2xl">Prinsip</h2>
+				<ul class="mt-3 max-w-[65ch] list-disc space-y-2 ps-5 text-base leading-relaxed text-muted marker:text-brand">
+					<li>Tunjukkan angka apa adanya, termasuk kalau cakupannya belum 100%.</li>
+					<li>Setiap estimasi dikasih label dan dijelasin metodenya.</li>
+					<li>Nggak ada data pribadi, nggak ada akun, nggak ada iklan.</li>
+					<li>Selalu arahin ke pengumuman resmi SSCASN BKN.</li>
 				</ul>
 			</section>
 
-			<section class="card-base p-5">
-				<h2 class="text-base font-bold">Ikuti Pitu Labs</h2>
-				{#if socialsConfigured}
-					<p class="mt-2 text-sm text-muted">Konten singkat, update data, dan tips milih formasi.</p>
-					<div class="mt-3"><SocialLinks /></div>
-				{:else}
-					<p class="mt-2 text-sm leading-relaxed text-muted">
-						Tautan Instagram dan YouTube belum diatur.
-					</p>
-				{/if}
+			<section class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+				<div>
+					<h2 class="text-xl font-extrabold tracking-tight sm:text-2xl">Ikuti Pitu Labs</h2>
+					{#if socialsConfigured}
+						<p class="mt-2 text-base leading-relaxed text-muted">Konten singkat, update data, dan tips milih formasi.</p>
+					{:else}
+						<p class="mt-2 text-base leading-relaxed text-muted">Tautan Instagram dan YouTube belum diatur.</p>
+					{/if}
+				</div>
+				{#if socialsConfigured}<SocialLinks />{/if}
 			</section>
-		</div>
+		</article>
 
-		<aside class="space-y-3">
-			<div class="card-base p-4">
-				<p class="text-[12px] font-semibold uppercase tracking-wide text-muted">Tautan</p>
-				<ul class="mt-2 space-y-2 text-sm">
-					<li><a class="text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi data</a></li>
-					<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
-					<li><a class="text-ink hover:text-brand-deep" href="/instansi">Kenalan sama instansi</a></li>
-					<li>
-						<a class="text-ink hover:text-brand-deep" href="/tentang-data#sumber">
-							Sumber pengumuman resmi
-						</a>
-					</li>
+		<aside class="min-w-0 lg:border-s lg:border-line lg:ps-7">
+			<nav aria-labelledby="tautan-tentang">
+				<h2 id="tautan-tentang" class="text-base font-bold">Tautan</h2>
+				<ul class="mt-2 divide-y divide-line border-y border-line text-base">
+					<li><a class="block py-3 text-ink hover:text-brand-deep hover:underline" href="/tentang-data">Sumber & metodologi data</a></li>
+					<li><a class="block py-3 text-ink hover:text-brand-deep hover:underline" href="/formasi">Cari formasi</a></li>
+					<li><a class="block py-3 text-ink hover:text-brand-deep hover:underline" href="/instansi">Kenalan sama instansi</a></li>
+					<li><a class="block py-3 text-ink hover:text-brand-deep hover:underline" href="/tentang-data#sumber">Sumber pengumuman resmi</a></li>
 				</ul>
-			</div>
+			</nav>
 
-			<div class="rounded-card border border-brand-line/40 bg-brand-soft/60 p-4">
-				<p class="text-sm font-bold">Bukan situs resmi</p>
-				<p class="mt-1 text-[13px] leading-relaxed text-muted">
+			<section class="mt-5 rounded-card bg-surface-2 p-4">
+				<h2 class="text-base font-bold">Bukan situs resmi</h2>
+				<p class="mt-1 text-sm leading-relaxed text-muted">
 					Radar CASN nggak berafiliasi dengan BKN atau instansi mana pun. Info resmi
 					ada di sscasn.bkn.go.id.
 				</p>
-			</div>
+			</section>
 		</aside>
 	</div>
 </div>

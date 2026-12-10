@@ -153,9 +153,9 @@
 		}}
 	>
 		<summary
-			class="select-field flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden"
+			class="select-field flex min-h-12 cursor-pointer list-none items-center justify-between gap-1.5 px-2 text-sm sm:px-3 sm:text-base [&::-webkit-details-marker]:hidden"
 		>
-			<span class={pilihan.length ? 'font-semibold text-ink' : 'text-muted'}>
+			<span class="min-w-0 truncate {pilihan.length ? 'font-semibold text-ink' : 'text-muted'}">
 				{pilihan.length ? `${pilihan.length} dipilih` : placeholder}
 			</span>
 			<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -164,10 +164,10 @@
 		</summary>
 
 		{#if terbuka}
-		<div class="panel-pop absolute z-50 mt-1 w-full rounded-xl border border-line bg-surface p-2 shadow-xl">
+		<div class="panel-pop absolute z-50 mt-1 w-max max-w-64 min-w-full rounded-card border border-line bg-surface p-2 shadow-md max-sm:in-[.select-end]:right-0">
 			<input
 				type="search"
-				class="mb-1.5 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink focus:border-brand-strong focus:outline-none"
+				class="mb-1.5 min-h-10 w-full rounded-control border border-field-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted focus:border-brand-deep"
 				placeholder={searchLabel}
 				bind:value={query}
 			/>
@@ -178,14 +178,14 @@
 						role="checkbox"
 						aria-checked={pilihan.includes(opsi.value)}
 						onclick={() => toggle(opsi.value)}
-						class="flex w-full items-start gap-2 rounded-lg px-2 py-2 text-left text-sm transition hover:bg-paper"
+						class="flex min-h-10 w-full items-start gap-2 rounded-control px-2 py-2 text-left text-sm transition-colors hover:bg-paper"
 					>
 						<span
 							class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border {pilihan.includes(
 								opsi.value
 							)
-								? 'border-brand-strong bg-brand-strong text-white'
-								: 'border-line bg-surface'}"
+								? 'border-brand-strong bg-brand-strong text-accent-ink'
+								: 'border-field-line bg-surface'}"
 						>
 							{#if pilihan.includes(opsi.value)}
 								<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
@@ -194,7 +194,7 @@
 							{/if}
 						</span>
 						<span class="min-w-0">
-							<span class="block leading-snug text-ink">{opsi.label}</span>
+							<span class="block wrap-break-word leading-snug text-ink">{opsi.label}</span>
 							{#if opsi.detail}
 								<span class="block text-[12px] text-muted">{opsi.detail}</span>
 							{/if}
@@ -213,7 +213,7 @@
 
 			<div class="mt-1.5 flex items-center justify-between border-t border-line pt-1.5">
 				{#if pilihan.length > 0}
-					<button type="button" onclick={() => jadwalkan([])} class="px-2 py-1 text-[12px] font-semibold text-muted hover:text-ink">
+					<button type="button" onclick={() => jadwalkan([])} class="min-h-8 px-2 py-1 text-sm font-semibold text-muted hover:text-ink">
 						Bersihkan
 					</button>
 				{:else}
@@ -222,7 +222,7 @@
 				<button
 					type="button"
 					onclick={selesai}
-					class="px-2 py-1 text-[12px] font-semibold text-brand-deep hover:underline"
+					class="min-h-8 px-2 py-1 text-sm font-semibold text-brand-deep hover:underline"
 				>
 					Selesai
 				</button>
@@ -234,7 +234,7 @@
 	{#if pilihan.length > 0}
 		<div class="mt-1.5 flex flex-wrap gap-1.5">
 			{#each pilihan as value (value)}
-				<span class="chip chip-active">
+				<span class="chip chip-active max-w-full wrap-anywhere">
 					{labelByValue.get(value) ?? value}
 					<button
 						type="button"

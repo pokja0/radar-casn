@@ -9,7 +9,7 @@
 				href={site.socials.instagram}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:border-brand-line hover:text-ink"
+				class="flex size-10 items-center justify-center rounded-control border border-field-line bg-surface text-ink transition-colors hover:bg-ochre-soft"
 				aria-label="Instagram Pitu Labs"
 			>
 				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -24,7 +24,7 @@
 				href={site.socials.youtube}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:border-brand-line hover:text-ink"
+				class="flex size-10 items-center justify-center rounded-control border border-field-line bg-surface text-ink transition-colors hover:bg-ochre-soft"
 				aria-label="YouTube Pitu Labs"
 			>
 				<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

@@ -69,7 +69,7 @@
 	onclick={bagikan}
 	use:motionPress
 	aria-busy={sedang}
-	class="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft disabled:cursor-wait disabled:opacity-60 {kompak
+	class="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-control border border-field-line bg-surface px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink transition-colors hover:bg-ochre-soft disabled:cursor-wait disabled:opacity-60 {kompak
 		? 'px-2.5'
 		: ''}"
 	aria-label={pesan || label}

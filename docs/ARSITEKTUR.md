@@ -169,9 +169,9 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 
 ### Animasi
 
-- Action **GSAP** di `src/lib/motion.ts` menangani timeline hero dan radar,
-  pertumbuhan bar dan donut, animasi angka, kemunculan kartu, dan respons tombol.
-  `IntersectionObserver` memulai animasi saat elemen masuk viewport.
+- Action **GSAP** di `src/lib/motion.ts` menangani sapuan radar, pertumbuhan
+  batang grafik, kemunculan hasil, dan respons tombol. `IntersectionObserver`
+  memulai sapuan dan grafik satu kali saat elemen masuk viewport.
 - Panel filter tetap `panel-pop`; bottom bar perbandingan tetap `bar-slide-up`;
   kartu memakai `lift` CSS hanya pada perangkat ber-hover.
 - Animasi perpindahan halaman berlangsung 240 ms saat pathname berubah.
@@ -389,8 +389,10 @@ Manual sebelum publikasi:
 
 ## 7. Logo dan sosial media
 
-1. Logo resmi ada di `static/pitulabs-icon.png` (ikon 7 node) dan
-   `static/pitulabs-logo.png` (wordmark transparan).
+1. Header, halaman offline, dan landing arsip memakai lencana 7 node arang dari
+   `static/pitulabs-icon.png`. Footer dan halaman Tentang memakai wordmark
+   horizontal arang dari `static/pitulabs-logo.png`. Aset bersumber dari
+   `../Pitulabs/Logo`.
 2. Jalankan `bun run build:icons` untuk menghasilkan favicon, 192/512,
    maskable, dan apple-touch-icon dari ikon Pitu Labs.
 3. Isi URL di `src/lib/site.ts` (Instagram `@pitulabs` sudah terisi):
@@ -416,23 +418,30 @@ socials: {
 - JS client terbesar ±54 KB (Fuse.js + runtime SvelteKit), CSS ±39 KB.
 - Font Plus Jakarta Sans di-self-host (satu berkas woff2 ±27 KB).
 - Autocomplete dimuat saat fokus, bukan saat first paint.
-- Hasil Lighthouse mobile lokal: 100 performance, 100 accessibility,
-  100 best practices, 100 SEO pada halaman utama, formasi, detail, instansi,
-  dan bandingkan.
+- Uji Lighthouse mobile lokal pada 11 Desember 2026 menghasilkan skor 100
+  untuk performa, aksesibilitas, praktik terbaik, dan SEO di beranda, formasi,
+  detail formasi, instansi, dan bandingkan.
 
-## 9. Palet warna
+## 9. Palet krim, beige, dan merah
 
 | Token | Nilai | Pemakaian |
 |---|---|---|
-| `--color-paper` | `#FFFAF1` | Latar vanila muda |
-| `--color-surface-2` | `#F8F1E0` | Bidang vanila pendamping |
-| `--color-ink` | `#4C3735` | Judul dan teks utama |
-| `--color-brand` | `#E3865A` | Bentuk, titik dan grafik apricot |
-| `--color-brand-strong` | `#A84E2A` | Tombol utama dan sorotan terakota |
-| `--color-brand-deep` | `#843C22` | Tautan dan hover tombol |
-| `--color-brand-soft` | `#F7D8C3` | Bidang apricot muda |
+| `--color-paper` | `#FFFAF0` | Latar situs dan landing arsip |
+| `--color-surface` | `#FFFAF0` | Bidang baca dan kontrol |
+| `--color-cream` | `#FFF4E2` | Bidang radar, filter, dan footer |
+| `--color-surface-2` | `#FBF0DB` | Bidang pendamping |
+| `--color-field` | `#F3DFC0` | Panel hangat dan sorotan perbandingan |
+| `--color-beige` | `#E2C29A` | Bidang aksen dan sorotan data |
+| `--color-ink` | `#232527` | Judul, angka, dan teks utama |
+| `--color-muted` | `#564638` | Teks pendamping |
+| `--color-brand-strong` | `#E8101E` | Tombol utama dengan teks putih dan sorotan pada pencarian serta grafik |
+| `--color-brand-deep` | `#A4131C` | Tautan dan hover tombol |
 
-Palet, Noto Sans 900, dan Playfair Display mengikuti panduan visual Pitu Labs.
-Token dasar di `src/lib/identitas.css` dipakai situs dan landing arsip. Warna status di
-`src/app.css` dipakai bersama label teks. Latar ikon PWA dan `theme-color`
-memakai vanila muda.
+Token dasar di `src/lib/identitas.css` dipakai situs dan landing arsip. Status
+memakai warna dan label teks. Ikon PWA memakai latar krim. `theme-color` dan
+`background_color` PWA memakai gading.
+Ikon fungsi berbagi komponen `src/lib/components/Icon.svelte`. Judul beranda
+pasangkan Noto Sans 900 dengan satu baris Playfair Display Italic berwarna
+arang. Radar dan bidang diagonal berada di lapisan dekoratif terpisah dari
+formulir, sehingga daftar saran tetap bisa keluar dari panel. Sistem visual
+dan alasan pemilihan warna ada di `design.md`.
