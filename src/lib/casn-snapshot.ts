@@ -26,7 +26,7 @@ export interface CasnSnapshot {
 }
 
 export const casnSnapshot = {
-	"generatedAt": "2026-12-07 19:18:28 WITA",
+	"generatedAt": "2026-12-11 06:05:30 WITA",
 	"syncedAt": "2026-12-10",
 	"source": "Portal SSCASN BKN & pengumuman resmi instansi",
 	"live": {
