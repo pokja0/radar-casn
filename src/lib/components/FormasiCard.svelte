@@ -40,7 +40,12 @@
 			<p class="mt-1 text-sm font-semibold text-muted">{item.instansi}</p>
 			<p class="mt-1 flex items-start gap-1.5 text-sm leading-relaxed text-muted">
 				<Icon nama="lokasi" class="mt-0.5 size-4 shrink-0 text-brand" />
-				<span class="min-w-0 wrap-break-word">{lokasiTeks}</span>
+				<span class="min-w-0 wrap-break-word">
+					{lokasiTeks}
+					{#if item.jarak != null && item.geoSumber === 'instansi'}
+						<span class="text-[12px] font-medium whitespace-nowrap text-ochre" title="Lokasi penempatan tidak terbaca, jadi urutan jarak memakai kantor pusat instansi.">· titik perkiraan</span>
+					{/if}
+				</span>
 			</p>
 		</div>
 
@@ -51,13 +56,15 @@
 			</div>
 			<div>
 				<dt class="font-medium text-muted">
-					Rasio <a href="/tentang-data" class="underline decoration-brand-line underline-offset-4 hover:text-brand-deep" aria-label="Cara menghitung rasio estimasi">estimasi</a>
+					<a href="/tentang-data#estimasi" class="underline decoration-brand-line underline-offset-4 hover:text-brand-deep" title="Proyeksi pelamar per kursi saat pendaftaran ditutup, diperbarui dengan data pelamar BKN">Proyeksi rasio</a>
 				</dt>
 				<dd class="mt-1 text-base font-bold text-ink">{rasio(item.estRasio)}</dd>
 			</div>
 			<div>
 				<dt class="font-medium text-muted" title="Rentang nilai SKD peserta yang lulus akhir 2024 pada jenis formasi ini">SKD lulus</dt>
-				<dd class="mt-1 text-base font-bold text-ink">{rentangSkd(item.skdMin, item.skdMax)}</dd>
+				<dd class="mt-1 text-base font-bold text-ink">
+					{rentangSkd(item.skdMin, item.skdMax)}{#if item.skdN != null && item.skdN < 5}<span class="ms-0.5 text-[12px] font-semibold text-ochre" title="Data tipis: hanya {item.skdN} peserta lulus akhir 2024 sebagai acuan">*</span>{/if}
+				</dd>
 			</div>
 		</dl>
 	</div>

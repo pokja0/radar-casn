@@ -1,0 +1,319 @@
+{
+ "keterangan": "Rekap pelamar CPNS 2026 per instansi yang dirilis BKN (Instagram @bkngoidofficial), dikutip media. 'pelamar' = akun yang sudah memilih formasi; 'submit' = sudah menyelesaikan pendaftaran. Tambahkan rilis baru ke array 'rilis' lalu jalankan `node scripts/build-estimasi-bayes.mjs`.",
+ "jadwal": {
+  "buka": "2026-11-27T00:00:00+07:00",
+  "tutup": "2026-12-21T23:59:00+07:00"
+ },
+ "rilis": [
+  {
+   "waktu": "2026-12-01T12:00:00+07:00",
+   "totalPelamar": 297061,
+   "totalSubmit": 65389,
+   "sumber": "https://bukamata.id/cpns-2026-sampai-kapan-pendaftaran-ditutup-21-desember-cek-jadwal-lengkap-dan-jumlah-pelamar/",
+   "instansi": {
+    "Kementerian Kehutanan": {
+     "pelamar": 54657,
+     "submit": 13281
+    },
+    "Kementerian Hukum": {
+     "pelamar": 46526,
+     "submit": 14292
+    },
+    "Kementerian Hak Asasi Manusia": {
+     "pelamar": 32669,
+     "submit": 9430
+    },
+    "Badan Pemeriksa Keuangan": {
+     "pelamar": 21658,
+     "submit": 4308
+    },
+    "Kementerian Koperasi": {
+     "pelamar": 21476,
+     "submit": 6152
+    },
+    "Badan Pengawasan Keuangan dan Pembangunan": {
+     "pelamar": 20251,
+     "submit": 5623
+    },
+    "Mahkamah Agung RI": {
+     "pelamar": 19783,
+     "submit": 914
+    },
+    "Badan Siber dan Sandi Negara": {
+     "pelamar": 14923,
+     "submit": 1686
+    },
+    "Kementerian Imigrasi dan Pemasyarakatan": {
+     "pelamar": 11804,
+     "submit": 1231
+    },
+    "Badan Gizi Nasional": {
+     "pelamar": 10779,
+     "submit": 1515
+    },
+    "Kementerian Kelautan dan Perikanan": {
+     "pelamar": 9284,
+     "submit": 2426
+    },
+    "Kementerian Pertanian": {
+     "pelamar": 9045,
+     "submit": 1704
+    },
+    "Kepolisian Negara": {
+     "pelamar": 6027,
+     "submit": 495
+    },
+    "Badan Pusat Statistik": {
+     "pelamar": 4991,
+     "submit": 695
+    },
+    "Kementerian Keuangan": {
+     "pelamar": 4538,
+     "submit": 944
+    },
+    "Kementerian Kesehatan": {
+     "pelamar": 2295,
+     "submit": 194
+    },
+    "Kementerian Agama": {
+     "pelamar": 2101,
+     "submit": 291
+    },
+    "Kejaksaan Republik Indonesia": {
+     "pelamar": 1961,
+     "submit": 61
+    },
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+     "pelamar": 1579,
+     "submit": 139
+    },
+    "Kementerian Pendidikan Dasar dan Menengah": {
+     "pelamar": 475,
+     "submit": 4
+    },
+    "Badan Intelijen Negara": {
+     "pelamar": 329,
+     "submit": 4
+    },
+    "Kementerian Luar Negeri": {
+     "pelamar": 110,
+     "submit": 0
+    }
+   }
+  },
+  {
+   "waktu": "2026-12-04T11:00:00+07:00",
+   "totalPelamar": 570546,
+   "totalSubmit": 191426,
+   "sumber": "https://pejuangpns.com/artikel/jumlah-pendaftar-cpns-2026",
+   "instansi": {
+    "Badan Siber dan Sandi Negara": {
+     "pelamar": 16337,
+     "submit": 1426
+    },
+    "Kementerian Hukum": {
+     "pelamar": 67288,
+     "submit": 28817
+    },
+    "Kementerian Hak Asasi Manusia": {
+     "pelamar": 51403,
+     "submit": 21761
+    },
+    "Kementerian Koperasi": {
+     "pelamar": 27315,
+     "submit": 11208
+    },
+    "Badan Pemeriksa Keuangan": {
+     "pelamar": 25861,
+     "submit": 7770
+    },
+    "Badan Pengawasan Keuangan dan Pembangunan": {
+     "pelamar": 29724,
+     "submit": 11784
+    },
+    "Badan Gizi Nasional": {
+     "pelamar": 21353,
+     "submit": 5639
+    },
+    "Kementerian Pertanian": {
+     "pelamar": 26942,
+     "submit": 9456
+    },
+    "Kepolisian Negara": {
+     "pelamar": 8329,
+     "submit": 1698
+    },
+    "Kementerian Kelautan dan Perikanan": {
+     "pelamar": 16415,
+     "submit": 6169
+    },
+    "Mahkamah Agung RI": {
+     "pelamar": 29982,
+     "submit": 4013
+    },
+    "Badan Intelijen Negara": {
+     "pelamar": 1963,
+     "submit": 154
+    },
+    "Kementerian Keuangan": {
+     "pelamar": 11426,
+     "submit": 4093
+    },
+    "Kementerian Imigrasi dan Pemasyarakatan": {
+     "pelamar": 62059,
+     "submit": 20454
+    },
+    "Kementerian Pendidikan Dasar dan Menengah": {
+     "pelamar": 18442,
+     "submit": 3242
+    },
+    "Kementerian Luar Negeri": {
+     "pelamar": 1620,
+     "submit": 294
+    },
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+     "pelamar": 4641,
+     "submit": 1024
+    },
+    "Badan Pusat Statistik": {
+     "pelamar": 28378,
+     "submit": 9191
+    },
+    "Kejaksaan Republik Indonesia": {
+     "pelamar": 2811,
+     "submit": 345
+    },
+    "Kementerian Agama": {
+     "pelamar": 8395,
+     "submit": 3049
+    },
+    "Kementerian Kehutanan": {
+     "pelamar": 97788,
+     "submit": 36262
+    },
+    "Kementerian Kesehatan": {
+     "pelamar": 12074,
+     "submit": 3577
+    }
+   }
+  },
+  {
+   "waktu": "2026-12-08T09:30:00+07:00",
+   "totalPelamar": 886583,
+   "totalSubmit": 359451,
+   "sumber": "https://bewara.co.id/pelamar-cpns-2026-tembus-886-583-orang-ini-rincian-lengkap-di-23-instansi",
+   "instansi": {
+    "Kementerian Kehutanan": {
+     "pelamar": 146865,
+     "submit": 64802
+    },
+    "Kementerian Imigrasi dan Pemasyarakatan": {
+     "pelamar": 114674,
+     "submit": 48644
+    },
+    "Kementerian Hukum": {
+     "pelamar": 92694,
+     "submit": 45923
+    },
+    "Kementerian Hak Asasi Manusia": {
+     "pelamar": 73630,
+     "submit": 36008
+    },
+    "Badan Pusat Statistik": {
+     "pelamar": 59562,
+     "submit": 24457
+    },
+    "Kementerian Pertanian": {
+     "pelamar": 47054,
+     "submit": 20119
+    },
+    "Mahkamah Agung RI": {
+     "pelamar": 41532,
+     "submit": 7781
+    },
+    "Badan Pengawasan Keuangan dan Pembangunan": {
+     "pelamar": 41156,
+     "submit": 18834
+    },
+    "Kementerian Pendidikan Dasar dan Menengah": {
+     "pelamar": 37433,
+     "submit": 9649
+    },
+    "Kementerian Koperasi": {
+     "pelamar": 34138,
+     "submit": 16193
+    },
+    "Badan Gizi Nasional": {
+     "pelamar": 33413,
+     "submit": 11234
+    },
+    "Badan Pemeriksa Keuangan": {
+     "pelamar": 31255,
+     "submit": 11451
+    },
+    "Kementerian Kelautan dan Perikanan": {
+     "pelamar": 25172,
+     "submit": 11084
+    },
+    "Kementerian Kesehatan": {
+     "pelamar": 20608,
+     "submit": 7843
+    },
+    "Kementerian Keuangan": {
+     "pelamar": 19279,
+     "submit": 8350
+    },
+    "Badan Siber dan Sandi Negara": {
+     "pelamar": 18192,
+     "submit": 2352
+    },
+    "Kementerian Agama": {
+     "pelamar": 15234,
+     "submit": 6748
+    },
+    "Kepolisian Negara": {
+     "pelamar": 10646,
+     "submit": 2760
+    },
+    "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional": {
+     "pelamar": 8549,
+     "submit": 2745
+    },
+    "Kementerian Pendidikan Tinggi, Sains, dan Teknologi": {
+     "pelamar": 4698,
+     "submit": 573
+    },
+    "Kejaksaan Republik Indonesia": {
+     "pelamar": 4211,
+     "submit": 736
+    },
+    "Badan Intelijen Negara": {
+     "pelamar": 3555,
+     "submit": 399
+    },
+    "Kementerian Luar Negeri": {
+     "pelamar": 3033,
+     "submit": 766
+    }
+   }
+  }
+ ],
+ "kurva2024": {
+  "keterangan": "Titik pendaftaran CPNS 2024 (dibuka 20 Agustus, ditutup 10 September 2024 setelah diperpanjang; total akhir sekitar 3,9 juta). Dipakai sebagai prior bentuk kurva f(tau) = tau^k.",
+  "titik": [
+   {
+    "tanggal": "2024-09-04T17:00:00+07:00",
+    "pelamar": 2718663,
+    "sumber": "https://tirto.id/statistik-pelamar-cpns-2024-terbaru-kapan-penutupannya-g3r3"
+   },
+   {
+    "tanggal": "2024-09-10T12:00:00+07:00",
+    "pelamar": 3600000,
+    "sumber": "https://economy.okezone.com/read/2024/09/10/320/3060892/update-pelamar-cpns-2024-tembus-3-6-juta-orang-jelang-penutupan-ini-instansi-terfavorit-dan-sepi-peminat"
+   }
+  ],
+  "total": 3900000,
+  "buka": "2024-08-20T00:00:00+07:00",
+  "tutup": "2024-09-10T23:59:00+07:00"
+ }
+}

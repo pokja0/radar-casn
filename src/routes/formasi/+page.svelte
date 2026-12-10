@@ -277,7 +277,7 @@
 				value={sortAktif}
 				onchange={(event) => atur('sort', event.currentTarget.value)}
 			>
-				<option value="peluang">Peluang terbaik</option>
+				<option value="peluang">Persaingan terlonggar</option>
 				<option value="jarak">Jarak terdekat</option>
 				<option value="kuota">Kuota terbesar</option>
 				<option value="skd">SKD terendah</option>
@@ -506,8 +506,9 @@
 			</div>
 
 			<p class="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-muted">
-				<strong class="text-ink">Zona peluang</strong> itu bukan nilai rapor persaingan, lho. Dia sinyal dari histori dan perubahan kuota.
-				<a href="/tentang-data" class="font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">Cek cara hitungnya</a>
+				<strong class="text-ink">Zona</strong> dihitung dari proyeksi pelamar per kursi tiap formasi (sudah memakai data pelamar BKN).
+				Longgar bukan berarti pasti lulus, ya: ambang batas SKD tetap berlaku.
+				<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">Cek cara hitungnya</a>
 			</p>
 
 			{#if data.hasil.items.length === 0}
@@ -539,7 +540,7 @@
 											<th scope="col" class="px-3 py-2.5 font-semibold">Jenis</th>
 											<th scope="col" class="px-3 py-2.5 text-right font-semibold">Kuota</th>
 											<th scope="col" class="px-3 py-2.5 text-right font-semibold">
-													<a href="/tentang-data" class="whitespace-nowrap underline decoration-brand-line underline-offset-4 hover:decoration-current">Rasio estimasi</a>
+													<a href="/tentang-data#estimasi" class="whitespace-nowrap underline decoration-brand-line underline-offset-4 hover:decoration-current">Proyeksi rasio</a>
 												</th>
 											<th scope="col" class="px-3 py-2.5 text-right font-semibold">SKD lulus</th>
 											<th scope="col" class="px-3 py-2.5 text-right font-semibold">Gaji</th>

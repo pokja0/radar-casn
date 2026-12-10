@@ -6,6 +6,7 @@ export const load = () => {
 		totalKuota: INSTANSI.reduce((acc, i) => acc + i.kuota, 0),
 		totalFormasi: INSTANSI.reduce((acc, i) => acc + i.formasi, 0),
 		referensi: META.referensiResmi,
-		generatedAt: META.sumberGeneratedAt
+		generatedAt: META.sumberGeneratedAt,
+		bayes: META.bayes ?? null
 	};
 };

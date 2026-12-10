@@ -67,7 +67,38 @@ export const META = metaRaw as {
 		datasets: Record<string, number>;
 	};
 	atribusi: string;
+	bayes?: Bayes;
 };
+
+export interface Bayes {
+	metode: string;
+	rilisTerakhir: string;
+	sumberRilis: string;
+	jumlahRilis: number;
+	jadwal: { buka: string; tutup: string };
+	tauTerakhir: number;
+	pelamarTerakhir: number;
+	submitTerakhir: number;
+	kNasional: number;
+	kNasionalSd: number;
+	proyeksiTotal: number;
+	proyeksiTotalLow: number;
+	proyeksiTotalHigh: number;
+	totalPriorPelamar: number;
+	rasioSkdPerPelamar: number;
+	ambang: { longgar: number; ketat: number };
+	interval: number;
+	zona: Record<Zona, number>;
+	backtest: {
+		keterangan: string;
+		instansi: number;
+		mdapeBayesPct: number;
+		mdapePriorPct: number;
+		cakupan80Pct: number;
+	} | null;
+	parameter: Record<string, unknown>;
+	generatedAt: string;
+}
 
 // Indeks balik: formasi -> jurusan, jenjang, rumpun.
 const FORMASI_JURUSAN = new Map<number, string[]>();

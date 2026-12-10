@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-10T12:57:31.396Z",
- "sumberGeneratedAt": "2026-12-07 19:18:28 WITA",
+ "generatedAt": "2026-12-10T22:07:31.459Z",
+ "sumberGeneratedAt": "2026-12-11 06:05:30 WITA",
  "kalibrasiGeneratedAt": "2026-11-29 13:33:45 WITA",
  "counts": {
   "instansi_2026_live": 23,
@@ -113,5 +113,54 @@
    "tukin_instansi_2026": 23
   }
  },
- "atribusi": "Data peta © OpenStreetMap contributors (ODbL)"
+ "atribusi": "Data peta © OpenStreetMap contributors (ODbL)",
+ "bayes": {
+  "metode": "Kurva nasional log(pelamar) = log(N) + k·log(tau) (regresi Bayesian); level tiap instansi = update konjugat normal dari prior model historis dengan rilis BKN terakhir",
+  "rilisTerakhir": "2026-12-08T09:30:00+07:00",
+  "sumberRilis": "https://bewara.co.id/pelamar-cpns-2026-tembus-886-583-orang-ini-rincian-lengkap-di-23-instansi",
+  "jumlahRilis": 3,
+  "jadwal": {
+   "buka": "2026-11-27T00:00:00+07:00",
+   "tutup": "2026-12-21T23:59:00+07:00"
+  },
+  "tauTerakhir": 0.45580000000000004,
+  "pelamarTerakhir": 886583,
+  "submitTerakhir": 359451,
+  "kNasional": 1.18,
+  "kNasionalSd": 0.09,
+  "proyeksiTotal": 2286084,
+  "proyeksiTotalLow": 1851385,
+  "proyeksiTotalHigh": 2822849,
+  "totalPriorPelamar": 1785897,
+  "rasioSkdPerPelamar": 0.65,
+  "ambang": {
+   "longgar": 10,
+   "ketat": 40
+  },
+  "interval": 80,
+  "zona": {
+   "tinggi": 22666,
+   "sedang": 4139,
+   "ketat": 1878
+  },
+  "backtest": {
+   "keterangan": "Rilis sebelum 2026-12-08T09:30:00+07:00 dipakai untuk menebak jumlah pelamar per instansi pada rilis terakhir.",
+   "instansi": 22,
+   "mdapeBayesPct": 5.9,
+   "mdapePriorPct": 50.7,
+   "cakupan80Pct": 100
+  },
+  "parameter": {
+   "kPrior": {
+    "mean": 1.2,
+    "sd": 0.3
+   },
+   "sdKurvaInstansi": 0.35,
+   "sdObs": 0.06,
+   "sdEkstrapolasi": 0.12,
+   "sdLogR": 0.15,
+   "sdDalamInstansiMin": 0.3
+  },
+  "generatedAt": "2026-12-10T23:40:18.888Z"
+ }
 }

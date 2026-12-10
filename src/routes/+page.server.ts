@@ -1,5 +1,5 @@
 import { casnSnapshot } from '#lib/casn-snapshot';
-import { INSTANSI, JURUSAN, hitungJenis, hitungZona } from '#lib/server/data';
+import { INSTANSI, JURUSAN, META, hitungJenis, hitungZona } from '#lib/server/data';
 
 export const load = () => {
 	const zona = hitungZona();
@@ -17,6 +17,30 @@ export const load = () => {
 			zona: i.zona
 		}));
 
+	const b = META.bayes;
+	const pelamar = b
+		? {
+				waktu: b.rilisTerakhir,
+				total: b.pelamarTerakhir,
+				submit: b.submitTerakhir,
+				tutup: b.jadwal.tutup,
+				proyeksi: b.proyeksiTotal,
+				proyeksiLow: b.proyeksiTotalLow,
+				proyeksiHigh: b.proyeksiTotalHigh,
+				priorTotal: b.totalPriorPelamar,
+				teramai: [...INSTANSI]
+					.filter((i) => i.rasioKini != null)
+					.sort((x, y) => (y.rasioKini ?? 0) - (x.rasioKini ?? 0))
+					.slice(0, 5)
+					.map((i) => ({ slug: i.slug, nama: i.nama, rasioKini: i.rasioKini, pelamarKini: i.pelamarKini, kuota: i.kuota })),
+				tersepi: [...INSTANSI]
+					.filter((i) => i.rasioKini != null)
+					.sort((x, y) => (x.rasioKini ?? 0) - (y.rasioKini ?? 0))
+					.slice(0, 5)
+					.map((i) => ({ slug: i.slug, nama: i.nama, rasioKini: i.rasioKini, pelamarKini: i.pelamarKini, kuota: i.kuota }))
+			}
+		: null;
+
 	const populer = [...JURUSAN]
 		.sort((a, b) => b.c - a.c)
 		.slice(0, 6)
@@ -27,6 +51,7 @@ export const load = () => {
 		jenis: hitungJenis(),
 		instansi,
 		populer,
+		pelamar,
 		ringkas: {
 			formasi: casnSnapshot.live.formasi,
 			jurusan: casnSnapshot.live.jurusanUnik,

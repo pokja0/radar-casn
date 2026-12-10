@@ -64,3 +64,13 @@ geografis pada formasi.
 
 Atribusi wajib ditampilkan di halaman `/tentang-data` dan footer:
 "Data peta © OpenStreetMap contributors (ODbL)".
+
+## `pelamar-bkn-2026.json`
+
+- Isi: rekap pelamar dan submit CPNS 2026 per instansi yang dirilis BKN
+  (Instagram @bkngoidofficial), plus jadwal pendaftaran dan titik kurva 2024.
+- Asal: artikel media yang mengutip rilis BKN (URL di tiap rilis).
+- Dipakai oleh: `scripts/build-estimasi-bayes.mjs` (pembaruan Bayesian estimasi).
+- Cara menambah: tambahkan objek baru di `rilis` (waktu ISO WIB, total, per
+  instansi dengan nama persis seperti `src/lib/data/instansi.json`), lalu
+  jalankan `node scripts/build-estimasi-bayes.mjs`.

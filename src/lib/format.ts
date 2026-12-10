@@ -48,12 +48,51 @@ export function rentangEstimasi(
 	return `≈ ${angkaEstimasi(min)}–${angkaEstimasi(max)}`;
 }
 
-/** Rasio orang per kursi, minimal 1 supaya tidak ada “0,5 orang”. */
-export const rasioAngka = (value: number | null | undefined): string =>
-	value == null || !Number.isFinite(value) ? '—' : nf.format(Math.max(1, Math.round(value)));
+/**
+ * Rasio orang per kursi. Di bawah 1 ditulis “<1” (lebih sedikit pelamar daripada kursi),
+ * bukan dibulatkan ke 1, karena itu sinyal penting.
+ */
+export const rasioAngka = (value: number | null | undefined): string => {
+	if (value == null || !Number.isFinite(value)) return '—';
+	if (value < 0.95) return '<1';
+	return nf.format(Math.round(value));
+};
 
 export const rasio = (value: number | null | undefined): string =>
 	value == null || !Number.isFinite(value) ? '—' : `1 : ${rasioAngka(value)}`;
+
+/** Label dasar data estimasi (pengganti “keyakinan”, yang terlalu percaya diri). */
+export function dasarData(keyakinan: string | null | undefined): string {
+	switch (keyakinan) {
+		case 'Tinggi':
+			return 'Kuat (histori instansi + jabatan)';
+		case 'Sedang':
+			return 'Sedang (histori jabatan/instansi)';
+		case 'Indikatif':
+			return 'Tipis (instansi baru, acuan jurusan)';
+		default:
+			return '—';
+	}
+}
+
+/** Format tanggal-jam ISO ke teks WIB singkat, mis. “8 Des 2026, 09.30 WIB”. */
+export function waktuWib(iso: string | null | undefined): string {
+	if (!iso) return '—';
+	const d = new Date(iso);
+	if (Number.isNaN(d.getTime())) return iso;
+	const tgl = new Intl.DateTimeFormat('id-ID', {
+		day: 'numeric',
+		month: 'short',
+		year: 'numeric',
+		timeZone: 'Asia/Jakarta'
+	}).format(d);
+	const jam = new Intl.DateTimeFormat('id-ID', {
+		hour: '2-digit',
+		minute: '2-digit',
+		timeZone: 'Asia/Jakarta'
+	}).format(d);
+	return `${tgl}, ${jam} WIB`;
+}
 
 export const rupiah = (value: number | null | undefined): string =>
 	value == null || !Number.isFinite(value) ? '—' : `Rp ${nf.format(Math.round(value))}`;
@@ -89,8 +128,8 @@ export function rupiahSingkat(value: number | null | undefined): string {
 
 export const zonaMeta: Record<Zona, { label: string; singkat: string; kelas: string }> = {
 	tinggi: {
-		label: 'Peluang tinggi',
-		singkat: 'Peluang tinggi',
+		label: 'Persaingan longgar',
+		singkat: 'Longgar',
 		kelas: 'border-peluang-line bg-peluang-soft text-peluang'
 	},
 	sedang: {
@@ -99,10 +138,19 @@ export const zonaMeta: Record<Zona, { label: string; singkat: string; kelas: str
 		kelas: 'border-ochre-line bg-ochre-soft text-ochre'
 	},
 	ketat: {
-		label: 'Waspada kuota/lokasi',
-		singkat: 'Waspada',
+		label: 'Persaingan ketat',
+		singkat: 'Ketat',
 		kelas: 'border-brick-line bg-brick-soft text-brick'
 	}
+};
+
+/** Ambang zona dalam proyeksi pelamar per kursi; sinkron dengan scripts/build-estimasi-bayes.mjs. */
+export const AMBANG_ZONA = { longgar: 10, ketat: 40 } as const;
+
+export const zonaArti: Record<Zona, string> = {
+	tinggi: `Proyeksi kurang dari ${AMBANG_ZONA.longgar} pelamar per kursi.`,
+	sedang: `Proyeksi ${AMBANG_ZONA.longgar} sampai ${AMBANG_ZONA.ketat} pelamar per kursi.`,
+	ketat: `Proyeksi ${AMBANG_ZONA.ketat} pelamar per kursi atau lebih.`
 };
 
 export interface AmbangBatas {

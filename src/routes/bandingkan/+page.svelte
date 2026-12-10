@@ -7,6 +7,7 @@
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		angka,
+		dasarData,
 		labelJenis,
 		lokasiTanpaInstansi,
 		persen,
@@ -259,7 +260,7 @@
 	function skenarioRasio(item: Item): string {
 		const q = item.formasi.kuota;
 		if (item.formasi.estLow == null || item.formasi.estHigh == null || q <= 0) return '';
-		return `skenario ${rasioAngka(item.formasi.estLow / q)}–${rasioAngka(item.formasi.estHigh / q)} / kursi`;
+		return `80%: ${rasioAngka(item.formasi.estLow / q)}–${rasioAngka(item.formasi.estHigh / q)} / kursi`;
 	}
 
 	function usiaMaks(usia: string): number | null {
@@ -278,9 +279,9 @@
 					: item.formasi.provinsi;
 		} },
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota), skor: (item) => item.formasi.kuota, arah: 'tinggi' },
-		{ label: 'Est. rasio', nilai: (item) => rasio(item.formasi.estRasio), rincian: skenarioRasio, skor: (item) => item.formasi.estRasio, arah: 'rendah' },
-		{ label: 'Est. pendaftar', nilai: (item) => estimasi(item.formasi.estBase), rincian: (item) => `skenario ${rentangEstimasi(item.formasi.estLow, item.formasi.estHigh)}`, skor: (item) => item.formasi.estBase, arah: 'rendah' },
-		{ label: 'Keyakinan estimasi', nilai: (item) => item.formasi.keyakinan || '—' },
+		{ label: 'Proyeksi rasio', nilai: (item) => rasio(item.formasi.estRasio), rincian: skenarioRasio, skor: (item) => item.formasi.estRasio, arah: 'rendah' },
+		{ label: 'Proyeksi pelamar', nilai: (item) => estimasi(item.formasi.estBase), rincian: (item) => `80%: ${rentangEstimasi(item.formasi.estLow, item.formasi.estHigh)}`, skor: (item) => item.formasi.estBase, arah: 'rendah' },
+		{ label: 'Dasar data histori', nilai: (item) => dasarData(item.formasi.keyakinan) },
 		{ label: 'Lulusan lokal ≤35 thn', nilai: (item) => angka(item.detail.suplaiLokal) },
 		{ label: 'Kampus utama daerah', nilai: (item) => ringkasKampus(item.detail.kampusUtama) },
 		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax), skor: (item) => item.formasi.skdMin, arah: 'rendah' },
@@ -321,7 +322,7 @@
 
 <Seo
 	title="Bandingkan formasi CPNS 2026 — Radar CASN"
-	description="Bandingkan 2–4 formasi CPNS 2026 side-by-side: kuota, estimasi rasio, SKD 2024, gaji, dan zona peluang."
+	description="Bandingkan 2–4 formasi CPNS 2026 side-by-side: kuota, proyeksi rasio, SKD 2024, gaji, dan zona persaingan."
 />
 
 <div class="container-page py-6 sm:py-9">
@@ -492,8 +493,8 @@
 				formasi. Ini <strong class="text-ink">bukan jumlah pelamar</strong> atau kuota.
 			</p>
 			<p>
-				Jarak tidak ditampilkan karena koordinat fasilitas spesifik belum tersedia. Angka rasio,
-				pendaftar, dan SKD juga estimasi, bukan angka resmi. Tanda “{tandaDataKosong}” pada SKD berarti belum ada
+				Jarak tidak ditampilkan karena koordinat fasilitas spesifik belum tersedia. Proyeksi rasio
+				dan pelamar memadukan histori dengan rekap pelamar BKN, bukan angka resmi. Tanda “{tandaDataKosong}” pada SKD berarti belum ada
 				acuan 2024 yang cocok, bukan nilai nol. Rasio dan estimasi pendaftar dibulatkan
 				ke angka ramah baca.
 				<a href="/tentang-data" class="font-semibold text-brand-deep underline underline-offset-2">Baca metodologi</a>

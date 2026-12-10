@@ -3,7 +3,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import { motionStagger } from '#lib/motion';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { angka, angka1, estimasi, persen, rasio, rupiahSingkat } from '#lib/format';
+	import { angka, angka1, estimasi, persen, rasio, rentangEstimasi, rupiahSingkat, waktuWib } from '#lib/format';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -28,6 +28,9 @@
 				<h1 class="page-title font-heading font-black sm:text-5xl">Kenalan sama instansinya</h1>
 				<p class="page-intro mt-3 max-w-[55ch]">
 					Bandingin kuota 2026 sama histori 2021/2024 biar kelihatan polanya.
+					{#if data.bayes}
+						Sekarang juga ada jumlah pelamar nyata dari BKN per {waktuWib(data.bayes.rilisTerakhir)}.
+					{/if}
 				</p>
 			</div>
 			<dl class="grid grid-cols-3 divide-x divide-line rounded-control border border-line bg-cream">
@@ -71,9 +74,13 @@
 					<a href="/formasi?instansi={inst.slug}" class="inline-block rounded-xs underline-offset-4 hover:text-brand-deep hover:underline">
 						<h2 class="text-lg leading-snug font-bold sm:text-xl">{inst.nama}</h2>
 					</a>
-					<div class="mt-2">
+					<div class="mt-2 flex flex-wrap items-center gap-2">
 						<ZoneBadge zona={inst.zona} ringkas />
+						<span class="text-[13px] font-medium text-muted">{inst.tren.teks}</span>
 					</div>
+					{#if inst.historiWarisan}
+						<p class="mt-1.5 text-[12px] leading-relaxed text-ochre">Histori 2024 adalah data {inst.historiWarisan} sebelum dipecah.</p>
+					{/if}
 				</div>
 
 				<dl class="min-w-0 space-y-2 text-sm tabular-nums">
@@ -86,12 +93,18 @@
 						<dd class="font-semibold whitespace-nowrap">{angka(inst.formasi)}</dd>
 					</div>
 					<div class="flex items-baseline justify-between gap-2">
-						<dt class="text-muted">Estimasi rasio</dt>
-						<dd class="font-semibold whitespace-nowrap">{rasio(inst.estRasio)}</dd>
+						<dt class="text-muted">Pelamar saat ini</dt>
+						<dd class="font-bold whitespace-nowrap">
+							{#if inst.pelamarKini != null}{angka(inst.pelamarKini)} <span class="font-medium text-muted">({rasio(inst.rasioKini)})</span>{:else}—{/if}
+						</dd>
 					</div>
 					<div class="flex items-baseline justify-between gap-2">
-						<dt class="text-muted">Estimasi pendaftar</dt>
-						<dd class="font-semibold whitespace-nowrap">{estimasi(inst.estBase)}</dd>
+						<dt class="text-muted">Proyeksi saat tutup</dt>
+						<dd class="font-semibold whitespace-nowrap" title="Kemungkinan besar (80%) {rentangEstimasi(inst.estLow, inst.estHigh)}">{estimasi(inst.estBase)}</dd>
+					</div>
+					<div class="flex items-baseline justify-between gap-2">
+						<dt class="text-muted">Proyeksi rasio</dt>
+						<dd class="font-semibold whitespace-nowrap">{rasio(inst.estRasio)}</dd>
 					</div>
 				</dl>
 
@@ -105,7 +118,7 @@
 						<dd class="font-semibold whitespace-nowrap">{persen(inst.fill24)}</dd>
 					</div>
 					<div class="flex items-baseline justify-between gap-2">
-						<dt class="text-muted">Rasio 2024</dt>
+						<dt class="text-muted" title="Peserta SKD per kursi">Rasio 2024</dt>
 						<dd class="font-semibold whitespace-nowrap">{rasio(inst.rasio24)}</dd>
 					</div>
 				</dl>
@@ -124,7 +137,12 @@
 	</div>
 
 	<p class="mt-5 max-w-[65ch] text-sm leading-relaxed text-muted">
-		Data per {data.generatedAt}. Semua <a href="/tentang-data" class="font-semibold text-brand-deep underline underline-offset-2">estimasi</a>
-		berasal dari data historis, bukan angka resmi BKN. Rasio dan estimasi pendaftar dibulatkan ke angka ramah baca.
+		Formasi per {data.generatedAt}.
+		{#if data.bayes}
+			Pelamar saat ini dari rekap BKN {waktuWib(data.bayes.rilisTerakhir)} (orang yang sudah memilih formasi, termasuk yang belum submit).
+		{/if}
+		<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline underline-offset-2">Proyeksi</a>
+		menggabungkan histori dan data pelamar nyata, bukan angka resmi BKN. Angka dibulatkan supaya ramah baca.
+		Rasio 2024 dihitung dari peserta SKD, jadi lebih kecil dari rasio pelamar.
 	</p>
 </div>

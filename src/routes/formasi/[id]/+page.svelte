@@ -10,6 +10,7 @@
 		angka,
 		angka1,
 		angka2,
+		dasarData,
 		labelJenis,
 		lokasiTanpaInstansi,
 		persen,
@@ -17,7 +18,9 @@
 		rasio,
 		rentangEstimasi,
 		rentangSkd,
-		rupiahRentang
+		rupiahRentang,
+		waktuWib,
+		zonaArti
 	} from '#lib/format';
 	import type { PageData } from './$types';
 
@@ -54,6 +57,8 @@
 	]);
 
 	const skala = 550;
+	const inst = $derived(data.instansi);
+	const skdTipis = $derived(f.skdN != null && f.skdN < 5);
 </script>
 
 <Seo
@@ -111,8 +116,8 @@
 	<dl class="grid grid-cols-2 gap-px overflow-clip rounded-card border border-line bg-line lg:grid-cols-5" aria-label="Ringkasan cepat">
 		{#each [
 			{ label: 'Kuota', nilai: angka(f.kuota) },
-			{ label: 'Estimasi rasio', nilai: rasio(f.estRasio) },
-			{ label: 'Estimasi pendaftar', nilai: estimasi(f.estBase) },
+			{ label: 'Proyeksi rasio', nilai: rasio(f.estRasio) },
+			{ label: 'Proyeksi pelamar', nilai: estimasi(f.estBase) },
 			{ label: 'SKD lulus akhir', nilai: rentangSkd(f.skdMin, f.skdMax) },
 			{ label: 'Gaji', nilai: gajiStat }
 		] as stat (stat.label)}
@@ -167,6 +172,9 @@
 				<p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-muted">
 					Jarak tidak ditampilkan karena koordinat fasilitas spesifik (mis. puskesmas) belum
 					tersedia. Urutan “jarak terdekat” di daftar memakai titik kantor pemerintah/ibu kota.
+					{#if f.geoSumber === 'instansi'}
+						<strong class="text-ink">Untuk formasi ini lokasinya tidak terbaca, jadi titiknya memakai {f.geoNama}.</strong>
+					{/if}
 				</p>
 			</section>
 
@@ -212,11 +220,21 @@
 							Acuan {f.skdTingkat === 'instansi' ? f.instansi : 'nasional jabatan'} 2024
 							dengan {angka(f.skdN)} peserta lulus akhir (Non-PII).
 						</p>
+						{#if skdTipis}
+							<p class="mt-2 max-w-[56ch] rounded-control border border-ochre-line bg-ochre-soft px-3 py-2 text-sm leading-relaxed text-ink">
+								<strong>Data tipis.</strong> Acuan ini hanya dari {angka(f.skdN)} orang, jadi rentangnya
+								bisa jauh berbeda tahun ini. Pakai ambang batas dan median sebagai patokan utama.
+							</p>
+						{/if}
 					{/if}
 				{/if}
 				<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
 					Ambang batas {pg.label.toLowerCase()}: {pg.rincian} Skor maksimum SKD 550. Bar ini
 					bukan distribusi nilai pelamar, ya (cuma pembanding).
+				</p>
+				<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
+					Ingat, kelulusan akhir memakai gabungan nilai SKD dan SKB. Peserta dengan SKD pas-pasan
+					bisa tetap lulus kalau SKB-nya tinggi, dan sebaliknya.
 				</p>
 			</section>
 
@@ -226,19 +244,30 @@
 					<ZoneBadge zona={f.zona} />
 				</div>
 				<p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-ink sm:text-base">
-					{d.sinyal ?? 'Sinyal histori tidak tersedia untuk formasi ini.'}
+					Proyeksi <strong>{rasio(f.estRasio)}</strong> saat pendaftaran ditutup. {zonaArti[f.zona]}
 				</p>
+				{#if inst?.pelamarKini != null}
+					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
+						Data nyata BKN per {waktuWib(data.bayes?.rilisTerakhir)}: {inst.nama} sudah dilamar
+						<strong class="text-ink">{angka(inst.pelamarKini)}</strong> orang untuk {angka(inst.kuota)} kursi
+						(<strong class="text-ink">{rasio(inst.rasioKini)}</strong> saat ini). BKN belum merilis angka per formasi,
+						jadi proyeksi formasi ini adalah bagian dari proyeksi instansinya, dibagi sesuai pola histori jabatan dan lokasi.
+					</p>
+				{/if}
+				{#if inst?.tren}
+					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
+						<strong class="text-ink">Tren instansi:</strong> {inst.tren.teks}.
+						{#if d.sinyal}Catatan histori: {d.sinyal}.{/if}
+						{#if inst.fill24 != null}
+							Kursi terisi instansi 2024 <strong class="text-ink">{persen(inst.fill24)}</strong>.
+						{/if}
+					</p>
+				{/if}
 				<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
-					Zona berasal dari sinyal histori pengumuman resmi 2021/2024, bukan dari estimasi rasio
-					{rasio(f.estRasio)}.
-					{#if d.kuotaVs2024 != null}
-						Kuota 2026 sekitar <strong class="text-ink">{angka2(d.kuotaVs2024)}×</strong> kuota 2024.
-					{/if}
-					{#if data.instansi?.fill24 != null}
-						Kursi terisi instansi 2024 <strong class="text-ink">{persen(data.instansi.fill24)}</strong>.
-					{/if}
+					Zona longgar bukan jaminan lulus. Kamu tetap harus lolos ambang batas SKD dan masuk peringkat
+					3× kuota untuk ikut SKB.
 				</p>
-				<a href="/tentang-data" class="mt-3 inline-flex min-h-8 items-center text-sm font-semibold text-brand-deep hover:underline">
+				<a href="/tentang-data#estimasi" class="mt-3 inline-flex min-h-8 items-center text-sm font-semibold text-brand-deep hover:underline">
 					Pelajari metodologi
 				</a>
 			</section>
@@ -246,9 +275,14 @@
 			<div class="grid gap-6 py-6 sm:grid-cols-2 sm:py-8">
 				<section class="min-w-0">
 					<h2 class="text-xl font-bold tracking-tight sm:text-2xl">Rekap 2024</h2>
+					{#if inst?.historiWarisan}
+						<p class="mt-1 text-sm leading-relaxed text-ochre">
+							Ini data {inst.historiWarisan} sebelum dipecah, jadi gabungan beberapa kementerian.
+						</p>
+					{/if}
 					<dl class="mt-3 divide-y divide-line border-y border-line text-sm tabular-nums">
 						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Kuota instansi</dt><dd class="font-semibold">{angka(d.instKuota24)}</dd></div>
-						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Pelamar SKD</dt><dd class="font-semibold">{angka(d.instPelamar24)}</dd></div>
+						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Peserta SKD</dt><dd class="font-semibold">{angka(d.instPelamar24)}</dd></div>
 						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Rasio</dt><dd class="font-semibold">{rasio(d.instRasio24)}</dd></div>
 						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Kursi terisi</dt><dd class="font-semibold">{persen(d.instFill24)}</dd></div>
 						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Sisa kursi</dt><dd class="font-semibold">{angka(data.instansi?.sisa24)}</dd></div>
@@ -263,7 +297,7 @@
 					</dl>
 					<p class="mt-3 text-sm leading-relaxed text-muted">
 						Jabatan ini secara nasional 2024: {angka(d.jabKuota24)} kuota,
-						{angka(d.jabPelamar24)} pelamar, rasio {rasio(d.jabRasio24)}.
+						{angka(d.jabPelamar24)} peserta SKD, rasio {rasio(d.jabRasio24)}.
 					</p>
 				</section>
 			</div>
@@ -274,11 +308,12 @@
 				<h2 class="text-xl font-bold tracking-tight">Estimasi & syarat umum</h2>
 				<dl class="mt-4 divide-y divide-line border-y border-line">
 					<div class="py-3">
-						<dt class="text-sm font-semibold text-muted">Estimasi pendaftar 2026</dt>
+						<dt class="text-sm font-semibold text-muted">Proyeksi pelamar saat ditutup</dt>
 						<dd class="mt-1 text-xl font-bold tabular-nums">{estimasi(f.estBase)}</dd>
 						<dd class="mt-1 text-sm leading-relaxed text-muted">
-							Rentang {rentangEstimasi(f.estLow, f.estHigh)}<br />
-							Keyakinan {f.keyakinan || '—'}
+							Kemungkinan besar (80%) {rentangEstimasi(f.estLow, f.estHigh)}<br />
+							Dasar data: {dasarData(f.keyakinan)}
+							{#if inst?.estDiperbarui}<br />Diperbarui dengan data BKN {waktuWib(data.bayes?.rilisTerakhir)}{/if}
 						</dd>
 					</div>
 					<div class="py-3">
@@ -292,7 +327,7 @@
 				</dl>
 				<p class="mt-4 max-w-[56ch] text-sm leading-relaxed text-muted">
 					Angka estimasi dan rasio dibulatkan supaya lebih mudah dibaca.
-					<a href="/tentang-data" class="font-semibold text-brand-deep underline underline-offset-2">Metode</a>: {d.estMetode ?? 'estimasi Radar CASN'}.
+					<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline underline-offset-2">Metode</a>: prior {d.estMetode ?? 'model historis'}, lalu diperbarui secara Bayesian dengan rekap pelamar BKN.
 					{#if d.catatan}<span class="block">{d.catatan}</span>{/if}
 				</p>
 				<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">

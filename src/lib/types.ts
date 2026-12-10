@@ -49,6 +49,12 @@ export interface Formasi {
 	skdMax: number | null;
 	skdN: number | null;
 	skdTingkat: 'instansi' | 'nasional' | null;
+	/** Estimasi model historis sebelum diperbarui data pelamar BKN (skala peserta SKD). */
+	priorLow: number | null;
+	priorBase: number | null;
+	priorHigh: number | null;
+	/** Zona lama berbasis sinyal instansi (tidak lagi ditampilkan sebagai zona). */
+	zonaSinyal: Zona;
 	lat: number;
 	lon: number;
 	geoSumber: GeoSumber;
@@ -115,6 +121,18 @@ export interface Instansi {
 	lat: number | null;
 	lon: number | null;
 	geoAkurasi: string;
+	priorLow: number | null;
+	priorBase: number | null;
+	priorHigh: number | null;
+	priorRasio: number | null;
+	tren: { arah: 'naik' | 'turun' | 'stabil' | 'baru'; teks: string };
+	pelamarKini: number | null;
+	submitKini: number | null;
+	rasioKini: number | null;
+	riwayatPelamar: { waktu: string; pelamar: number }[];
+	historiWarisan: string | null;
+	estDiperbarui: boolean;
+	bobotData?: number;
 }
 
 export type SortKey = 'peluang' | 'jarak' | 'kuota' | 'skd';

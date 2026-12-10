@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
-	import { angka, angka1 } from '#lib/format';
+	import { AMBANG_ZONA, angka, angka1, angkaEstimasi, waktuWib, zonaArti, zonaMeta } from '#lib/format';
 	import { site } from '#lib/site';
 	import type { PageData } from './$types';
 
@@ -76,23 +76,12 @@
 		}
 	];
 
-	const zona = [
-		{
-			label: 'Peluang tinggi',
-			kelas: 'bg-peluang-soft text-peluang border-peluang-line',
-			arti: 'Sinyal “Peluang Sangat Ramah”, “Peluang Menarik”, atau “Kuota Melonjak Drastis” dari histori 2021/2024.'
-		},
-		{
-			label: 'Sedang',
-			kelas: 'bg-ochre-soft text-ochre border-ochre-line',
-			arti: 'Sinyal “Kompetitif” atau instansi baru tanpa histori; perlu cek jabatan dan lokasi.'
-		},
-		{
-			label: 'Waspada kuota/lokasi',
-			kelas: 'bg-brick-soft text-brick border-brick-line',
-			arti: 'Sinyal “Waspada Kuota”: kuota turun tajam atau histori menunjukkan kursi kosong, meskipun estimasi rasio terlihat rendah.'
-		}
-	];
+	const zona = (['tinggi', 'sedang', 'ketat'] as const).map((z) => ({
+		label: zonaMeta[z].label,
+		kelas: zonaMeta[z].kelas,
+		arti: zonaArti[z]
+	}));
+	const bayes = $derived(data.meta.bayes ?? null);
 </script>
 
 <Seo
@@ -215,18 +204,49 @@
 			</p>
 		</section>
 
-		<section id="zona" class="mt-10 scroll-mt-24 sm:mt-12">
-			<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Gimana estimasi ini bekerja?</h2>
+		<section id="estimasi" class="mt-10 scroll-mt-24 sm:mt-12">
+			<span id="zona" class="block scroll-mt-24"></span>
+			<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Gimana proyeksi ini bekerja?</h2>
 			<div class="mt-4 grid gap-5 sm:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)] sm:gap-6">
-				<div class="min-w-0">
-					<h3 class="text-lg font-bold">Sinyal peluang</h3>
-					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
-						Zona <strong class="text-ink">bukan</strong> estimasi rasio 2026. Labelnya berasal
-						dari kombinasi histori instansi, rasio kuota 2026 vs 2024, dan kondisi kursi
-						2024. Makanya formasi dengan estimasi 1 : 3 bisa “Waspada” kalau kuotanya turun
-						tajam, sementara 1 : 4 bisa “Peluang tinggi” kalau kuota melonjak.
+				<div class="min-w-0 space-y-3 text-sm leading-relaxed text-muted">
+					<p class="max-w-[60ch]">
+						Proyeksi dibuat dalam dua lapis, memakai cara berpikir <strong class="text-ink">Bayesian</strong>:
+						mulai dari tebakan awal, lalu diperbarui setiap ada data nyata.
 					</p>
-					<ul class="mt-4 divide-y divide-line border-y border-line">
+					<ol class="max-w-[60ch] list-decimal space-y-2 ps-5">
+						<li>
+							<strong class="text-ink">Prior (tebakan awal).</strong> Model histori memperkirakan peserta tiap formasi
+							dari rasio instansi dan jabatan 2021/2024, elastisitas kuota, lebar jurusan, dan lulusan PDDikti.
+							Karena BKN merilis jumlah <em>pelamar</em> (bukan peserta SKD), prior dikonversi dengan asumsi
+							sekitar {angka1((bayes?.rasioSkdPerPelamar ?? 0.65) * 100)}% pelamar akhirnya ikut SKD (pola 2024).
+						</li>
+						<li>
+							<strong class="text-ink">Kurva pendaftaran.</strong> Jumlah pelamar naik mengikuti
+							pelamar(t) = N × τ<sup>k</sup>, dengan τ porsi masa pendaftaran yang sudah lewat. Nilai k dipelajari
+							dari rekap BKN 2026 dengan prior dari pola 2024{#if bayes}, sekarang k ≈ {angka1(bayes.kNasional)} ± {angka1(bayes.kNasionalSd)}{/if}.
+						</li>
+						<li>
+							<strong class="text-ink">Posterior per instansi.</strong> Rekap BKN terakhir tiap instansi menggeser
+							prior lewat pembaruan normal konjugat pada skala log. Bobot data makin besar saat pendaftaran makin
+							dekat tutup, karena ekstrapolasinya makin pendek.
+						</li>
+						<li>
+							<strong class="text-ink">Formasi.</strong> BKN belum merilis pelamar per formasi, jadi tiap formasi
+							mewarisi koreksi instansinya. Pembagian antarformasi tetap mengikuti pola histori jabatan dan lokasi,
+							dan ketidakpastiannya ikut dihitung.
+						</li>
+					</ol>
+					<p class="max-w-[60ch]">
+						Angka utama adalah median. Rentang yang ditampilkan adalah <strong class="text-ink">interval 80%</strong>:
+						kira-kira 8 dari 10 hasil nyata diharapkan jatuh di dalamnya.
+					</p>
+					<h3 class="pt-2 text-lg font-bold text-ink">Zona persaingan</h3>
+					<p class="max-w-[60ch]">
+						Zona dihitung <strong class="text-ink">per formasi</strong> dari proyeksi pelamar per kursi saat
+						pendaftaran ditutup. Tren kuota instansi (naik/turun dibanding 2024) ditampilkan terpisah, karena
+						kuota yang naik belum tentu berarti persaingannya longgar.
+					</p>
+					<ul class="divide-y divide-line border-y border-line">
 						{#each zona as z (z.label)}
 							<li class="grid justify-items-start gap-2 py-3">
 								<span class="rounded-control border px-3 py-1 text-sm font-semibold {z.kelas}">{z.label}</span>
@@ -234,30 +254,58 @@
 							</li>
 						{/each}
 					</ul>
+					<p class="max-w-[60ch]">
+						Sebagai gambaran, {AMBANG_ZONA.longgar} pelamar per kursi kira-kira setara 6 sampai 7 peserta SKD per kursi.
+						Zona longgar tetap menuntut kamu lolos ambang batas dan masuk peringkat 3× kuota.
+					</p>
 				</div>
 				<div class="min-w-0 self-start rounded-card bg-surface-2 p-4 sm:p-5">
-					<h3 class="text-lg font-bold">Parameter model</h3>
-					<dl class="mt-3 divide-y divide-line border-y border-line text-sm tabular-nums">
-						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Elastisitas kuota (β)</dt><dd class="font-semibold">{data.kalibrasi.beta_kuota_elasticity ?? '—'}</dd></div>
-						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Suplai regional (γ)</dt><dd class="font-semibold">{data.kalibrasi.gamma_regional_supply ?? '—'}</dd></div>
-						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Breadth jurusan (α₂)</dt><dd class="font-semibold">{data.kalibrasi.alpha_jur_breadth_t2 ?? '—'}</dd></div>
-						<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Ukuran kolam (α₂)</dt><dd class="font-semibold">{data.kalibrasi.alpha_pool_size_t2 ?? '—'}</dd></div>
-					</dl>
-					<p class="mt-3 text-sm leading-relaxed text-muted">
-						Estimasi pendaftar memakai rentang low/base/high per tier. Angka SKD acuan diambil
-						dari histori formasi/jabatan 2024, bukan prediksi.
-					</p>
+					<h3 class="text-lg font-bold">Data pelamar nyata</h3>
+					{#if bayes}
+						<dl class="mt-3 divide-y divide-line border-y border-line text-sm tabular-nums">
+							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Rekap BKN terakhir</dt><dd class="text-right font-semibold">{waktuWib(bayes.rilisTerakhir)}</dd></div>
+							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Rekap dipakai</dt><dd class="font-semibold">{bayes.jumlahRilis}</dd></div>
+							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Pelamar saat itu</dt><dd class="font-semibold">{angka(bayes.pelamarTerakhir)}</dd></div>
+							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Proyeksi saat tutup</dt><dd class="font-semibold">≈ {angkaEstimasi(bayes.proyeksiTotal)}</dd></div>
+							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Interval 80%</dt><dd class="font-semibold">{angkaEstimasi(bayes.proyeksiTotalLow)}–{angkaEstimasi(bayes.proyeksiTotalHigh)}</dd></div>
+							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Prior model histori</dt><dd class="font-semibold">≈ {angkaEstimasi(bayes.totalPriorPelamar)}</dd></div>
+						</dl>
+						<p class="mt-3 text-sm leading-relaxed text-muted">
+							Sumber: rekap pelamar per instansi yang dirilis BKN dan dikutip media
+							(<a href={bayes.sumberRilis} target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-deep underline underline-offset-2">rilis terakhir</a>).
+							“Pelamar” = orang yang sudah memilih formasi, termasuk yang belum submit.
+						</p>
+					{:else}
+						<p class="mt-2 text-sm text-muted">Belum ada rekap pelamar BKN.</p>
+					{/if}
 				</div>
 			</div>
 
-			<dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-4">
-				{#each [{ label: 'Instansi berpasangan', nilai: data.validasi.paired_instansi_n, satuan: '' }, { label: 'MdAPE model', nilai: data.validasi.paired_instansi_mdape_pct, satuan: '%' }, { label: 'MdAPE baseline', nilai: data.validasi.cv_naive_mdape_pct, satuan: '%' }, { label: 'R² model regional', nilai: data.validasi.regional_model_adj_r2, satuan: '' }] as m (m.label)}
+			<h3 class="mt-8 text-lg font-bold">Seberapa akurat?</h3>
+			<p class="mt-1 max-w-[60ch] text-sm leading-relaxed text-muted">
+				MdAPE = galat persentase median (makin kecil makin baik). Kami bandingkan ukuran yang setara saja.
+			</p>
+			<dl class="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-4">
+				{#each [
+					{ label: 'Model histori, per formasi', nilai: data.validasi.cv_full_mdape_pct, satuan: '%', ket: 'validasi silang 2024' },
+					{ label: 'Tebakan naif, per formasi', nilai: data.validasi.cv_naive_mdape_pct, satuan: '%', ket: 'pembanding, validasi silang 2024' },
+					{ label: 'Bayesian, per instansi', nilai: bayes?.backtest?.mdapeBayesPct ?? null, satuan: '%', ket: 'tebak rekap BKN terakhir dari rekap sebelumnya' },
+					{ label: 'Prior saja, per instansi', nilai: bayes?.backtest?.mdapePriorPct ?? null, satuan: '%', ket: 'uji yang sama tanpa data BKN' }
+				] as m (m.label)}
 					<div class="min-w-0 bg-surface p-4">
 						<dt class="text-sm text-muted">{m.label}</dt>
-						<dd class="mt-1 text-lg font-bold tabular-nums">{angka1(m.nilai)}{m.satuan}</dd>
+						<dd class="mt-1 text-lg font-bold tabular-nums">{m.nilai == null ? '—' : `${angka1(m.nilai)}${m.satuan}`}</dd>
+						<dd class="mt-1 text-[12px] leading-snug text-muted">{m.ket}</dd>
 					</div>
 				{/each}
 			</dl>
+			<p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-muted">
+				Galat model histori per formasi masih besar (rentang 70% aslinya rata-rata selebar 5×), karena itu
+				label lama “keyakinan tinggi” kami ganti menjadi <strong class="text-ink">dasar data</strong>: kuat, sedang,
+				atau tipis. Uji Bayesian di atas masih jangka pendek (beberapa hari ke depan); proyeksi ke hari penutupan
+				lebih tidak pasti, makanya intervalnya lebih lebar. Parameter model histori: elastisitas kuota
+				β = {data.kalibrasi.beta_kuota_elasticity ?? '—'}, suplai regional γ = {data.kalibrasi.gamma_regional_supply ?? '—'}.
+			</p>
 
 			<p class="mt-5 max-w-[56ch] text-sm leading-relaxed text-muted">
 				<strong class="text-ink">Rentang SKD lulus akhir</strong> dihitung dari

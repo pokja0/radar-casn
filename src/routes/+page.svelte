@@ -4,7 +4,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { motionCount, motionGrow, motionHero, motionLift, motionPress, motionReveal, motionStagger, motionWave } from '#lib/motion';
-	import { angka, angka1, labelJenis, persen } from '#lib/format';
+	import { AMBANG_ZONA, angka, angka1, angkaEstimasi, labelJenis, persen, rasio, waktuWib } from '#lib/format';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -42,9 +42,9 @@
 
 	let zonaList = $derived.by(() => {
 		const daftar = [
-			{ label: 'Peluang tinggi', nilai: data.zona.tinggi, kelas: 'bg-mint' },
-			{ label: 'Sedang', nilai: data.zona.sedang, kelas: 'bg-sun-strong' },
-			{ label: 'Waspada', nilai: data.zona.ketat, kelas: 'bg-coral' }
+			{ label: `Longgar (<${AMBANG_ZONA.longgar} per kursi)`, nilai: data.zona.tinggi, kelas: 'bg-mint' },
+			{ label: `Sedang (${AMBANG_ZONA.longgar}–${AMBANG_ZONA.ketat})`, nilai: data.zona.sedang, kelas: 'bg-sun-strong' },
+			{ label: `Ketat (≥${AMBANG_ZONA.ketat} per kursi)`, nilai: data.zona.ketat, kelas: 'bg-coral' }
 		];
 		const total = daftar.reduce((acc, item) => acc + item.nilai, 0);
 		return daftar.map((item) => ({ ...item, porsi: total > 0 ? item.nilai / total : 0 }));
@@ -256,15 +256,66 @@
 	</div>
 </section>
 
+{#if data.pelamar}
+	{@const p = data.pelamar}
+	<section class="container-page pt-8 sm:pt-12" aria-labelledby="judul-pelamar">
+		<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+			<h2 id="judul-pelamar" class="text-section font-extrabold tracking-tight">Radar pelamar</h2>
+			<span class="text-sm text-muted">Rekap BKN {waktuWib(p.waktu)}</span>
+		</div>
+		<p class="mt-1 max-w-[65ch] text-sm leading-relaxed text-muted">
+			Bukan tebakan lagi: ini jumlah orang yang sudah memilih formasi menurut BKN. Pendaftaran ditutup {waktuWib(p.tutup)}.
+		</p>
+		<dl class="mt-4 grid gap-px overflow-clip rounded-card border border-line bg-line sm:grid-cols-3">
+			<div class="bg-cream p-4 sm:p-5">
+				<dt class="text-sm font-semibold text-muted">Pelamar saat ini</dt>
+				<dd class="mt-1 text-2xl font-black tabular-nums">{angka(p.total)}</dd>
+				<dd class="mt-1 text-sm text-muted">{angka(p.submit)} sudah submit ({persen(p.total ? (p.submit / p.total) * 100 : 0)})</dd>
+			</div>
+			<div class="bg-field p-4 sm:p-5">
+				<dt class="text-sm font-semibold text-muted">Proyeksi saat ditutup</dt>
+				<dd class="mt-1 text-2xl font-black tabular-nums">≈ {angkaEstimasi(p.proyeksi)}</dd>
+				<dd class="mt-1 text-sm text-muted">Kemungkinan besar {angkaEstimasi(p.proyeksiLow)}–{angkaEstimasi(p.proyeksiHigh)}</dd>
+			</div>
+			<div class="bg-cream p-4 sm:p-5">
+				<dt class="text-sm font-semibold text-muted">Tebakan sebelum ada data</dt>
+				<dd class="mt-1 text-2xl font-black tabular-nums text-muted">≈ {angkaEstimasi(p.priorTotal)}</dd>
+				<dd class="mt-1 text-sm text-muted">Model histori saja. Data nyata menggeser semua proyeksi.</dd>
+			</div>
+		</dl>
+		<div class="mt-5 grid gap-6 sm:grid-cols-2">
+			{#each [{ judul: 'Paling ramai sekarang', daftar: p.teramai }, { judul: 'Paling sepi sekarang', daftar: p.tersepi }] as kolom (kolom.judul)}
+				<div class="min-w-0">
+					<h3 class="text-base font-extrabold">{kolom.judul}</h3>
+					<ul class="mt-2 border-t border-line">
+						{#each kolom.daftar as inst (inst.slug)}
+							<li class="border-b border-line">
+								<a href={`/formasi?instansi=${inst.slug}`} class="flex items-baseline justify-between gap-3 py-2.5 text-sm hover:text-brand-deep">
+									<span class="min-w-0 font-semibold hover:underline">{inst.nama}</span>
+									<span class="shrink-0 font-bold tabular-nums">{rasio(inst.rasioKini)}</span>
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/each}
+		</div>
+		<p class="mt-3 text-sm text-muted">
+			Rasio = pelamar per kursi saat ini dan masih akan naik sampai pendaftaran ditutup.
+			<a href="/instansi" class="font-semibold text-brand-deep underline underline-offset-4 hover:text-ink">Lihat semua instansi</a>
+		</p>
+	</section>
+{/if}
+
 <section class="container-page py-8 sm:py-12" aria-labelledby="judul-zona">
 	<div class="grid gap-5 rounded-card border border-sun-line bg-field p-4 sm:p-7 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-12" use:motionReveal>
 		<div>
 			<h2 id="judul-zona" class="flex items-center gap-2.5 text-section font-extrabold tracking-tight">
 				<span class="grid size-11 shrink-0 place-items-center rounded-control bg-sun text-ink sm:size-13" use:motionWave><Icon nama="radar" class="size-6 sm:size-7" /></span>
-				Zona peluang
+				Zona persaingan
 			</h2>
-			<p class="mt-1 text-base text-muted">Sinyal dari histori dan perubahan kuota.</p>
-			<a href="/tentang-data#zona" class="mt-2 inline-block text-sm font-semibold text-brand-deep underline underline-offset-4 hover:text-ink">Cara hitungnya</a>
+			<p class="mt-1 text-base text-muted">Dari proyeksi pelamar per kursi tiap formasi, sudah memakai data pelamar BKN.</p>
+			<a href="/tentang-data#estimasi" class="mt-2 inline-block text-sm font-semibold text-brand-deep underline underline-offset-4 hover:text-ink">Cara hitungnya</a>
 		</div>
 		<div class="min-w-0">
 			<div class="bar-grow flex h-4 gap-0.5 overflow-clip rounded-full bg-surface" aria-hidden="true" use:motionGrow>
@@ -334,10 +385,10 @@
 <section class="container-page mt-5 sm:mt-7">
 	<div class="rounded-card border border-brand-line bg-surface-2 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6" use:motionReveal>
 		<div>
-			<h2 class="text-lg font-extrabold">Angka ini estimasi, bukan ramalan</h2>
+			<h2 class="text-lg font-extrabold">Proyeksi, bukan ramalan</h2>
 			<p class="mt-1 max-w-prose text-sm leading-relaxed text-muted">
-				Rasio persaingan dan skor SKD dihitung dari histori 2021 sampai 2024. Anggap aja kompas,
-				bukan vonis. Tetap cek pengumuman resmi SSCASN sebelum mendaftar.
+				Proyeksi rasio memadukan histori 2021 sampai 2024 dengan rekap pelamar BKN yang terus
+				diperbarui. Skor SKD acuan berasal dari peserta lulus akhir 2024. Anggap aja kompas, bukan vonis. Tetap cek pengumuman resmi SSCASN sebelum mendaftar.
 			</p>
 		</div>
 		<a href="/tentang-data" class="btn-secondary mt-4 shrink-0 text-sm sm:mt-0">Baca metodologi</a>

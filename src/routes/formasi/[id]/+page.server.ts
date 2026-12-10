@@ -43,6 +43,7 @@ export const load = ({ params, url }: { params: { id: string }; url: URL }) => {
 		asal,
 		kembali: kembali.toString(),
 		skdInfo: META.skd,
+		bayes: META.bayes ?? null,
 		wilayah: wilayah ? { k: wilayah.k, n: wilayah.n, p: wilayah.p } : null
 	};
 };
