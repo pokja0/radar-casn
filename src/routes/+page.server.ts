@@ -35,7 +35,7 @@ export const load = () => {
 			resmi: {
 				kuota: casnSnapshot.resmi.kuota,
 				cakupan: casnSnapshot.resmi.cakupanPersen,
-				belumTayang: casnSnapshot.resmi.instansiBelumTayang.length
+				belumTayang: casnSnapshot.resmi.instansiBelumTayang
 			},
 			generatedAt: casnSnapshot.generatedAt
 		}

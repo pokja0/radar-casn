@@ -1,0 +1,30 @@
+@font-face {
+	font-family: 'Noto Sans Judul';
+	src: url('./fonts/noto-sans-900.woff') format('woff');
+	font-weight: 900;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Playfair Display';
+	src: url('./fonts/playfair-display-italic.woff2') format('woff2');
+	font-style: italic;
+	font-weight: 400 900;
+	font-display: swap;
+}
+
+:root {
+	--pitu-paper: #fffaf1;
+	--pitu-ink: #4c3735;
+	--pitu-vanilla: #f8f1e0;
+	--pitu-apricot-soft: #f7d8c3;
+	--pitu-apricot: #e3865a;
+	--pitu-terracotta: #a84e2a;
+	--pitu-terracotta-deep: #843c22;
+	--pitu-surface: #fffdf8;
+	--pitu-muted: #6f5651;
+	--pitu-line: #e5d1c1;
+	--pitu-heading: 'Noto Sans Judul', system-ui, sans-serif;
+	--pitu-display: 'Playfair Display', Georgia, serif;
+	--pitu-grain: radial-gradient(circle, #4c37351c 0.6px, transparent 0.85px);
+}

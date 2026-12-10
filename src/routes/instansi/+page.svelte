@@ -2,6 +2,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import { angka, angka1, estimasi, persen, rasio, rupiahSingkat } from '#lib/format';
+	import { motionStagger } from '#lib/motion';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -40,7 +41,7 @@
 		</div>
 	{/if}
 
-	<div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+	<div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" use:motionStagger={{ selector: 'article:nth-child(-n+6)', amount: 0.02 }}>
 		{#each data.instansi as inst (inst.slug)}
 			<article class="card-base flex flex-col gap-3 p-4">
 				<div class="flex items-start justify-between gap-2">

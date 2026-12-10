@@ -31,6 +31,7 @@ try {
 
 const c = audit.counts ?? {};
 const ref = audit.referensi_resmi_2026 ?? {};
+const belumTayang = ref.instansi_belum_tayang;
 const need = (value, label) => {
 	if (typeof value !== 'number' || !Number.isFinite(value)) {
 		throw new Error(`Field "${label}" tidak ada di audit_summary.json`);
@@ -56,9 +57,10 @@ const snapshot = {
 		instansi: need(ref.instansi_total, 'referensi_resmi_2026.instansi_total'),
 		kuota: need(ref.kuota_total, 'referensi_resmi_2026.kuota_total'),
 		cakupanPersen: need(ref.cakupan_kuota_persen, 'referensi_resmi_2026.cakupan_kuota_persen'),
-		instansiBelumTayang: Array.isArray(ref.instansi_belum_tayang)
-			? ref.instansi_belum_tayang.map(String)
-			: []
+		instansiBelumTayang: [belumTayang]
+			.flat()
+			.filter((nama) => typeof nama === 'string' && nama.trim())
+			.map((nama) => nama.trim())
 	},
 	historis: {
 		formasiUnik2024: need(c.formasi_unik_2024, 'counts.formasi_unik_2024'),

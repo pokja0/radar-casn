@@ -1,34 +1,33 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/plus-jakarta-sans';
+@import './lib/identitas.css';
 
-@theme {
+@theme static {
 	--font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
 		sans-serif;
 
-	/* Palet utama: Krim, Espresso Brown, Hijau Pandan */
-	--color-paper: #efead2;
-	--color-surface: #fbf8ec;
-	--color-surface-2: #f4eedb;
-	--color-ink: #2b1b13;
-	--color-muted: #6b5748;
-	--color-line: #dbd1b4;
+	--color-paper: var(--pitu-paper);
+	--color-surface: var(--pitu-surface);
+	--color-surface-2: var(--pitu-vanilla);
+	--color-ink: var(--pitu-ink);
+	--color-muted: var(--pitu-muted);
+	--color-line: var(--pitu-line);
 
-	--color-brand: #2f9b46;
-	--color-brand-strong: #237c36;
-	--color-brand-deep: #1e6b2d;
-	--color-brand-soft: #e1f0df;
-	--color-brand-mark: #c3e0b8;
-	--color-brand-line: #8fcb9b;
+	--color-brand: var(--pitu-apricot);
+	--color-brand-strong: var(--pitu-terracotta);
+	--color-brand-deep: var(--pitu-terracotta-deep);
+	--color-brand-soft: var(--pitu-apricot-soft);
+	--color-brand-line: #d8a07d;
 
-	/* Turunan pendukung: pasir, ochre, brick */
-	--color-sand: #e5dcc1;
-	--color-sand-strong: #c9bc97;
-	--color-ochre: #7a5a1f;
-	--color-ochre-soft: #f3e8cc;
-	--color-ochre-line: #d8be8a;
-	--color-brick: #9c3a26;
-	--color-brick-soft: #f5e2db;
-	--color-brick-line: #d9a99b;
+	/* Warna status dan kategori dipakai bersama label teks. */
+	--color-sand: #edddc8;
+	--color-sand-strong: #b29b80;
+	--color-ochre: #77541f;
+	--color-ochre-soft: #f4e9ce;
+	--color-ochre-line: #d9bf88;
+	--color-brick: #843d50;
+	--color-brick-soft: #f7e4e8;
+	--color-brick-line: #dcaab2;
 
 	--radius-card: 12px;
 }
@@ -89,15 +88,29 @@
 		transform-origin: left;
 	}
 
+	.hero-pitu {
+		background: radial-gradient(ellipse at top right, var(--pitu-apricot-soft), transparent 56%),
+			linear-gradient(180deg, var(--pitu-vanilla), var(--pitu-paper) 86%);
+	}
+
+	.hero-pitu h1 {
+		font-family: var(--pitu-heading);
+	}
+
+	.hero-grain {
+		background-image: var(--pitu-grain);
+		background-size: 6px 6px;
+		mask-image: linear-gradient(180deg, black, transparent 90%);
+	}
+
 	.radar-sweep {
 		background: conic-gradient(
 			from 0deg,
 			transparent 0deg 34deg,
-			rgba(47, 155, 70, 0.18) 58deg,
+			color-mix(in oklab, var(--pitu-apricot) 65%, transparent) 58deg,
 			transparent 100deg
 		);
-		opacity: 0.55;
-		will-change: transform;
+		opacity: 0.3;
 	}
 
 	.panel-pop {
@@ -111,7 +124,7 @@
 
 	.loading-bar {
 		width: 38%;
-		box-shadow: 0 0 10px rgba(35, 124, 54, 0.35);
+		box-shadow: 0 0 10px color-mix(in oklab, var(--pitu-terracotta) 35%, transparent);
 		animation: loading-slide 1.1s ease-in-out infinite;
 	}
 
@@ -125,18 +138,15 @@
 
 		.lift:hover {
 			transform: translateY(-2px);
-			box-shadow: 0 8px 22px rgba(43, 27, 19, 0.08);
+			box-shadow: 0 8px 22px color-mix(in oklab, var(--pitu-ink) 9%, transparent);
 		}
 	}
 
-	/* Stabilo penuh dengan sudut lembut; tetap sentence case agar tidak teriak. */
-	.hl {
-		@apply -mx-[0.08em] px-[0.08em] text-brand-deep;
-		white-space: nowrap;
-		background-image: linear-gradient(180deg, var(--color-brand-soft), var(--color-brand-mark));
-		border-radius: 0.16em;
-		box-decoration-break: clone;
-		-webkit-box-decoration-break: clone;
+	.sorotan-judul {
+		color: var(--pitu-terracotta);
+		font-family: var(--pitu-display);
+		font-style: italic;
+		font-weight: 700;
 	}
 }
 

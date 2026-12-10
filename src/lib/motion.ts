@@ -1,224 +1,212 @@
-import { animate, inView, stagger } from 'motion';
+import { gsap } from 'gsap';
 import type { Action } from 'svelte/action';
+import { angka } from './format';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const IZINKAN_GERAK = '(prefers-reduced-motion: no-preference)';
+const EASE = 'power3.out';
 
-function kurangiGerak(): boolean {
-	return (
-		typeof window === 'undefined' ||
-		window.matchMedia('(prefers-reduced-motion: reduce)').matches
-	);
+function saatTerlihat(
+	node: Element,
+	jalankan: () => void | (() => void),
+	threshold = 0.1
+) {
+	if (!('IntersectionObserver' in window)) return { destroy() {} };
+
+	const media = gsap.matchMedia();
+
+	media.add(IZINKAN_GERAK, (context) => {
+		const mulai = context.add('mulai', jalankan);
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((entry) => entry.isIntersecting)) return;
+				observer.disconnect();
+				mulai();
+			},
+			{ threshold }
+		);
+		observer.observe(node);
+		return () => observer.disconnect();
+	});
+
+	return { destroy: () => media.revert() };
 }
 
-export interface MotionRevealParams {
+interface MotionRevealParams {
 	y?: number;
-	delay?: number;
 	duration?: number;
 	amount?: number;
-	once?: boolean;
 }
 
-/** Munculkan elemen saat masuk viewport. */
 export const motionReveal: Action<HTMLElement, MotionRevealParams | undefined> = (
 	node,
-	params = {}
-) => {
-	if (kurangiGerak()) return;
-
-	const { y = 16, delay = 0, duration = 0.42, amount = 0.18, once = true } = params;
-	let stop: (() => void) | undefined;
-	let sudah = false;
-
-	stop = inView(
+	{ y = 12, duration = 0.36, amount = 0.1 } = {}
+) =>
+	saatTerlihat(
 		node,
 		() => {
-			if (sudah) return;
-			sudah = true;
-			animate(
-				node,
-				{
-					opacity: [0, 1],
-					transform: [`translate3d(0, ${y}px, 0)`, 'translate3d(0, 0, 0)']
-				},
-				{ duration, delay, ease: EASE }
-			);
-			if (once) stop?.();
+			gsap.from(node, { y, opacity: 0.72, duration, ease: EASE, clearProps: 'transform,opacity' });
 		},
-		{ amount }
+		amount
 	);
 
-	return {
-		destroy() {
-			stop?.();
-		}
-	};
-};
-
-export interface MotionStaggerParams extends MotionRevealParams {
+interface MotionStaggerParams extends MotionRevealParams {
 	selector?: string;
 	step?: number;
 }
 
-/** Animasi berurutan untuk anak-anak elemen. */
 export const motionStagger: Action<HTMLElement, MotionStaggerParams | undefined> = (
 	node,
-	params = {}
-) => {
-	if (kurangiGerak()) return;
-
-	const {
+	{
 		selector = '[data-motion-item]',
-		y = 14,
-		delay = 0,
-		duration = 0.4,
-		step = 0.06,
-		amount = 0.12,
-		once = true
-	} = params;
-	const items = Array.from(node.querySelectorAll<HTMLElement>(selector));
-	if (items.length === 0) return;
+		y = 10,
+		duration = 0.34,
+		step = 0.05,
+		amount = 0.12
+	} = {}
+) => {
+	const items = [...node.querySelectorAll<HTMLElement>(selector)];
+	if (!items.length) return;
 
-	let stop: (() => void) | undefined;
-	let sudah = false;
-
-	stop = inView(
+	return saatTerlihat(
 		node,
 		() => {
-			if (sudah) return;
-			sudah = true;
-			animate(
-				items,
-				{
-					opacity: [0, 1],
-					transform: [`translate3d(0, ${y}px, 0)`, 'translate3d(0, 0, 0)']
-				},
-				{ duration, delay: stagger(step), ease: EASE }
-			);
-			if (once) stop?.();
+			gsap.from(items, {
+				y,
+				opacity: 0.72,
+				duration,
+				stagger: Math.min(step, 0.24 / Math.max(items.length - 1, 1)),
+				ease: EASE,
+				clearProps: 'transform,opacity'
+			});
 		},
-		{ amount }
+		amount
 	);
-
-	return {
-		destroy() {
-			stop?.();
-		}
-	};
 };
 
-/** Tekan-tahan yang lembut untuk tombol/kartu aksi. */
+export const motionHero: Action<HTMLElement> = (node) =>
+	saatTerlihat(
+		node,
+		() => {
+			const timeline = gsap.timeline({ defaults: { ease: EASE } });
+			timeline
+				.from(node.querySelectorAll('[data-hero-copy]'), {
+					y: 16,
+					opacity: 0.4,
+					duration: 0.52,
+					stagger: 0.09,
+					clearProps: 'transform,opacity'
+				})
+				.from(node.querySelectorAll('[data-radar-ring]'), {
+					scale: 0.86,
+					opacity: 0,
+					duration: 0.72,
+					stagger: 0.08
+				}, 0)
+				.fromTo(node.querySelectorAll('[data-radar-sweep]'),
+					{ rotation: -55, opacity: 0.15 },
+					{ rotation: 115, opacity: 0.45, duration: 1.95, ease: 'sine.inOut' },
+					0
+				)
+				.from(node.querySelectorAll('[data-radar-dot]'), {
+					scale: 0.45,
+					opacity: 0,
+					duration: 0.45,
+					stagger: 0.13,
+					ease: 'back.out(1.55)'
+				}, 0.48);
+		},
+		0
+	);
+
 export const motionPress: Action<HTMLElement, { scale?: number } | undefined> = (
 	node,
-	params = {}
+	{ scale = 0.97 } = {}
 ) => {
-	if (kurangiGerak()) return;
+	const media = gsap.matchMedia();
+	media.add(IZINKAN_GERAK, (context) => {
+		const turun = context.add('turun', () => {
+			gsap.to(node, { scale, duration: 0.12, ease: EASE, overwrite: 'auto' });
+		}) as EventListener;
+		const naik = context.add('naik', () => {
+			gsap.to(node, {
+				scale: 1,
+				duration: 0.2,
+				ease: EASE,
+				overwrite: 'auto',
+				clearProps: 'transform'
+			});
+		}) as EventListener;
 
-	const scale = params.scale ?? 0.98;
-	const turun = () => animate(node, { scale }, { duration: 0.12, ease: 'easeOut' });
-	const naik = () => animate(node, { scale: 1 }, { duration: 0.2, ease: EASE });
-
-	node.addEventListener('pointerdown', turun);
-	node.addEventListener('pointerup', naik);
-	node.addEventListener('pointercancel', naik);
-	node.addEventListener('pointerleave', naik);
-
-	return {
-		destroy() {
+		node.addEventListener('pointerdown', turun);
+		node.addEventListener('pointerup', naik);
+		node.addEventListener('pointercancel', naik);
+		node.addEventListener('pointerleave', naik);
+		return () => {
 			node.removeEventListener('pointerdown', turun);
 			node.removeEventListener('pointerup', naik);
 			node.removeEventListener('pointercancel', naik);
 			node.removeEventListener('pointerleave', naik);
-		}
-	};
+		};
+	});
+
+	return { destroy: () => media.revert() };
 };
 
-/** Bar chart tumbuh dari kiri. */
 export const motionGrow: Action<HTMLElement, { delay?: number; duration?: number } | undefined> = (
 	node,
-	params = {}
-) => {
-	if (kurangiGerak()) return;
+	{ delay = 0, duration = 0.68 } = {}
+) =>
+	saatTerlihat(node, () => {
+		gsap.from(node, { scaleX: 0, duration, delay, ease: EASE, clearProps: 'transform' });
+	});
 
-	const { delay = 0, duration = 0.7 } = params;
-	node.style.transformOrigin = 'left';
-	let stop: (() => void) | undefined;
-	let sudah = false;
+export const motionDonut: Action<SVGSVGElement, number> = (node, keliling) =>
+	saatTerlihat(node, () => {
+		gsap.from(node.querySelectorAll('[data-donut-segmen]'), {
+			attr: { 'stroke-dasharray': `0 ${keliling}` },
+			duration: 0.8,
+			stagger: 0.065,
+			ease: EASE
+		});
+	});
 
-	stop = inView(
+export const motionCount: Action<HTMLElement, { value: number }> = (node, { value }) => {
+	let tween: gsap.core.Tween | undefined;
+	const gerak = saatTerlihat(
 		node,
 		() => {
-			if (sudah) return;
-			sudah = true;
-			animate(node, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration, delay, ease: EASE });
-			stop?.();
-		},
-		{ amount: 0.1 }
-	);
-
-	return {
-		destroy() {
-			stop?.();
-		}
-	};
-};
-
-/** Angka naik dari 0 ke nilai target. */
-export const motionCount: Action<HTMLElement, { value: number; duration?: number }> = (
-	node,
-	params
-) => {
-	if (kurangiGerak()) return;
-
-	let opsi = params;
-	let stop: (() => void) | undefined;
-	let animasi: { stop: () => void } | undefined;
-	const format = new Intl.NumberFormat('id-ID');
-
-	stop = inView(
-		node,
-		() => {
-			animasi = animate(0, opsi.value, {
-				duration: opsi.duration ?? 0.75,
+			const hitung = { nilai: 0 };
+			tween = gsap.to(hitung, {
+				nilai: value,
+				duration: 0.65,
 				ease: EASE,
-				onUpdate: (value) => {
-					node.textContent = format.format(Math.round(value));
-				}
+				onUpdate: () => { node.textContent = angka(Math.round(hitung.nilai)); }
 			});
-			stop?.();
+			return () => { node.textContent = angka(value); };
 		},
-		{ amount: 0.6 }
+		0.5
 	);
 
 	return {
 		update(next) {
-			opsi = next;
+			if (next.value === value) return;
+			value = next.value;
+			tween?.kill();
+			node.textContent = angka(value);
 		},
-		destroy() {
-			stop?.();
-			animasi?.stop();
-		}
+		destroy: gerak.destroy
 	};
 };
 
-/** Sapuan radar pelan; hanya desktop dan berhenti saat tab tidak aktif. */
-export const motionRadar: Action<HTMLElement> = (node) => {
-	if (kurangiGerak() || !window.matchMedia('(min-width: 1280px)').matches) return;
+export function motionPage(node: HTMLElement) {
+	if (!window.matchMedia(IZINKAN_GERAK).matches) return;
 
-	const controls = animate(
-		node,
-		{ rotate: 360 },
-		{ duration: 18, repeat: Infinity, ease: 'linear' }
-	);
-	const saatSembunyi = () => {
-		if (document.hidden) controls.pause();
-		else controls.play();
-	};
-	document.addEventListener('visibilitychange', saatSembunyi);
-
-	return {
-		destroy() {
-			document.removeEventListener('visibilitychange', saatSembunyi);
-			controls.stop();
-		}
-	};
-};
+	gsap.fromTo(node, { y: 5, opacity: 0.93 }, {
+		y: 0,
+		opacity: 1,
+		duration: 0.24,
+		ease: EASE,
+		overwrite: 'auto',
+		clearProps: 'transform,opacity'
+	});
+}

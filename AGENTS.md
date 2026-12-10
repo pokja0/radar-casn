@@ -1,6 +1,6 @@
 # Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-07
+> Status: aktif · Terakhir diverifikasi: 2026-12-10
 
 ## Tujuan
 
@@ -24,6 +24,7 @@ Jalankan dari root proyek (path berisi spasi, selalu kutip).
 | Cek tipe | `bun run check` | Harus 0 error sebelum commit |
 | Build produksi | `bun run build` | Memakai adapter-vercel |
 | Pratinjau build | `bun run preview` | |
+| Bangun arsip statis | `python3 arsip-statis/build.py` | Sumber lokal dari Scraping CASN dan Pitulabs |
 | Sinkron data | `bun run sync:data` | Snapshot + dataset + validasi |
 | Validasi saja | `bun run validate:data` | Gagal bila tidak cocok audit |
 | Regenerasi ikon | `bun run build:icons` | Butuh `static/pitulabs-icon.png` |
@@ -49,6 +50,7 @@ static/data/*.json                 # autocomplete jurusan/wilayah
 data/                              # referensi wilayah + koordinat instansi
 scripts/                           # sync-snapshot, build-explorer-data, validate, icons
 docs/ARSITEKTUR.md                 # kontrak URL, skema koordinat, checklist
+arsip-statis/                      # template dan build landing + Explorer offline
 ```
 
 ## Sumber data
@@ -147,9 +149,11 @@ Dataset referensi lokal:
 - Warna dan tipografi lewat token `@theme` di `src/app.css`. Ukuran body
   dinaikkan: minimal `text-sm` (14 px) untuk teks baca, `text-[12px]` untuk
   label kecil; jangan menurunkan paragraf ke `text-xs`.
-- Palet: Krim `#EFEAD2` (paper), Espresso `#2B1B13` (ink), Hijau Pandan
-  `#2F9B46` (brand). Turunan ada di `@theme`; jangan memakai warna Tailwind
-  default (emerald/amber/rose) untuk UI baru.
+- Palet Pitu Labs: Vanila muda `#FFFAF1`, cokelat `#4C3735`, vanila
+  `#F8F1E0`, apricot muda `#F7D8C3`, apricot `#E3865A`, terakota `#A84E2A`.
+  `src/lib/identitas.css` dipakai situs dan landing arsip. Gunakan token `@theme`
+  untuk turunan warna. Judul hero memakai Noto Sans 900 dan sorotan Playfair
+  Display miring.
 
 ## Jebakan
 
@@ -196,10 +200,9 @@ Dataset referensi lokal:
   wrapper `absolute inset-0 overflow-hidden` sendiri.
 - **Angka manusia dibulatkan di presentasi, bukan di data.** Jangan mengubah
   nilai mentah di `clean_data`/JSON; gunakan helper format saat render.
-- **Animasi memakai Motion (`motion`).** Action ada di `src/lib/motion.ts`;
-  jangan menambahkan GSAP/Lenis atau library animasi lain tanpa izin. Semua
-  animasi wajib punya fallback `prefers-reduced-motion` dan tidak boleh
-  menyembunyikan konten permanen bila JavaScript gagal.
+- **Animasi situs memakai GSAP.** Action ada di `src/lib/motion.ts`.
+  Semua animasi wajib punya fallback `prefers-reduced-motion` dan konten
+  harus tetap terbaca bila JavaScript gagal. Landing arsip memakai animasi CSS.
 - **Animasi daftar memakai `{#key}` saat filter/halaman berubah.** Jangan
   membuat animasi yang menahan hasil baru atau mengubah posisi scroll.
 - **Unduhan adu formasi:** CSV dibuat di client; PDF memakai `jspdf` +

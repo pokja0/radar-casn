@@ -119,23 +119,23 @@
 				author: 'Pitu Labs',
 				subject: 'Perbandingan formasi CPNS 2026'
 			});
-			doc.setFillColor(239, 234, 210);
+			doc.setFillColor('#FFFAF1');
 			doc.rect(0, 0, lebar, tinggi, 'F');
-			doc.setTextColor(43, 27, 19);
+			doc.setTextColor('#4C3735');
 			doc.setFont('helvetica', 'bold');
 			doc.setFontSize(18);
 			doc.text('Radar CASN', 14, 16);
 			doc.setFont('helvetica', 'normal');
 			doc.setFontSize(8);
-			doc.setTextColor(107, 87, 72);
+			doc.setTextColor('#6F5651');
 			doc.text('by Pitu Labs · Peta peluang formasi CPNS 2026', 14, 21);
 			doc.setFont('helvetica', 'bold');
 			doc.setFontSize(13);
-			doc.setTextColor(30, 107, 45);
+			doc.setTextColor('#A84E2A');
 			doc.text('Adu Formasi CPNS 2026', 14, 31);
 			doc.setFont('helvetica', 'normal');
 			doc.setFontSize(8);
-			doc.setTextColor(107, 87, 72);
+			doc.setTextColor('#6F5651');
 			doc.text(`Dibuat ${tanggal} · ${data.items.length} formasi`, lebar - 14, 15, { align: 'right' });
 			doc.text('radar-casn.vercel.app', lebar - 14, 21, { align: 'right' });
 
@@ -159,13 +159,13 @@
 					font: 'helvetica',
 					fontSize: 6.7,
 					cellPadding: 1.5,
-					textColor: [43, 27, 19],
-					lineColor: [219, 209, 180],
+					textColor: '#4C3735',
+					lineColor: '#E5D1C1',
 					lineWidth: 0.2,
 					overflow: 'linebreak'
 				},
 				headStyles: {
-					fillColor: [35, 124, 54],
+					fillColor: '#A84E2A',
 					textColor: [255, 255, 255],
 					fontSize: 7,
 					fontStyle: 'bold',
@@ -176,7 +176,7 @@
 					0: {
 						cellWidth: 27,
 						fontStyle: 'bold',
-						fillColor: [244, 238, 219]
+						fillColor: '#F8F1E0'
 					}
 				},
 				didParseCell: (hook) => {
@@ -184,8 +184,8 @@
 						const row = baris[hook.row.index];
 						const item = data.items[hook.column.index - 1];
 						if (row && item && unggul(row, item)) {
-							hook.cell.styles.fillColor = [225, 240, 223];
-							hook.cell.styles.textColor = [30, 107, 45];
+							hook.cell.styles.fillColor = '#F7D8C3';
+							hook.cell.styles.textColor = '#843C22';
 						}
 					}
 				}
@@ -196,7 +196,7 @@
 				doc.setPage(halaman);
 				doc.setFont('helvetica', 'normal');
 				doc.setFontSize(7);
-				doc.setTextColor(107, 87, 72);
+				doc.setTextColor('#6F5651');
 				doc.text(
 					'Radar CASN by Pitu Labs · Data formasi: SSCASN BKN · Estimasi, bukan angka resmi BKN.',
 					14,
@@ -390,10 +390,10 @@
 		<p class="mt-4 text-[13px] text-muted sm:hidden">Geser tabel ke samping untuk melihat formasi lain →</p>
 		<p class="mt-3 flex items-center gap-2 text-[12px] text-muted">
 			<span class="inline-block h-3 w-3 rounded-sm border border-brand-line bg-brand-soft"></span>
-			Hijau = angka paling menguntungkan untuk pelamar di baris itu.
+			Sorotan apricot menandai angka paling menguntungkan di tiap baris.
 		</p>
 
-		<div id="tabel-bandingkan" class="mt-2 overflow-x-auto rounded-card border border-line bg-surface sm:mt-5">
+		<div id="tabel-bandingkan" class="relative mt-2 overflow-x-auto rounded-card border border-line bg-surface sm:mt-5">
 			<table class="w-full min-w-[760px] border-collapse text-left">
 				<thead>
 					<tr class="border-b border-line">

@@ -11,7 +11,7 @@ const ikon = join(root, 'static', 'pitulabs-icon.png');
 const keluar = join(root, 'static', 'icons');
 mkdirSync(keluar, { recursive: true });
 
-const LATAR = '#EFEAD2';
+const LATAR = '#FFFAF1';
 
 async function petak({ size, file, rasio = 0.72, radius = 0.22 }) {
 	const dalam = Math.round(size * rasio);

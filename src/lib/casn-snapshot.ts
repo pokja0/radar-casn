@@ -27,7 +27,7 @@ export interface CasnSnapshot {
 
 export const casnSnapshot = {
 	"generatedAt": "2026-12-07 19:18:28 WITA",
-	"syncedAt": "2026-12-07",
+	"syncedAt": "2026-12-10",
 	"source": "Portal SSCASN BKN & pengumuman resmi instansi",
 	"live": {
 		"instansi": 23,
@@ -40,7 +40,9 @@ export const casnSnapshot = {
 		"instansi": 24,
 		"kuota": 154052,
 		"cakupanPersen": 92.8,
-		"instansiBelumTayang": []
+		"instansiBelumTayang": [
+			"Kementerian Pemuda dan Olahraga"
+		]
 	},
 	"historis": {
 		"formasiUnik2024": 45154,

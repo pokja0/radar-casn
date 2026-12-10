@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Radar CASN CPNS 2026 — Arsip Publik Pitu Labs</title>
+<meta name="description" content="Arsip publik dan portofolio: explorer interaktif __FORMASI__ formasi CPNS 2026 dari snapshot SSCASN __SNAPSHOT_LABEL__. Cari, bandingkan, lihat persaingan per formasi, dan jejak seleksi 2024." />
+<meta name="theme-color" content="#FFFAF1" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Radar CASN CPNS 2026 — Arsip Publik" />
+<meta property="og:description" content="Explorer interaktif __FORMASI__ formasi dari snapshot SSCASN __SNAPSHOT_LABEL__, lengkap dengan estimasi persaingan per formasi. Gratis, tanpa login, tanpa data pribadi." />
+<meta property="og:image" content="aset/preview-explorer.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" href="aset/pitu-labs-icon.png" />
+<link rel="stylesheet" href="aset/identitas-pitu.css" />
+<style>
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("aset/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+  }
+  :root {
+    --ink: var(--pitu-ink);
+    --muted: var(--pitu-muted);
+    --line: var(--pitu-line);
+    --radius: 14px;
+    --max: 1080px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--pitu-paper);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--pitu-terracotta); }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--pitu-terracotta-deep);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    z-index: 100;
+  }
+  .skip:focus { left: 12px; top: 12px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  header.site {
+    border-bottom: 1px solid var(--line);
+    background: var(--pitu-paper);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand img { width: 30px; height: 30px; display: block; }
+  .brand span { white-space: nowrap; }
+  .brand .divider {
+    color: var(--muted);
+    font-weight: 500;
+    padding-left: 10px;
+    border-left: 1px solid var(--line);
+  }
+  .nav a.cta-small {
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.88rem;
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--pitu-surface);
+    white-space: nowrap;
+  }
+  .nav a.cta-small:hover { border-color: var(--ink); }
+
+  .hero {
+    padding: 72px 0 56px;
+    position: relative;
+    overflow: hidden;
+    border-top: 4px solid var(--pitu-apricot);
+    background: var(--pitu-grain) 0 0 / 6px 6px,
+      radial-gradient(ellipse at top right, var(--pitu-apricot-soft), transparent 65%),
+      linear-gradient(180deg, var(--pitu-vanilla), var(--pitu-paper));
+    color: var(--ink);
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .eyebrow {
+    color: var(--pitu-terracotta);
+    font-size: 0.85rem;
+  }
+  h1 {
+    font-family: var(--pitu-heading);
+    font-size: clamp(2.5rem, 6vw, 4.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    margin: 18px 0 18px;
+    color: var(--ink);
+    font-weight: 900;
+  }
+  h1 em {
+    display: block;
+    color: var(--pitu-terracotta);
+    font: italic 700 1em/1.08 var(--pitu-display);
+  }
+  .lead {
+    font-size: clamp(1rem, 2vw, 1.16rem);
+    color: var(--muted);
+    max-width: 54ch;
+    margin: 0 0 26px;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 14px 20px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--pitu-terracotta);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--pitu-terracotta-deep); }
+  .btn-primary .arrow { font-size: 1.15em; }
+  .btn-ghost {
+    color: var(--ink);
+    background: var(--pitu-surface);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { background: var(--pitu-apricot-soft); }
+  .hero-note {
+    margin-top: 16px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .shot {
+    margin: 0;
+    background: var(--pitu-surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 10px;
+    box-shadow: 0 24px 60px color-mix(in oklab, var(--ink) 14%, transparent);
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .shot figcaption {
+    font-size: 0.74rem;
+    color: var(--muted);
+    padding: 10px 6px 2px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 8px 0 0;
+  }
+  .stat {
+    background: var(--pitu-surface);
+    padding: 22px 20px;
+  }
+  .stat b {
+    display: block;
+    font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  section.block { padding: 64px 0 0; }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--pitu-terracotta);
+    margin-bottom: 10px;
+  }
+  .kicker::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+  }
+  h2 {
+    font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin: 0 0 10px;
+    line-height: 1.15;
+  }
+  .section-intro { color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--pitu-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    border-top: 3px solid var(--pitu-terracotta);
+  }
+  .card.dark { border-top-color: var(--ink); }
+  .card.highlight { border-top-color: var(--pitu-apricot); }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+  .note-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    counter-reset: note;
+  }
+  .note {
+    background: var(--pitu-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px 20px 62px;
+    position: relative;
+  }
+  .note::before {
+    counter-increment: note;
+    content: "0" counter(note);
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--pitu-terracotta-deep);
+    font-weight: 800;
+    font-size: 0.86rem;
+  }
+  .note h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--ink); }
+  .note p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+  .source-box {
+    background: var(--pitu-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 8px 24px;
+  }
+  .source-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .source-row:last-child { border-bottom: 0; }
+  .source-row dt {
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 0.88rem;
+  }
+  .source-row dd { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .warn {
+    background: var(--pitu-vanilla);
+    border: 1px solid var(--line);
+    color: var(--pitu-terracotta-deep);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    margin-top: 14px;
+  }
+
+  .about {
+    background: var(--pitu-vanilla);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 38px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .about p { color: var(--muted); font-size: 0.94rem; }
+  .about a { color: var(--pitu-terracotta); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+  .chip {
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+  }
+  .about-card {
+    background: var(--pitu-surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .about-card .mono { color: var(--pitu-terracotta); }
+  .about-card p { margin: 10px 0 0; font-size: 0.85rem; }
+  .social { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+  .social a {
+    text-decoration: none;
+    color: var(--pitu-terracotta);
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .social a:hover { color: var(--pitu-terracotta-deep); text-decoration: underline; }
+
+  footer.site {
+    margin-top: 72px;
+    border-top: 1px solid var(--line);
+    padding: 26px 0 40px;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  @media (max-width: 900px) {
+    .hero { padding-top: 48px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .about { grid-template-columns: 1fr; padding: 28px; }
+    .source-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .brand .divider, .brand .divider + span { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 16px; }
+    h1 { font-size: 2.55rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-grid > div, .shot {
+      animation: hero-masuk 520ms var(--ease) both;
+    }
+    .shot { animation-delay: 120ms; }
+  }
+  @keyframes hero-masuk {
+    from { opacity: 0.5; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="brand">
+      <img src="aset/pitu-labs-icon.png" width="30" height="30" alt="" />
+      <span>Pitu Labs</span>
+      <span class="divider">Arsip Publik</span>
+    </div>
+    <a class="cta-small" href="app/">Buka Explorer →</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow mono">Radar CASN · Snapshot __SNAPSHOT_SHORT__</span>
+        <h1>Telusuri formasi <em>CPNS 2026</em></h1>
+        <p class="lead">
+          Explorer interaktif untuk menelusuri __FORMASI__ formasi dari publikasi SSCASN:
+          cari berdasarkan jurusan, bandingkan pilihan, lihat estimasi persaingan per formasi,
+          dan telusuri jejak seleksi 2024. Satu file, tanpa login, tanpa data pribadi.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="app/">Buka Explorer <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#sumber">Sumber &amp; metodologi</a>
+        </div>
+        <p class="hero-note">
+          Dipublikasikan gratis sebagai arsip dan portofolio kerja data Pitu Labs.
+          Panduan singkat tersedia di tab <strong>Bantuan</strong> dalam aplikasi.
+        </p>
+      </div>
+      <figure class="shot">
+        <img src="aset/preview-explorer.png" alt="Tangkapan layar Radar CASN: tabel perbandingan empat formasi dengan kuota, estimasi pelamar, dan Nilai Aman." width="1560" height="1215" />
+        <figcaption>Explorer Radar CASN · Tampilan perbandingan formasi</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="stats" aria-label="Ringkasan snapshot">
+      <div class="stat"><b>__INSTANSI__</b><span>Instansi</span></div>
+      <div class="stat"><b>__FORMASI__</b><span>Formasi</span></div>
+      <div class="stat"><b>__KURSI__</b><span>Kursi</span></div>
+      <div class="stat"><b>__JURUSAN__</b><span>Jurusan</span></div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="kicker mono">01 — Isi arsip</div>
+      <h2>Lima cara memakai data ini</h2>
+      <p class="section-intro">
+        Semua berjalan di browser. Tidak ada akun, tidak ada server, dan tidak ada data yang dikirim keluar.
+      </p>
+      <div class="cards">
+        <article class="card">
+          <h3>Cari formasi</h3>
+          <p>Filter instansi, jabatan, lokasi, jenis formasi, dan jurusan. Hasil muncul langsung tanpa memuat ulang halaman.</p>
+        </article>
+        <article class="card dark">
+          <h3>Bandingkan pilihan</h3>
+          <p>Simpan hingga empat formasi, lalu bandingkan kuota, estimasi pelamar, Nilai Aman, dan penghasilan.</p>
+        </article>
+        <article class="card highlight">
+          <h3>Persaingan per formasi</h3>
+          <p>Estimasi pelamar terkalibrasi BKN, benchmark aktual 2024, kolam lulusan PDDikti, dan skor tekanan untuk tiap formasi.</p>
+        </article>
+        <article class="card">
+          <h3>Lihat jejak 2024</h3>
+          <p>Skor SKD, rasio saingan, formasi kosong, dan tren __HISTORIS_INSTANSI__ instansi dari pengumuman CPNS 2024.</p>
+        </article>
+        <article class="card">
+          <h3>Ekspor CSV</h3>
+          <p>Unduh hasil pencarian untuk diolah sendiri di Excel, R, atau Python. Data agregat, siap dipakai ulang.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="kicker mono">02 — Cara membaca</div>
+      <h2>Tiga hal yang perlu diingat</h2>
+      <p class="section-intro">Alat ini membantu mempersempit pilihan, bukan menggantikan pengumuman resmi.</p>
+      <div class="note-list">
+        <article class="note">
+          <h3>Snapshot, bukan data live</h3>
+          <p>Ringkasan data memakai audit __SNAPSHOT_LABEL__. Formasi, kuota, dan syarat bisa berubah setelah tanggal itu.</p>
+        </article>
+        <article class="note">
+          <h3>Estimasi bukan jaminan</h3>
+          <p>Angka pelamar dan Nilai Aman adalah model dari data seleksi sebelumnya, bukan prediksi pasti.</p>
+        </article>
+        <article class="note">
+          <h3>Verifikasi sebelum daftar</h3>
+          <p>Cek usia, dokumen, dan syarat khusus di SSCASN serta pengumuman resmi masing-masing instansi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sumber">
+    <div class="wrap">
+      <div class="kicker mono">03 — Sumber &amp; batasan</div>
+      <h2>Dari mana angkanya</h2>
+      <p class="section-intro">Arsip ini menggabungkan data formasi terbaru dengan data seleksi historis untuk memberi konteks.</p>
+      <dl class="source-box">
+        <div class="source-row">
+          <dt>Data formasi</dt>
+          <dd>Publikasi <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener">SSCASN BKN</a>, snapshot __SNAPSHOT_LABEL__.</dd>
+        </div>
+        <div class="source-row">
+          <dt>Pelamar 2026</dt>
+          <dd>Rilis BKN <a href="https://www.instagram.com/bkngoidofficial/" target="_blank" rel="noopener">@bkngoidofficial</a> per 8 Desember 2026 09.30 WIB: 886.583 pelamar dan 359.451 submit di 23 instansi. Angka per formasi adalah estimasi terkalibrasi, bukan rilis resmi per formasi.</dd>
+        </div>
+        <div class="source-row">
+          <dt>Pembanding historis</dt>
+          <dd>Pengumuman seleksi CPNS 2024: peserta SKD, skor SKD, rasio pelamar, dan formasi yang tidak terisi.</dd>
+        </div>
+        <div class="source-row">
+          <dt>Pengayaan</dt>
+          <dd>Data lulusan PDDikti serta rentang Tukin/TPP untuk memperkirakan minat dan penghasilan.</dd>
+        </div>
+        <div class="source-row">
+          <dt>Privasi</dt>
+          <dd>Hanya data formasi agregat. Tidak ada nama, NIK, atau data pribadi pelamar.</dd>
+        </div>
+        <div class="source-row">
+          <dt>Status</dt>
+          <dd>Arsip independen Pitu Labs. Bukan produk resmi BKN, KemenPANRB, atau instansi mana pun, dan tidak berafiliasi dengan mereka.</dd>
+        </div>
+      </dl>
+      <p class="warn">
+        Selalu cocokkan dengan pengumuman resmi sebelum mendaftar. Hak atas data tetap milik sumber aslinya;
+        sitasi ke SSCASN BKN dan pengumuman instansi terkait.
+      </p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <div class="kicker mono">04 — Tentang arsip</div>
+          <h2>Portofolio kerja data, bukan produk jualan</h2>
+          <p>
+            Radar CASN dibangun dari pipeline Python dan R: snapshot SSCASN diambil dan dibersihkan,
+            diperkaya data PDDikti serta Tukin/TPP, lalu dikemas menjadi satu halaman HTML yang bisa
+            dibuka offline. Arsip ini dipublikasikan bebas sebagai contoh cara Pitu Labs mengubah data
+            publik yang berantakan menjadi alat yang bisa dipakai.
+          </p>
+          <div class="chips" aria-label="Teknologi">
+            <span class="chip">Python</span>
+            <span class="chip">R</span>
+            <span class="chip">Quarto</span>
+            <span class="chip">HTML/JS</span>
+            <span class="chip">Non-PII</span>
+          </div>
+        </div>
+        <aside class="about-card">
+          <div class="mono">Dibangun</div>
+          <p>__BUILT_LABEL__</p>
+          <div class="mono" style="margin-top:18px">Pitu Labs</div>
+          <p>Riset data dan alat bantu keputusan. Berhenti kira-kira, mulai dari data.</p>
+          <div class="social">
+            <a href="https://www.instagram.com/pitulabs/" target="_blank" rel="noopener">Instagram · @pitulabs</a>
+            <a href="https://www.youtube.com/@pitulabs" target="_blank" rel="noopener">YouTube · @pitulabs</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap foot">
+      <span>Radar CASN CPNS 2026 · Arsip publik Pitu Labs</span>
+      <span>Snapshot __SNAPSHOT_LABEL__ · Data agregat tanpa PII</span>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

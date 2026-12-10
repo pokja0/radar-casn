@@ -3,7 +3,7 @@
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { motionCount, motionGrow, motionPress, motionRadar, motionReveal, motionStagger } from '#lib/motion';
+	import { motionCount, motionDonut, motionGrow, motionHero, motionPress, motionReveal, motionStagger } from '#lib/motion';
 	import { angka, angka1, labelJenis, persen } from '#lib/format';
 	import type { PageData } from './$types';
 
@@ -48,10 +48,10 @@
 	]);
 
 	const WARNA_JENIS: Record<string, string> = {
-		UMUM: '#2f9b46',
-		'PUTRA/PUTRI PAPUA': '#b8862f',
-		'PENYANDANG DISABILITAS': '#9c3a26',
-		'LULUSAN TERBAIK': '#8a7a55'
+		UMUM: 'var(--color-brand)',
+		'PUTRA/PUTRI PAPUA': 'var(--color-ochre)',
+		'PENYANDANG DISABILITAS': 'var(--color-brick)',
+		'LULUSAN TERBAIK': 'var(--color-ink)'
 	};
 	const KELILING_DONUT = 2 * Math.PI * 45;
 
@@ -91,29 +91,32 @@
 	path="/"
 />
 
-<section class="relative border-b border-line bg-gradient-to-b from-surface-2 via-surface to-paper">
+<section class="hero-pitu relative border-b border-line" use:motionHero>
 	<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-		<div class="absolute -right-24 -top-24 h-96 w-96 rounded-full border border-brand-line/30"></div>
-		<div class="absolute -right-10 top-10 h-64 w-64 rounded-full border border-brand-line/25"></div>
-		<div class="absolute right-24 top-32 h-24 w-24 rounded-full border border-brand/30"></div>
-		<div
-			class="radar-sweep absolute right-[-180px] top-[-170px] hidden h-[540px] w-[540px] rounded-full xl:block"
-			use:motionRadar
-		></div>
+		<div class="hero-grain absolute inset-0"></div>
+		<div class="absolute -right-30 -top-29 size-74 sm:-right-16 sm:-top-35 sm:size-108 lg:right-0">
+			<div class="radar-sweep absolute inset-0 rounded-full" data-radar-sweep></div>
+			<div class="absolute inset-0 rounded-full border border-brand/35" data-radar-ring></div>
+			<div class="absolute inset-[16%] rounded-full border border-brand/45" data-radar-ring></div>
+			<div class="absolute inset-[32%] rounded-full border border-brand/55" data-radar-ring></div>
+			<div class="absolute top-[50%] left-[50%] size-2 -translate-1/2 rounded-full bg-brand" data-radar-dot></div>
+			<div class="absolute top-[72%] left-[25%] size-2.5 rounded-full bg-brand/70" data-radar-dot></div>
+			<div class="absolute top-[65%] left-[34%] size-1.5 rounded-full bg-brand-strong/70" data-radar-dot></div>
+		</div>
 	</div>
 
-	<div class="container-page relative py-12 sm:py-16 lg:py-20" use:motionStagger={{ selector: '[data-hero]', y: 14, step: 0.07, amount: 0 }}>
-		<p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-deep" data-hero>
+	<div class="container-page relative py-12 sm:py-16 lg:py-20">
+		<p class="text-sm font-bold uppercase tracking-[0.16em] text-brand-strong" data-hero-copy>
 			CPNS 2026 · Data SSCASN BKN
 		</p>
-		<h1 class="mt-3 max-w-3xl text-[32px] font-extrabold leading-[1.1] tracking-tight sm:text-5xl" data-hero>
-			<span class="hl">Cari</span> formasi CPNS <span class="hl">yang pas</span> buat jurusan dan lokasimu.
+		<h1 class="mt-3 max-w-3xl text-[34px] font-black leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-[3.65rem]" data-hero-copy>
+			Cari formasi CPNS <em class="sorotan-judul">yang pas</em> buat jurusan dan lokasimu.
 		</h1>
-		<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg" data-hero>
+		<p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg" data-hero-copy>
 			Kami bantu bandingin kuota, estimasi persaingan, dan skor SKD acuan—biar kamu nggak cuma ikut-ikutan. Datanya dari {angka(data.ringkas.formasi)} formasi live dan {angka(data.ringkas.kuota)} kursi.
 		</p>
 
-		<form onsubmit={cari} class="card-base mt-7 p-3 shadow-sm sm:p-4" data-hero>
+		<form onsubmit={cari} class="card-base mt-7 p-3 shadow-sm sm:p-4">
 			<div class="grid gap-3 md:grid-cols-[1fr_1fr_auto]">
 				<div>
 					<label for="cari-jurusan" class="field-label">Jurusan kamu</label>
@@ -161,7 +164,7 @@
 			</p>
 		</form>
 
-		<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-muted" data-hero>
+		<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-medium text-muted">
 			<span class="inline-flex items-center gap-1.5">
 				<span class="h-1.5 w-1.5 rounded-full bg-brand"></span> Data resmi SSCASN BKN
 			</span>
@@ -193,7 +196,10 @@
 		{#each statistik as item (item.label)}
 			<div class="card-base px-3.5 py-3" data-motion-item>
 				<p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{item.label}</p>
-				<p class="mt-1 text-2xl font-extrabold tracking-tight tabular-nums" use:motionCount={{ value: item.nilai }}>{angka(item.nilai)}</p>
+				<p class="mt-1 text-2xl font-extrabold tracking-tight tabular-nums">
+					<span aria-hidden="true" use:motionCount={{ value: item.nilai }}>{angka(item.nilai)}</span>
+					<span class="sr-only">{angka(item.nilai)}</span>
+				</p>
 				<p class="mt-0.5 text-[12px] text-muted">{item.ket}</p>
 			</div>
 		{/each}
@@ -246,24 +252,28 @@
 				</div>
 			<div class="mt-4 flex flex-col items-center gap-4 sm:flex-row">
 				<div class="relative h-44 w-44 shrink-0">
-					<svg viewBox="0 0 120 120" class="h-full w-full -rotate-90" role="img" aria-labelledby="judul-donut">
+					<svg viewBox="0 0 120 120" class="h-full w-full -rotate-90" role="img" aria-labelledby="judul-donut" use:motionDonut={KELILING_DONUT}>
 						<title id="judul-donut">Komposisi jenis formasi CPNS 2026</title>
-						<circle cx="60" cy="60" r="45" fill="none" stroke="#e5dcc1" stroke-width="13" />
+						<circle cx="60" cy="60" r="45" fill="none" stroke="var(--color-sand)" stroke-width="13" />
 						{#each segmenJenis as seg (seg.jenis)}
 							<circle
 								cx="60"
 								cy="60"
 								r="45"
 								fill="none"
-								stroke={WARNA_JENIS[seg.jenis] ?? '#6b5748'}
+								stroke={WARNA_JENIS[seg.jenis] ?? 'var(--color-muted)'}
 								stroke-width="13"
 								stroke-dasharray={`${seg.porsi * KELILING_DONUT} ${KELILING_DONUT}`}
 								stroke-dashoffset={-seg.mulai * KELILING_DONUT}
+								data-donut-segmen
 							/>
 						{/each}
 					</svg>
 					<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-						<span class="text-2xl font-extrabold leading-none tabular-nums" use:motionCount={{ value: totalJenis }}>{angka(totalJenis)}</span>
+						<span class="text-2xl font-extrabold leading-none tabular-nums">
+							<span aria-hidden="true" use:motionCount={{ value: totalJenis }}>{angka(totalJenis)}</span>
+							<span class="sr-only">{angka(totalJenis)}</span>
+						</span>
 						<span class="mt-1 text-[11px] font-semibold uppercase tracking-wide text-muted">formasi</span>
 					</div>
 				</div>
@@ -273,7 +283,7 @@
 							<span class="flex min-w-0 items-center gap-2">
 								<span
 									class="h-2.5 w-2.5 shrink-0 rounded-full"
-									style="background: {WARNA_JENIS[seg.jenis] ?? '#6b5748'}"
+								style="background: {WARNA_JENIS[seg.jenis] ?? 'var(--color-muted)'}"
 								></span>
 								<span class="truncate text-muted">{labelJenis(seg.jenis)}</span>
 							</span>
@@ -294,7 +304,7 @@
 						<p class="mt-0.5 text-[13px] text-muted">Kursi resmi yang sudah tayang di API.</p>
 					</div>
 					<span class="text-2xl font-extrabold text-brand-deep tabular-nums">
-						{data.ringkas.resmi.cakupan}%
+						{angka1(data.ringkas.resmi.cakupan)}%
 					</span>
 				</div>
 				<div class="mt-3 h-2.5 overflow-hidden rounded-full bg-paper">
@@ -304,12 +314,15 @@
 						use:motionGrow
 					></div>
 				</div>
-				<p class="mt-2 text-[12px] leading-relaxed text-muted">
+				<p class="mt-2 text-sm leading-relaxed text-muted">
 					{angka(data.ringkas.kuota)} dari {angka(data.ringkas.resmi.kuota)} kursi resmi.
-					{#if data.ringkas.resmi.belumTayang > 0}
-						{data.ringkas.resmi.belumTayang} instansi belum tayang di API.
-					{/if}
 				</p>
+				{#if data.ringkas.resmi.belumTayang.length > 0}
+					<p class="mt-2 rounded-lg border border-brand-line/50 bg-brand-soft/55 px-3 py-2 text-sm text-ink">
+						<strong>{new Intl.ListFormat('id-ID').format(data.ringkas.resmi.belumTayang)}</strong>
+						belum tayang di SSCASN.
+					</p>
+				{/if}
 			</div>
 		</div>
 	</div>

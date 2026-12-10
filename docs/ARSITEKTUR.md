@@ -54,6 +54,13 @@ Aturan penting:
 - Dataset eksplorer hanya diimpor oleh modul `*.server.ts`.
 - `jurusan_x_formasi_2026.csv` (104 MB) tidak pernah dikirim ke browser.
 
+### Arsip statis
+
+`arsip-statis/build.py` memakai tanggal dan angka dari `audit_summary.json`
+serta menyalin Explorer HTML dari Scraping CASN. Landing berbagi palet dan
+font sorotan dengan situs melalui `src/lib/identitas.css`. Plus Jakarta Sans
+diambil dari seri universitas Pitu Labs. Build arsip berjalan terpisah dari SvelteKit.
+
 ## 3. Rancangan halaman `/formasi`
 
 ### Berkas
@@ -162,16 +169,14 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 
 ### Animasi
 
-- Gunakan **Motion** (`motion`) lewat action di `src/lib/motion.ts`:
-  `motionReveal`, `motionStagger`, `motionPress`, `motionGrow`, `motionCount`,
-  dan `motionRadar`.
-- Bar chart, count-up, reveal section, stagger kartu, dan tombol tekan memakai
-  Motion; `bar-grow` hanya menyisakan `transform-origin`.
+- Action **GSAP** di `src/lib/motion.ts` menangani timeline hero dan radar,
+  pertumbuhan bar dan donut, animasi angka, kemunculan kartu, dan respons tombol.
+  `IntersectionObserver` memulai animasi saat elemen masuk viewport.
 - Panel filter tetap `panel-pop`; bottom bar perbandingan tetap `bar-slide-up`;
   kartu memakai `lift` CSS hanya pada perangkat ber-hover.
-- Animasi halaman utama memakai fade 220 ms saat pathname berubah; filter
-  dengan pathname sama tidak memicu transisi ini.
-- Semua animasi dimatikan/dipercepat oleh aturan `prefers-reduced-motion`.
+- Animasi perpindahan halaman berlangsung 240 ms saat pathname berubah.
+- `prefers-reduced-motion` menonaktifkan animasi GSAP dan mempersingkat
+  transisi CSS. Konten dirender lengkap oleh SSR.
 
 ### Unduh adu formasi
 
@@ -419,17 +424,15 @@ socials: {
 
 | Token | Nilai | Pemakaian |
 |---|---|---|
-| `--color-paper` | `#EFEAD2` | Latar halaman (Krim) |
-| `--color-surface` | `#FBF8EC` | Kartu, header, dropdown |
-| `--color-ink` | `#2B1B13` | Teks utama (Espresso Brown) |
-| `--color-muted` | `#6B5748` | Teks sekunder |
-| `--color-brand` | `#2F9B46` | Aksen visual (Hijau Pandan) |
-| `--color-brand-strong` | `#237C36` | Tombol/CTA dengan teks putih |
-| `--color-brand-deep` | `#1E6B2D` | Teks tautan & hover |
-| `--color-brand-soft` | `#E1F0DF` | Badge/latar aksen |
-| `--color-ochre` | `#7A5A1F` | Badge persaingan sedang |
-| `--color-brick` | `#9C3A26` | Badge waspada kuota/lokasi |
+| `--color-paper` | `#FFFAF1` | Latar vanila muda |
+| `--color-surface-2` | `#F8F1E0` | Bidang vanila pendamping |
+| `--color-ink` | `#4C3735` | Judul dan teks utama |
+| `--color-brand` | `#E3865A` | Bentuk, titik dan grafik apricot |
+| `--color-brand-strong` | `#A84E2A` | Tombol utama dan sorotan terakota |
+| `--color-brand-deep` | `#843C22` | Tautan dan hover tombol |
+| `--color-brand-soft` | `#F7D8C3` | Bidang apricot muda |
 
-Turunan lain (`surface-2`, `sand`, `brand-line`, `ochre-soft`, `brick-soft`, dan
-`*-line`) didefinisikan di `src/app.css`. Ikon PWA dan `theme-color` memakai
-Krim/Espresso yang sama.
+Palet, Noto Sans 900, dan Playfair Display mengikuti panduan visual Pitu Labs.
+Token dasar di `src/lib/identitas.css` dipakai situs dan landing arsip. Warna status di
+`src/app.css` dipakai bersama label teks. Latar ikon PWA dan `theme-color`
+memakai vanila muda.
