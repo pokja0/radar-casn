@@ -13,18 +13,71 @@
 	font-display: swap;
 }
 
+/*
+ * Palet "Pagi Cerah" Radar CASN.
+ * Biru langit = percaya & fokus (aksi utama), kuning matahari = optimisme
+ * (sorotan), hijau daun = tumbuh & berhasil (peluang/benar), koral = hangat
+ * tapi tetap ramah untuk peringatan (bukan merah alarm).
+ * Token ini juga disiapkan untuk fitur try out: --cerah-benar, --cerah-salah,
+ * --cerah-ragu.
+ */
 :root {
-	--pitu-paper: #fffaf1;
-	--pitu-ink: #4c3735;
-	--pitu-vanilla: #f8f1e0;
-	--pitu-apricot-soft: #f7d8c3;
-	--pitu-apricot: #e3865a;
-	--pitu-terracotta: #a84e2a;
-	--pitu-terracotta-deep: #843c22;
-	--pitu-surface: #fffdf8;
-	--pitu-muted: #6f5651;
-	--pitu-line: #e5d1c1;
-	--pitu-heading: 'Noto Sans Judul', system-ui, sans-serif;
-	--pitu-display: 'Playfair Display', Georgia, serif;
-	--pitu-grain: radial-gradient(circle, #4c37351c 0.6px, transparent 0.85px);
+	--cerah-paper: #fffcf5;
+	--cerah-surface: #ffffff;
+	--cerah-cream: #fff6e0;
+	--cerah-panel: #eef4ff;
+	--cerah-ink: #1c2433;
+	--cerah-muted: #4f596b;
+	--cerah-line: #e7e0d0;
+	--cerah-field-line: #8f8775;
+
+	/* Biru langit: aksi utama, tautan, fokus */
+	--cerah-sky: #2f6bea;
+	--cerah-action: #1f5be0;
+	--cerah-action-deep: #1743b3;
+	--cerah-action-ink: #ffffff;
+	--cerah-action-soft: #e5edff;
+	--cerah-action-line: #a8c0f7;
+
+	/* Kuning matahari: sorotan, penanda, semangat */
+	--cerah-sun: #ffc83d;
+	--cerah-sun-strong: #f5a90f;
+	--cerah-sun-soft: #fff1c4;
+	--cerah-sun-line: #ecc565;
+	--cerah-sun-ink: #6f4a00;
+
+	/* Hijau daun: peluang tinggi, berhasil, jawaban benar */
+	--cerah-mint: #14a670;
+	--cerah-mint-soft: #ddf6ea;
+	--cerah-mint-line: #86d6b3;
+	--cerah-mint-ink: #0a6a46;
+
+	/* Koral: waspada yang ramah, jawaban salah */
+	--cerah-coral: #f2674f;
+	--cerah-coral-soft: #ffe6df;
+	--cerah-coral-line: #f1a08f;
+	--cerah-coral-ink: #ab3620;
+
+	/* Ungu lavender: kategori pendamping data (bukan gradien) */
+	--cerah-lilac: #8b6cf0;
+
+	--cerah-heading: 'Noto Sans Judul', system-ui, sans-serif;
+	--cerah-display: 'Playfair Display', Georgia, serif;
+
+	/* Alias lama: landing arsip statis masih membaca --pitu-* */
+	--pitu-paper: var(--cerah-paper);
+	--pitu-surface: var(--cerah-surface);
+	--pitu-panel: var(--cerah-panel);
+	--pitu-hero: var(--cerah-cream);
+	--pitu-ink: var(--cerah-ink);
+	--pitu-muted: var(--cerah-muted);
+	--pitu-line: var(--cerah-line);
+	--pitu-action: var(--cerah-action);
+	--pitu-action-deep: var(--cerah-action-deep);
+	--pitu-action-soft: var(--cerah-action-soft);
+	--pitu-honey: var(--cerah-sun-strong);
+	--pitu-honey-soft: var(--cerah-sun-soft);
+	--pitu-honey-ink: var(--cerah-sun-ink);
+	--pitu-heading: var(--cerah-heading);
+	--pitu-display: var(--cerah-display);
 }

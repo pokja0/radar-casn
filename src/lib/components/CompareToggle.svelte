@@ -26,12 +26,12 @@
 	onclick={klik}
 	use:motionPress
 	aria-pressed={aktif}
-	aria-label={penuh ? `Bandingkan — maksimal ${MAKS_BANDING} formasi` : aktif ? 'Dipilih — hapus dari perbandingan' : 'Bandingkan formasi ini'}
+	aria-label={penuh ? `Bandingkan, maksimal ${MAKS_BANDING} formasi` : aktif ? 'Dipilih, hapus dari perbandingan' : 'Bandingkan formasi ini'}
 	disabled={penuh}
 	title={penuh ? `Maksimal ${MAKS_BANDING} formasi, ya` : aktif ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}
-	class="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-sm font-semibold transition {aktif
-		? 'border-brand bg-brick-soft text-brand-deep'
-		: 'border-line bg-surface text-muted hover:border-brand-line hover:text-ink'} disabled:cursor-not-allowed disabled:opacity-40"
+	class="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors {aktif
+		? 'border-mint-line bg-mint-soft text-mint-ink'
+		: 'border-field-line bg-surface text-ink hover:bg-ochre-soft'} disabled:cursor-not-allowed disabled:opacity-40"
 >
 	{#if aktif}
 		<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">

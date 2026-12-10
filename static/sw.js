@@ -1,5 +1,5 @@
 // Service worker sederhana: shell + aset statis, fallback offline.
-const VERSION = 'radar-casn-v1';
+const VERSION = 'radar-casn-v4';
 const SHELL = [
 	'/',
 	'/offline',

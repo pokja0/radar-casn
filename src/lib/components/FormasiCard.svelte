@@ -1,5 +1,6 @@
 <script lang="ts">
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
+	import Icon from '#lib/components/Icon.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		angka,
@@ -22,7 +23,7 @@
 	let lokasiBagian = $derived(lokasiTanpaInstansi(item.lokasi, item.instansi));
 	let lokasiTeks = $derived(
 		lokasiBagian.length > 0
-			? lokasiBagian.join(' · ')
+			? lokasiBagian.join(', ')
 			: item.provinsi === 'NASIONAL'
 				? 'Penempatan nasional'
 				: item.provinsi
@@ -30,43 +31,51 @@
 	let href = $derived(`/formasi/${item.id}${query ? `?${query}` : ''}`);
 </script>
 
-<article class="card-base lift flex flex-col gap-3 p-4 transition hover:border-brand-line hover:shadow-sm">
-	<div class="flex items-start justify-between gap-2">
-		<div class="flex flex-wrap items-center gap-1.5">
+<article class="card-base lift px-4 py-4 sm:px-5">
+	<div class="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:items-start xl:gap-5">
+		<div class="min-w-0">
+			<h3 class="min-w-0 wrap-break-word text-lg font-bold leading-snug text-ink">
+				<a href={href} class="underline-offset-4 hover:text-brand-deep hover:underline">{item.jabatan}</a>
+			</h3>
+			<p class="mt-1 text-sm font-semibold text-muted">{item.instansi}</p>
+			<p class="mt-1 flex items-start gap-1.5 text-sm leading-relaxed text-muted">
+				<Icon nama="lokasi" class="mt-0.5 size-4 shrink-0 text-brand" />
+				<span class="min-w-0 wrap-break-word">{lokasiTeks}</span>
+			</p>
+		</div>
+
+		<dl class="grid grid-cols-[minmax(0,0.75fr)_minmax(0,1.15fr)_minmax(0,1fr)] gap-2 rounded-control bg-cream p-2.5 text-sm tabular-nums sm:p-3">
+			<div>
+				<dt class="font-medium text-muted">Kuota</dt>
+				<dd class="mt-1 text-base font-bold text-ink">{angka(item.kuota)}</dd>
+			</div>
+			<div>
+				<dt class="font-medium text-muted">
+					Rasio <a href="/tentang-data" class="underline decoration-brand-line underline-offset-4 hover:text-brand-deep" aria-label="Cara menghitung rasio estimasi">estimasi</a>
+				</dt>
+				<dd class="mt-1 text-base font-bold text-ink">{rasio(item.estRasio)}</dd>
+			</div>
+			<div>
+				<dt class="font-medium text-muted" title="Rentang nilai SKD peserta yang lulus akhir 2024 pada jenis formasi ini">SKD lulus</dt>
+				<dd class="mt-1 text-base font-bold text-ink">{rentangSkd(item.skdMin, item.skdMax)}</dd>
+			</div>
+		</dl>
+	</div>
+
+	<div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3">
+		<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
 			<ZoneBadge zona={item.zona} />
 			{#if item.jenis !== 'UMUM'}
-				<span class="chip">{labelJenis(item.jenis)}</span>
+				<span class="text-sm font-medium text-muted">{labelJenis(item.jenis)}</span>
 			{/if}
+			<span class="text-sm text-muted tabular-nums">
+				{#if item.gajiMin == null && item.gajiMax == null}
+					Gaji belum tersedia
+				{:else}
+					{rupiahSingkat(item.gajiMin)} hingga {rupiahSingkat(item.gajiMax)}
+				{/if}
+			</span>
 		</div>
 		<CompareToggle id={item.id} />
-	</div>
-
-	<div>
-		<h3 class="text-[17px] font-bold leading-snug text-ink">
-			<a href={href} class="hover:text-brand-deep">{item.jabatan}</a>
-		</h3>
-		<p class="mt-0.5 text-sm font-medium text-muted">{item.instansi}</p>
-		<p class="mt-1.5 break-words text-sm leading-relaxed text-muted">{lokasiTeks}</p>
-	</div>
-
-	<dl class="grid grid-cols-3 gap-2 rounded-lg bg-paper px-3 py-2.5">
-		<div>
-			<dt class="text-[12px] font-semibold uppercase tracking-wide text-muted">Kuota</dt>
-			<dd class="text-base font-bold text-ink">{angka(item.kuota)}</dd>
-		</div>
-		<div>
-			<dt class="text-[12px] font-semibold uppercase tracking-wide text-muted">Est. rasio</dt>
-			<dd class="text-base font-bold text-ink">
-				{rasio(item.estRasio)}
-			</dd>
-		</div>
-		<div>
-			<dt class="text-[12px] font-semibold uppercase tracking-wide text-muted" title="Rentang nilai SKD peserta yang lulus akhir 2024 pada jenis formasi ini">SKD lulus</dt>
-			<dd class="text-base font-bold text-ink">{rentangSkd(item.skdMin, item.skdMax)}</dd>
-		</div>
-	</dl>
-
-	<div class="flex items-center justify-end text-[13px] text-muted">
-		<span>{rupiahSingkat(item.gajiMin)} – {rupiahSingkat(item.gajiMax)}</span>
 	</div>
 </article>

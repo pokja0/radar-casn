@@ -30,12 +30,12 @@
 	<link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<link rel="manifest" href="/manifest.webmanifest" />
-	<meta name="theme-color" content="#FFFAF1" />
+	<meta name="theme-color" content="#FFFCF5" />
 </svelte:head>
 
 <a
 	href="#konten"
-	class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-base focus:text-white"
+	class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-base focus:text-accent-ink"
 >
 	Lompat ke konten
 </a>

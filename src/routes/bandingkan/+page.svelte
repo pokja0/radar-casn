@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
 	import { goto } from '$app/navigation';
@@ -22,6 +23,20 @@
 	let { data }: { data: PageData } = $props();
 
 	type Item = PageData['items'][number];
+
+	const tandaDataKosong = '—';
+	// Sama dengan token "Pagi Cerah" di src/lib/identitas.css (jsPDF butuh hex).
+	const warnaPdf = {
+		latar: '#FFF6E0',
+		bidang: '#FFFCF5',
+		arang: '#1C2433',
+		teksPendamping: '#4F596B',
+		aksen: '#1F5BE0',
+		teksAksen: '#FFFFFF',
+		garis: '#E7E0D0',
+		label: '#EEF4FF',
+		sorotan: '#FFF1C4'
+	};
 
 	onMount(() => {
 		compare.muat();
@@ -119,24 +134,24 @@
 				author: 'Pitu Labs',
 				subject: 'Perbandingan formasi CPNS 2026'
 			});
-			doc.setFillColor('#FFFAF1');
+			doc.setFillColor(warnaPdf.latar);
 			doc.rect(0, 0, lebar, tinggi, 'F');
-			doc.setTextColor('#4C3735');
+			doc.setTextColor(warnaPdf.arang);
 			doc.setFont('helvetica', 'bold');
 			doc.setFontSize(18);
 			doc.text('Radar CASN', 14, 16);
 			doc.setFont('helvetica', 'normal');
 			doc.setFontSize(8);
-			doc.setTextColor('#6F5651');
-			doc.text('by Pitu Labs · Peta peluang formasi CPNS 2026', 14, 21);
+			doc.setTextColor(warnaPdf.teksPendamping);
+			doc.text('Peta peluang formasi CPNS 2026 dari Pitu Labs', 14, 21);
 			doc.setFont('helvetica', 'bold');
 			doc.setFontSize(13);
-			doc.setTextColor('#A84E2A');
+			doc.setTextColor(warnaPdf.aksen);
 			doc.text('Adu Formasi CPNS 2026', 14, 31);
 			doc.setFont('helvetica', 'normal');
 			doc.setFontSize(8);
-			doc.setTextColor('#6F5651');
-			doc.text(`Dibuat ${tanggal} · ${data.items.length} formasi`, lebar - 14, 15, { align: 'right' });
+			doc.setTextColor(warnaPdf.teksPendamping);
+			doc.text(`${data.items.length} formasi, dibuat ${tanggal}`, lebar - 14, 15, { align: 'right' });
 			doc.text('radar-casn.vercel.app', lebar - 14, 21, { align: 'right' });
 
 			const kepala = [
@@ -159,24 +174,24 @@
 					font: 'helvetica',
 					fontSize: 6.7,
 					cellPadding: 1.5,
-					textColor: '#4C3735',
-					lineColor: '#E5D1C1',
+					textColor: warnaPdf.arang,
+					lineColor: warnaPdf.garis,
 					lineWidth: 0.2,
 					overflow: 'linebreak'
 				},
 				headStyles: {
-					fillColor: '#A84E2A',
-					textColor: [255, 255, 255],
+					fillColor: warnaPdf.aksen,
+					textColor: warnaPdf.teksAksen,
 					fontSize: 7,
 					fontStyle: 'bold',
 					valign: 'middle'
 				},
-				bodyStyles: { valign: 'top' },
+				bodyStyles: { valign: 'top', fillColor: warnaPdf.bidang },
 				columnStyles: {
 					0: {
 						cellWidth: 27,
 						fontStyle: 'bold',
-						fillColor: '#F8F1E0'
+						fillColor: warnaPdf.label
 					}
 				},
 				didParseCell: (hook) => {
@@ -184,8 +199,8 @@
 						const row = baris[hook.row.index];
 						const item = data.items[hook.column.index - 1];
 						if (row && item && unggul(row, item)) {
-							hook.cell.styles.fillColor = '#F7D8C3';
-							hook.cell.styles.textColor = '#843C22';
+							hook.cell.styles.fillColor = warnaPdf.sorotan;
+							hook.cell.styles.textColor = warnaPdf.arang;
 						}
 					}
 				}
@@ -196,9 +211,9 @@
 				doc.setPage(halaman);
 				doc.setFont('helvetica', 'normal');
 				doc.setFontSize(7);
-				doc.setTextColor('#6F5651');
+				doc.setTextColor(warnaPdf.teksPendamping);
 				doc.text(
-					'Radar CASN by Pitu Labs · Data formasi: SSCASN BKN · Estimasi, bukan angka resmi BKN.',
+					'Radar CASN by Pitu Labs. Sumber formasi SSCASN BKN. Estimasi, bukan angka resmi BKN.',
 					14,
 					tinggi - 7
 				);
@@ -237,7 +252,7 @@
 	}
 
 	function ringkasKampus(teks: string | undefined): string {
-		if (!teks) return '—';
+		if (!teks) return tandaDataKosong;
 		return teks.length > 70 ? `${teks.slice(0, 69)}…` : teks;
 	}
 
@@ -257,7 +272,7 @@
 		{ label: 'Lokasi', nilai: (item) => {
 			const bagian = lokasiTanpaInstansi(item.formasi.lokasi, item.formasi.instansi);
 			return bagian.length > 0
-				? bagian.join(' · ')
+				? bagian.join(', ')
 				: item.formasi.provinsi === 'NASIONAL'
 					? 'Penempatan nasional'
 					: item.formasi.provinsi;
@@ -309,42 +324,56 @@
 	description="Bandingkan 2–4 formasi CPNS 2026 side-by-side: kuota, estimasi rasio, SKD 2024, gaji, dan zona peluang."
 />
 
-<div class="container-page py-5 sm:py-7">
-	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
-		<a href="/" class="hover:text-ink">Beranda</a>
-		<span class="px-1.5">/</span>
-		<span class="text-ink">Bandingkan</span>
-	</nav>
+<div class="container-page py-6 sm:py-9">
+	<header class="border-b border-line pb-5 sm:pb-6">
+		<nav class="text-sm text-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-ink hover:underline">Beranda</a>
+			<span class="px-1.5" aria-hidden="true">/</span>
+			<span class="text-ink" aria-current="page">Bandingkan</span>
+		</nav>
+		<h1 class="page-title mt-3 flex items-center gap-3">
+			<span class="grid size-10 shrink-0 place-items-center rounded-control bg-brand-soft text-brand-deep">
+				<Icon nama="bandingkan" class="size-6" />
+			</span>
+			Adu formasi
+		</h1>
+		<p class="page-intro mt-2">
+			{#if data.items.length > 0}
+				{data.items.length} formasi dipilih
+			{:else}
+				Pilih 2–4 formasi untuk melihat perbedaannya.
+			{/if}
+		</p>
+	</header>
 
-	<div class="mt-2 flex flex-wrap items-end justify-between gap-3">
-		<div>
-			<h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Adu formasi</h1>
-			<p class="mt-1 text-base text-muted">
-				{#if data.items.length > 0}
-					{data.items.length} formasi dipilih
-
-				{:else}
-					Pilih 2–4 formasi, lalu bandingin apple-to-apple.
-				{/if}
-			</p>
-		</div>
-		{#if data.items.length > 0}
-			<div class="flex flex-wrap items-center gap-3">
-				<details bind:this={menuUnduh} class="relative">
-					<summary
-						class="inline-flex min-h-9 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold text-ink transition hover:border-brand-line hover:bg-brand-soft [&::-webkit-details-marker]:hidden"
-					>
-						<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+	{#if data.items.length === 0}
+		<section class="mt-6 grid items-center gap-5 rounded-card bg-surface-2 p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-8" aria-labelledby="judul-kosong">
+			<div>
+				<h2 id="judul-kosong" class="text-xl font-bold">Belum ada formasi yang dipilih</h2>
+				<p class="mt-2 max-w-[58ch] text-base leading-relaxed text-muted">
+					Buka daftar formasi dan tekan “Bandingkan” pada formasi yang menarik.
+					Pilihanmu disimpan di perangkat ini.
+				</p>
+			</div>
+			<a href="/formasi" class="btn-primary justify-self-start">Cari formasi</a>
+		</section>
+	{:else}
+		<div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 py-4" role="group" aria-label="Tindakan perbandingan">
+			<a href="/formasi" class="btn-secondary">Tambah formasi lagi</a>
+			<div class="flex flex-wrap items-center gap-2 sm:gap-3">
+				<details bind:this={menuUnduh} class="relative" aria-busy={sibukUnduh !== null}>
+					<summary class="btn-secondary min-h-11 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+						<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 							<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round" />
 						</svg>
 						{sibukUnduh ? 'Menyiapkan…' : 'Unduh'}
 					</summary>
-					<div class="absolute right-0 z-50 mt-1 w-48 rounded-xl border border-line bg-surface p-1.5 shadow-xl">
+					<div class="absolute left-0 z-50 mt-1 w-44 rounded-card border border-line bg-surface p-1.5 shadow-md sm:right-0 sm:left-auto">
 						<button
 							type="button"
 							onclick={unduhPdf}
 							disabled={sibukUnduh !== null}
-							class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-ink hover:bg-paper disabled:opacity-50"
+							class="flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm font-semibold text-ink hover:bg-surface-2 active:bg-brand-soft disabled:opacity-50"
 						>
 							PDF
 						</button>
@@ -352,7 +381,7 @@
 							type="button"
 							onclick={unduhCsv}
 							disabled={sibukUnduh !== null}
-							class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm font-semibold text-ink hover:bg-paper disabled:opacity-50"
+							class="flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm font-semibold text-ink hover:bg-surface-2 active:bg-brand-soft disabled:opacity-50"
 						>
 							Tabel CSV
 						</button>
@@ -362,60 +391,63 @@
 					title="Adu formasi CPNS 2026 — Radar CASN"
 					text={`Bandingkan ${data.items.length} formasi CPNS 2026 di Radar CASN.`}
 				/>
-				<button type="button" onclick={bersihkan} class="text-sm font-semibold text-brand-deep hover:underline">
+				<button type="button" onclick={bersihkan} class="min-h-11 px-1 text-sm font-semibold whitespace-nowrap text-brand-deep hover:underline">
 					Hapus semua
 				</button>
-				{#if pesanUnduh}
-					<span class="text-[12px] font-semibold text-brand-deep" role="status">{pesanUnduh}</span>
-				{/if}
 			</div>
-		{/if}
-	</div>
-
-	{#if data.items.length === 0}
-		<div class="card-base mt-5 p-8 text-center">
-			<div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft">
-				<svg viewBox="0 0 24 24" class="h-6 w-6 text-ink" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-					<path d="M4 7h16M4 12h10M4 17h7" stroke-linecap="round" />
-				</svg>
-			</div>
-			<p class="mt-3 text-base font-bold">Masih kosong, nih</p>
-			<p class="mx-auto mt-1 max-w-sm text-sm leading-relaxed text-muted">
-				Buka daftar formasi, lalu tekan tombol “Bandingkan” di kartu yang menarik.
-				Pilihanmu disimpan di perangkat ini, kok.
-			</p>
-			<a href="/formasi" class="btn-primary mt-4 text-sm">Cari formasi</a>
 		</div>
-	{:else}
-		<p class="mt-4 text-[13px] text-muted sm:hidden">Geser tabel ke samping untuk melihat formasi lain →</p>
-		<p class="mt-3 flex items-center gap-2 text-[12px] text-muted">
-			<span class="inline-block h-3 w-3 rounded-sm border border-brand-line bg-brand-soft"></span>
-			Sorotan apricot menandai angka paling menguntungkan di tiap baris.
-		</p>
+		{#if pesanUnduh}
+			<p class="pb-2 text-sm font-semibold text-brand-deep sm:text-right" role="status">{pesanUnduh}</p>
+		{/if}
 
-		<div id="tabel-bandingkan" class="relative mt-2 overflow-x-auto rounded-card border border-line bg-surface sm:mt-5">
-			<table class="w-full min-w-[760px] border-collapse text-left">
-				<thead>
-					<tr class="border-b border-line">
-						<th scope="col" class="sticky left-0 z-10 w-36 bg-surface p-3 text-[12px] font-semibold uppercase tracking-wide text-muted">
+		<div class="space-y-2 pb-3 text-sm text-muted" id="petunjuk-bandingkan">
+			{#if data.items.length < 2}
+				<p>Tambahkan satu formasi lagi untuk mulai membandingkan.</p>
+			{:else}
+				<p class="flex items-baseline gap-2">
+					<span class="inline-block size-3 shrink-0 border border-line bg-field" aria-hidden="true"></span>
+					Sorotan kuning menandai angka paling menguntungkan di tiap baris.
+				</p>
+			{/if}
+			<p class="lg:hidden">Geser tabel ke samping untuk melihat semua kolom.</p>
+		</div>
+
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex (area tabel harus fokus agar bisa digeser dengan papan ketik) -->
+		<div
+			id="tabel-bandingkan"
+			class="comparison-scroll rounded-card border border-line bg-surface"
+			role="region"
+			aria-labelledby="judul-tabel-bandingkan"
+			aria-describedby="petunjuk-bandingkan"
+			tabindex="0"
+		>
+			<table class="comparison-table w-full table-fixed border-separate border-spacing-0 text-left" style:--jumlah-formasi={data.items.length}>
+				<caption id="judul-tabel-bandingkan" class="sr-only">Tabel perbandingan formasi CPNS 2026</caption>
+				<colgroup>
+					<col class="comparison-label" />
+					{#each data.items as item (item.formasi.id)}<col />{/each}
+				</colgroup>
+				<thead class="bg-cream">
+					<tr>
+						<th scope="col" class="comparison-label-cell border-b border-line bg-cream p-3 text-sm font-bold align-top sm:p-4">
 							Formasi
 						</th>
 						{#each data.items as item (item.formasi.id)}
-							<th scope="col" class="min-w-[170px] border-l border-line p-3 align-top">
-								<div class="flex items-start justify-between gap-2">
-									<div>
-										<a href="/formasi/{item.formasi.id}{detailSuffix}" class="text-sm font-bold leading-snug text-ink hover:text-brand-deep">
+							<th scope="col" class="min-w-0 border-b border-l border-line p-3 align-top sm:p-4">
+								<div class="flex items-start justify-between gap-1.5">
+									<div class="min-w-0">
+										<a href="/formasi/{item.formasi.id}{detailSuffix}" class="text-base leading-snug font-bold text-ink [overflow-wrap:break-word] hover:text-brand-deep hover:underline">
 											{item.formasi.jabatan}
 										</a>
-										<p class="mt-1 text-[12px] font-medium text-muted">{item.formasi.instansi}</p>
+										<p class="mt-1 text-sm leading-snug font-medium text-muted">{item.formasi.instansi}</p>
 									</div>
 									<button
 										type="button"
 										onclick={() => hapus(item.formasi.id)}
-										class="rounded-full p-1 text-muted hover:bg-paper hover:text-brand-deep"
+										class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-surface hover:text-brand-deep active:bg-brand-soft"
 										aria-label="Hapus {item.formasi.jabatan} dari perbandingan"
 									>
-										<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+										<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 											<path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
 										</svg>
 									</button>
@@ -427,28 +459,24 @@
 				</thead>
 				<tbody>
 					{#each baris as row (row.label)}
-						<tr class="border-b border-line last:border-0">
+						<tr class="group">
 							<th
 								scope="row"
-								class="sticky left-0 z-10 bg-surface p-3 text-[13px] font-semibold text-muted"
+								class="comparison-label-cell border-b border-line bg-paper p-3 text-sm leading-snug font-semibold text-ink group-last:border-b-0 sm:p-4"
 								title={row.label === 'Lulusan lokal ≤35 thn' ? 'Jumlah lulusan PDDikti TA 2024 berusia maksimal 35 tahun di provinsi penempatan, dari prodi yang diterima formasi. Bukan jumlah pelamar.' : undefined}
 							>
 								{row.label}
 							</th>
 							{#each data.items as item (item.formasi.id)}
+								{@const disorot = unggul(row, item)}
 								<td
-									class="border-l border-line p-3 text-[13px] leading-relaxed text-ink {unggul(
-										row,
-										item
-									)
-										? 'bg-brand-soft font-semibold'
-										: ''}"
+									class="border-b border-l border-line p-3 text-sm leading-relaxed text-ink tabular-nums [overflow-wrap:break-word] group-last:border-b-0 sm:p-4 {disorot ? 'bg-field font-semibold' : ''}"
 								>
 									{row.nilai(item)}
 									{#if row.rincian}
-										<span class="mt-0.5 block text-[11px] font-normal text-muted">{row.rincian(item)}</span>
+										<span class="mt-0.5 block text-[12px] leading-relaxed font-normal text-muted">{row.rincian(item)}</span>
 									{/if}
-									{#if unggul(row, item)}<span class="sr-only"> (nilai paling menguntungkan)</span>{/if}
+									{#if disorot}<span class="sr-only"> (nilai paling menguntungkan)</span>{/if}
 								</td>
 							{/each}
 						</tr>
@@ -457,27 +485,52 @@
 			</table>
 		</div>
 
-		<div class="mt-3 flex items-start gap-2.5 rounded-lg border border-line bg-surface-2 p-3 text-[12px] leading-relaxed text-muted">
-			<span class="mt-0.5 shrink-0 rounded-full border border-brand-line bg-brand-soft px-2 py-0.5 font-bold text-brand-deep">≤35 th</span>
+		<div class="mt-6 grid gap-x-8 gap-y-4 border-t border-line pt-5 text-sm leading-relaxed text-muted md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
 			<p>
 				<strong class="text-ink">Lulusan lokal ≤35 thn</strong> adalah jumlah lulusan PDDikti TA 2024
 				yang berusia maksimal 35 tahun di provinsi penempatan, dari program studi yang diterima
 				formasi. Ini <strong class="text-ink">bukan jumlah pelamar</strong> atau kuota.
 			</p>
-		</div>
-
-		<p class="mt-3 text-[12px] leading-relaxed text-muted">
-			Jarak tidak ditampilkan karena koordinat fasilitas spesifik belum tersedia. Angka rasio,
-			pendaftar, dan SKD juga estimasi—bukan angka resmi. Tanda “—” pada SKD berarti belum ada
-			acuan 2024 yang cocok, bukan nilai nol. Rasio dan estimasi pendaftar dibulatkan
-			ke angka ramah baca.
-		</p>
-
-		<div class="mt-4 flex flex-wrap gap-2">
-			<a href="/formasi" class="btn-secondary text-sm">Tambah formasi lagi</a>
-			{#if data.items.length < 2}
-				<span class="chip">Isi minimal 2 formasi biar bisa dibandingin</span>
-			{/if}
+			<p>
+				Jarak tidak ditampilkan karena koordinat fasilitas spesifik belum tersedia. Angka rasio,
+				pendaftar, dan SKD juga estimasi, bukan angka resmi. Tanda “{tandaDataKosong}” pada SKD berarti belum ada
+				acuan 2024 yang cocok, bukan nilai nol. Rasio dan estimasi pendaftar dibulatkan
+				ke angka ramah baca.
+				<a href="/tentang-data" class="font-semibold text-brand-deep underline underline-offset-2">Baca metodologi</a>
+			</p>
 		</div>
 	{/if}
 </div>
+
+<style>
+	.comparison-scroll {
+		position: relative;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+	}
+
+	.comparison-scroll:focus-visible {
+		outline-offset: 3px;
+	}
+
+	.comparison-table {
+		--lebar-label: 7.5rem;
+		min-width: calc(var(--lebar-label) + 13rem * var(--jumlah-formasi));
+	}
+
+	.comparison-label {
+		width: var(--lebar-label);
+	}
+
+	.comparison-label-cell {
+		position: sticky;
+		inset-inline-start: 0;
+		z-index: 1;
+	}
+
+	@media (min-width: 40rem) {
+		.comparison-table {
+			--lebar-label: 8.25rem;
+		}
+	}
+</style>

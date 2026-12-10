@@ -24,20 +24,20 @@
 {#if tampil}
 	<div class="h-20" aria-hidden="true"></div>
 	<div
-		class="bar-slide-up fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+		class="bar-slide-up fixed inset-x-0 bottom-0 z-40 border-t-2 border-sun bg-field pb-[env(safe-area-inset-bottom)]"
 	>
-		<div class="container-page flex items-center justify-between gap-3 py-2.5">
+		<div class="container-page flex items-center justify-between gap-2 py-2.5">
 			<div class="min-w-0">
-				<p class="whitespace-nowrap text-sm font-semibold text-ink">
+				<p class="text-sm font-semibold text-ink">
 					{compare.ids.length} formasi dipilih
 				</p>
-				<p class="whitespace-nowrap text-[12px] text-muted">Maksimal 4, ya</p>
+				<p class="text-[12px] text-muted">Maksimal 4, ya</p>
 			</div>
 			<div class="flex shrink-0 items-center gap-1.5">
 				<button
 					type="button"
 					onclick={() => compare.bersihkan()}
-					class="whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-semibold text-muted hover:text-ink"
+					class="min-h-11 rounded-control px-2 py-2 text-[13px] font-semibold whitespace-nowrap text-ink hover:bg-surface"
 				>
 					Kosongkan
 				</button>

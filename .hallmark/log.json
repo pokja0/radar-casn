@@ -1,0 +1,68 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "restyle",
+  "scope": "site",
+  "shape": "Workbench",
+  "theme": "Pagi Cerah (custom)",
+  "axes": "light/grotesk-heavy/chromatic-sky",
+  "hero": "Banner",
+  "nav": "edge-aligned with function icons",
+  "footer": "colophon",
+  "imagery": "live search, floating sun and leaf shapes, aggregate data charts",
+  "photos": [],
+  "entry": "homepage search",
+  "fingerprint": "workbench/banner/edge/colophon/product",
+  "sections": "search, snapshot, quota, zones, majors, agency entry, methodology",
+  "signature": "sun-marker headline with GSAP entrance and live jurusan search",
+  "waived": [
+   "7b white CTA text on sky blue"
+  ],
+  "prompt": "Make Radar CASN cheerful and optimistic with colour psychology, GSAP, consistent for a future try-out feature",
+  "date": "2026-12-10"
+ },
+ {
+  "mode": "redesign",
+  "depth": "restyle",
+  "scope": "site",
+  "shape": "Workbench",
+  "theme": "Pitu Labs",
+  "axes": "light/grotesk-heavy/chromatic-red",
+  "hero": "Banner",
+  "nav": "edge-aligned with function icons",
+  "footer": "colophon",
+  "imagery": "live search, radar sweep, aggregate data charts",
+  "photos": [],
+  "entry": "homepage search",
+  "fingerprint": "workbench/banner/edge/colophon/product",
+  "sections": "search, snapshot, quota, zones, majors, agency entry, methodology",
+  "signature": "one-shot GSAP radar sweep with live jurusan and location search",
+  "waived": [
+   "7b white CTA text per Pitu Labs"
+  ],
+  "prompt": "Animate Radar CASN with GSAP, add functional icons, and expand the Pitu Labs palette with teal and sage",
+  "date": "2026-12-10"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Workbench",
+  "theme": "Pitu Labs",
+  "axes": "light/grotesk-heavy/chromatic-red",
+  "hero": "Banner",
+  "nav": "edge-aligned",
+  "footer": "colophon",
+  "imagery": "live search, tenant aggregate charts, Pitu Labs marks",
+  "photos": [],
+  "entry": "homepage search",
+  "fingerprint": "workbench/banner/edge/colophon/product",
+  "sections": "search, snapshot, quota, zones, majors, agency entry, methodology",
+  "signature": "live jurusan and location search",
+  "waived": [
+   "7b white CTA text per Pitu Labs"
+  ],
+  "prompt": "Redesign Radar CASN with the colors in Pitu Labs Instagram design guide",
+  "date": "2026-12-10"
+ }
+]

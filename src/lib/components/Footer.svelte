@@ -6,20 +6,21 @@
 	const tahun = new Date().getFullYear();
 </script>
 
-<footer class="mt-16 border-t border-line bg-surface">
-	<div class="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
+<footer class="mt-12 border-t-4 border-sun bg-surface-2 sm:mt-16">
+	<div class="container-page grid gap-7 py-8 sm:grid-cols-2 sm:py-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,1.1fr)]">
 		<div class="sm:col-span-2 lg:col-span-1">
 			<a href="/" class="inline-flex">
 				<img
 					src="/pitulabs-logo.png"
 					alt="Pitu Labs"
-					width="868"
-					height="782"
-					class="aspect-[868/782] h-16 w-auto"
+					width="1600"
+					loading="lazy"
+					height="431"
+					class="h-8 w-auto"
 				/>
 			</a>
 			<p class="mt-2 text-base font-extrabold tracking-tight">{site.name}</p>
-			<p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
+			<p class="text-sm text-muted">
 				Produk Pitu Labs
 			</p>
 			<p class="mt-3 max-w-xs text-base leading-relaxed text-muted">{site.description}</p>
@@ -29,8 +30,8 @@
 		</div>
 
 		<div>
-			<h2 class="text-sm font-bold uppercase tracking-[0.12em] text-muted">Jelajahi</h2>
-			<ul class="mt-3 space-y-2 text-base">
+			<h2 class="text-base font-extrabold">Jelajahi</h2>
+			<ul class="mt-3 space-y-2 text-sm leading-relaxed">
 				<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
 				<li>
 					<a class="text-ink hover:text-brand-deep" href="/formasi?tampilan=tabel">
@@ -43,8 +44,8 @@
 		</div>
 
 		<div>
-			<h2 class="text-sm font-bold uppercase tracking-[0.12em] text-muted">Data</h2>
-			<ul class="mt-3 space-y-2 text-base">
+			<h2 class="text-base font-extrabold">Data</h2>
+			<ul class="mt-3 space-y-2 text-sm leading-relaxed">
 				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi</a></li>
 				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data#dasar-hukum">Dasar hukum</a></li>
 				<li>
@@ -56,7 +57,7 @@
 		</div>
 
 		<div>
-			<h2 class="text-sm font-bold uppercase tracking-[0.12em] text-muted">Catatan</h2>
+			<h2 class="text-base font-extrabold">Catatan</h2>
 			<p class="mt-3 text-sm leading-relaxed text-muted">
 				Angka persaingan dan SKD itu <strong class="text-ink">estimasi</strong>, bukan angka resmi
 				BKN. Anggap rambu, bukan vonis. Tetap cek pengumuman resmi SSCASN, ya.
@@ -64,13 +65,13 @@
 		</div>
 	</div>
 
-	<div class="border-t border-line">
+	<div class="border-t border-brand-line">
 		<div
 			class="container-page flex flex-col gap-3 py-4 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
 		>
 			<p>© {tahun} {site.name}. Data Non-PII.</p>
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-				<p>Peta: © OpenStreetMap contributors (ODbL) · Angka: SSCASN BKN & pengumuman instansi</p>
+				<p>Peta © OpenStreetMap contributors (ODbL). Data dari SSCASN BKN dan pengumuman instansi.</p>
 				<ShareButton
 					title={`${site.name} — ${site.tagline}`}
 					text={site.description}

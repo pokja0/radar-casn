@@ -1,6 +1,6 @@
 # Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-10
+> Status: aktif · Terakhir diverifikasi: 2026-12-11
 
 ## Tujuan
 
@@ -58,12 +58,13 @@ arsip-statis/                      # template dan build landing + Explorer offli
 Semua angka berasal dari `../Scraping CASN`:
 
 - `produk_lynk_id/clean_data/formasi_2026_enriched.csv` — 28.683 formasi, 55 kolom.
-- `produk_lynk_id/clean_data/jurusan_x_formasi_2026.csv` — 187.517 pemetaan.
+- `produk_lynk_id/clean_data/jurusan_x_formasi_2026.csv` — 205.770 pemetaan.
 - `produk_lynk_id/clean_data/ringkasan_instansi_2026.csv` — 23 instansi.
 - `produk_lynk_id/clean_data/audit_summary.json` — sumber kebenaran angka.
 - `produk_lynk_id/clean_data/calibration_params.json` — parameter estimasi.
 
-Snapshot 7 Des 2026: 23 instansi, 28.683 formasi, 142.954 kursi, 4.464 jurusan.
+Snapshot 11 Desember 2026 memuat 23 instansi, 28.683 formasi, 142.954 kursi,
+dan 4.464 jurusan.
 Resmi 24 instansi/154.052 kursi (92,8%); Kemenpora belum
 tayang. Histori 2024: 45.154 formasi, 1.921.627 pelamar SKD, 123.274 lulus.
 
@@ -149,11 +150,14 @@ Dataset referensi lokal:
 - Warna dan tipografi lewat token `@theme` di `src/app.css`. Ukuran body
   dinaikkan: minimal `text-sm` (14 px) untuk teks baca, `text-[12px]` untuk
   label kecil; jangan menurunkan paragraf ke `text-xs`.
-- Palet Pitu Labs: Vanila muda `#FFFAF1`, cokelat `#4C3735`, vanila
-  `#F8F1E0`, apricot muda `#F7D8C3`, apricot `#E3865A`, terakota `#A84E2A`.
-  `src/lib/identitas.css` dipakai situs dan landing arsip. Gunakan token `@theme`
-  untuk turunan warna. Judul hero memakai Noto Sans 900 dan sorotan Playfair
-  Display miring.
+- Palet **"Pagi Cerah"** (lihat `design.md`): kertas `#FFFCF5`, tinta `#1C2433`,
+  biru langit `#1F5BE0` untuk aksi utama, kuning matahari `#FFC83D` untuk sorotan,
+  hijau daun `#14A670` untuk peluang/benar, koral `#F2674F` untuk waspada/salah.
+  Jangan kembali ke merah murni untuk aksi. Token sumber di `src/lib/identitas.css`
+  (`--cerah-*`), dipetakan lewat `@theme`; alias `--pitu-*` untuk landing arsip.
+  Token try out (`benar`, `salah`, `ragu`) sudah tersedia. Judul hero memakai
+  Noto Sans 900 dengan stabilo kuning (`.stabilo`), bukan italic. Gunakan ikon
+  fungsi `Icon.svelte` dan label teks pada status.
 
 ## Jebakan
 
@@ -196,11 +200,14 @@ Dataset referensi lokal:
   loading per halaman yang menutup konten; biarkan bar tipis di atas dan
   indikator “Memuat…” di hasil filter.
 - **Jangan beri `overflow-hidden` pada section hero beranda.** Dropdown
-  Autocomplete jurusan akan terpotong. Dekorasi lingkaran sudah dibungkus
-  wrapper `absolute inset-0 overflow-hidden` sendiri.
+  Autocomplete jurusan akan terpotong. Lingkaran radar berada di lapisan
+  `absolute inset-0 overflow-clip` tersendiri.
 - **Angka manusia dibulatkan di presentasi, bukan di data.** Jangan mengubah
   nilai mentah di `clean_data`/JSON; gunakan helper format saat render.
-- **Animasi situs memakai GSAP.** Action ada di `src/lib/motion.ts`.
+- **Animasi situs memakai GSAP.** Action ada di `src/lib/motion.ts`
+  (`motionHero`, `motionCount`, `motionStagger`, `motionReveal`, `motionGrow`,
+  `motionLift`, `motionPress`, `motionWave`). `motionCount` memulihkan teks
+  server di akhir; jangan render angka hanya dari JS.
   Semua animasi wajib punya fallback `prefers-reduced-motion` dan konten
   harus tetap terbaca bila JavaScript gagal. Landing arsip memakai animasi CSS.
 - **GSAP dibundel untuk SSR** lewat `ssr.noExternal` di `vite.config.ts`.
@@ -211,6 +218,8 @@ Dataset referensi lokal:
 - **Unduhan adu formasi:** CSV dibuat di client; PDF memakai `jspdf` +
   `jspdf-autotable` (vektor, ada kredit Pitu Labs). Jangan kembali ke PNG
   screenshot karena hasilnya raster/pecah.
+- **Warna PDF bandingkan di-hardcode** (`warnaPdf`) karena jsPDF butuh hex;
+  samakan dengan `identitas.css` bila palet berubah.
 - **Ekspor PDF jangan mengambil style animasi.** Render dari data dan sanitasi
   karakter seperti `≈`, `≤`, `–`, `—` untuk font PDF.
 - **Label `Lulusan lokal ≤35 thn`** berarti lulusan PDDikti TA 2024 usia maksimal
@@ -239,14 +248,15 @@ Dataset referensi lokal:
   masih kosong dan tautannya disembunyikan. Jangan mengarang URL.
   jangan mengarang URL.
 - **Service worker punya versi cache.** Naikkan `VERSION` di `static/sw.js` bila
-  strategi cache berubah, agar pengguna tidak tertahan versi lama.
+  strategi cache atau aset pramuat berubah, agar pengguna tidak tertahan versi lama.
 - **`bun run sync:data` butuh folder saudara `Scraping CASN`.** Di CI/Vercel
   jangan jalankan sync; cukup pakai data yang sudah di-commit.
 - **Skrip `.mjs` tidak ikut `svelte-check`.** Uji dengan menjalankannya langsung.
 - **Autocomplete memakai input uncontrolled + `defaultValue`.** Jangan mengganti
   ke `value={label}`; itu menghapus teks yang diketik sebelum hidrasi selesai.
-- **Logo resmi Pitu Labs** ada di `static/pitulabs-icon.png` (ikon 7 node) dan
-  `static/pitulabs-logo.png` (wordmark). Jangan mewarnai ulang logo brand.
+- **Logo resmi Pitu Labs** ada di `static/pitulabs-icon.png` (lencana 7 node arang)
+  dan `static/pitulabs-logo.png` (wordmark horizontal arang). Gunakan varian
+  resmi dari `../Pitulabs/Logo` dan regenerasi ikon PWA bila lencana berubah.
 - **Istilah UI “fill rate” diganti “kursi terisi”.** “Fill rate” hanya boleh
   muncul di kode/nama kolom internal, bukan di teks yang dibaca pengguna.
 - **Jangan mengganti model estimasi pendaftar tanpa backtest.** RF kuantil dan

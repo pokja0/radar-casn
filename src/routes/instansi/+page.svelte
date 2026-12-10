@@ -1,8 +1,9 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
+	import { motionStagger } from '#lib/motion';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import { angka, angka1, estimasi, persen, rasio, rupiahSingkat } from '#lib/format';
-	import { motionStagger } from '#lib/motion';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -14,88 +15,116 @@
 	path="/instansi"
 />
 
-<div class="container-page py-5 sm:py-7">
-	<nav class="text-[13px] text-muted" aria-label="Breadcrumb">
-		<a href="/" class="hover:text-ink">Beranda</a>
-		<span class="px-1.5">/</span>
-		<span class="text-ink">Instansi</span>
-	</nav>
+<header class="border-b border-line bg-surface">
+	<div class="container-page py-6 sm:py-8">
+		<nav class="text-sm text-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-ink hover:underline">Beranda</a>
+			<span class="px-1.5" aria-hidden="true">/</span>
+			<span class="text-ink" aria-current="page">Instansi</span>
+		</nav>
 
-	<h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Kenalan sama instansinya</h1>
-	<p class="mt-1 max-w-2xl text-base leading-relaxed text-muted">
-		{angka(data.instansi.length)} instansi sudah tayang dengan {angka(data.totalFormasi)} formasi
-		dan {angka(data.totalKuota)} kursi. Bandingin kuota 2026 sama histori 2021/2024 biar
-		kelihatan polanya.
-	</p>
+		<div class="mt-5 grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.72fr)]">
+			<div class="min-w-0">
+				<h1 class="page-title font-heading font-black sm:text-5xl">Kenalan sama instansinya</h1>
+				<p class="page-intro mt-3 max-w-[55ch]">
+					Bandingin kuota 2026 sama histori 2021/2024 biar kelihatan polanya.
+				</p>
+			</div>
+			<dl class="grid grid-cols-3 divide-x divide-line rounded-control border border-line bg-cream">
+				<div class="px-2 py-3 sm:px-4 sm:py-4">
+					<dt class="text-sm text-muted">Instansi</dt>
+					<dd class="mt-1 text-xl font-bold tabular-nums sm:text-2xl">{angka(data.instansi.length)}</dd>
+				</div>
+				<div class="px-2 py-3 sm:px-4 sm:py-4">
+					<dt class="text-sm text-muted">Formasi</dt>
+					<dd class="mt-1 text-xl font-bold tabular-nums sm:text-2xl">{angka(data.totalFormasi)}</dd>
+				</div>
+				<div class="px-2 py-3 sm:px-4 sm:py-4">
+					<dt class="text-sm text-muted">Kursi</dt>
+					<dd class="mt-1 text-xl font-bold tabular-nums sm:text-2xl">{angka(data.totalKuota)}</dd>
+				</div>
+			</dl>
+		</div>
+	</div>
+</header>
 
+<div class="container-page pt-6 sm:pt-8">
 	{#if data.referensi.instansi_belum_tayang && data.referensi.instansi_belum_tayang.length > 0}
-		<div class="mt-4 rounded-card border border-ochre-line bg-ochre-soft p-4">
-			<p class="text-sm font-bold text-ochre">Cakupan belum penuh</p>
-			<p class="mt-1 text-[13px] leading-relaxed text-ochre">
-				Total resmi {data.referensi.instansi_total} instansi /
+		<div class="mb-6 grid gap-2 rounded-card bg-field p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline sm:gap-5 sm:px-5">
+			<p class="flex items-center gap-2 text-sm font-bold text-ink">
+				<Icon nama="data" class="size-5 shrink-0 text-brand-deep" />
+				Cakupan belum 100%
+			</p>
+			<p class="max-w-[65ch] text-sm leading-relaxed text-muted">
+				Total resmi {data.referensi.instansi_total} instansi dan
 				{angka(data.referensi.kuota_total)} kursi. API SSCASN baru memuat
-				{data.instansi.length} instansi ({angka1(data.referensi.cakupan_kuota_persen)}%).
-				Belum tayang:
-				{data.referensi.instansi_belum_tayang.join(' dan ')}. Jadi angka di sini belum 100%, ya.
+				{data.instansi.length} instansi ({angka1(data.referensi.cakupan_kuota_persen)}% kursi).
+				{data.referensi.instansi_belum_tayang.join(' dan ')} belum tayang.
 			</p>
 		</div>
 	{/if}
 
-	<div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" use:motionStagger={{ selector: 'article:nth-child(-n+6)', amount: 0.02 }}>
+	<div class="divide-y divide-line border-y border-line" use:motionStagger={{ amount: 0.02 }}>
 		{#each data.instansi as inst (inst.slug)}
-			<article class="card-base flex flex-col gap-3 p-4">
-				<div class="flex items-start justify-between gap-2">
-					<h2 class="text-base font-bold leading-snug">
-						<a href="/formasi?instansi={inst.slug}" class="hover:text-brand-deep">{inst.nama}</a>
-					</h2>
-					<ZoneBadge zona={inst.zona} ringkas />
-				</div>
-
-				<div class="grid grid-cols-3 gap-2 rounded-lg bg-paper px-3 py-2.5 text-center">
-					<div>
-						<p class="text-[12px] uppercase tracking-wide text-muted">Kursi</p>
-						<p class="text-base font-bold">{angka(inst.kuota)}</p>
-					</div>
-					<div>
-						<p class="text-[12px] uppercase tracking-wide text-muted">Formasi</p>
-						<p class="text-base font-bold">{angka(inst.formasi)}</p>
-					</div>
-					<div>
-						<p class="text-[12px] uppercase tracking-wide text-muted">Est. rasio</p>
-						<p class="text-base font-bold">{rasio(inst.estRasio)}</p>
+			<article data-motion-item class="grid grid-cols-2 gap-x-4 gap-y-4 py-5 sm:gap-x-6 sm:py-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,0.92fr)_minmax(9.5rem,0.76fr)] lg:gap-x-7">
+				<div class="col-span-full min-w-0 lg:col-span-1">
+					<a href="/formasi?instansi={inst.slug}" class="inline-block rounded-xs underline-offset-4 hover:text-brand-deep hover:underline">
+						<h2 class="text-lg leading-snug font-bold sm:text-xl">{inst.nama}</h2>
+					</a>
+					<div class="mt-2">
+						<ZoneBadge zona={inst.zona} ringkas />
 					</div>
 				</div>
 
-				<dl class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13px]">
-					<div class="flex justify-between gap-1">
-						<dt class="text-muted">Kuota 2024</dt>
-						<dd class="font-semibold">{angka(inst.kuota24)}</dd>
+				<dl class="min-w-0 space-y-2 text-sm tabular-nums">
+					<div class="flex items-baseline justify-between gap-2">
+						<dt class="text-muted">Kursi 2026</dt>
+						<dd class="font-bold whitespace-nowrap">{angka(inst.kuota)}</dd>
 					</div>
-					<div class="flex justify-between gap-1">
-						<dt class="text-muted">Terisi 2024</dt>
-						<dd class="font-semibold">{persen(inst.fill24)}</dd>
+					<div class="flex items-baseline justify-between gap-2">
+						<dt class="text-muted">Formasi</dt>
+						<dd class="font-semibold whitespace-nowrap">{angka(inst.formasi)}</dd>
 					</div>
-					<div class="flex justify-between gap-1">
-						<dt class="text-muted">Rasio 2024</dt>
-						<dd class="font-semibold">{rasio(inst.rasio24)}</dd>
+					<div class="flex items-baseline justify-between gap-2">
+						<dt class="text-muted">Estimasi rasio</dt>
+						<dd class="font-semibold whitespace-nowrap">{rasio(inst.estRasio)}</dd>
 					</div>
-					<div class="flex justify-between gap-1">
-						<dt class="text-muted">Est. pendaftar</dt>
-						<dd class="font-semibold">{estimasi(inst.estBase)}</dd>
+					<div class="flex items-baseline justify-between gap-2">
+						<dt class="text-muted">Estimasi pendaftar</dt>
+						<dd class="font-semibold whitespace-nowrap">{estimasi(inst.estBase)}</dd>
 					</div>
 				</dl>
 
-				<div class="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3 text-[13px] text-muted">
-					<span>{rupiahSingkat(inst.gajiMin)} – {rupiahSingkat(inst.gajiMax)}</span>
-					<a href="/formasi?instansi={inst.slug}" class="font-semibold text-brand-deep hover:underline">
-						Lihat formasi →
+				<dl class="min-w-0 space-y-2 border-l border-line pl-4 text-sm tabular-nums sm:pl-5 lg:pl-6">
+					<div class="flex items-baseline justify-between gap-2">
+						<dt class="text-muted">Kuota 2024</dt>
+						<dd class="font-semibold whitespace-nowrap">{angka(inst.kuota24)}</dd>
+					</div>
+					<div class="flex items-baseline justify-between gap-2">
+						<dt class="text-muted">Kursi terisi 2024</dt>
+						<dd class="font-semibold whitespace-nowrap">{persen(inst.fill24)}</dd>
+					</div>
+					<div class="flex items-baseline justify-between gap-2">
+						<dt class="text-muted">Rasio 2024</dt>
+						<dd class="font-semibold whitespace-nowrap">{rasio(inst.rasio24)}</dd>
+					</div>
+				</dl>
+
+				<div class="col-span-full flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line pt-2 lg:col-span-1 lg:flex-col lg:items-end lg:justify-start lg:gap-2 lg:border-t-0 lg:pt-0 lg:text-right">
+					<dl class="min-w-0 text-sm tabular-nums">
+						<dt class="text-muted">Gaji</dt>
+						<dd class="mt-0.5 font-semibold">{rupiahSingkat(inst.gajiMin)} hingga {rupiahSingkat(inst.gajiMax)}</dd>
+					</dl>
+					<a href="/formasi?instansi={inst.slug}" class="inline-flex min-h-9 items-center rounded-xs text-sm font-semibold whitespace-nowrap text-brand-deep hover:underline active:text-ink">
+						Lihat formasi
 					</a>
 				</div>
 			</article>
 		{/each}
 	</div>
 
-	<p class="mt-5 text-[12px] text-muted">
-		Data per {data.generatedAt}. Semua estimasi berasal dari data historis, bukan angka resmi BKN. Rasio dan estimasi pendaftar dibulatkan ke angka ramah baca.
+	<p class="mt-5 max-w-[65ch] text-sm leading-relaxed text-muted">
+		Data per {data.generatedAt}. Semua <a href="/tentang-data" class="font-semibold text-brand-deep underline underline-offset-2">estimasi</a>
+		berasal dari data historis, bukan angka resmi BKN. Rasio dan estimasi pendaftar dibulatkan ke angka ramah baca.
 	</p>
 </div>
