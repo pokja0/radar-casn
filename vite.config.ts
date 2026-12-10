@@ -4,6 +4,8 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+	// Bundle GSAP agar fungsi SSR tidak bergantung pada deteksi format modul Node.
+	ssr: { noExternal: ['gsap'] },
 	plugins: [
 		tailwindcss(),
 		sveltekit({

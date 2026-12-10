@@ -203,6 +203,9 @@ Dataset referensi lokal:
 - **Animasi situs memakai GSAP.** Action ada di `src/lib/motion.ts`.
   Semua animasi wajib punya fallback `prefers-reduced-motion` dan konten
   harus tetap terbaca bila JavaScript gagal. Landing arsip memakai animasi CSS.
+- **GSAP dibundel untuk SSR** lewat `ssr.noExternal` di `vite.config.ts`.
+  Impor eksternal GSAP gagal pada runtime Vercel saat deteksi format modul Node
+  dimatikan. Verifikasi respons fungsi Vercel setelah mengubah konfigurasi bundling.
 - **Animasi daftar memakai `{#key}` saat filter/halaman berubah.** Jangan
   membuat animasi yang menahan hasil baru atau mengubah posisi scroll.
 - **Unduhan adu formasi:** CSV dibuat di client; PDF memakai `jspdf` +
