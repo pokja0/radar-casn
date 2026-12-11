@@ -455,7 +455,9 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 
 	const total = hasil.length;
 	const totalPages = Math.max(1, Math.ceil(total / pageSize));
-	const page = Math.min(Math.max(1, Math.floor(params.page ?? 1)), totalPages);
+	// `?page=abc` menghasilkan NaN; tanpa penjaga ini daftar jadi kosong (slice(NaN)).
+	const diminta = Number.isFinite(params.page) ? Math.floor(params.page as number) : 1;
+	const page = Math.min(Math.max(1, diminta), totalPages);
 	const awal = (page - 1) * pageSize;
 
 	const hasilPencarian: HasilPencarian = {

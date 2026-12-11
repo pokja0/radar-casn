@@ -199,7 +199,7 @@
 			</div>
 
 			<details class="mt-6 rounded-card border border-line bg-surface p-4 sm:p-5">
-				<summary class="cursor-pointer text-sm font-bold text-ink">Kenapa grafik mentah 2021 dan 2024 kelihatan bertolak belakang?</summary>
+				<summary class="-my-3 cursor-pointer py-3 text-sm font-bold text-ink">Kenapa grafik mentah 2021 dan 2024 kelihatan bertolak belakang?</summary>
 				<p class="mt-3 text-sm leading-relaxed text-muted">
 					Grafik di bawah mencampur semua instansi dan jabatan. Di 2021, formasi kebutuhan 1 orang terlihat paling
 					ramai, di 2024 justru termasuk paling sepi. Penyebabnya campuran instansi tiap tahun berbeda, bukan jumlah
@@ -502,7 +502,7 @@
 			<ul class="mt-3 divide-y divide-line border-y border-line">
 				{#each literatur as item (item.href)}
 					<li class="py-3">
-						<a href={item.href} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-brand-deep underline-offset-4 hover:underline">{item.ref}</a>
+						<a href={item.href} target="_blank" rel="noopener noreferrer" class="-mt-3 block pt-3 text-sm font-semibold text-brand-deep underline-offset-4 hover:underline">{item.ref}</a>
 						<p class="mt-1 text-sm leading-relaxed text-muted">{item.ket}</p>
 					</li>
 				{/each}

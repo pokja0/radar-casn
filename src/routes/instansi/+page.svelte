@@ -68,7 +68,7 @@
 		{#each data.instansi as inst (inst.slug)}
 			<article data-motion-item class="grid grid-cols-2 gap-x-4 gap-y-4 py-5 sm:gap-x-6 sm:py-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(9.5rem,0.76fr)] lg:gap-x-7">
 				<div class="col-span-full min-w-0 lg:col-span-1">
-					<a href="/formasi?instansi={inst.slug}" class="-my-2 inline-block rounded-xs py-2 underline-offset-4 hover:text-brand-deep hover:underline">
+					<a href="/formasi?instansi={inst.slug}" class="-my-2.5 inline-block rounded-xs py-2.5 underline-offset-4 hover:text-brand-deep hover:underline">
 						<h2 class="text-lg leading-snug font-bold sm:text-xl">{inst.nama}</h2>
 					</a>
 					<div class="mt-2 flex flex-wrap items-center gap-2">

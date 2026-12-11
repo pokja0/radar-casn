@@ -9,19 +9,13 @@
 	}: {
 		title: string;
 		description: string;
-		/** Path canonical untuk preview. Default: halaman + query saat ini. */
+		/** Path canonical (boleh dengan query). Default: path halaman tanpa query. */
 		path?: string;
 	} = $props();
 
-	// Canonical tanpa query (filter, ?jurusan= di detail, dll.), kecuali /formasi?jurusan=…
-	// yang menjadi halaman landas per jurusan.
-	let tautan = $derived.by(() => {
-		if (path) return new URL(path, site.url).href;
-		const url = new URL(page.url.pathname, site.url);
-		const jurusan = page.url.searchParams.get('jurusan');
-		if (page.url.pathname === '/formasi' && jurusan) url.searchParams.set('jurusan', jurusan);
-		return url.href;
-	});
+	// Canonical = `path` dari halaman (mis. /formasi menyertakan jurusan/instansi tunggal yang
+	// valid, detail tanpa ?jurusan=); tanpa `path`, pakai path tanpa query (filter, ids, dll.).
+	let tautan = $derived(new URL(path ?? page.url.pathname, site.url).href);
 	let gambar = $derived(new URL('/og-radar-casn.png', site.url).href);
 </script>
 

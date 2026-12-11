@@ -4,9 +4,11 @@ import {
 	aliasJurusan,
 	cariFormasi,
 	getFilterOptions,
+	getInstansi,
 	getJurusan,
 	getOpsiCascading,
-	getWilayah
+	getWilayah,
+	sortDefault
 } from '#lib/server/data';
 import { umurHari } from '#lib/format';
 import type { QueryFormasi, SortKey } from '#lib/types';
@@ -35,23 +37,35 @@ export const load = ({ url }: { url: URL }) => {
 	const lat = latRaw == null ? Number.NaN : Number(latRaw);
 	const lon = lonRaw == null ? Number.NaN : Number(lonRaw);
 
-	const daftar = (key: string) =>
-		qp
-			.getAll(key)
-			.flatMap((value) => value.split(','))
-			.map((value) => value.trim())
-			.filter(Boolean);
+	// Maksimal 4 per filter (sama dengan UI); nilai ganda dibuang.
+	const daftar = (key: string) => [
+		...new Set(
+			qp
+				.getAll(key)
+				.flatMap((value) => value.split(','))
+				.map((value) => value.trim())
+				.filter(Boolean)
+		)
+	];
+	// Nilai tak dikenal diabaikan supaya hasil, opsi filter, dan tampilan tetap selaras
+	// (mis. `?jurusan=salah` dulu menampilkan semua formasi tapi mengosongkan opsi instansi).
+	const opsiFilter = getFilterOptions();
+	const jurusanParam = teks(qp.get('jurusan'));
+	const provinsiParam = teks(qp.get('provinsi'))?.toUpperCase();
+	const jenisParam = teks(qp.get('jenis'));
 
 	const q: QueryFormasi = {
-		jurusan: teks(qp.get('jurusan')),
+		jurusan: jurusanParam && getJurusan(jurusanParam) ? jurusanParam : undefined,
 		cari: teks(qp.get('cari')),
 		wilayah: teks(qp.get('wilayah')),
 		lat: Number.isFinite(lat) && Math.abs(lat) <= 90 ? lat : undefined,
 		lon: Number.isFinite(lon) && Math.abs(lon) <= 180 ? lon : undefined,
-		provinsi: teks(qp.get('provinsi'))?.toUpperCase(),
-		jenis: teks(qp.get('jenis')),
-		instansi: daftar('instansi'),
-		jabatan: daftar('jabatan'),
+		provinsi: provinsiParam && opsiFilter.provinsi.includes(provinsiParam) ? provinsiParam : undefined,
+		jenis: jenisParam && opsiFilter.jenis.includes(jenisParam) ? jenisParam : undefined,
+		instansi: daftar('instansi')
+			.filter((slug) => getInstansi(slug))
+			.slice(0, 4),
+		jabatan: daftar('jabatan').slice(0, 4),
 		sort,
 		page: Number(qp.get('page') ?? 1)
 	};
@@ -66,6 +80,13 @@ export const load = ({ url }: { url: URL }) => {
 	);
 	const opsi = getOpsiCascading(q, { jurusan: perluBatas });
 
+	// Canonical: halaman landas per jurusan dan per instansi tunggal (sama dengan sitemap);
+	// filter lain, urutan, dan halaman tidak membuat URL kanonik baru.
+	const instansiTunggal = q.instansi?.length === 1 ? (getInstansi(q.instansi[0]) ?? null) : null;
+	const kanonik = new URLSearchParams();
+	if (instansiTunggal) kanonik.set('instansi', instansiTunggal.slug);
+	if (q.jurusan) kanonik.set('jurusan', q.jurusan);
+
 	const detail = new URLSearchParams();
 	if (q.jurusan) detail.set('jurusan', q.jurusan);
 	if (q.wilayah) detail.set('wilayah', q.wilayah);
@@ -76,7 +97,10 @@ export const load = ({ url }: { url: URL }) => {
 
 	return {
 		hasil,
-		options: getFilterOptions(),
+		options: opsiFilter,
+		sortAktif: q.sort ?? sortDefault(q),
+		kanonik: `/formasi${kanonik.size ? `?${kanonik}` : ''}`,
+		instansiTunggal: instansiTunggal?.nama ?? null,
 		opsi: { instansi: opsi.instansi, jabatan: opsi.jabatan },
 		batasJurusan: opsi.jurusan,
 		q,

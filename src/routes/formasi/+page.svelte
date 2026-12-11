@@ -12,6 +12,7 @@
 	import FormasiCard from '#lib/components/FormasiCard.svelte';
 	import {
 		angka,
+		judulJabatan,
 		labelJenis,
 		lokasiTanpaInstansi,
 		HARI_REKAP_BASI,
@@ -42,8 +43,17 @@
 		if (cariTimer) clearTimeout(cariTimer);
 	});
 
-	let sortAktif = $derived(
-		data.q.sort ?? (data.q.jurusan ? 'lolos' : data.q.wilayah ? 'jarak' : 'kuota')
+	// Urutan efektif dari server (termasuk default `jarak` saat memakai lokasi perangkat).
+	let sortAktif = $derived(data.sortAktif);
+	let judulSeo = $derived.by(() => {
+		const jurusan = data.jurusanTerpilih?.n;
+		const instansi = data.instansiTunggal;
+		if (jurusan) return `Formasi CPNS 2026 untuk ${jurusan}${instansi ? ` di ${instansi}` : ''} — Radar CASN`;
+		if (instansi) return `Formasi CPNS 2026 ${instansi} — Radar CASN`;
+		return 'Cari formasi CPNS 2026 — Radar CASN';
+	});
+	let deskripsiSeo = $derived(
+		`Jelajahi ${angka(data.hasil.total)} formasi CPNS 2026${data.jurusanTerpilih ? ` untuk ${data.jurusanTerpilih.n}` : ''}${data.instansiTunggal ? ` di ${data.instansiTunggal}` : ''}. Filter instansi, jabatan, jurusan, dan lokasi; lihat estimasi persaingan dan SKD 2024.`
 	);
 	// HP: filter instansi/jabatan/provinsi/jenis dilipat supaya hasil cepat terlihat.
 	let filterLainBuka = $state(false);
@@ -188,10 +198,7 @@
 
 </script>
 
-<Seo
-	title="Cari formasi CPNS 2026 — Radar CASN"
-	description={`Jelajahi ${angka(data.hasil.total)} formasi CPNS 2026. Filter instansi, jabatan, jurusan, dan lokasi; lihat estimasi persaingan dan SKD 2024.`}
-/>
+<Seo title={judulSeo} description={deskripsiSeo} path={data.kanonik} />
 
 <div class="container-page pb-8 pt-5 sm:pt-7">
 	<nav class="text-sm text-muted" aria-label="Breadcrumb">
@@ -303,7 +310,7 @@
 			<div class="select-end min-w-0 {kelasFilterLain}">
 				<span class="field-label flex min-h-8 flex-wrap items-center gap-x-1">Jabatan <span class="font-normal text-muted">(maks. 4)</span></span>
 				<MultiSelect
-					options={data.opsi.jabatan.map((jabatan) => ({ value: jabatan, label: jabatan }))}
+					options={data.opsi.jabatan.map((jabatan) => ({ value: jabatan, label: judulJabatan(jabatan) }))}
 					values={data.q.jabatan ?? []}
 					placeholder="Semua jabatan"
 					searchLabel="Cari jabatan…"
@@ -406,7 +413,7 @@
 						autocomplete="off"
 						spellcheck="false"
 						enterkeyhint="search"
-						class="min-w-0 flex-1 bg-transparent py-2 text-base text-ink placeholder:text-muted focus:outline-none"
+						class="min-w-0 flex-1 self-stretch bg-transparent py-2 text-base text-ink placeholder:text-muted focus:outline-none"
 					/>
 					{#if cariTeks}
 						<button

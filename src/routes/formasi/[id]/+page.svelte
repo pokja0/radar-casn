@@ -279,7 +279,7 @@
 						{#if f.estRasio != null && f.estRasio < 0.95}Pelamarnya lebih sedikit dari kursi, jadi penentunya ambang SKD.{:else if f.pesaingLolos < 1}Kalau kamu lolos ambang SKD, peluangmu besar.{/if}
 					</p>
 				{/if}
-				{#if f.kuota === 1 && f.zona !== 'belum' && !skdJadiTantangan}
+				{#if f.kuota === 1 && !skdJadiTantangan}
 					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
 						<strong class="text-ink">1 kursi: siapkan skor SKD terbaikmu.</strong> Data 2021 dan 2024 menunjukkan pesaingnya
 						tidak lebih banyak, tapi hanya 3 skor SKD tertinggi yang lanjut ke SKB, jadi batas masuknya lebih tinggi.

@@ -191,7 +191,8 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   menaruh formasi wajib STR di belakang dan UI menampilkan tip satu baris. Jurusan tidak
   pernah wajib; default tanpa jurusan tetap `kuota`.
 - Di detail, formasi 1 kursi diberi catatan “1 kursi: siapkan skor SKD terbaikmu” + tautan
-  `/fakta#kebutuhan` (kecuali sudah ada callout “Tantangan utama: ambang SKD”, cukup satu).
+  `/fakta#kebutuhan` (kecuali sudah ada callout “Tantangan utama: ambang SKD”, cukup satu),
+  termasuk formasi zona `belum` karena aturan 3 besar SKD tetap berlaku.
   Label lama “Rawan: 1 kursi” diganti atas keputusan pemilik (12 Des 2026) karena data /fakta
   Temuan 1 menunjukkan kebutuhan 1 tidak lebih ramai; yang lebih berat adalah skor masuk SKB.
   Jangan kembali ke kata “Rawan”.
@@ -311,8 +312,16 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
 - **Jabatan kapital semua ditampilkan Title Case** lewat `judulJabatan()` di `#lib/format`
   (≈2.300 formasi, mis. “PENELAAH TEKNIS KEBIJAKAN”); romawi dan singkatan (SDM, TI, …) tetap
   kapital. Hanya tampilan (kartu, detail, bandingkan, CSV/PDF); nilai filter/URL tetap teks asli.
-- **Canonical** dibuat `Seo.svelte`: path tanpa query, kecuali `/formasi?jurusan=…` (halaman
-  landas per jurusan). Halaman dengan prop `path` memakai path itu.
+- **Canonical** dibuat `Seo.svelte`: prop `path` bila ada, selain itu path tanpa query.
+  `/formasi` mengirim `path` dari server (`kanonik`): hanya `instansi` tunggal dan `jurusan` yang
+  valid yang dipertahankan, sama dengan URL `?instansi=` di sitemap; filter lain, urutan, dan
+  halaman tidak membuat canonical baru. Judul/description `/formasi` ikut menyebut jurusan dan
+  instansi tunggal supaya halaman landas tidak berjudul kembar.
+- **Param `/formasi` divalidasi di server.** `jurusan`/`provinsi`/`jenis`/`instansi` yang tak
+  dikenal diabaikan (dulu `?jurusan=salah` menampilkan semua formasi tapi opsi instansi kosong),
+  `instansi`/`jabatan` dideduplikasi dan maksimal 4, dan `?page=abc` jatuh ke halaman 1 (dulu
+  daftar kosong). Urutan efektif (`sortAktif`, termasuk default `jarak` saat `lat`/`lon`) dikirim
+  server; jangan menghitung ulang default urutan di client.
 - **Sort nilai kosong jangan pakai `Number.isFinite(selisih)`.** Nilai kosong
   diwakili `Infinity`, sehingga `Infinity - Infinity = NaN` dan baris tanpa
   SKD/jarak bisa muncul di atas. Bandingkan `va !== vb` lalu `va < vb`.
