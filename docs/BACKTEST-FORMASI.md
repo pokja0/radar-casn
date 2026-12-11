@@ -137,10 +137,14 @@ Hasil:
 | Guardrail (tetap prior) | 20.136 |
 | Dikoreksi GAM 10% | 8.547 |
 | Zona berubah | **405** (1,4%) |
-| Zona prior | longgar 22.900 · sedang 3.905 · ketat 1.878 |
-| Zona blend | longgar 23.138 · sedang 3.582 · ketat 1.963 |
+| Zona prior* | longgar 22.900 · sedang 3.905 · ketat 1.878 |
+| Zona blend* | longgar 23.138 · sedang 3.582 · ketat 1.963 |
 | Multiplier p10–p90 | 0,955–1,068 |
 | Formasi 3419 | prior 2 → blend 2,14 (longgar) |
+
+\* Snapshot saat kandidat dibuat (sebelum zona `belum` dan pembaruan Bayesian
+terakhir). Angka produksi terkini ada di `docs/MODEL-ESTIMASI.md` dan `meta.blend.zona`
+(11 Des 2026: longgar 22.306 · sedang 4.134 · ketat 1.980 · belum 263).
 
 Ini jauh lebih aman daripada prototipe GAM penuh (4.008 zona berubah; 3419
 menjadi 163). Kandidat **sudah diterapkan sebagai layer konservatif** pada

@@ -72,13 +72,22 @@ Aturan penting:
 - **Kurva nasional:** `log(pelamar) = log N + k·log(tau)`; `k` diperbarui dari
   rilis BKN dengan prior pola 2024.
 - **Posterior per instansi:** update konjugat normal memakai rekap terakhir;
-  formasi mewarisi koreksi instansi, interval yang ditampilkan 80%.
+  formasi mewarisi koreksi instansi, interval yang ditampilkan 80%. Instansi
+  yang absen di rilis awal memakai jam buka efektif sendiri (tengah antara rilis
+  tanpa dirinya dan rilis pertamanya) plus ragam ekstra; instansi dengan satu
+  rilis dibatasi minimal 0,5× prior dan ditandai `rekapTipis`.
 - **Sumber rekap:** `data/pelamar-bkn-2026.json` (rilis 1, 4, dan 8 Des 2026;
   terakhir 886.583 pelamar dan 359.451 submit).
 - **Output:** `meta.bayes`, `estLow/estBase/estHigh`, `estRasio`, dan `zona` di
   `formasi.json`; `pelamarKini`, `riwayatPelamar`, `estDiperbarui`, dan
   `bobotData` di `instansi.json`. Prior asli disimpan di `prior*`/`zonaSinyal`.
 - **Ambang zona:** longgar <10, sedang 10–40, ketat ≥40 pelamar per kursi.
+  Formasi tanpa prior (mis. guru Sekolah Nasional Terintegrasi tanpa kualifikasi
+  jurusan) berzona `belum` ("Belum ada estimasi"), bukan `sedang`.
+- **Blend:** `apply-blend-2026.mjs` menerapkan peta blend; baris yang
+  `estBase`-nya berubah sejak peta dibuat memakai faktor relatif blend/prior.
+  Zona final dihitung ulang dari `estRasio` final; `validate-data.mjs` gagal bila
+  ada zona yang tidak sesuai rasio atau `meta.blend.zona` berbeda dari data.
 - **Backtest** 22 instansi: MdAPE 5,9% vs prior 50,7%; cakupan interval 80%
   cenderung lebar untuk horizon pendek. Angka per formasi tetap alokasi model,
   bukan rilis BKN per formasi.
@@ -123,16 +132,18 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 | Parameter | Contoh | Arti |
 |---|---|---|
 | `jurusan` | `d-iii-akuntansi` | Slug jurusan; membatasi ke formasi yang menerima jurusan itu |
-| `cari` | `statistisi` | Pencarian teks nama instansi/jabatan; semua kata harus cocok |
+| `cari` | `statistisi`, `rsud kerinci` | Pencarian teks instansi, jabatan, lokasi, titik geolokasi, dan provinsi; semua kata harus cocok. Singkatan `rsud`/`rsup`/`rs`/`kab.` ikut dikenali |
 | `wilayah` | `35.78` | Kode kota/kabupaten; sumber jarak |
 | `lat`, `lon` | `-7.28`, `112.66` | Lokasi perangkat (mengalahkan `wilayah`) |
 | `jenjang` | `D-III` | Formasi yang menerima minimal satu jurusan jenjang ini |
 | `rumpun` | `Ekonomi, Akuntansi & Manajemen` | Filter rumpun |
-| `provinsi` | `JAWA TIMUR` | Provinsi penempatan (termasuk `NASIONAL`) |
-| `jenis` | `UMUM` | Jenis formasi |
+| `provinsi` | `JAWA TIMUR` | Provinsi penempatan efektif (ikut kab/kota hasil geolokasi; `NASIONAL` hanya bila lokasi tidak terbaca) |
+| `jenis` | `UMUM` | Jenis formasi. Tanpa `jenis`, `sort=peluang`/`lolos` menaruh jalur non-UMUM di belakang |
+| `usia` | `28\|30\|35\|40` | Usia pengguna; hanya formasi dengan batas usia maksimum ≥ nilai ini |
+| `str` | `wajib\|tidak` | Formasi yang wajib/tidak wajib STR |
 | `instansi` | `kementerian-keuangan` (boleh diulang) | Slug instansi; maksimal 4 |
 | `jabatan` | `Statistisi Ahli Pertama` (boleh diulang) | Nama jabatan; maksimal 4; opsi mengikuti instansi/jurusan |
-| `sort` | `peluang\|jarak\|kuota\|skd` | Urutan hasil |
+| `sort` | `lolos\|peluang\|jarak\|kuota\|skd` | Urutan hasil. `lolos` (default bila ada jurusan) = estimasi pesaing lolos ambang per kursi; `peluang` = rasio pelamar per kursi |
 | `tampilan` | `tabel` | Mode tabel 100 baris; tanpa ini kartu 20 per halaman |
 | `page` | `2` | Halaman (20 kartu atau 100 baris tabel) |
 
@@ -143,12 +154,14 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
    `jurusan` kosong, dipakai seluruh formasi. Ukuran halaman 20 untuk kartu dan
    100 untuk `tampilan=tabel`.
 3. Setiap id di-join ke baris `formasi.json`, lalu difilter jenjang/rumpun
-   (indeks balik `formasi → jurusan`), provinsi, jenis, dan instansi.
+   (indeks balik `formasi → jurusan`), provinsi, jenis, instansi, usia, dan STR
+   (`cocokSyarat()`, dipakai juga oleh `getOpsiCascading()`).
 4. Jarak dihitung dengan Haversine bila ada `wilayah`/`lat`/`lon`.
 5. Facet provinsi/jenis dihitung dari hasil terfilter untuk ditampilkan.
 6. Sort: `estRasio` (proyeksi Bayesian) naik, `jarak` naik, `kuota` turun, atau
    `skdMin` naik; nilai kosong selalu di akhir. Tie-break kuota terbesar lalu
-   nama jabatan.
+   nama jabatan. Untuk `peluang` tanpa `jenis`, formasi UMUM selalu di depan
+   jalur khusus (disabilitas/Papua/cum laude).
 7. Potong sesuai ukuran halaman, kirim ke halaman. Tidak ada dataset penuh di
    payload.
 8. Hasil `cariFormasi()` dan `getOpsiCascading()` di-cache maksimal 64 entri di
@@ -274,6 +287,35 @@ Jarak tidak ditampilkan sebagai angka di kartu atau halaman detail. Jika titik
 jatuh ke kantor pusat instansi (`geoSumber = 'instansi'`), kartu hanya
 menambahkan label “titik perkiraan”. Angka km dipakai untuk urutan `sort=jarak`.
 
+### Pencocokan lokasi dan provinsi efektif
+
+`matchCity()` di `scripts/build-explorer-data.mjs`:
+
+1. Lokasi dipecah per `|`; segmen paling kanan (paling spesifik) dicek lebih
+   dulu, sehingga “RSUP … Manado | RSUD Undata, Kota Palu” jatuh ke Palu.
+   Segmen yang hanya menyebut provinsi (mis. “RSUD Provinsi Papua Barat”)
+   menghentikan pencarian kota di segmen induk.
+2. Kandidat yang tertutup kandidat lebih panjang dibuang (“Bone” di dalam
+   “Bone Bolango”). Awalan `KAB.`/`KOTA` memilih tipe yang sesuai.
+3. Kandidat **lemah** (satu kata, tanpa awalan KAB./KOTA/Kampus/PSDKU/kurung)
+   yang provinsinya bertentangan dengan provinsi sumber ditolak (“Batang” di
+   “Taman Nasional Batang Gadis”, Sumut). Provinsi pemekaran dianggap serasi
+   dengan induknya (Papua Barat ↔ Papua Barat Daya, Papua ↔ Papua Tengah/
+   Selatan/Pegunungan).
+4. `normalLokasi()` membersihkan frasa non-wilayah (`KARO OPS POLDA` = Kepala
+   Biro) dan ejaan berbeda (`PADANG SIDEMPUAN`).
+
+`provinsi` di `formasi.json` adalah **provinsi efektif**: provinsi kab/kota hasil
+geolokasi, lalu provinsi yang terbaca dari lokasi, lalu provinsi sumber.
+`NASIONAL` hanya tersisa bila lokasi tidak terbaca (titik kantor pusat). Provinsi
+sumber yang berbeda disimpan di `formasi-detail.json` (`provinsiSumber`) dan
+ditampilkan sebagai catatan di halaman detail.
+
+Kode kab/kota seperti `35.20` sempat terbaca `35.2` di `wilayah-kota.csv` dan
+`kantor-pemerintah.json`, sehingga sebagian titik kantor menunjuk kabupaten
+lain. Untuk kode berformat rusak, titik kantor yang tidak memuat nama kab/kota
+dan berjarak > 15 km dari koordinat referensi diabaikan (dicetak saat build).
+
 ## 4. Skema koordinat dan join
 
 Aplikasi statis tidak memakai database runtime. Skema berikut adalah model
@@ -363,10 +405,13 @@ Padanan JSON:
 `scripts/build-explorer-data.mjs` melakukan join ini sekali saat build data,
 sehingga request tidak perlu join lagi.
 
-`formasi.json` juga menyimpan kolom `priorLow`, `priorBase`, `priorHigh`, dan
-`zonaSinyal`; `instansi.json` menyimpan `pelamarKini`, `submitKini`,
-`riwayatPelamar`, `tren`, `estDiperbarui`, dan `bobotData` dari langkah
-Bayesian. Jangan mengedit kolom-kolom itu secara manual.
+`formasi.json` juga menyimpan kolom `fill24`/`rasio24` (kursi terisi dan
+peserta per kursi jabatan nasional 2024, untuk tanda “Tantangan utama: ambang
+SKD”), `priorLow`, `priorBase`, `priorHigh`, dan `zonaSinyal`; `instansi.json`
+menyimpan `pelamarKini`, `submitKini`, `riwayatPelamar`, `tren`, `estDiperbarui`,
+`bobotData`, `nRilis`, `rekapTipis`, `bukaTelat`, `bukaEfektif`, dan
+`dibatasiLantai` dari langkah Bayesian. `formasi-detail.json` menyimpan
+`provinsiSumber` bila provinsi sumber berbeda dari provinsi efektif. Jangan mengedit kolom-kolom itu secara manual.
 
 ## 5. Pengambilan koordinat
 
@@ -508,3 +553,13 @@ Aturan:
   isi memakai Plus Jakarta Sans. Playfair Display hanya dipertahankan sebagai
   alias untuk landing arsip.
 - Ikon fungsi memakai `Icon.svelte`; sistem visual lengkap ada di `design.md`.
+
+## Tambahan ronde 2 (11 Des 2026)
+
+- `provinsi` di URL dinormalkan ke huruf besar di server; filter provinsi memakai
+  provinsi efektif (lihat atas) dan UI memberi catatan.
+- `jurusan` lama (ejaan yang digabung) di-redirect 301 lewat `jurusan-alias.json`.
+- `/sitemap.xml` (server route) + `robots.txt`.
+- `skdTingkat` bisa `kasar-instansi`/`kasar-nasional` (selalu berlabel “acuan kasar”).
+- `tingkatLolos`, `tingkatLolosSumber`, `pesaingLolos` dihitung di `#lib/server/data.ts`
+  saat modul dimuat; `jurusanRingkas` ditambahkan per item halaman hasil.

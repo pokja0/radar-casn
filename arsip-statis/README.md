@@ -10,7 +10,7 @@ Jalankan dari root Radar CASN.
 python3 arsip-statis/build.py
 ```
 
-Tanggal snapshot dan angka ringkas landing memakai `audit_summary.json`. Skrip menyalin Explorer HTML yang dibangun oleh `scripts/03_build_interactive_explorer.py` di proyek saudara `Scraping CASN`. Palet dan Playfair Display dibagikan dengan situs utama lewat `src/lib/identitas.css`. Plus Jakarta Sans berasal dari seri kampus di `Pitulabs`. Gunakan `CASN_DIR` atau `RADAR_BRAND_DIR` jika direktori sumber ada di lokasi lain.
+Tanggal snapshot dan angka ringkas landing memakai `audit_summary.json`. Skrip menyalin Explorer HTML yang dibangun oleh `scripts/03_build_interactive_explorer.py` di proyek saudara `Scraping CASN`. Landing memakai alias token `--pitu-*` dari `src/lib/identitas.css` (palet Pagi Cerah); Playfair Display dipakai khusus hero landing arsip. Plus Jakarta Sans berasal dari seri kampus di `Pitulabs`. Gunakan `CASN_DIR` atau `RADAR_BRAND_DIR` jika direktori sumber ada di lokasi lain.
 
 ## Berkas
 

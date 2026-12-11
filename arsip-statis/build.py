@@ -28,7 +28,7 @@ ASSET_DIR = SITE_DIR / "aset"
 ASSETS = {
     "pitu-labs-icon.png": RADAR_DIR / "static" / "pitulabs-icon.png",
     "preview-explorer.png": PRODUCT_DIR / "04_Kit_Jualan_LynkID" / "preview_aplikasi_explorer.png",
-    "identitas-pitu.css": RADAR_DIR / "src" / "lib" / "identitas.css",
+    "identitas-pitu-labs.css": RADAR_DIR / "src" / "lib" / "identitas.css",
     "fonts/noto-sans-900.woff": RADAR_DIR / "src" / "lib" / "fonts" / "noto-sans-900.woff",
     "fonts/playfair-display-italic.woff2": RADAR_DIR / "src" / "lib" / "fonts" / "playfair-display-italic.woff2",
     "fonts/OFL.txt": RADAR_DIR / "src" / "lib" / "fonts" / "OFL.txt",

@@ -1,6 +1,6 @@
 # Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-11
+> Status: aktif · Terakhir diverifikasi: 2026-12-11 (perbaikan audit ronde 2)
 
 ## Tujuan
 
@@ -116,10 +116,13 @@ Dataset referensi lokal:
 5. `apply-blend-2026.mjs` menerapkan kandidat blend dari
    `../Scraping CASN/produk_lynk_id/clean_data/candidate_blend_2026_map.json`:
    prior tetap dominan (90%), koreksi GAM 10%, guardrail formasi 1 kursi/jalur
-   khusus/prodi eksklusif/OLS, total per instansi dipertahankan. Peta harus
-   cocok dengan `estBase`; kalau tidak, skrip gagal dan minta regenerasi `14`.
-6. `validate-data.mjs` mencocokkan jumlah, join, kuota, zona, dan geolokasi
-   dengan audit summary; keluar 1 bila gagal.
+   khusus/prodi eksklusif/OLS, total per instansi dipertahankan. Baris yang
+   `estBase`-nya berubah sejak peta dibuat memakai faktor relatif blend/prior
+   (dicatat di `meta.blend.relatif`); skrip gagal hanya bila > 5% formasi tidak
+   ada di peta. Zona final dihitung ulang dari `estRasio` final.
+6. `validate-data.mjs` mencocokkan jumlah, join, kuota, zona (termasuk zona vs
+   `estRasio` dan `meta.blend.zona`), provinsi efektif, dan geolokasi dengan
+   audit summary; keluar 1 bila gagal.
 7. Halaman memakai `src/lib/server/data.ts` (SSR) dan hanya mengirim hasil
    terfilter ke browser. Autocomplete memuat JSON statis saat fokus.
 8. `bun run build` menghasilkan fungsi Vercel. Build Vercel **tidak** membaca
@@ -150,8 +153,34 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
 - `/formasi?tampilan=tabel` menampilkan tabel 100 baris per halaman. Jangan
   merender seluruh baris sekaligus; tetap pakai pagination server. Tombol
   Bandingkan ada di kolom formasi yang sticky supaya tetap terjangkau di HP.
-- `cari` adalah pencarian teks nama instansi/jabatan yang berlaku untuk kartu
+- `cari` adalah pencarian teks instansi, jabatan, lokasi, `geoNama`, dan
+  provinsi (plus singkatan `rsud`/`rsup`/`rs`/`kab.`) yang berlaku untuk kartu
   dan tabel; gunakan debounce 350 ms dan reset `page` saat berubah.
+- Filter `usia` (usia pengguna; formasi dengan batas usia maksimum ≥ nilai) dan
+  `str` (`wajib`/`tidak`) ada di URL dan ikut `getOpsiCascading()` lewat
+  `cocokSyarat()`.
+- `sort=lolos` (default saat jurusan dipilih) mengurutkan estimasi **pesaing lolos
+  ambang per kursi** = `estRasio` × porsi ikut SKD × tingkat lolos 2024 (jabatan →
+  instansi → acuan median). Dihitung di `#lib/server/data.ts` saat boot, bukan di JSON.
+  `sort=peluang` (“Persaingan terlonggar”) tetap rasio murni. Zona tidak berubah.
+  Hanya bila tidak ada penyempit sama sekali (`tanpaPenyempit()` di `types.ts`), `sort=lolos`
+  menaruh formasi wajib STR di belakang dan UI menampilkan saran ringan. Jurusan tidak
+  pernah wajib; default tanpa jurusan tetap `kuota`.
+- Formasi 1 kursi diberi tanda “Rawan: 1 kursi”; rasio < 1 diberi catatan
+  “pelamar < kursi” (penentunya ambang SKD).
+- Kartu menampilkan 2 jurusan pertama + “+N jurusan lain” (`jurusanRingkas`, dihitung
+  server per halaman) supaya formasi kembar beda kualifikasi bisa dibedakan.
+- `sort=peluang`/`lolos` tanpa `jenis` menaruh jalur non-UMUM (disabilitas/Papua/cum
+  laude) di belakang, dengan catatan di UI. Jangan mencampurnya lagi.
+- Zona `belum` (“Belum ada estimasi”) untuk formasi tanpa prior; jangan
+  kembalikan ke `sedang`. Tipe `Zona` dan semua `Record<Zona, …>` wajib memuat
+  `belum`.
+- Formasi 1 kursi atau rasio ≥ 1 : 100 menampilkan kisaran rasio
+  (`perluRentang()`/`rasioRentang()` di `#lib/format`).
+- Tanda “Tantangan utama: ambang SKD” memakai `tantanganSkd(fill24, rasio24)`:
+  kursi terisi 2024 < 60% padahal pesertanya cukup.
+- Tampilkan tanggal rekap BKN (“data pelamar per …”) di tempat angka pelamar
+  muncul; catatan basi bila > `HARI_REKAP_BASI` (3) hari.
 - Angka estimasi selalu diberi label “estimasi” dan tautan `/tentang-data`.
 - Tampilkan angka ramah baca lewat helper `#lib/format`: `rasio()` untuk rasio
   (minimal 1 : 1), `estimasi()`/`rentangEstimasi()` untuk jumlah orang, dan
@@ -249,6 +278,19 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   keterangannya dari halaman perbandingan.
 - **Error page ada di `+error.svelte`.** Jangan mengembalikan halaman error
   default tanpa branding/noindex.
+- **Acuan SKD kasar.** Jabatan tanpa data 2024 memakai gabungan semua jabatan di
+  instansi (atau induk 2024, mis. KLHK untuk Kehutanan; n ≥ 20), lalu gabungan
+  nasional per jenis. `skdTingkat` = `kasar-instansi`/`kasar-nasional`; UI wajib
+  memberi label “acuan kasar”.
+- **Alias ejaan jurusan.** Nama yang hanya beda spasi/tanda baca digabung di
+  `build-explorer-data.mjs` (6 ejaan, 4.458 jurusan aktif). Slug lama ada di
+  `src/lib/data/jurusan-alias.json` dan `/formasi?jurusan=<lama>` di-redirect 301.
+  Validator mengecek `jurusan + digabung = audit` dan `pemetaan + pemetaanGanda = audit`.
+  Data di `../Scraping CASN` tidak diubah.
+- **Sitemap** dibangkitkan `src/routes/sitemap.xml/+server.ts` (±28,7 ribu URL);
+  `static/robots.txt` menunjuk ke situ. Ganti domain di keduanya bila `site.url` berubah.
+- **Nama kab/kota berkurung** (“Pasangkayu (Mamuju Utara)”) dicocokkan dengan kedua
+  nama; `KEP.` dinormalkan ke `KEPULAUAN`.
 - **Rentang SKD lulus akhir dipisah per jenis formasi dan hybrid instansi.**
   Jangan mencampur UMUM dengan disabilitas/Papua/cum laude—nilai UMUM tidak
   boleh di bawah 311. Pakai acuan instansi hanya bila `n >= 20`; selain itu
@@ -262,8 +304,17 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
 - **Jarak hanya untuk sorting, tidak ditampilkan.** Koordinat fasilitas spesifik
   (puskesmas, balai) belum lengkap; titik kantor pemerintah/ibu kota hanya dipakai
   untuk urutan. Jangan menampilkan angka km atau “0 km” di UI.
-- **Jarak tetap perkiraan.** 55,6% formasi cocok ke kota, sisanya provinsi atau
+- **Jarak tetap perkiraan.** 55,5% formasi cocok ke kota, sisanya provinsi atau
   kantor pusat instansi.
+- **`provinsi` adalah provinsi efektif.** Diturunkan dari kab/kota hasil
+  geolokasi; label sumber (induk RS Kemenkes, Papua Barat sebelum pemekaran,
+  NASIONAL) disimpan di `formasi-detail.json` sebagai `provinsiSumber`.
+  `NASIONAL` hanya untuk lokasi yang tidak terbaca. Pencocokan kota memprioritaskan
+  segmen lokasi paling kanan dan menolak kandidat lemah lintas provinsi; lihat
+  `docs/ARSITEKTUR.md`.
+- **Kode wilayah `xx.10/xx.20` terbaca `xx.1/xx.2`** di `wilayah-kota.csv` dan
+  `kantor-pemerintah.json`. Build mengabaikan titik kantor yang jelas salah untuk
+  kode itu; perbaiki sumbernya bila meregenerasi referensi wilayah.
 - **Koordinat OSM bisa salah/ambigu.** Kementerian Kehutanan, Kemenag, dan BSSN
   sudah di-override manual di `data/instansi-koordinat.json`.
 - **Sosial media:** Instagram Pitu Labs sudah terisi di `src/lib/site.ts`; YouTube
@@ -285,16 +336,24 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   `build-estimasi-bayes.mjs` idempoten; prior asli disimpan di
   `prior*`/`zonaSinyal`. `apply-blend-2026.mjs` kemudian menerapkan koreksi
   10% dengan guardrail. Jangan mengedit `est*` atau `zona` di JSON secara manual.
-- **Peta blend harus cocok dengan prior.** `apply-blend-2026.mjs` menolak
-  menerapkan `candidate_blend_2026_map.json` bila `estBase` sudah berubah.
-  Regenerasi dengan `python3 scripts/14_blend_prior_2026.py` di Scraping CASN,
-  lalu jalankan `bun run sync:data`. Jangan memakai peta lama setelah scrape
-  atau rilis BKN berubah.
+- **Peta blend relatif bila prior berubah.** `apply-blend-2026.mjs` menerapkan
+  faktor blend/prior untuk baris yang `estBase`-nya sudah berubah dan mencetak
+  peringatan jumlahnya. Bila banyak baris relatif (setelah scrape/rilis BKN baru),
+  regenerasi peta. Urutannya penting: `14` membaca `estBase` Radar, jadi jalankan
+  `sync-snapshot` → `build-explorer-data` → `build-estimasi-bayes`, lalu
+  `python3 scripts/14_blend_prior_2026.py` di Scraping CASN, lalu
+  `apply-blend-2026` → `validate-data` (rincian di `docs/MODEL-ESTIMASI.md`).
+  Menjalankan `14` setelah `sync:data` penuh membaca `estBase` yang sudah di-blend.
+- **Instansi tayang belakangan.** `build-estimasi-bayes.mjs` menghitung tau dari
+  jam buka efektif instansi (tengah antara rilis tanpa dirinya dan rilis
+  pertamanya) dan membatasi instansi satu-rilis minimal 0,5× prior
+  (`FLOOR_SATU_RILIS`). Jangan hapus lantai ini tanpa backtest; Kemdiktisaintek
+  sempat terpangkas ke 0,22× prior.
 - **Rekap BKN adalah referensi manual.** Tambahkan rilis baru di
   `data/pelamar-bkn-2026.json` (waktu, total, per instansi, sumber), lalu
   jalankan `bun run sync:data`. Jangan mengarang angka per instansi.
 - **Ambang zona 10/40.** `AMBANG_ZONA` di `src/lib/format.ts` harus sama dengan
-  `AMBANG` di `build-estimasi-bayes.mjs`. Setelah blend, `zona` adalah hasil
+  `AMBANG` di `build-estimasi-bayes.mjs` dan `apply-blend-2026.mjs`. Setelah blend, `zona` adalah hasil
   proyeksi final; `zonaSinyal` tetap menyimpan sinyal lama untuk tren kuota.
 - **Jangan mengganti model estimasi tanpa backtest.** RF kuantil dan regresi
   log-linear sudah diuji dan lebih buruk dari prior; backtest Bayesian ada di

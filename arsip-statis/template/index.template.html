@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Radar CASN CPNS 2026 — Arsip Publik Pitu Labs</title>
 <meta name="description" content="Arsip publik dan portofolio: explorer interaktif __FORMASI__ formasi CPNS 2026 dari snapshot SSCASN __SNAPSHOT_LABEL__. Cari, bandingkan, lihat persaingan per formasi, dan jejak seleksi 2024." />
-<meta name="theme-color" content="#FFFAF1" />
+<meta name="theme-color" content="#FFFAF0" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Radar CASN CPNS 2026 — Arsip Publik" />
 <meta property="og:description" content="Explorer interaktif __FORMASI__ formasi dari snapshot SSCASN __SNAPSHOT_LABEL__, lengkap dengan estimasi persaingan per formasi. Gratis, tanpa login, tanpa data pribadi." />
 <meta property="og:image" content="aset/preview-explorer.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="aset/pitu-labs-icon.png" />
-<link rel="stylesheet" href="aset/identitas-pitu.css" />
+<link rel="stylesheet" href="aset/identitas-pitu-labs.css" />
 <style>
   @font-face {
     font-family: "Plus Jakarta Sans";
@@ -38,9 +38,9 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--pitu-terracotta); }
+  a { color: var(--pitu-action-deep); }
   a:focus-visible, button:focus-visible {
-    outline: 3px solid var(--pitu-terracotta-deep);
+    outline: 3px solid var(--pitu-action-deep);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -110,10 +110,8 @@
     padding: 72px 0 56px;
     position: relative;
     overflow: hidden;
-    border-top: 4px solid var(--pitu-apricot);
-    background: var(--pitu-grain) 0 0 / 6px 6px,
-      radial-gradient(ellipse at top right, var(--pitu-apricot-soft), transparent 65%),
-      linear-gradient(180deg, var(--pitu-vanilla), var(--pitu-paper));
+    border-top: 4px solid var(--pitu-honey);
+    background: var(--pitu-hero);
     color: var(--ink);
   }
   .hero-grid {
@@ -124,7 +122,7 @@
     align-items: center;
   }
   .eyebrow {
-    color: var(--pitu-terracotta);
+    color: var(--pitu-action-deep);
     font-size: 0.85rem;
   }
   h1 {
@@ -138,7 +136,7 @@
   }
   h1 em {
     display: block;
-    color: var(--pitu-terracotta);
+    color: var(--ink);
     font: italic 700 1em/1.08 var(--pitu-display);
   }
   .lead {
@@ -162,17 +160,17 @@
   }
   .btn:hover { transform: translateY(-1px); }
   .btn-primary {
-    background: var(--pitu-terracotta);
+    background: var(--pitu-action);
     color: #fff;
   }
-  .btn-primary:hover { background: var(--pitu-terracotta-deep); }
+  .btn-primary:hover { background: var(--pitu-action-deep); }
   .btn-primary .arrow { font-size: 1.15em; }
   .btn-ghost {
     color: var(--ink);
     background: var(--pitu-surface);
     border-color: var(--line);
   }
-  .btn-ghost:hover { background: var(--pitu-apricot-soft); }
+  .btn-ghost:hover { background: var(--pitu-action-soft); }
   .hero-note {
     margin-top: 16px;
     font-size: 0.82rem;
@@ -236,7 +234,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--pitu-terracotta);
+    color: var(--pitu-action-deep);
     margin-bottom: 10px;
   }
   .kicker::after {
@@ -264,10 +262,10 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 22px;
-    border-top: 3px solid var(--pitu-terracotta);
+    border-top: 3px solid var(--pitu-action);
   }
   .card.dark { border-top-color: var(--ink); }
-  .card.highlight { border-top-color: var(--pitu-apricot); }
+  .card.highlight { border-top-color: var(--pitu-honey); }
   .card h3 {
     margin: 0 0 8px;
     font-size: 1.02rem;
@@ -296,7 +294,7 @@
     left: 20px;
     top: 18px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    color: var(--pitu-terracotta-deep);
+    color: var(--pitu-action-deep);
     font-weight: 800;
     font-size: 0.86rem;
   }
@@ -324,9 +322,9 @@
   }
   .source-row dd { margin: 0; color: var(--muted); font-size: 0.9rem; }
   .warn {
-    background: var(--pitu-vanilla);
+    background: var(--pitu-honey-soft);
     border: 1px solid var(--line);
-    color: var(--pitu-terracotta-deep);
+    color: var(--pitu-honey-ink);
     padding: 14px 18px;
     border-radius: 10px;
     font-size: 0.88rem;
@@ -334,7 +332,7 @@
   }
 
   .about {
-    background: var(--pitu-vanilla);
+    background: var(--pitu-panel);
     border: 1px solid var(--line);
     color: var(--ink);
     border-radius: 20px;
@@ -345,7 +343,7 @@
     align-items: start;
   }
   .about p { color: var(--muted); font-size: 0.94rem; }
-  .about a { color: var(--pitu-terracotta); }
+  .about a { color: var(--pitu-action-deep); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
   .chip {
     border: 1px solid var(--line);
@@ -362,19 +360,19 @@
     border-radius: 12px;
     padding: 20px;
   }
-  .about-card .mono { color: var(--pitu-terracotta); }
+  .about-card .mono { color: var(--pitu-action-deep); }
   .about-card p { margin: 10px 0 0; font-size: 0.85rem; }
   .social { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
   .social a {
     text-decoration: none;
-    color: var(--pitu-terracotta);
+    color: var(--pitu-action-deep);
     font-size: 0.85rem;
     font-weight: 700;
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  .social a:hover { color: var(--pitu-terracotta-deep); text-decoration: underline; }
+  .social a:hover { color: var(--pitu-action-deep); text-decoration: underline; }
 
   footer.site {
     margin-top: 72px;
