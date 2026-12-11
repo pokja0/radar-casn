@@ -1,5 +1,5 @@
 // Service worker sederhana: shell + aset statis, fallback offline.
-const VERSION = 'radar-casn-v6';
+const VERSION = 'radar-casn-v7';
 const SHELL = [
 	'/',
 	'/offline',
@@ -48,7 +48,25 @@ self.addEventListener('fetch', (event) => {
 		return;
 	}
 
-	if (url.pathname.startsWith('/_app/immutable/') || url.pathname.startsWith('/data/')) {
+	// JSON autocomplete bisa berubah setelah sinkron data: pakai cache dulu, perbarui di belakang.
+	if (url.pathname.startsWith('/data/')) {
+		event.respondWith(
+			caches.open(VERSION).then((cache) =>
+				cache.match(request).then((cached) => {
+					const segar = fetch(request)
+						.then((response) => {
+							if (response.ok) cache.put(request, response.clone());
+							return response;
+						})
+						.catch(() => cached);
+					return cached || segar;
+				})
+			)
+		);
+		return;
+	}
+
+	if (url.pathname.startsWith('/_app/immutable/')) {
 		event.respondWith(
 			caches.match(request).then(
 				(cached) =>

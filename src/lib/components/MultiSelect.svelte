@@ -233,13 +233,13 @@
 
 	{#if pilihan.length > 0}
 		<div class="mt-1.5 flex flex-wrap gap-1.5">
-			{#each pilihan as value (value)}
+			{#each pilihan as value, i (i)}
 				<span class="chip chip-active max-w-full wrap-anywhere">
 					{labelByValue.get(value) ?? value}
 					<button
 						type="button"
 						onclick={() => hapus(value)}
-						class="text-muted hover:text-ink"
+						class="relative px-1 text-muted after:absolute after:-inset-3 after:content-[''] hover:text-ink"
 						aria-label="Hapus {labelByValue.get(value) ?? value}"
 					>
 						×

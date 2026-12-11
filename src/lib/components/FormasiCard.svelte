@@ -7,6 +7,7 @@
 		angka,
 		rasio,
 		labelJenis,
+		judulJabatan,
 		lokasiTanpaInstansi,
 		pesaingAngka,
 		provinsiTambahan,
@@ -39,7 +40,7 @@
 	<div class="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:items-start xl:gap-5">
 		<div class="min-w-0">
 			<h3 class="min-w-0 wrap-break-word text-lg font-bold leading-snug text-ink">
-				<a href={href} class="underline-offset-4 hover:text-brand-deep hover:underline">{item.jabatan}</a>
+				<a href={href} class="-my-2.5 block py-2.5 underline-offset-4 hover:text-brand-deep hover:underline">{judulJabatan(item.jabatan)}</a>
 			</h3>
 			<p class="mt-1 text-sm font-semibold text-muted">{item.instansi}</p>
 			{#if item.jurusanRingkas?.length}

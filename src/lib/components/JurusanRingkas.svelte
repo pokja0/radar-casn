@@ -2,7 +2,7 @@
 	/**
 	 * Dua jurusan pertama + tombol "lainnya (+N)". Daftar sisanya baru dirender
 	 * (dan bila perlu diambil dari server) saat tombol dibuka. `utama` = nama jurusan
-	 * terpilih pengguna; bila ada di `awal`, ia diberi badge "Jurusanmu".
+	 * terpilih pengguna; bila ada di `awal`, ia disorot (tanpa teks badge, keputusan pemilik).
 	 */
 	let {
 		id,
@@ -46,10 +46,8 @@
 	}
 </script>
 
-{#each awal as nama, i (nama)}{i > 0 ? ', ' : ''}{#if utama && nama === utama}<strong class="font-semibold text-ink">{nama}</strong
-		>{' '}<span
-			class="inline-flex items-center rounded-full border border-peluang-line bg-peluang-soft px-1.5 align-[1px] text-[12px] leading-[18px] font-semibold whitespace-nowrap text-peluang"
-			>Jurusanmu</span
+{#each awal as nama, i (i)}{i > 0 ? ', ' : ''}{#if utama && nama === utama}<mark class="rounded-sm bg-peluang-soft px-0.5 font-semibold text-ink [box-decoration-break:clone]"
+			>{nama}<span class="sr-only"> (jurusan pilihanmu)</span></mark
 		>{:else}{nama}{/if}{/each}{#if sisa > 0}{#if buka}<span role="status" aria-live="polite"
 			>{#if memuat}, memuat…{:else if gagal}, (gagal memuat, coba lagi){:else}, {lainnya.join(', ')}{/if}</span
 		>{/if}{buka ? ' · ' : ', '}<button

@@ -1,6 +1,6 @@
 # Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-12 (fakta: riset Indonesia & Temuan 1 ringkas; provinsi di lokasi; badge Jurusanmu)
+> Status: aktif · Terakhir diverifikasi: 2026-12-12 (fakta: riset Indonesia & Temuan 1 ringkas; provinsi di lokasi; sorot jurusan; audit 12 Des)
 
 ## Tujuan
 
@@ -190,20 +190,21 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   Hanya bila tidak ada penyempit sama sekali (`tanpaPenyempit()` di `types.ts`), `sort=lolos`
   menaruh formasi wajib STR di belakang dan UI menampilkan tip satu baris. Jurusan tidak
   pernah wajib; default tanpa jurusan tetap `kuota`.
-- Di detail, formasi 1 kursi diberi catatan “Rawan: 1 kursi” (kecuali sudah ada
-  callout “Tantangan utama: ambang SKD”, cukup satu).
-  Keputusan terbuka (12 Des 2026): label “Rawan: 1 kursi” belum diubah walau /fakta Temuan 1
-  menunjukkan kebutuhan 1 tidak lebih ramai; yang lebih berat adalah skor minimal masuk SKB.
-  Tanyakan pemilik sebelum mengubahnya.
+- Di detail, formasi 1 kursi diberi catatan “1 kursi: siapkan skor SKD terbaikmu” + tautan
+  `/fakta#kebutuhan` (kecuali sudah ada callout “Tantangan utama: ambang SKD”, cukup satu).
+  Label lama “Rawan: 1 kursi” diganti atas keputusan pemilik (12 Des 2026) karena data /fakta
+  Temuan 1 menunjukkan kebutuhan 1 tidak lebih ramai; yang lebih berat adalah skor masuk SKB.
+  Jangan kembali ke kata “Rawan”.
 - Kartu menampilkan 2 jurusan pertama + tombol “lainnya (+N)” (`JurusanRingkas.svelte`;
   `jurusanRingkas`/`jurusanTotal` dihitung server per halaman). Daftar lengkap baru diambil
   dari `GET /formasi/[id]/jurusan` saat tombol dibuka; jangan kirim semua nama jurusan di
   daftar. `/bandingkan` punya baris “Jurusan yang bisa mendaftar” (jumlah + tombol yang sama,
   CSV memuat daftar lengkap). Formasi tanpa kualifikasi ditampilkan “—”, bukan “0 jurusan”.
-  Bila `jurusan` dipilih, jurusan itu jadi nama pertama + badge “Jurusanmu” (chip peluang)
-  di kartu (`jurusanUtama` dari `ringkasJurusan()`), detail, dan `/bandingkan`; sisanya tetap
-  urut jenjang. Param `jurusan` diteruskan ke detail, CompareBar, dan tautan bandingkan;
-  slug lama dikenali lewat `slugJurusanAktif()`. Tanpa jurusan terpilih, tidak ada badge.
+  Bila `jurusan` dipilih, jurusan itu jadi nama pertama dan **disorot** (latar `peluang-soft`,
+  tebal, plus teks `sr-only` “jurusan pilihanmu”) di kartu (`jurusanUtama` dari
+  `ringkasJurusan()`), detail, dan `/bandingkan`; sisanya tetap urut jenjang. Tanpa teks
+  badge “Jurusanmu” (keputusan pemilik, 12 Des 2026: pengguna sudah tahu itu jurusannya). Param `jurusan` diteruskan ke detail, CompareBar, dan tautan bandingkan;
+  slug lama dikenali lewat `slugJurusanAktif()`. Tanpa jurusan terpilih, tidak ada sorotan.
 - `sort=lolos` tanpa `jenis` menaruh jalur non-UMUM (disabilitas/Papua/cum
   laude) di belakang (tanpa teks penjelasan di daftar). Jangan mencampurnya lagi.
 - Label zona di UI: `tinggi` → “Pesaing sedikit”, `sedang` → “Pesaing cukup banyak”,
@@ -302,6 +303,16 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
 - **Cache server 64 entri** menyimpan hasil `cariFormasi()` dan
   `getOpsiCascading()`. Dataset statis per deploy; jangan menambahkan invalidasi
   manual tanpa alasan.
+- **Keyed `{#each}` jangan memakai teks data sebagai key.** Lokasi, kualifikasi, dan pilihan
+  filter bisa berisi teks ganda (mis. “Bagian Umum | Bagian Umum” di 39 formasi; `?ids=1,1`);
+  Svelte melempar `each_key_duplicate` dan halaman gagal hidrasi di produksi. Pakai indeks
+  sebagai key, dan `ids` bandingkan sudah dideduplikasi di server. Audit 12 Des 2026 menemukan
+  bug ini sudah live di 39 halaman detail.
+- **Jabatan kapital semua ditampilkan Title Case** lewat `judulJabatan()` di `#lib/format`
+  (≈2.300 formasi, mis. “PENELAAH TEKNIS KEBIJAKAN”); romawi dan singkatan (SDM, TI, …) tetap
+  kapital. Hanya tampilan (kartu, detail, bandingkan, CSV/PDF); nilai filter/URL tetap teks asli.
+- **Canonical** dibuat `Seo.svelte`: path tanpa query, kecuali `/formasi?jurusan=…` (halaman
+  landas per jurusan). Halaman dengan prop `path` memakai path itu.
 - **Sort nilai kosong jangan pakai `Number.isFinite(selisih)`.** Nilai kosong
   diwakili `Infinity`, sehingga `Infinity - Infinity = NaN` dan baris tanpa
   SKD/jarak bisa muncul di atas. Bandingkan `va !== vb` lalu `va < vb`.
@@ -381,6 +392,8 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   jangan mengarang URL.
 - **Service worker punya versi cache.** Naikkan `VERSION` di `static/sw.js` bila
   strategi cache atau aset pramuat berubah, agar pengguna tidak tertahan versi lama.
+  Sejak v7, `/data/*.json` memakai stale-while-revalidate (dulu cache-first, sehingga
+  autocomplete basi setelah sinkron data); `/_app/immutable/` tetap cache-first.
 - **`bun run sync:data` butuh folder saudara `Scraping CASN`.** Di CI/Vercel
   jangan jalankan sync; cukup pakai data yang sudah di-commit.
 - **Skrip `.mjs` tidak ikut `svelte-check`.** Uji dengan menjalankannya langsung.

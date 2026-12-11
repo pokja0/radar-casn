@@ -9,6 +9,7 @@
 		ambangBatas,
 		angka,
 		angka1,
+		judulJabatan,
 		labelJenis,
 		lokasiTanpaInstansi,
 		persen,
@@ -28,6 +29,7 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
+	const jabatan = $derived(judulJabatan(data.formasi.jabatan));
 
 	const f = $derived(data.formasi);
 	const d = $derived(data.detail);
@@ -81,8 +83,8 @@
 </script>
 
 <Seo
-	title={`${f.jabatan} — ${f.instansi} | Radar CASN`}
-	description={`${f.jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, ${f.zona === 'belum' ? 'belum ada estimasi pelamar' : `estimasi rasio ${rasio(f.estRasio)}`}${f.skdMin != null ? `, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}` : ''}.`}
+	title={`${jabatan} — ${f.instansi} | Radar CASN`}
+	description={`${jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, ${f.zona === 'belum' ? 'belum ada estimasi pelamar' : `estimasi rasio ${rasio(f.estRasio)}`}${f.skdMin != null ? `, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}` : ''}.`}
 	path={`/formasi/${f.id}`}
 />
 
@@ -99,7 +101,7 @@
 		<div class="mt-5 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
 			<div class="min-w-0">
 				<h1 class="page-title max-w-4xl text-3xl font-black leading-tight wrap-break-word sm:text-5xl">
-					{f.jabatan}
+					{jabatan}
 				</h1>
 				<p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-base text-muted">
 					{#if data.instansi}
@@ -123,8 +125,8 @@
 			<div class="flex flex-wrap items-center gap-2">
 				<CompareToggle id={f.id} />
 				<ShareButton
-					title={`${f.jabatan} — ${f.instansi} | Radar CASN`}
-					text={`Cek formasi ${f.jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}.`}
+					title={`${jabatan} — ${f.instansi} | Radar CASN`}
+					text={`Cek formasi ${jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}.`}
 				/>
 			</div>
 		</div>
@@ -164,11 +166,11 @@
 						Ada {angka(f.jmlJurusan)} jurusan yang diterima. Cek daftar di bawah, siapa tahu jurusanmu masuk.
 					</p>
 					<ul class="mt-4 flex flex-wrap gap-2">
-						{#each kualifikasi.slice(0, 10) as syarat (syarat)}
+						{#each kualifikasi.slice(0, 10) as syarat, i (i)}
 							{#if syarat === jurusanUtama}
 								<li class="min-w-0 rounded-lg border border-peluang-line bg-peluang-soft px-3 py-2 text-sm font-semibold wrap-break-word text-ink">
 									{syarat}
-									<span class="ml-1 inline-flex items-center rounded-full bg-surface px-1.5 align-[1px] text-[12px] leading-[18px] font-semibold whitespace-nowrap text-peluang">Jurusanmu</span>
+									<span class="sr-only"> (jurusan pilihanmu)</span>
 								</li>
 							{:else}
 								<li class="min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium wrap-break-word text-muted">
@@ -183,7 +185,7 @@
 								lainnya (+{kualifikasi.length - 10})
 							</summary>
 							<ul class="mt-2 flex flex-wrap gap-2">
-								{#each kualifikasi.slice(10) as syarat (syarat)}
+								{#each kualifikasi.slice(10) as syarat, i (i)}
 									<li class="min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm wrap-break-word text-muted">
 										{syarat}
 									</li>
@@ -197,7 +199,7 @@
 			<section class="py-6 sm:py-8">
 				<h2 class="text-xl font-bold tracking-tight sm:text-2xl">Nanti ditempatkan di mana?</h2>
 				<ul class="mt-4 divide-y divide-line border-y border-line">
-					{#each lokasiTampil as lokasi (lokasi)}
+					{#each lokasiTampil as lokasi, i (i)}
 						<li class="py-2.5 text-sm leading-relaxed wrap-break-word text-ink sm:text-base">{lokasi}</li>
 					{/each}
 				</ul>
@@ -279,8 +281,9 @@
 				{/if}
 				{#if f.kuota === 1 && f.zona !== 'belum' && !skdJadiTantangan}
 					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
-						<strong class="text-ink">Rawan: 1 kursi.</strong> Satu-dua pelamar kuat saja sudah cukup menutup peluang,
-						jadi “pesaing sedikit” pun belum tentu aman.
+						<strong class="text-ink">1 kursi: siapkan skor SKD terbaikmu.</strong> Data 2021 dan 2024 menunjukkan pesaingnya
+						tidak lebih banyak, tapi hanya 3 skor SKD tertinggi yang lanjut ke SKB, jadi batas masuknya lebih tinggi.
+						<a href="/fakta#kebutuhan" class="font-semibold text-brand-deep underline underline-offset-2">Lihat datanya</a>
 					</p>
 				{/if}
 				{#if skdJadiTantangan}

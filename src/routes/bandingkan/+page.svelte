@@ -10,6 +10,7 @@
 	import {
 		angka,
 		labelJenis,
+		judulJabatan,
 		lokasiTanpaInstansi,
 		provinsiJudul,
 		provinsiTambahan,
@@ -85,7 +86,7 @@
 		try {
 			const kepala = ['Formasi', ...baris.map((row) => row.label)];
 			const isi = data.items.map((item) => [
-				item.formasi.jabatan,
+				judulJabatan(item.formasi.jabatan),
 				...baris.map((row) => {
 					if (row.csv) return row.csv(item);
 					const nilai = row.nilai(item);
@@ -160,7 +161,7 @@
 
 			const kepala = [
 				'Formasi',
-				...data.items.map((item) => `${bersih(item.formasi.jabatan)}\n${bersih(item.formasi.instansi)}`)
+				...data.items.map((item) => `${bersih(judulJabatan(item.formasi.jabatan))}\n${bersih(item.formasi.instansi)}`)
 			];
 			const isi = baris.map((row) => [
 				bersih(row.label),
@@ -275,7 +276,7 @@
 		return provinsiTambahan(item.formasi.provinsi, lokasiTeks(item), item.formasi.instansi);
 	}
 
-	/** Nama jurusan terpilih bila formasi ini menerimanya (untuk badge "Jurusanmu"). */
+	/** Nama jurusan terpilih bila formasi ini menerimanya (untuk disorot). */
 	function jurusanUtama(item: Item): string | null {
 		const utama = data.jurusanUtama;
 		return utama && item.jurusan.some((j) => j.s === utama.s) ? utama.n : null;
@@ -477,7 +478,7 @@
 								<div class="flex items-start justify-between gap-1.5">
 									<div class="min-w-0">
 										<a href="/formasi/{item.formasi.id}{detailSuffix}" class="text-base leading-snug font-bold text-ink [overflow-wrap:break-word] hover:text-brand-deep hover:underline">
-											{item.formasi.jabatan}
+											{judulJabatan(item.formasi.jabatan)}
 										</a>
 										<p class="mt-1 text-sm leading-snug font-medium text-muted">{item.formasi.instansi}</p>
 									</div>
@@ -485,7 +486,7 @@
 										type="button"
 										onclick={() => hapus(item.formasi.id)}
 										class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-surface hover:text-brand-deep active:bg-brand-soft"
-										aria-label="Hapus {item.formasi.jabatan} dari perbandingan"
+										aria-label="Hapus {judulJabatan(item.formasi.jabatan)} dari perbandingan"
 									>
 										<svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 											<path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />

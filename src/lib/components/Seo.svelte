@@ -13,13 +13,22 @@
 		path?: string;
 	} = $props();
 
-	let tautan = $derived(new URL(path ?? `${page.url.pathname}${page.url.search}`, site.url).href);
+	// Canonical tanpa query (filter, ?jurusan= di detail, dll.), kecuali /formasi?jurusan=…
+	// yang menjadi halaman landas per jurusan.
+	let tautan = $derived.by(() => {
+		if (path) return new URL(path, site.url).href;
+		const url = new URL(page.url.pathname, site.url);
+		const jurusan = page.url.searchParams.get('jurusan');
+		if (page.url.pathname === '/formasi' && jurusan) url.searchParams.set('jurusan', jurusan);
+		return url.href;
+	});
 	let gambar = $derived(new URL('/og-radar-casn.png', site.url).href);
 </script>
 
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
+	<link rel="canonical" href={tautan} />
 	<meta property="og:type" content="website" />
 	<meta property="og:locale" content="id_ID" />
 	<meta property="og:site_name" content={site.name} />

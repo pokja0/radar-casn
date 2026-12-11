@@ -412,7 +412,7 @@
 						<button
 							type="button"
 							onclick={hapusCari}
-							class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
+							class="-my-1 flex size-11 shrink-0 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
 							aria-label="Hapus pencarian"
 						>
 							×

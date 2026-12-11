@@ -5,7 +5,7 @@ export const load = ({ url }: { url: URL }) => {
 	const ids = (url.searchParams.get('ids') ?? '')
 		.split(',')
 		.map((id) => Number(id.trim()))
-		.filter((id) => Number.isInteger(id) && id > 0)
+		.filter((id, i, semua) => Number.isInteger(id) && id > 0 && semua.indexOf(id) === i)
 		.slice(0, 4);
 
 	const wilayahKode = url.searchParams.get('wilayah') ?? '';

@@ -218,10 +218,38 @@ export function lokasiTanpaInstansi(lokasi: string, instansi: string): string[] 
 	const target = instansi.trim().toLowerCase();
 	// Segmen angka murni (mis. "4725" di awal lokasi Kemdiktisaintek) adalah nomor
 	// internal SSCASN, bukan kode kampus; disembunyikan di tampilan, data tetap utuh.
-	return bagian.filter((part) => part.trim().toLowerCase() !== target && !/^\d+$/.test(part.trim()));
+	return bagian.filter(
+		(part, i) =>
+			part.trim().toLowerCase() !== target &&
+			!/^\d+$/.test(part.trim()) &&
+			// Segmen yang sama berturut-turut (mis. “Bagian Umum | Bagian Umum”) cukup sekali.
+			part.trim().toLowerCase() !== (bagian[i - 1] ?? '').trim().toLowerCase()
+	);
 }
 
 const SINGKATAN_PROVINSI = new Set(['DKI', 'DI']);
+
+const SINGKATAN_JABATAN = new Set(['SDM', 'TI', 'IT', 'K3', 'PBJ', 'APBN', 'BMN', 'UPT', 'TNI', 'SAR']);
+const ROMAWI = /^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)$/;
+const KATA_SAMBUNG = new Set(['dan', 'atau', 'di', 'ke', 'dari', 'pada', 'untuk', 'yang', 'serta']);
+
+/**
+ * Nama jabatan yang ditulis kapital semua di SSCASN (mis. “PENELAAH TEKNIS KEBIJAKAN”)
+ * ditampilkan Title Case supaya seragam dengan jabatan lain. Nama campuran dibiarkan.
+ * Hanya untuk tampilan; nilai filter/URL tetap memakai teks asli.
+ */
+export function judulJabatan(nama: string): string {
+	if (!nama || nama !== nama.toUpperCase() || !/[A-Z]/.test(nama)) return nama;
+	let pertama = true;
+	return nama.replace(/[A-Z0-9][A-Z0-9'’]*/g, (kata) => {
+		const awal = pertama;
+		pertama = false;
+		if (ROMAWI.test(kata) || SINGKATAN_JABATAN.has(kata) || /\d/.test(kata)) return kata;
+		const kecil = kata.toLowerCase();
+		if (!awal && KATA_SAMBUNG.has(kecil)) return kecil;
+		return kecil.charAt(0).toUpperCase() + kecil.slice(1);
+	});
+}
 
 /** "SULAWESI SELATAN" → "Sulawesi Selatan"; singkatan DKI/DI tetap kapital. */
 export function provinsiJudul(provinsi: string | null | undefined): string {
