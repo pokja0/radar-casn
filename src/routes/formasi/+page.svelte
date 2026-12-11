@@ -45,6 +45,15 @@
 	let sortAktif = $derived(
 		data.q.sort ?? (data.q.jurusan ? 'lolos' : data.q.wilayah ? 'jarak' : 'kuota')
 	);
+	// HP: filter instansi/jabatan/provinsi/jenis dilipat supaya hasil cepat terlihat.
+	let filterLainBuka = $state(false);
+	let jumlahFilterLain = $derived(
+		(data.q.instansi?.length ? 1 : 0) +
+			(data.q.jabatan?.length ? 1 : 0) +
+			(data.q.provinsi ? 1 : 0) +
+			(data.q.jenis ? 1 : 0)
+	);
+	let kelasFilterLain = $derived(filterLainBuka || jumlahFilterLain > 0 ? '' : 'max-sm:hidden');
 	let butuhLokasi = $derived(sortAktif === 'jarak' && !data.hasil.asal);
 	let adaFilter = $derived(
 		Boolean(
@@ -186,7 +195,7 @@
 
 <div class="container-page pb-8 pt-5 sm:pt-7">
 	<nav class="text-sm text-muted" aria-label="Breadcrumb">
-		<a href="/" class="hover:text-ink">Beranda</a>
+		<a href="/" class="-my-3 inline-block py-3 hover:text-ink hover:underline">Beranda</a>
 		<span class="px-1.5">/</span>
 		<span class="text-ink">Formasi</span>
 	</nav>
@@ -242,7 +251,7 @@
 					<button
 						type="button"
 						onclick={pakaiLokasi}
-						class="mb-1 inline-flex min-h-8 shrink-0 items-center gap-1 whitespace-nowrap text-[12px] font-semibold text-brand-deep underline-offset-4 hover:underline disabled:opacity-50"
+						class="inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap text-[12px] font-semibold text-brand-deep underline-offset-4 hover:underline disabled:opacity-50"
 						disabled={geoStatus === 'memuat'}
 					>
 						<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -266,7 +275,18 @@
 					</p>
 				{/if}
 			</div>
-			<div class="min-w-0">
+			{#if jumlahFilterLain === 0}
+				<button
+					type="button"
+					class="col-span-2 inline-flex min-h-11 items-center justify-between rounded-control border border-field-line bg-surface px-3 text-sm font-semibold text-ink sm:hidden"
+					aria-expanded={filterLainBuka}
+					onclick={() => (filterLainBuka = !filterLainBuka)}
+				>
+					Filter instansi, jabatan, provinsi
+					<span aria-hidden="true">{filterLainBuka ? '−' : '+'}</span>
+				</button>
+			{/if}
+			<div class="min-w-0 {kelasFilterLain}">
 				<span class="field-label flex min-h-8 flex-wrap items-center gap-x-1">Instansi <span class="font-normal text-muted">(maks. 4)</span></span>
 				<MultiSelect
 					options={data.opsi.instansi.map((inst) => ({
@@ -280,7 +300,7 @@
 					onchange={(values) => aturBanyak('instansi', values)}
 				/>
 			</div>
-			<div class="select-end min-w-0">
+			<div class="select-end min-w-0 {kelasFilterLain}">
 				<span class="field-label flex min-h-8 flex-wrap items-center gap-x-1">Jabatan <span class="font-normal text-muted">(maks. 4)</span></span>
 				<MultiSelect
 					options={data.opsi.jabatan.map((jabatan) => ({ value: jabatan, label: jabatan }))}
@@ -290,7 +310,7 @@
 					onchange={(values) => aturBanyak('jabatan', values)}
 				/>
 			</div>
-			<div class="min-w-0">
+			<div class="min-w-0 {kelasFilterLain}">
 				<label for="filter-provinsi" class="field-label flex min-h-8 items-center">Provinsi</label>
 				<select
 					id="filter-provinsi"
@@ -304,7 +324,7 @@
 					{/each}
 				</select>
 			</div>
-			<div class="min-w-0">
+			<div class="min-w-0 {kelasFilterLain}">
 				<label for="filter-jenis" class="field-label flex min-h-8 items-center">Jenis formasi</label>
 				<select
 					id="filter-jenis"
@@ -419,7 +439,7 @@
 							type="button"
 							onclick={resetSemua}
 							use:motionPress
-							class="ml-1 inline-flex min-h-6 items-center font-semibold text-brand-deep hover:underline"
+							class="ml-1 inline-flex min-h-11 items-center font-semibold text-brand-deep hover:underline"
 						>
 							Reset filter
 						</button>
@@ -428,7 +448,7 @@
 			</div>
 
 			<p class="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-muted">
-				Zona &amp; peluang lolos adalah estimasi{#if data.rekap} (data pelamar BKN per {waktuWib(data.rekap.waktu)}){/if}, bukan jaminan.
+				Zona &amp; peluang lolos adalah estimasi{data.rekap ? ` (data pelamar BKN per ${waktuWib(data.rekap.waktu)})` : ''}, bukan jaminan.
 				<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">Cara hitung</a>
 				{#if data.rekap?.hari != null && data.rekap.hari > HARI_REKAP_BASI}
 					<span class="mt-1 block text-ochre">Rekap BKN sudah {data.rekap.hari} hari lalu; pelamar sebenarnya kemungkinan lebih banyak.</span>
@@ -465,7 +485,7 @@
 						<div class="flex items-center justify-between gap-2">
 							<button
 								type="button"
-								class="inline-flex min-h-10 items-center whitespace-nowrap rounded-control border border-line bg-surface px-2.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand-line hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-40"
+								class="inline-flex min-h-11 items-center whitespace-nowrap rounded-control border border-line bg-surface px-2.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand-line hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-40"
 								disabled={data.hasil.page <= 1}
 								onclick={() => halaman(data.hasil.page - 1)}
 							>
@@ -476,7 +496,7 @@
 							</span>
 							<button
 								type="button"
-								class="inline-flex min-h-10 items-center whitespace-nowrap rounded-control border border-line bg-surface px-2.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand-line hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-40"
+								class="inline-flex min-h-11 items-center whitespace-nowrap rounded-control border border-line bg-surface px-2.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand-line hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-40"
 								disabled={!data.hasil.hasMore}
 								onclick={() => halaman(data.hasil.page + 1)}
 							>
@@ -492,7 +512,7 @@
 									<button
 										type="button"
 										aria-current={nomor === data.hasil.page ? 'page' : undefined}
-										class="min-h-10 min-w-8 rounded-control px-1.5 text-sm font-semibold tabular-nums transition-colors {nomor ===
+										class="min-h-11 min-w-11 rounded-control px-1.5 text-sm font-semibold tabular-nums transition-colors {nomor ===
 										data.hasil.page
 											? 'bg-brand-strong text-accent-ink'
 											: 'text-muted hover:bg-paper hover:text-ink'}"

@@ -305,7 +305,7 @@
 <div class="container-page py-6 sm:py-9">
 	<header class="border-b border-line pb-5 sm:pb-6">
 		<nav class="text-sm text-muted" aria-label="Breadcrumb">
-			<a href="/" class="hover:text-ink hover:underline">Beranda</a>
+			<a href="/" class="-my-3 inline-block py-3 hover:text-ink hover:underline">Beranda</a>
 			<span class="px-1.5" aria-hidden="true">/</span>
 			<span class="text-ink" aria-current="page">Bandingkan</span>
 		</nav>

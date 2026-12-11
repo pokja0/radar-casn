@@ -96,7 +96,7 @@
 <header class="border-b border-line bg-surface">
 	<div class="container-page py-6 sm:py-9">
 		<nav class="text-sm text-muted" aria-label="Breadcrumb">
-			<a href="/" class="hover:text-ink hover:underline">Beranda</a>
+			<a href="/" class="-my-3 inline-block py-3 hover:text-ink hover:underline">Beranda</a>
 			<span class="px-1.5" aria-hidden="true">/</span>
 			<span class="text-ink" aria-current="page">Tentang Data</span>
 		</nav>

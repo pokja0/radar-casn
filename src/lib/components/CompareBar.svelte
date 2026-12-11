@@ -22,7 +22,7 @@
 </script>
 
 {#if tampil}
-	<div class="h-20" aria-hidden="true"></div>
+	<div class="h-[calc(5rem+env(safe-area-inset-bottom))]" aria-hidden="true"></div>
 	<div
 		class="bar-slide-up fixed inset-x-0 bottom-0 z-40 border-t-2 border-sun bg-field pb-[env(safe-area-inset-bottom)]"
 	>

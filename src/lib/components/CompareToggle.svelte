@@ -29,7 +29,7 @@
 	aria-label={penuh ? `Bandingkan, maksimal ${MAKS_BANDING} formasi` : aktif ? 'Dipilih, hapus dari perbandingan' : 'Bandingkan formasi ini'}
 	disabled={penuh}
 	title={penuh ? `Maksimal ${MAKS_BANDING} formasi, ya` : aktif ? 'Hapus dari perbandingan' : 'Tambah ke perbandingan'}
-	class="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors {aktif
+	class="inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors {aktif
 		? 'border-mint-line bg-mint-soft text-mint-ink'
 		: 'border-field-line bg-surface text-ink hover:bg-ochre-soft'} disabled:cursor-not-allowed disabled:opacity-40"
 >

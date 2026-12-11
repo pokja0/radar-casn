@@ -9,7 +9,7 @@
 <footer class="mt-12 border-t-4 border-sun bg-surface-2 sm:mt-16">
 	<div class="container-page grid gap-7 py-8 sm:grid-cols-2 sm:py-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_minmax(0,1.1fr)]">
 		<div class="sm:col-span-2 lg:col-span-1">
-			<a href="/" class="inline-flex">
+			<a href="/" class="inline-flex min-h-11 items-center">
 				<img
 					src="/pitulabs-logo.png"
 					alt="Pitu Labs"
@@ -31,20 +31,20 @@
 
 		<div>
 			<h2 class="text-base font-extrabold">Jelajahi</h2>
-			<ul class="mt-3 space-y-2 text-sm leading-relaxed">
-				<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
-				<li><a class="text-ink hover:text-brand-deep" href="/instansi">Kenalan sama instansi</a></li>
-				<li><a class="text-ink hover:text-brand-deep" href="/bandingkan">Adu formasi</a></li>
+			<ul class="mt-2 text-sm leading-relaxed">
+				<li><a class="inline-flex min-h-11 items-center text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
+				<li><a class="inline-flex min-h-11 items-center text-ink hover:text-brand-deep" href="/instansi">Kenalan sama instansi</a></li>
+				<li><a class="inline-flex min-h-11 items-center text-ink hover:text-brand-deep" href="/bandingkan">Adu formasi</a></li>
 			</ul>
 		</div>
 
 		<div>
 			<h2 class="text-base font-extrabold">Data</h2>
-			<ul class="mt-3 space-y-2 text-sm leading-relaxed">
-				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi</a></li>
-				<li><a class="text-ink hover:text-brand-deep" href="/tentang-data#dasar-hukum">Dasar hukum</a></li>
+			<ul class="mt-2 text-sm leading-relaxed">
+				<li><a class="inline-flex min-h-11 items-center text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi</a></li>
+				<li><a class="inline-flex min-h-11 items-center text-ink hover:text-brand-deep" href="/tentang-data#dasar-hukum">Dasar hukum</a></li>
 				<li>
-					<a class="text-ink hover:text-brand-deep" href="/tentang-data#sumber">
+					<a class="inline-flex min-h-11 items-center text-ink hover:text-brand-deep" href="/tentang-data#sumber">
 						Sumber pengumuman resmi
 					</a>
 				</li>

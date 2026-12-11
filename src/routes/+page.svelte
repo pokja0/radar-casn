@@ -70,7 +70,7 @@
 				Mulai dari jurusanmu, lalu cek kuota, <a href="/tentang-data" class="font-semibold text-ink underline decoration-sun decoration-2 underline-offset-4 hover:text-brand-deep">estimasi persaingan</a>, dan skor SKD acuan.
 			</p>
 			<div class="mt-3 flex flex-wrap gap-x-4 gap-y-0.5 text-sm sm:mt-6 sm:gap-x-6" data-hero-fade>
-				<a href="/formasi" class="inline-flex min-h-9 items-center gap-1.5 rounded-sm font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">
+				<a href="/formasi" class="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">
 					<Icon nama="formasi" class="size-4 shrink-0" />
 					Jelajahi semua formasi
 				</a>
@@ -154,7 +154,7 @@
 	<div class="container-page py-8 sm:py-12">
 		<div class="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
 			<h2 id="judul-jurusan" class="text-section font-extrabold tracking-tight">Jurusan dengan formasi terbanyak</h2>
-			<a href="/formasi" class="text-sm font-semibold text-brand-deep underline underline-offset-4 hover:text-ink">Lihat semua</a>
+			<a href="/formasi" class="inline-flex min-h-11 items-center text-sm font-semibold text-brand-deep underline underline-offset-4 hover:text-ink">Lihat semua</a>
 		</div>
 		<ul class="mt-4 grid sm:grid-cols-2 sm:gap-x-8" use:motionStagger>
 			{#each data.populer as j (j.s)}

@@ -184,7 +184,7 @@
 			spellcheck="false"
 			inputmode="search"
 			enterkeyhint="search"
-			class="w-full rounded-control border border-field-line bg-surface py-3 pl-10 pr-10 text-base text-ink placeholder:text-muted focus:border-brand-deep"
+			class="w-full rounded-control border border-field-line bg-surface py-3 pl-10 pr-12 text-base text-ink placeholder:text-muted focus:border-brand-deep"
 			placeholder={placeholder ?? (tipe === 'jurusan' ? 'Ketik jurusan…' : 'Ketik kota/kabupaten…')}
 			bind:this={inputEl}
 			defaultValue={label}
@@ -207,7 +207,7 @@
 			<button
 				type="button"
 				onclick={bersihkan}
-				class="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
+				class="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
 				aria-label="Hapus pilihan"
 			>
 				<svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

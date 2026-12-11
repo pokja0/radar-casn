@@ -4,7 +4,7 @@
 	let { compact = false }: { compact?: boolean } = $props();
 </script>
 
-<a href="/" class="flex items-center gap-2.5">
+<a href="/" class="flex min-h-11 items-center gap-2.5">
 	<img
 		src="/pitulabs-icon.png"
 		alt="Pitu Labs"

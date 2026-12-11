@@ -164,6 +164,13 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   provinsi, acuan SKD, kursi terisi. Param URL lama diabaikan tanpa error. Filter
   yang tersisa (jurusan, lokasi, instansi, jabatan, provinsi, jenis, cari) tampil
   langsung tanpa panel samping. Kartu hanya punya satu badge (zona).
+- **Mobile-first.** Basis gaya = HP (360–390 px), breakpoint `sm`/`lg` untuk layar
+  lebar. Semua target sentuh minimal 44 px (`min-h-11`, `min-w-11` untuk tombol ikon);
+  tautan breadcrumb/judul memakai `-my-* py-*` supaya area sentuh besar tanpa
+  menambah tinggi. Di HP, filter instansi/jabatan/provinsi/jenis di `/formasi` dilipat
+  di balik tombol “Filter instansi, jabatan, provinsi” (otomatis terbuka bila ada
+  yang aktif) supaya hasil cepat terlihat. Cek `scrollWidth` = lebar layar di 360,
+  375, dan 390 px sebelum commit.
   Catatan di daftar `/formasi` cukup satu kalimat (estimasi + tanggal rekap BKN +
   tautan “Cara hitung”); rincian metodologi tinggal di `/tentang-data`. Jangan
   menambah paragraf penjelasan di daftar atau panel filter.

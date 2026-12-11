@@ -61,7 +61,7 @@
 			</div>
 			<div>
 				<dt class="font-medium text-muted">
-					<a href="/tentang-data#estimasi" class="underline decoration-brand-line underline-offset-4 hover:text-brand-deep" title="Proyeksi pelamar per kursi saat pendaftaran ditutup, diperbarui dengan data pelamar BKN">Proyeksi rasio</a>
+					<span title="Proyeksi pelamar per kursi saat pendaftaran ditutup">Proyeksi rasio</span>
 				</dt>
 				<dd class="mt-1 text-base font-bold text-ink">{rasio(item.estRasio)}</dd>
 				{#if item.pesaingLolos != null}

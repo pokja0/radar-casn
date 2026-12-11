@@ -77,9 +77,9 @@
 <div class="border-b border-line bg-surface">
 	<div class="container-page pt-5 pb-7 sm:pt-7 sm:pb-9">
 		<nav class="text-sm text-muted" aria-label="Breadcrumb">
-			<a href="/" class="hover:text-ink hover:underline">Beranda</a>
+			<a href="/" class="-my-3 inline-block py-3 hover:text-ink hover:underline">Beranda</a>
 			<span class="px-1.5" aria-hidden="true">/</span>
-			<a href="/formasi{data.kembali ? `?${data.kembali}` : ''}" class="hover:text-ink hover:underline">Formasi</a>
+			<a href="/formasi{data.kembali ? `?${data.kembali}` : ''}" class="-my-3 inline-block py-3 hover:text-ink hover:underline">Formasi</a>
 			<span class="px-1.5" aria-hidden="true">/</span>
 			<span class="text-ink" aria-current="page">Detail</span>
 		</nav>
@@ -91,7 +91,7 @@
 				</h1>
 				<p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-base text-muted">
 					{#if data.instansi}
-						<a href="/formasi?instansi={data.instansi.slug}" class="font-semibold text-ink underline decoration-line underline-offset-4 hover:text-brand-deep">
+						<a href="/formasi?instansi={data.instansi.slug}" class="-my-2.5 inline-block py-2.5 font-semibold text-ink underline decoration-line underline-offset-4 hover:text-brand-deep">
 							{f.instansi}
 						</a>
 					{:else}
@@ -273,7 +273,7 @@
 				<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
 					Estimasi, bukan jaminan: kamu tetap harus lolos ambang SKD dan masuk 3× kuota untuk ikut SKB.
 				</p>
-				<a href="/tentang-data#estimasi" class="mt-3 inline-flex min-h-8 items-center text-sm font-semibold text-brand-deep hover:underline">
+				<a href="/tentang-data#estimasi" class="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-brand-deep hover:underline">
 					Pelajari metodologi
 				</a>
 			</section>
@@ -316,7 +316,7 @@
 
 			<div class="flex flex-wrap items-center gap-3 lg:flex-col lg:items-stretch">
 				<a href="/bandingkan" class="btn-secondary text-sm whitespace-nowrap">Lihat perbandingan</a>
-				<a href="/formasi{data.kembali ? `?${data.kembali}` : ''}" class="inline-flex min-h-9 items-center justify-center text-sm font-semibold whitespace-nowrap text-muted hover:text-ink hover:underline">
+				<a href="/formasi{data.kembali ? `?${data.kembali}` : ''}" class="inline-flex min-h-11 items-center justify-center text-sm font-semibold whitespace-nowrap text-muted hover:text-ink hover:underline">
 					Kembali ke daftar
 				</a>
 			</div>
