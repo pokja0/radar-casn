@@ -169,6 +169,76 @@ def main():
                                  'kelompok': [{'bin': b, 'pemda': int(len(g)), 'medRasio': r1(g.rasio_saingan_skd.median())}
                                               for b, g in pm.groupby('tb', observed=True)]}
 
+
+    # Kekuatan pesaing: rata-rata median SKD prodi pelamar (profil nasional per prodi).
+    prof = pd.read_csv(CLEAN / 'profil_jurusan_2024.csv')
+    skd_prodi = prof.set_index('pendidikan').med_skd_pelamar
+    def kekuatan(teks):
+        if not isinstance(teks, str):
+            return np.nan
+        tot = w = 0
+        for mm in re.finditer(r'([^;|]+?)\s*\((\d+)\)', teks):
+            nama, c = mm.group(1).strip(), int(mm.group(2))
+            if nama in skd_prodi.index and not np.isnan(skd_prodi[nama]):
+                tot += skd_prodi[nama] * c; w += c
+        return tot / w if w else np.nan
+    d['kuat'] = d.top_jurusan_pelamar.map(kekuatan)
+    x = d.dropna(subset=['kuat', 'skor_skd_min_skb'])
+    x = x[x.pelamar >= 3 * x.kuota].copy()
+    x['kb'] = pd.qcut(x.kuat, 4, labels=['Paling lemah', 'Agak lemah', 'Agak kuat', 'Paling kuat'])
+    rho_k, _ = spearmanr(x.kuat, x.skor_skd_min_skb)
+    xs = x[(x.rasio > 6) & (x.rasio <= 12)]
+    pesaing = {
+        'formasi': int(len(x)), 'rho': round(float(rho_k), 2),
+        'kuartil': [{'bin': b, 'formasi': int(len(g)), 'skdMinSkb': r1(g.skor_skd_min_skb.median()), 'medRasio': r1(g.rasio.median())}
+                    for b, g in x.groupby('kb', observed=True)],
+        'rasioSetara': [{'bin': b, 'formasi': int(len(g)), 'skdMinSkb': r1(g.skor_skd_min_skb.median())}
+                        for b, g in xs.groupby('kb', observed=True)],
+    }
+    rumpun = []
+    for nama, g in prof.groupby('rumpun_ilmu'):
+        if g.pelamar_skd.sum() < 20000:
+            continue
+        rumpun.append({'nama': nama, 'pelamar': int(g.pelamar_skd.sum()),
+                       'medSkd': r1((g.med_skd_pelamar * g.pelamar_skd).sum() / g.pelamar_skd.sum()),
+                       'lolosAmbang': r1(g.lulus_pg.sum() / g.pelamar_skd.sum() * 100)})
+    rumpun.sort(key=lambda r: -r['medSkd'])
+    jenjang = []
+    for nama, label in [('SLTA/SMA/SMK', 'SMA/SMK'), ('D-III', 'D-III'), ('D-IV', 'D-IV'), ('S-1', 'S-1'), ('Profesi', 'Profesi'), ('S-2/Spesialis', 'S-2/Spesialis')]:
+        g = prof[prof.jenjang == nama]
+        jenjang.append({'nama': label, 'pelamar': int(g.pelamar_skd.sum()), 'lulus': int(g.lulus_akhir_fin.sum()),
+                        'winRate': r1(g.lulus_akhir_fin.sum() / g.pelamar_skd.sum() * 100)})
+    besar = prof[prof.pelamar_skd >= 3000].assign(win=lambda t: t.lulus_akhir_fin / t.pelamar_skd * 100)
+    def rapikan(n):
+        t = n.title()
+        for a, b in [(' Dan ', ' dan '), ('Pgmi', 'PGMI'), ('Pgsd', 'PGSD'), ('Smk', 'SMK'), ('D-Iii', 'D-III'), ("Qur'An", "Qur'an")]:
+            t = t.replace(a, b)
+        return t
+    prodiWin = {
+        'atas': [{'nama': rapikan(r.pendidikan), 'pelamar': int(r.pelamar_skd), 'winRate': r1(r.win), 'medSkd': r1(r.med_skd_pelamar)} for r in besar.nlargest(5, 'win').itertuples()],
+        'bawah': [{'nama': rapikan(r.pendidikan), 'pelamar': int(r.pelamar_skd), 'winRate': r1(r.win), 'medSkd': r1(r.med_skd_pelamar)} for r in besar.nsmallest(5, 'win').itertuples()],
+        'minPelamar': 3000,
+    }
+
+    # Konsistensi histori: jabatan vs instansi, 2021 -> 2024
+    jb = pd.read_csv(CLEAN / 'jabatan_2021_vs_2024.csv').dropna(subset=['rasio_2021', 'rasio_2024'])
+    jb = jb[(jb.kuota_2021 >= 10) & (jb.kuota_2024 >= 10)].copy()
+    rho_j, _ = spearmanr(jb.rasio_2021, jb.rasio_2024)
+    jb['t'] = pd.qcut(jb.rasio_2021, 3, labels=['Sepi di 2021', 'Sedang di 2021', 'Ramai di 2021'])
+    hh = pd.read_csv(CLEAN / 'head_to_head_instansi_2021_2024.csv')
+    hh = hh[hh.ada_di_kedua_tahun == True].dropna(subset=['rasio_saingan_2021', 'rasio_saingan_2024']).copy()
+    rho_i, p_i = spearmanr(hh.rasio_saingan_2021, hh.rasio_saingan_2024)
+    hh['t'] = pd.qcut(hh.rasio_saingan_2021, 3, labels=['Sepi di 2021', 'Sedang di 2021', 'Ramai di 2021'])
+    histori = {
+        'jabatan': {'n': int(len(jb)), 'rho': round(float(rho_j), 2),
+                    'kelompok': [{'bin': b, 'n': int(len(g)), 'med2024': r1(g.rasio_2024.median())} for b, g in jb.groupby('t', observed=True)]},
+        'instansi': {'n': int(len(hh)), 'rho': round(float(rho_i), 2), 'p': round(float(p_i), 2),
+                     'kelompok': [{'bin': b, 'n': int(len(g)), 'med2024': r1(g.rasio_saingan_2024.median())} for b, g in hh.groupby('t', observed=True)]},
+    }
+    kosong = u[u.kuota > 0]
+    kursiKosong = {'kosong': int(kosong.sisa_kuota_kosong.sum()), 'total': int(kosong.kuota.sum()),
+                   'persen': r1(kosong.sisa_kuota_kosong.sum() / kosong.kuota.sum() * 100)}
+
     fn = funnel.groupby('tahun')[['peserta_skd', 'hadir_skd', 'lulus_ambang_batas']].sum()
     saringan = {str(t_): {'peserta': int(r.peserta_skd), 'hadir': int(r.hadir_skd), 'lulusAmbang': int(r.lulus_ambang_batas),
                           'persenHadir': r1(r.hadir_skd / r.peserta_skd * 100),
@@ -186,6 +256,8 @@ def main():
         'jabatan': jabatan, 'jabatanSemua': r1(d.rasio.median()),
         'instansi': fav, 'nasional': nasional,
         'pengangguran': pengangguran, 'saringan': saringan,
+        'pesaing': pesaing, 'rumpun': rumpun, 'jenjang': jenjang, 'prodiWin': prodiWin,
+        'histori': histori, 'kebutuhanKosong': kursiKosong,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n')

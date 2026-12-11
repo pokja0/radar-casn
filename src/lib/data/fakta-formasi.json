@@ -452,5 +452,280 @@
    "persenHadir": 94.4,
    "persenLulusAmbang": 36.5
   }
+ },
+ "pesaing": {
+  "formasi": 15630,
+  "rho": 0.28,
+  "kuartil": [
+   {
+    "bin": "Paling lemah",
+    "formasi": 3933,
+    "skdMinSkb": 361.0,
+    "medRasio": 11.2
+   },
+   {
+    "bin": "Agak lemah",
+    "formasi": 3924,
+    "skdMinSkb": 365.0,
+    "medRasio": 9.0
+   },
+   {
+    "bin": "Agak kuat",
+    "formasi": 3865,
+    "skdMinSkb": 373.0,
+    "medRasio": 9.0
+   },
+   {
+    "bin": "Paling kuat",
+    "formasi": 3908,
+    "skdMinSkb": 387.0,
+    "medRasio": 8.0
+   }
+  ],
+  "rasioSetara": [
+   {
+    "bin": "Paling lemah",
+    "formasi": 928,
+    "skdMinSkb": 350.0
+   },
+   {
+    "bin": "Agak lemah",
+    "formasi": 1060,
+    "skdMinSkb": 358.0
+   },
+   {
+    "bin": "Agak kuat",
+    "formasi": 977,
+    "skdMinSkb": 366.0
+   },
+   {
+    "bin": "Paling kuat",
+    "formasi": 1004,
+    "skdMinSkb": 385.0
+   }
+  ]
+ },
+ "rumpun": [
+  {
+   "nama": "Sains & MIPA",
+   "pelamar": 33484,
+   "medSkd": 372.2,
+   "lolosAmbang": 63.5
+  },
+  {
+   "nama": "Teknik & Rekayasa",
+   "pelamar": 133797,
+   "medSkd": 362.1,
+   "lolosAmbang": 55.5
+  },
+  {
+   "nama": "Lainnya / Interdisiplin",
+   "pelamar": 39657,
+   "medSkd": 344.8,
+   "lolosAmbang": 46.4
+  },
+  {
+   "nama": "Pertanian, Kehutanan & Kelautan",
+   "pelamar": 54303,
+   "medSkd": 339.0,
+   "lolosAmbang": 42.3
+  },
+  {
+   "nama": "Sosial, Politik, Adm & Komunikasi",
+   "pelamar": 151035,
+   "medSkd": 336.3,
+   "lolosAmbang": 40.6
+  },
+  {
+   "nama": "Ekonomi, Akuntansi & Manajemen",
+   "pelamar": 308293,
+   "medSkd": 333.9,
+   "lolosAmbang": 38.6
+  },
+  {
+   "nama": "Hukum & Syariah",
+   "pelamar": 103949,
+   "medSkd": 332.9,
+   "lolosAmbang": 38.4
+  },
+  {
+   "nama": "Kesehatan & Medis",
+   "pelamar": 191735,
+   "medSkd": 332.8,
+   "lolosAmbang": 38.5
+  },
+  {
+   "nama": "IT, Komputer & Data",
+   "pelamar": 116119,
+   "medSkd": 330.6,
+   "lolosAmbang": 35.9
+  },
+  {
+   "nama": "Pendidikan & Keguruan",
+   "pelamar": 225073,
+   "medSkd": 324.1,
+   "lolosAmbang": 31.7
+  },
+  {
+   "nama": "Umum / SLTA-SMA",
+   "pelamar": 544276,
+   "medSkd": 303.9,
+   "lolosAmbang": 20.5
+  }
+ ],
+ "jenjang": [
+  {
+   "nama": "SMA/SMK",
+   "pelamar": 565290,
+   "lulus": 13972,
+   "winRate": 2.5
+  },
+  {
+   "nama": "D-III",
+   "pelamar": 175437,
+   "lulus": 22970,
+   "winRate": 13.1
+  },
+  {
+   "nama": "D-IV",
+   "pelamar": 41680,
+   "lulus": 3809,
+   "winRate": 9.1
+  },
+  {
+   "nama": "S-1",
+   "pelamar": 1032405,
+   "lulus": 66048,
+   "winRate": 6.4
+  },
+  {
+   "nama": "Profesi",
+   "pelamar": 48681,
+   "lulus": 6264,
+   "winRate": 12.9
+  },
+  {
+   "nama": "S-2/Spesialis",
+   "pelamar": 56778,
+   "lulus": 9818,
+   "winRate": 17.3
+  }
+ ],
+ "prodiWin": {
+  "atas": [
+   {
+    "nama": "S-1 Hukum Keluarga (Ahwal Syakhshiyyah)",
+    "pelamar": 5081,
+    "winRate": 26.7,
+    "medSkd": 319.0
+   },
+   {
+    "nama": "Profesi Dokter",
+    "pelamar": 7964,
+    "winRate": 25.2,
+    "medSkd": 370.0
+   },
+   {
+    "nama": "S-1 Ilmu Komputer",
+    "pelamar": 3270,
+    "winRate": 22.4,
+    "medSkd": 343.0
+   },
+   {
+    "nama": "D-III Akuntansi",
+    "pelamar": 13476,
+    "winRate": 20.8,
+    "medSkd": 351.0
+   },
+   {
+    "nama": "S-1 Ilmu Pemerintahan",
+    "pelamar": 6933,
+    "winRate": 19.6,
+    "medSkd": 324.0
+   }
+  ],
+  "bawah": [
+   {
+    "nama": "S-1 PGMI",
+    "pelamar": 10032,
+    "winRate": 0.6,
+    "medSkd": 305.0
+   },
+   {
+    "nama": "S-1 Pendidikan Bahasa dan Sastra Indonesia",
+    "pelamar": 3892,
+    "winRate": 0.7,
+    "medSkd": 320.0
+   },
+   {
+    "nama": "S-1 Tadris Bahasa Inggris",
+    "pelamar": 3398,
+    "winRate": 0.9,
+    "medSkd": 325.0
+   },
+   {
+    "nama": "SMK Multimedia",
+    "pelamar": 4665,
+    "winRate": 1.0,
+    "medSkd": 310.0
+   },
+   {
+    "nama": "S-1 PGSD",
+    "pelamar": 9355,
+    "winRate": 1.0,
+    "medSkd": 312.0
+   }
+  ],
+  "minPelamar": 3000
+ },
+ "histori": {
+  "jabatan": {
+   "n": 136,
+   "rho": 0.61,
+   "kelompok": [
+    {
+     "bin": "Sepi di 2021",
+     "n": 46,
+     "med2024": 5.1
+    },
+    {
+     "bin": "Sedang di 2021",
+     "n": 45,
+     "med2024": 9.4
+    },
+    {
+     "bin": "Ramai di 2021",
+     "n": 45,
+     "med2024": 14.4
+    }
+   ]
+  },
+  "instansi": {
+   "n": 86,
+   "rho": 0.15,
+   "p": 0.17,
+   "kelompok": [
+    {
+     "bin": "Sepi di 2021",
+     "n": 29,
+     "med2024": 14.8
+    },
+    {
+     "bin": "Sedang di 2021",
+     "n": 28,
+     "med2024": 17.8
+    },
+    {
+     "bin": "Ramai di 2021",
+     "n": 29,
+     "med2024": 16.3
+    }
+   ]
+  }
+ },
+ "kebutuhanKosong": {
+  "kosong": 18494,
+  "total": 141670,
+  "persen": 13.1
  }
 }
