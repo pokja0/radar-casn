@@ -46,6 +46,14 @@ const SD_OBS = 0.06;
 const SD_EKSTRAPOLASI = 0.12;
 /** Ketidakpastian alokasi pelamar antar-formasi dalam satu instansi (minimum). */
 const SD_DALAM_INSTANSI_MIN = 0.3;
+/**
+ * Batas bawah proyeksi instansi yang baru muncul di satu rilis: tidak boleh turun di bawah
+ * FLOOR_SATU_RILIS × prior. Satu titik di awal kurva terlalu lemah untuk memangkas prior
+ * lebih jauh (kasus Kemdiktisaintek: formasi tayang belakangan, muncul pertama 8 Des).
+ */
+const FLOOR_SATU_RILIS = 0.5;
+/** Jeda minimum (jam) antara buka efektif instansi telat dan rilis pertamanya. */
+const JEDA_MIN_JAM = 6;
 /** Ambang zona dalam pelamar per kursi (skala pelamar BKN). */
 const AMBANG = { longgar: 10, ketat: 40 };
 
@@ -104,7 +112,8 @@ const meta = readJson(join(dataDir, 'meta.json'));
 
 const buka = Date.parse(pelamar.jadwal.buka);
 const tutup = Date.parse(pelamar.jadwal.tutup);
-const tauOf = (waktu) => Math.min(1, Math.max(1e-3, (Date.parse(waktu) - buka) / (tutup - buka)));
+const tauOf = (waktu, bukaRef = buka) =>
+	Math.min(1, Math.max(1e-3, (Date.parse(waktu) - bukaRef) / (tutup - bukaRef)));
 const rilis = [...pelamar.rilis].sort((a, b) => Date.parse(a.waktu) - Date.parse(b.waktu));
 const terakhir = rilis[rilis.length - 1];
 
@@ -160,14 +169,60 @@ function hitungInstansi(inst, daftarRilis, kRef) {
 	const s0 = sdDariRentang(inst.priorLow, inst.priorHigh);
 	const prior = { mean: Math.log(base / R_SKD), var: s0 ** 2 + SD_LOG_R ** 2 };
 	const rilisInst = daftarRilis.filter((r) => r.instansi[inst.nama]?.pelamar > 0);
-	if (!rilisInst.length) return { prior, post: prior, s0, nObs: 0 };
+	if (!rilisInst.length) return { prior, post: prior, s0, nObs: 0, nRilis: 0 };
 	const r = rilisInst[rilisInst.length - 1];
-	const lt = Math.log(tauOf(r.waktu));
+	const buka_ = bukaInstansi(inst.nama, daftarRilis);
+	const lt = Math.log(tauOf(r.waktu, buka_.waktu));
 	const y = Math.log(r.instansi[inst.nama].pelamar) - kRef.meanK * lt;
-	const varObs = SD_OBS ** 2 + lt * lt * kRef.varK + (SD_KURVA_INSTANSI * lt) ** 2;
+	// Instansi yang tayang belakangan: jam buka tidak diketahui pasti (seragam di antara
+	// rilis terakhir tanpa instansi itu dan rilis pertamanya) → tambah ragam.
+	let varBuka = 0;
+	if (buka_.telat) {
+		const ltAwal = Math.log(tauOf(r.waktu, buka_.paling_awal));
+		const ltAkhir = Math.log(tauOf(r.waktu, buka_.paling_akhir));
+		varBuka = (kRef.meanK * (ltAkhir - ltAwal)) ** 2 / 12;
+	}
+	const varObs = SD_OBS ** 2 + lt * lt * kRef.varK + (SD_KURVA_INSTANSI * lt) ** 2 + varBuka;
 	const prec = 1 / prior.var + 1 / varObs;
 	const post = { mean: (prior.mean / prior.var + y / varObs) / prec, var: 1 / prec };
-	return { prior, post, s0, nObs: 1, bobotData: r1(((1 / varObs) / prec) * 100) };
+	const nRilis = rilisInst.length;
+	let dibatasi = false;
+	if (nRilis < 2) {
+		const lantai = prior.mean + Math.log(FLOOR_SATU_RILIS);
+		if (post.mean < lantai) {
+			post.mean = lantai;
+			dibatasi = true;
+		}
+	}
+	return {
+		prior,
+		post,
+		s0,
+		nObs: 1,
+		nRilis,
+		telat: buka_.telat,
+		bukaEfektif: new Date(buka_.waktu).toISOString(),
+		dibatasi,
+		bobotData: r1(((1 / varObs) / prec) * 100)
+	};
+}
+
+/**
+ * Jam buka efektif instansi. Instansi yang sudah ada di rilis pertama dianggap buka bersama
+ * jadwal nasional. Instansi yang absen di rilis lebih awal dianggap buka di tengah antara
+ * rilis terakhir tanpa dirinya dan rilis pertamanya (minimal JEDA_MIN_JAM sebelum rilis itu).
+ */
+function bukaInstansi(nama, daftarRilis) {
+	const iPertama = daftarRilis.findIndex((r) => r.instansi[nama]?.pelamar > 0);
+	if (iPertama <= 0) return { waktu: buka, telat: false };
+	const awal = Date.parse(daftarRilis[iPertama - 1].waktu);
+	const akhir = Date.parse(daftarRilis[iPertama].waktu) - JEDA_MIN_JAM * 3600e3;
+	return {
+		waktu: (awal + akhir) / 2,
+		paling_awal: awal,
+		paling_akhir: Math.max(awal, akhir),
+		telat: true
+	};
 }
 
 /** Prediksi log pelamar pada log tau tertentu. */
@@ -197,7 +252,7 @@ if (rilis.length >= 2) {
 		if (!aktual) continue;
 		const h = hitungInstansi(inst, lama, postNasLama);
 		if (!h || h.nObs === 0) continue;
-		const p = prediksiInstansi(h, postNasLama, lt);
+		const p = prediksiInstansi(h, postNasLama, Math.log(tauOf(terakhir.waktu, Date.parse(h.bukaEfektif))));
 		const prPrior = Math.exp(h.prior.mean + K_PRIOR.mean * lt);
 		galatBayes.push(Math.abs(Math.exp(p.mean) / aktual - 1) * 100);
 		galatPrior.push(Math.abs(prPrior / aktual - 1) * 100);
@@ -214,7 +269,7 @@ if (rilis.length >= 2) {
 }
 
 const zonaDariRasio = (rasio) =>
-	rasio == null ? 'sedang' : rasio < AMBANG.longgar ? 'tinggi' : rasio >= AMBANG.ketat ? 'ketat' : 'sedang';
+	rasio == null ? 'belum' : rasio < AMBANG.longgar ? 'tinggi' : rasio >= AMBANG.ketat ? 'ketat' : 'sedang';
 
 function trenKuota(inst) {
 	if (!inst.kuota24) return { arah: 'baru', teks: 'Belum ada formasi 2024 untuk dibandingkan' };
@@ -241,6 +296,11 @@ for (const inst of instansiList) {
 		)
 			? 'Kementerian Hukum dan HAM'
 			: null;
+	inst.nRilis = h?.nRilis ?? 0;
+	inst.rekapTipis = inst.nRilis < 2;
+	inst.bukaTelat = Boolean(h?.telat);
+	inst.bukaEfektif = h?.telat ? h.bukaEfektif : null;
+	inst.dibatasiLantai = Boolean(h?.dibatasi);
 	if (!h) {
 		inst.estDiperbarui = false;
 		continue;
@@ -263,14 +323,20 @@ for (const inst of instansiList) {
 }
 
 // ------------------------------------------------------------- per formasi
-const hitungZona = { tinggi: 0, sedang: 0, ketat: 0 };
+const hitungZona = { tinggi: 0, sedang: 0, ketat: 0, belum: 0 };
 for (const row of formasiRaw.rows) {
 	const g = geserInstansi.get(row[idx.instansi]);
 	const base0 = row[idx.priorBase];
 	const kuota = row[idx.kuota];
 	if (!g || !base0) {
-		row[idx.zona] = 'sedang';
-		hitungZona.sedang++;
+		// Tanpa prior (mis. guru Sekolah Nasional Terintegrasi tanpa kualifikasi jurusan):
+		// jangan disamarkan sebagai "sedang".
+		row[idx.estBase] = null;
+		row[idx.estLow] = null;
+		row[idx.estHigh] = null;
+		row[idx.estRasio] = null;
+		row[idx.zona] = 'belum';
+		hitungZona.belum++;
 		continue;
 	}
 	const sj = sdDariRentang(row[idx.priorLow], row[idx.priorHigh]);
@@ -289,7 +355,7 @@ for (const row of formasiRaw.rows) {
 const proyeksiTotal = Math.exp(postNasional.meanA);
 meta.bayes = {
 	metode:
-		'Kurva nasional log(pelamar) = log(N) + k·log(tau) (regresi Bayesian); level tiap instansi = update konjugat normal dari prior model historis dengan rilis BKN terakhir',
+		'Kurva nasional log(pelamar) = log(N) + k·log(tau) (regresi Bayesian); level tiap instansi = update konjugat normal dari prior model historis dengan rilis BKN terakhir; tau dihitung dari jam buka efektif instansi; instansi dengan 1 rilis dibatasi minimal 0,5× prior',
 	rilisTerakhir: terakhir.waktu,
 	sumberRilis: terakhir.sumber,
 	jumlahRilis: rilis.length,
@@ -307,6 +373,8 @@ meta.bayes = {
 	ambang: AMBANG,
 	interval: 80,
 	zona: hitungZona,
+	rekapTipis: instansiList.filter((i) => i.rekapTipis).map((i) => i.nama),
+	floorSatuRilis: FLOOR_SATU_RILIS,
 	backtest,
 	parameter: {
 		kPrior: K_PRIOR,
@@ -314,7 +382,9 @@ meta.bayes = {
 		sdObs: SD_OBS,
 		sdEkstrapolasi: SD_EKSTRAPOLASI,
 		sdLogR: SD_LOG_R,
-		sdDalamInstansiMin: SD_DALAM_INSTANSI_MIN
+		sdDalamInstansiMin: SD_DALAM_INSTANSI_MIN,
+		floorSatuRilis: FLOOR_SATU_RILIS,
+		jedaMinJam: JEDA_MIN_JAM
 	},
 	generatedAt: new Date().toISOString()
 };
@@ -331,4 +401,9 @@ console.log(
 	`  proyeksi total pelamar ${meta.bayes.proyeksiTotal} (${meta.bayes.proyeksiTotalLow}–${meta.bayes.proyeksiTotalHigh}); prior ${meta.bayes.totalPriorPelamar}`
 );
 console.log(`  zona formasi`, hitungZona);
+for (const inst of instansiList.filter((i) => i.rekapTipis || i.bukaTelat))
+	console.log(
+		`  rekap tipis: ${inst.nama} — ${inst.nRilis} rilis, buka efektif ${inst.bukaEfektif ?? '-'}, ` +
+			`prior ${r0(inst.priorBase / R_SKD)} → ${inst.estBase}${inst.dibatasiLantai ? ' (lantai)' : ''}`
+	);
 if (backtest) console.log('  backtest', backtest);

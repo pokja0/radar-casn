@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-11T05:34:33.611Z",
- "sumberGeneratedAt": "2026-12-11 06:05:30 WITA",
+ "generatedAt": "2026-12-11T13:18:25.252Z",
+ "sumberGeneratedAt": "2026-12-11 19:48:41 WITA",
  "kalibrasiGeneratedAt": "2026-11-29 13:33:45 WITA",
  "counts": {
   "instansi_2026_live": 23,
@@ -79,24 +79,47 @@
  },
  "eksplorer": {
   "formasi": 28683,
-  "jurusan": 4464,
-  "pemetaan": 205770,
+  "jurusan": 4458,
+  "pemetaan": 205768,
   "instansi": 23,
   "geo": {
-   "kota": 15951,
-   "provinsi": 5532,
-   "instansi": 7200
+   "kota": 15954,
+   "provinsi": 8806,
+   "instansi": 3923
   },
   "geoAkurasi": {
-   "kantor": 15651,
-   "ibukota": 5832,
-   "instansi": 7200,
-   "centroid": 0
+   "kantor": 18741,
+   "ibukota": 5758,
+   "instansi": 3923,
+   "centroid": 261
   },
   "geoPersenKota": 55.6,
+  "provinsiBerubah": {
+   "dariNasional": 4816,
+   "koreksi": 601
+  },
+  "skdTingkat": {
+   "instansi": 10997,
+   "nasional": 15166,
+   "kasar-instansi": 1647,
+   "kasar-nasional": 873,
+   "kosong": 0
+  },
+  "jurusanAlias": {
+   "digabung": 6,
+   "pemetaanGanda": 2,
+   "contoh": [
+    "D-IV EKONOMI, KEUANGAN, DAN PERBANKAN",
+    "D-IV TEKNOLOGI PENGELOLAAN SUMBERDAYA PERAIRAN",
+    "S-1 PENDIDIKAN BAHASA SASTRA INDONESIA DAN DAERAH",
+    "S-2 HUKUM TATANEGARA",
+    "S-2 PENDIDIKAN OLAH RAGA",
+    "S-2 TEKNIK ELEKTRO TELEKOMUNIKASI"
+   ]
+  },
   "datasets": {
    "formasi_2026_enriched": 28683,
-   "jurusan_x_formasi_2026": 205770,
+   "jurusan_x_formasi_2026": 205768,
    "ringkasan_instansi_2026": 23,
    "formasi_unik_2024": 45154,
    "formasi_x_jenis_2024": 42386,
@@ -115,7 +138,7 @@
  },
  "atribusi": "Data peta © OpenStreetMap contributors (ODbL)",
  "bayes": {
-  "metode": "Kurva nasional log(pelamar) = log(N) + k·log(tau) (regresi Bayesian); level tiap instansi = update konjugat normal dari prior model historis dengan rilis BKN terakhir",
+  "metode": "Kurva nasional log(pelamar) = log(N) + k·log(tau) (regresi Bayesian); level tiap instansi = update konjugat normal dari prior model historis dengan rilis BKN terakhir; tau dihitung dari jam buka efektif instansi; instansi dengan 1 rilis dibatasi minimal 0,5× prior",
   "rilisTerakhir": "2026-12-08T09:30:00+07:00",
   "sumberRilis": "https://bewara.co.id/pelamar-cpns-2026-tembus-886-583-orang-ini-rincian-lengkap-di-23-instansi",
   "jumlahRilis": 3,
@@ -128,10 +151,10 @@
   "submitTerakhir": 359451,
   "kNasional": 1.18,
   "kNasionalSd": 0.09,
-  "proyeksiTotal": 2286084,
-  "proyeksiTotalLow": 1851385,
-  "proyeksiTotalHigh": 2822849,
-  "totalPriorPelamar": 1785897,
+  "proyeksiTotal": 2286122,
+  "proyeksiTotalLow": 1851415,
+  "proyeksiTotalHigh": 2822896,
+  "totalPriorPelamar": 1788234,
   "rasioSkdPerPelamar": 0.65,
   "ambang": {
    "longgar": 10,
@@ -139,15 +162,20 @@
   },
   "interval": 80,
   "zona": {
-   "tinggi": 22666,
-   "sedang": 4139,
-   "ketat": 1878
+   "tinggi": 22137,
+   "sedang": 4393,
+   "ketat": 1890,
+   "belum": 263
   },
+  "rekapTipis": [
+   "Kementerian Pendidikan Tinggi, Sains, dan Teknologi"
+  ],
+  "floorSatuRilis": 0.5,
   "backtest": {
    "keterangan": "Rilis sebelum 2026-12-08T09:30:00+07:00 dipakai untuk menebak jumlah pelamar per instansi pada rilis terakhir.",
    "instansi": 22,
    "mdapeBayesPct": 5.9,
-   "mdapePriorPct": 50.7,
+   "mdapePriorPct": 50.8,
    "cakupan80Pct": 100
   },
   "parameter": {
@@ -159,23 +187,32 @@
    "sdObs": 0.06,
    "sdEkstrapolasi": 0.12,
    "sdLogR": 0.15,
-   "sdDalamInstansiMin": 0.3
+   "sdDalamInstansiMin": 0.3,
+   "floorSatuRilis": 0.5,
+   "jedaMinJam": 6
   },
-  "generatedAt": "2026-12-11T05:34:34.387Z"
+  "generatedAt": "2026-12-11T13:18:26.235Z"
  },
  "blend": {
-  "metode": "Prior produksi + koreksi GAM 10% dengan guardrail formasi 1 kursi/non-UMUM/prodi eksklusif/OLS; total per instansi dipertahankan",
+  "metode": "Prior produksi + koreksi GAM 10% dengan guardrail formasi 1 kursi/non-UMUM/prodi eksklusif/OLS; total per instansi dipertahankan; baris yang estBase-nya berubah sejak peta dibuat memakai faktor relatif blend/prior; zona dihitung ulang dari estRasio final",
   "weightPrior": 0.9,
   "cap": [
    0.5,
    2
   ],
-  "guardrail": 18525,
-  "zoneChanges": 398,
+  "guardrail": 19870,
+  "zoneChanges": 461,
+  "relatif": 0,
+  "tidakAdaDiPeta": 0,
+  "ambang": {
+   "longgar": 10,
+   "ketat": 40
+  },
   "zona": {
-   "tinggi": 22875,
-   "sedang": 3845,
-   "ketat": 1963
+   "tinggi": 22306,
+   "sedang": 4134,
+   "ketat": 1980,
+   "belum": 263
   },
   "sumber": "candidate_blend_2026_map.json",
   "appliedAt": "2026-12-11"

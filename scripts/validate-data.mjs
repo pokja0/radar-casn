@@ -40,11 +40,12 @@ const idx = (nama) => cols.indexOf(nama);
 // 1. Jumlah vs audit
 cek(rows.length === counts.formasi_2026_live, `formasi ${rows.length} != audit ${counts.formasi_2026_live}`);
 cek(
-	jurusan.length === counts.jurusan_unik_2026,
-	`jurusan ${jurusan.length} != audit ${counts.jurusan_unik_2026}`
+	// Ejaan yang hanya beda spasi/tanda baca digabung di build (meta.eksplorer.jurusanAlias).
+	jurusan.length + (meta.eksplorer.jurusanAlias?.digabung ?? 0) === counts.jurusan_unik_2026,
+	`jurusan ${jurusan.length} + alias ${meta.eksplorer.jurusanAlias?.digabung ?? 0} != audit ${counts.jurusan_unik_2026}`
 );
 cek(
-	meta.eksplorer.pemetaan === counts.jurusan_x_formasi_2026,
+	meta.eksplorer.pemetaan + (meta.eksplorer.jurusanAlias?.pemetaanGanda ?? 0) === counts.jurusan_x_formasi_2026,
 	`pemetaan ${meta.eksplorer.pemetaan} != audit ${counts.jurusan_x_formasi_2026}`
 );
 cek(instansi.length === counts.instansi_2026_live, `instansi ${instansi.length} != audit ${counts.instansi_2026_live}`);
@@ -76,10 +77,11 @@ for (const row of rows) {
 	if (skdMin != null) {
 		cek(skdN != null && skdN > 0, `jumlah sampel SKD kosong pada formasi ${id}`);
 		cek(
-			skdTingkat === 'instansi' || skdTingkat === 'nasional',
+			['instansi', 'nasional', 'kasar-instansi', 'kasar-nasional'].includes(skdTingkat),
 			`tingkat acuan SKD tidak valid pada formasi ${id}: ${skdTingkat}`
 		);
-		if (skdTingkat === 'instansi') cek(skdN >= 20, `acuan instansi dengan n < 20 pada formasi ${id}`);
+		if (skdTingkat === 'instansi' || skdTingkat === 'kasar-instansi')
+			cek(skdN >= 20, `acuan ${skdTingkat} dengan n < 20 pada formasi ${id}`);
 	}
 	if (row[idx('jenis')] === 'UMUM' && skdMin != null) {
 		cek(skdMin >= 311, `SKD UMUM di bawah ambang batas umum pada formasi ${id}: ${skdMin}`);
@@ -97,7 +99,15 @@ for (const [slug, daftar] of Object.entries(jurusanMap)) {
 		totalPemetaan++;
 	}
 }
-cek(totalPemetaan === counts.jurusan_x_formasi_2026, `total pemetaan ${totalPemetaan} tidak sesuai audit`);
+cek(
+	totalPemetaan + (meta.eksplorer.jurusanAlias?.pemetaanGanda ?? 0) === counts.jurusan_x_formasi_2026,
+	`total pemetaan ${totalPemetaan} tidak sesuai audit`
+);
+const alias = baca(join(dataDir, 'jurusan-alias.json'));
+for (const [lama, baru] of Object.entries(alias)) {
+	cek(slugJurusan.has(baru), `alias jurusan ${lama} menunjuk slug tidak dikenal: ${baru}`);
+	cek(!slugJurusan.has(lama), `alias jurusan ${lama} bentrok dengan slug aktif`);
+}
 
 // 4. Geolokasi
 const geo = { kota: 0, provinsi: 0, instansi: 0 };
@@ -128,13 +138,36 @@ for (const i of instansi) {
 	if (i.lat == null || i.lon == null) warnings.push(`instansi tanpa koordinat: ${i.nama}`);
 }
 
-// 5. Zona
-const zona = { tinggi: 0, sedang: 0, ketat: 0 };
-for (const row of rows) zona[row[idx('zona')]]++;
+// 5. Zona: konsisten dengan estRasio final (ambang sama dengan build-estimasi-bayes.mjs).
+const AMBANG = meta.bayes?.ambang ?? { longgar: 10, ketat: 40 };
+const zonaDariRasio = (r) =>
+	r == null ? 'belum' : r < AMBANG.longgar ? 'tinggi' : r >= AMBANG.ketat ? 'ketat' : 'sedang';
+const zona = { tinggi: 0, sedang: 0, ketat: 0, belum: 0 };
+let zonaTakKonsisten = 0;
+for (const row of rows) {
+	const z = row[idx('zona')];
+	cek(z in zona, `zona tidak dikenal pada formasi ${row[idx('id')]}: ${z}`);
+	zona[z] = (zona[z] ?? 0) + 1;
+	if (z !== zonaDariRasio(row[idx('estRasio')])) zonaTakKonsisten++;
+}
 cek(
-	zona.tinggi + zona.sedang + zona.ketat === rows.length,
+	zona.tinggi + zona.sedang + zona.ketat + zona.belum === rows.length,
 	'jumlah zona tidak sama dengan jumlah formasi'
 );
+cek(zonaTakKonsisten === 0, `${zonaTakKonsisten} formasi punya zona yang tidak sesuai estRasio`);
+if (meta.blend?.zona) {
+	cek(
+		['tinggi', 'sedang', 'ketat', 'belum'].every((k) => (meta.blend.zona[k] ?? 0) === zona[k]),
+		'meta.blend.zona tidak sama dengan hitungan zona formasi'
+	);
+}
+
+// 5b. Provinsi efektif: NASIONAL hanya bila lokasi tidak terbaca (titik kantor pusat instansi).
+let nasionalTerbaca = 0;
+for (const row of rows) {
+	if (row[idx('provinsi')] === 'NASIONAL' && row[idx('geoSumber')] !== 'instansi') nasionalTerbaca++;
+}
+cek(nasionalTerbaca === 0, `${nasionalTerbaca} formasi berlabel NASIONAL padahal lokasinya terbaca`);
 
 // 6. Kuota per instansi
 const kuotaPerInstansi = new Map();
@@ -177,7 +210,9 @@ console.log(`  formasi     : ${rows.length}`);
 console.log(`  jurusan     : ${jurusan.length}`);
 console.log(`  pemetaan    : ${totalPemetaan}`);
 console.log(`  instansi    : ${instansi.length}`);
-console.log(`  zona        : tinggi=${zona.tinggi} sedang=${zona.sedang} ketat=${zona.ketat}`);
+console.log(
+	`  zona        : tinggi=${zona.tinggi} sedang=${zona.sedang} ketat=${zona.ketat} belum=${zona.belum}`
+);
 console.log(
 	`  geolokasi   : kota=${geo.kota} provinsi=${geo.provinsi} instansi=${geo.instansi} (${meta.eksplorer.geoPersenKota}% kota)`
 );
