@@ -11,6 +11,7 @@
 		{ href: '/formasi', label: 'Formasi', ikon: 'formasi' },
 		{ href: '/instansi', label: 'Instansi', ikon: 'instansi' },
 		{ href: '/bandingkan', label: 'Bandingkan', ikon: 'bandingkan' },
+		{ href: '/fakta', label: 'Fakta Data', ikon: 'grafik' },
 		{ href: '/tentang-data', label: 'Tentang Data', ikon: 'data' }
 	] as const;
 

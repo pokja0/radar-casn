@@ -41,6 +41,7 @@
 		<div>
 			<h2 class="text-base font-extrabold">Data</h2>
 			<ul class="mt-2 text-sm leading-relaxed">
+				<li><a class="inline-flex min-h-11 items-center text-ink hover:text-brand-deep" href="/fakta">Fakta data 2021 & 2024</a></li>
 				<li><a class="inline-flex min-h-11 items-center text-ink hover:text-brand-deep" href="/tentang-data">Sumber & metodologi</a></li>
 				<li><a class="inline-flex min-h-11 items-center text-ink hover:text-brand-deep" href="/tentang-data#dasar-hukum">Dasar hukum</a></li>
 				<li>

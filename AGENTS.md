@@ -30,6 +30,7 @@ Jalankan dari root proyek (path berisi spasi, selalu kutip).
 | Sinkron data | `bun run sync:data` | Snapshot + dataset + Bayesian + blend + validasi |
 | Validasi saja | `bun run validate:data` | Gagal bila tidak cocok audit |
 | Regenerasi ikon | `bun run build:icons` | Butuh `static/pitulabs-icon.png` |
+| Fakta 2021/2024 | `python3 scripts/build-fakta-formasi.py` | Butuh pandas, pyarrow, scipy + `Detail_SKD.parquet`; tulis `src/lib/data/fakta-formasi.json` |
 | Regenerasi SKD | `bun run build:skd` | Butuh `Detail_Final.csv` 148 MB; hasil nasional + per instansi |
 | Sumber data lain | `CASN_DIR="/path/Scraping CASN" bun run sync:data` | |
 
@@ -42,6 +43,7 @@ src/routes/formasi/[id]/           # detail formasi
 src/routes/bandingkan/             # perbandingan 2-4 formasi
 src/routes/instansi/               # ringkasan 23 instansi
 src/routes/tentang-data/           # sumber, metodologi, disclaimer
+src/routes/fakta/                  # fakta data 2021/2024 untuk memilih formasi (grafik BarFakta)
 src/lib/components/                # Header, Footer, Autocomplete, MultiSelect, FormasiCard
 src/lib/server/data.ts             # indeks, filter, sort, Haversine (server-only)
 src/lib/server/detail.ts           # detail formasi (server-only)
@@ -209,6 +211,10 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   `persen()` untuk persentase. Jangan menampilkan `1 : 0,5` atau desimal
   mentah untuk jumlah orang.
 - Data yang tampil harus Non-PII (agregat).
+- Halaman `/fakta` membaca `src/lib/data/fakta-formasi.json` (agregat Non-PII hasil
+  `scripts/build-fakta-formasi.py`, ±7 KB). Jangan edit angkanya manual; jalankan ulang skrip bila
+  data 2021/2024 di Scraping CASN berubah. Grafik memakai `BarFakta.svelte` (batang CSS, label teks,
+  hijau = longgar, koral = ramai). TPT provinsi di skrip adalah BPS Agustus 2021/2024 via SIMREG.
 - Grafik beranda memakai SVG/CSS tanpa library chart. Agregat dihitung di server
   (`hitungZona()`, `hitungJenis()`); jangan mengirim seluruh baris ke browser
   hanya untuk menggambar grafik.

@@ -1,0 +1,456 @@
+{
+ "dibuat": "2026-12-11",
+ "cakupan": {
+  "2024": {
+   "formasi": 23759,
+   "instansi": 89,
+   "pelamar": 1348579,
+   "kursi": 82597
+  },
+  "2021": {
+   "formasi": 27773,
+   "instansi": 208,
+   "pelamar": 960603,
+   "kursi": 54031
+  }
+ },
+ "kuota2024": [
+  {
+   "bin": "1",
+   "formasi": 13316,
+   "kursi": 13316,
+   "medRasio": 5.0,
+   "p25": 2.0,
+   "p75": 12.0,
+   "medPelamar": 5.0,
+   "p90Pelamar": 26.0,
+   "peluang": 20.0,
+   "pgKursi": 2.0,
+   "skdMinSkb": 375.0,
+   "skdMedLulus": 395.0
+  },
+  {
+   "bin": "2–3",
+   "formasi": 6443,
+   "kursi": 14609,
+   "medRasio": 5.0,
+   "p25": 1.7,
+   "p75": 13.5,
+   "medPelamar": 11.0,
+   "p90Pelamar": 73.0,
+   "peluang": 18.2,
+   "pgKursi": 2.0,
+   "skdMinSkb": 367.0,
+   "skdMedLulus": 396.0
+  },
+  {
+   "bin": "4–9",
+   "formasi": 2724,
+   "kursi": 14632,
+   "medRasio": 4.8,
+   "p25": 1.7,
+   "p75": 14.2,
+   "medPelamar": 25.0,
+   "p90Pelamar": 180.0,
+   "peluang": 16.7,
+   "pgKursi": 1.8,
+   "skdMinSkb": 355.0,
+   "skdMedLulus": 391.0
+  },
+  {
+   "bin": "10–19",
+   "formasi": 751,
+   "kursi": 9598,
+   "medRasio": 7.4,
+   "p25": 2.4,
+   "p75": 18.9,
+   "medPelamar": 92.0,
+   "p90Pelamar": 531.0,
+   "peluang": 11.6,
+   "pgKursi": 2.6,
+   "skdMinSkb": 347.0,
+   "skdMedLulus": 392.0
+  },
+  {
+   "bin": "20–49",
+   "formasi": 350,
+   "kursi": 10493,
+   "medRasio": 6.3,
+   "p25": 1.9,
+   "p75": 18.3,
+   "medPelamar": 190.5,
+   "p90Pelamar": 1239.9,
+   "peluang": 14.3,
+   "pgKursi": 2.1,
+   "skdMinSkb": 336.0,
+   "skdMedLulus": 386.0
+  },
+  {
+   "bin": "50+",
+   "formasi": 175,
+   "kursi": 19949,
+   "medRasio": 13.3,
+   "p25": 5.5,
+   "p75": 37.7,
+   "medPelamar": 1117.0,
+   "p90Pelamar": 7247.0,
+   "peluang": 6.9,
+   "pgKursi": 3.7,
+   "skdMinSkb": 334.0,
+   "skdMedLulus": 390.0
+  }
+ ],
+ "kuota2021": [
+  {
+   "bin": "1",
+   "formasi": 20181,
+   "medRasio": 8.0,
+   "medPelamar": 8.0
+  },
+  {
+   "bin": "2–3",
+   "formasi": 4866,
+   "medRasio": 7.3,
+   "medPelamar": 16.0
+  },
+  {
+   "bin": "4–9",
+   "formasi": 2100,
+   "medRasio": 5.5,
+   "medPelamar": 28.0
+  },
+  {
+   "bin": "10–19",
+   "formasi": 447,
+   "medRasio": 7.1,
+   "medPelamar": 78.0
+  },
+  {
+   "bin": "20–49",
+   "formasi": 145,
+   "medRasio": 6.8,
+   "medPelamar": 172.0
+  },
+  {
+   "bin": "50+",
+   "formasi": 34,
+   "medRasio": 4.0,
+   "medPelamar": 293.0
+  }
+ ],
+ "sejenis": {
+  "2024": {
+   "1_vs_2-9": {
+    "grup": 879,
+    "persenLebihSepi": 61.1,
+    "persenSama": 4.8,
+    "medA": 6.0,
+    "medB": 9.0
+   },
+   "1_vs_10+": {
+    "grup": 160,
+    "persenLebihSepi": 60.6,
+    "persenSama": 0.0,
+    "medA": 5.0,
+    "medB": 10.2
+   }
+  },
+  "2021": {
+   "1_vs_2-9": {
+    "grup": 1210,
+    "persenLebihSepi": 62.0,
+    "persenSama": 3.5,
+    "medA": 7.0,
+    "medB": 8.0
+   },
+   "1_vs_10+": {
+    "grup": 168,
+    "persenLebihSepi": 53.6,
+    "persenSama": 0.6,
+    "medA": 7.0,
+    "medB": 8.0
+   }
+  },
+  "skdMinSkb2024": {
+   "1_vs_2-9": {
+    "grup": 861,
+    "persenLebihSepi": 44.1,
+    "persenSama": 1.4,
+    "medA": 374.0,
+    "medB": 370.0
+   },
+   "1_vs_10+": {
+    "grup": 154,
+    "persenLebihSepi": 37.7,
+    "persenSama": 0.0,
+    "medA": 369.5,
+    "medB": 360.0
+   }
+  }
+ },
+ "prodi": [
+  {
+   "bin": "1",
+   "formasi": 9342,
+   "medRasio": 3.0,
+   "medPelamar": 4.0
+  },
+  {
+   "bin": "2",
+   "formasi": 5388,
+   "medRasio": 4.0,
+   "medPelamar": 5.0
+  },
+  {
+   "bin": "3–5",
+   "formasi": 6457,
+   "medRasio": 8.5,
+   "medPelamar": 13.0
+  },
+  {
+   "bin": "6–10",
+   "formasi": 1806,
+   "medRasio": 14.7,
+   "medPelamar": 37.0
+  },
+  {
+   "bin": "11–25",
+   "formasi": 645,
+   "medRasio": 28.6,
+   "medPelamar": 121.0
+  },
+  {
+   "bin": ">25",
+   "formasi": 121,
+   "medRasio": 30.0,
+   "medPelamar": 336.0
+  }
+ ],
+ "prodi1Kursi": [
+  {
+   "bin": "1",
+   "formasi": 6172,
+   "medRasio": 3.0
+  },
+  {
+   "bin": "2",
+   "formasi": 3120,
+   "medRasio": 4.0
+  },
+  {
+   "bin": "3–5",
+   "formasi": 3399,
+   "medRasio": 10.0
+  },
+  {
+   "bin": "6–10",
+   "formasi": 501,
+   "medRasio": 22.0
+  },
+  {
+   "bin": "11–25",
+   "formasi": 112,
+   "medRasio": 44.0
+  },
+  {
+   "bin": ">25",
+   "formasi": 12,
+   "medRasio": 139.0
+  }
+ ],
+ "lokasi": [
+  {
+   "bin": "1 (tidak dipecah)",
+   "formasi": 1604,
+   "medRasio": 15.0
+  },
+  {
+   "bin": "2–3",
+   "formasi": 1526,
+   "medRasio": 11.0
+  },
+  {
+   "bin": "4–9",
+   "formasi": 2536,
+   "medRasio": 8.5
+  },
+  {
+   "bin": "10+",
+   "formasi": 18093,
+   "medRasio": 4.0
+  }
+ ],
+ "eksklusif": {
+  "tidak": {
+   "formasi": 23402,
+   "medRasio": 5.0,
+   "medPelamar": 8.0
+  },
+  "ya": {
+   "formasi": 357,
+   "medRasio": 9.0,
+   "medPelamar": 33.0
+  }
+ },
+ "kelas": {
+  "fungsional": {
+   "formasi": 19830,
+   "medRasio": 5.0
+  },
+  "pelaksana": {
+   "formasi": 3921,
+   "medRasio": 4.0
+  }
+ },
+ "jabatan": [
+  {
+   "nama": "Pengadaan Barang/Jasa",
+   "formasi": 123,
+   "medRasio": 18.4
+  },
+  {
+   "nama": "Auditor",
+   "formasi": 310,
+   "medRasio": 16.2
+  },
+  {
+   "nama": "Analis Kebijakan",
+   "formasi": 387,
+   "medRasio": 11.0
+  },
+  {
+   "nama": "Perencana",
+   "formasi": 731,
+   "medRasio": 7.5
+  },
+  {
+   "nama": "Statistisi",
+   "formasi": 165,
+   "medRasio": 8.0
+  },
+  {
+   "nama": "Perawat",
+   "formasi": 561,
+   "medRasio": 7.0
+  },
+  {
+   "nama": "Arsiparis",
+   "formasi": 981,
+   "medRasio": 4.0
+  },
+  {
+   "nama": "Pranata Komputer",
+   "formasi": 1062,
+   "medRasio": 3.0
+  },
+  {
+   "nama": "Dokter",
+   "formasi": 805,
+   "medRasio": 2.0
+  }
+ ],
+ "jabatanSemua": 5.0,
+ "instansi": [
+  {
+   "nama": "BPK",
+   "2021": 22.3,
+   "2024": 102.8
+  },
+  {
+   "nama": "BPKP",
+   "2021": null,
+   "2024": 37.6
+  },
+  {
+   "nama": "Kemenkeu",
+   "2021": null,
+   "2024": 25.2
+  },
+  {
+   "nama": "Pemprov Jabar",
+   "2021": 33.9,
+   "2024": 22.6
+  },
+  {
+   "nama": "Kementerian ESDM",
+   "2021": 39.6,
+   "2024": 11.9
+  },
+  {
+   "nama": "Kejaksaan Agung",
+   "2021": 13.2,
+   "2024": 5.2
+  },
+  {
+   "nama": "Mahkamah Agung",
+   "2021": 9.0,
+   "2024": 4.7
+  }
+ ],
+ "nasional": {
+  "2021": 19.6,
+  "2024": 14.0
+ },
+ "pengangguran": {
+  "2021": {
+   "pemda": 279,
+   "rho": 0.01,
+   "p": 0.82,
+   "kelompok": [
+    {
+     "bin": "< 4,5%",
+     "pemda": 45,
+     "medRasio": 18.1
+    },
+    {
+     "bin": "4,5–6%",
+     "pemda": 140,
+     "medRasio": 16.5
+    },
+    {
+     "bin": "> 6%",
+     "pemda": 94,
+     "medRasio": 18.1
+    }
+   ]
+  },
+  "2024": {
+   "pemda": 72,
+   "rho": 0.16,
+   "p": 0.19,
+   "kelompok": [
+    {
+     "bin": "< 3,5%",
+     "pemda": 12,
+     "medRasio": 20.3
+    },
+    {
+     "bin": "3,5–5%",
+     "pemda": 34,
+     "medRasio": 21.0
+    },
+    {
+     "bin": "> 5%",
+     "pemda": 26,
+     "medRasio": 22.7
+    }
+   ]
+  }
+ },
+ "saringan": {
+  "2021": {
+   "peserta": 2038430,
+   "hadir": 1750223,
+   "lulusAmbang": 968327,
+   "persenHadir": 85.9,
+   "persenLulusAmbang": 47.5
+  },
+  "2024": {
+   "peserta": 1933443,
+   "hadir": 1825804,
+   "lulusAmbang": 706221,
+   "persenHadir": 94.4,
+   "persenLulusAmbang": 36.5
+  }
+ }
+}

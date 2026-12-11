@@ -12,6 +12,7 @@ export const GET = () => {
 		'/formasi',
 		'/instansi',
 		'/bandingkan',
+		'/fakta',
 		'/tentang-data',
 		'/tentang',
 		...INSTANSI.map((i) => `/formasi?instansi=${encodeURIComponent(i.slug)}`),
