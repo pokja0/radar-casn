@@ -2,6 +2,7 @@
 	import Fuse from 'fuse.js';
 	import { onMount } from 'svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import { peringkatJenjang } from '#lib/jenjang';
 	import type { Jurusan, Wilayah } from '#lib/types';
 
 	interface Opsi {
@@ -71,16 +72,21 @@
 			const res = await fetch(url);
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
 			const raw = (await res.json()) as unknown;
-			semua =
-				tipe === 'jurusan'
-					? (raw as Jurusan[]).map((j) => ({ value: j.s, label: j.n, sub: j.j }))
-					: (raw as Wilayah[]).map((w) => ({
-							value: w.k,
-							label: w.n,
-							sub: w.p,
-							lat: w.lat,
-							lon: w.lon
-						}));
+			if (tipe === 'jurusan') {
+				// Saat kolom masih kosong, S-1 tampil lebih dulu daripada diploma.
+				// Urutan di dalam jenjang tetap alfabetis seperti data sumber.
+				semua = (raw as Jurusan[])
+					.map((j) => ({ value: j.s, label: j.n, sub: j.j }))
+					.sort((a, b) => peringkatJenjang(a.sub) - peringkatJenjang(b.sub));
+			} else {
+				semua = (raw as Wilayah[]).map((w) => ({
+					value: w.k,
+					label: w.n,
+					sub: w.p,
+					lat: w.lat,
+					lon: w.lon
+				}));
+			}
 			fuse = new Fuse(semua, {
 				keys: [
 					{ name: 'label', weight: 0.8 },

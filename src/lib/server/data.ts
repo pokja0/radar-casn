@@ -4,6 +4,7 @@ import jurusanIndexRaw from '#lib/data/jurusan-index.json';
 import jurusanMapRaw from '#lib/data/jurusan-map.json';
 import metaRaw from '#lib/data/meta.json';
 import wilayahRaw from '#lib/data/wilayah.json';
+import { peringkatJenjang } from '#lib/jenjang';
 import type {
 	Formasi,
 	HasilFormasi,
@@ -172,26 +173,9 @@ const JABATAN_BY_INSTANSI = new Map(
 	])
 );
 
-// Urutan tampil: S-1, S-2, S-3, diploma, lalu SMA/sederajat. Jenjang baru yang
-// belum terdaftar di sini diletakkan setelah daftar, urut alfabetis.
-const URUTAN_JENJANG = [
-	'S-1',
-	'S-2/Spesialis',
-	'S-3',
-	'D-III',
-	'D-IV',
-	'Profesi',
-	'SLTA/SMA/SMK',
-	'Lainnya'
-];
-const PERINGKAT_JENJANG = new Map(URUTAN_JENJANG.map((jenjang, i) => [jenjang, i]));
 const JENJANG = [...new Set(JURUSAN.map((j) => j.j))]
 	.filter(Boolean)
-	.sort((a, b) => {
-		const pa = PERINGKAT_JENJANG.get(a) ?? URUTAN_JENJANG.length;
-		const pb = PERINGKAT_JENJANG.get(b) ?? URUTAN_JENJANG.length;
-		return pa - pb || a.localeCompare(b, 'id');
-	});
+	.sort((a, b) => peringkatJenjang(a) - peringkatJenjang(b) || a.localeCompare(b, 'id'));
 const RUMPUN = [...new Set(JURUSAN.map((j) => j.r))].filter(Boolean).sort();
 
 export function getFilterOptions() {

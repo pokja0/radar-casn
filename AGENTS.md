@@ -144,9 +144,9 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   diulang di URL, maksimal 4 tiap filter. Instansi, jabatan, dan jurusan saling
   mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi statis tanpa
   mempertimbangkan filter lain.
-- Urutan opsi `jenjang` di filter bukan alfabetis: S-1, S-2, S-3, diploma, lalu
-  SMA/sederajat. Jaga `URUTAN_JENJANG` di `src/lib/server/data.ts` bila jenjang
-  berubah.
+- Urutan jenjang untuk opsi filter dan saran Jurusan: S-1, S-2, S-3, diploma,
+  lalu SMA/sederajat. Aturannya di `src/lib/jenjang.ts`; hasil pencarian yang
+  diketik tetap mengikuti relevansi Fuse.
 - `/formasi?tampilan=tabel` menampilkan tabel 100 baris per halaman. Jangan
   merender seluruh baris sekaligus; tetap pakai pagination server. Tombol
   Bandingkan ada di kolom formasi yang sticky supaya tetap terjangkau di HP.
