@@ -268,7 +268,7 @@
 					<p class="max-w-[60ch]">
 						Zona dihitung <strong class="text-ink">per formasi</strong> dari proyeksi pelamar per kursi saat
 						pendaftaran ditutup. Tren kuota instansi (naik/turun dibanding 2024) ditampilkan terpisah, karena
-						kuota yang naik belum tentu berarti persaingannya longgar.
+						kuota yang naik belum tentu berarti pesaingnya sedikit.
 					</p>
 					<ul class="divide-y divide-line border-y border-line">
 						{#each zona as z (z.label)}
@@ -280,8 +280,8 @@
 					</ul>
 					<p class="max-w-[60ch]">
 						Sebagai gambaran, {AMBANG_ZONA.longgar} pelamar per kursi kira-kira setara 6 sampai 7 peserta SKD per kursi.
-						Zona longgar tetap menuntut kamu lolos ambang batas dan masuk peringkat 3× kuota. Karena sebagian besar
-						formasi masuk zona longgar, kartu formasi juga diberi tanda <strong class="text-ink">“Tantangan utama: ambang SKD”</strong>
+						Zona “pesaing sedikit” tetap menuntut kamu lolos ambang batas dan masuk peringkat 3× kuota. Karena sebagian besar
+						formasi masuk zona “pesaing sedikit”, kartu formasi juga diberi tanda <strong class="text-ink">“Tantangan utama: ambang SKD”</strong>
 						bila tahun 2024 jabatan itu hanya mengisi kurang dari 60% kursinya padahal pesertanya cukup. Formasi 1 kursi atau rasio ≥ 1 : 100 ditampilkan
 						dengan kisarannya.
 					</p>

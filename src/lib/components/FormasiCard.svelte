@@ -105,7 +105,7 @@
 			{#if item.kuota === 1 && item.zona !== 'belum'}
 				<span
 					class="inline-flex items-center rounded-control border border-line bg-surface-2 px-2 py-0.5 text-[12px] font-semibold text-ink"
-					title="Cuma 1 kursi: selisih satu-dua pelamar kuat saja sudah menentukan, jadi zona longgar pun tetap rawan."
+					title="Cuma 1 kursi: selisih satu-dua pelamar kuat saja sudah menentukan, jadi “pesaing sedikit” pun tetap rawan."
 				>
 					Rawan: 1 kursi
 				</span>

@@ -284,7 +284,7 @@
 				onchange={(event) => atur('sort', event.currentTarget.value)}
 			>
 				<option value="lolos">Peluang lolos tertinggi</option>
-				<option value="peluang">Persaingan terlonggar</option>
+				<option value="peluang">Pesaing paling sedikit</option>
 				<option value="jarak">Jarak terdekat</option>
 				<option value="kuota">Kuota terbesar</option>
 				<option value="skd">SKD terendah</option>

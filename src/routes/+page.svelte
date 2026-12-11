@@ -42,9 +42,9 @@
 
 	let zonaList = $derived.by(() => {
 		const daftar = [
-			{ label: `Longgar (<${AMBANG_ZONA.longgar} per kursi)`, nilai: data.zona.tinggi, kelas: 'bg-mint' },
-			{ label: `Sedang (${AMBANG_ZONA.longgar}–${AMBANG_ZONA.ketat})`, nilai: data.zona.sedang, kelas: 'bg-sun-strong' },
-			{ label: `Ketat (≥${AMBANG_ZONA.ketat} per kursi)`, nilai: data.zona.ketat, kelas: 'bg-coral' },
+			{ label: `Pesaing sedikit (<${AMBANG_ZONA.longgar} per kursi)`, nilai: data.zona.tinggi, kelas: 'bg-mint' },
+			{ label: `Pesaing cukup banyak (${AMBANG_ZONA.longgar}–${AMBANG_ZONA.ketat})`, nilai: data.zona.sedang, kelas: 'bg-sun-strong' },
+			{ label: `Pesaing banyak (≥${AMBANG_ZONA.ketat} per kursi)`, nilai: data.zona.ketat, kelas: 'bg-coral' },
 			{ label: 'Belum ada estimasi', nilai: data.zona.belum ?? 0, kelas: 'bg-sand-strong' }
 		].filter((item) => item.nilai > 0);
 		const total = daftar.reduce((acc, item) => acc + item.nilai, 0);

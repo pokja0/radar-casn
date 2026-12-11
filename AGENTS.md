@@ -164,7 +164,7 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
 - `sort=lolos` (default saat jurusan dipilih) mengurutkan estimasi **pesaing lolos
   ambang per kursi** = `estRasio` × porsi ikut SKD × tingkat lolos 2024 (jabatan →
   instansi → acuan median). Dihitung di `#lib/server/data.ts` saat boot, bukan di JSON.
-  `sort=peluang` (“Persaingan terlonggar”) tetap rasio murni. Zona tidak berubah.
+  `sort=peluang` (“Pesaing paling sedikit”) tetap rasio murni. Zona tidak berubah.
   Hanya bila tidak ada penyempit sama sekali (`tanpaPenyempit()` di `types.ts`), `sort=lolos`
   menaruh formasi wajib STR di belakang dan UI menampilkan tip satu baris. Jurusan tidak
   pernah wajib; default tanpa jurusan tetap `kuota`.
@@ -174,6 +174,9 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   server per halaman) supaya formasi kembar beda kualifikasi bisa dibedakan.
 - `sort=peluang`/`lolos` tanpa `jenis` menaruh jalur non-UMUM (disabilitas/Papua/cum
   laude) di belakang (tanpa teks penjelasan di daftar). Jangan mencampurnya lagi.
+- Label zona di UI: `tinggi` → “Pesaing sedikit”, `sedang` → “Pesaing cukup banyak”,
+  `ketat` → “Pesaing banyak” (`zonaMeta`); ambang muncul di tooltip dan detail. Jangan
+  kembali ke “longgar/ketat” di teks pengguna; nilai internal zona tetap.
 - Zona `belum` (“Belum ada estimasi”) untuk formasi tanpa prior; jangan
   kembalikan ke `sedang`. Tipe `Zona` dan semua `Record<Zona, …>` wajib memuat
   `belum`.

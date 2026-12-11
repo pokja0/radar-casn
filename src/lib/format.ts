@@ -128,18 +128,18 @@ export function rupiahSingkat(value: number | null | undefined): string {
 
 export const zonaMeta: Record<Zona, { label: string; singkat: string; kelas: string }> = {
 	tinggi: {
-		label: 'Persaingan longgar',
-		singkat: 'Longgar',
+		label: 'Pesaing sedikit',
+		singkat: 'Pesaing sedikit',
 		kelas: 'border-peluang-line bg-peluang-soft text-peluang'
 	},
 	sedang: {
-		label: 'Persaingan sedang',
-		singkat: 'Sedang',
+		label: 'Pesaing cukup banyak',
+		singkat: 'Pesaing cukup banyak',
 		kelas: 'border-ochre-line bg-ochre-soft text-ochre'
 	},
 	ketat: {
-		label: 'Persaingan ketat',
-		singkat: 'Ketat',
+		label: 'Pesaing banyak',
+		singkat: 'Pesaing banyak',
 		kelas: 'border-brick-line bg-brick-soft text-brick'
 	},
 	belum: {

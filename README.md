@@ -85,8 +85,8 @@ Proyeksi pelamar dan zona persaingan memakai dua lapis:
    `data/pelamar-bkn-2026.json` (rilis 1, 4, dan 8 Des 2026).
 
 Hasilnya disimpan di `meta.bayes`, `estLow/estBase/estHigh`, `estRasio`, dan
-`zona`; interval yang ditampilkan 80%. Zona: longgar <10, sedang 10–40,
-ketat ≥40 pelamar per kursi. Backtest 22 instansi menghasilkan MdAPE 5,9%
+`zona`; interval yang ditampilkan 80%. Zona: “pesaing sedikit” <10, “cukup banyak” 10–40,
+“banyak” ≥40 pelamar per kursi. Backtest 22 instansi menghasilkan MdAPE 5,9%
 dibanding prior 50,7%. Setelah Bayesian, layer blend 2026 memberi koreksi GAM
 10% dengan guardrail; formasi niche tetap memakai prior dan total per instansi
 tidak berubah. Angka per formasi tetap alokasi model, bukan rilis BKN per

@@ -304,7 +304,7 @@
 				{#if f.kuota === 1 && f.zona !== 'belum'}
 					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
 						<strong class="text-ink">Rawan: 1 kursi.</strong> Satu-dua pelamar kuat saja sudah cukup menutup peluang,
-						jadi zona longgar pun belum tentu aman.
+						jadi “pesaing sedikit” pun belum tentu aman.
 					</p>
 				{/if}
 				{#if skdJadiTantangan}
@@ -332,14 +332,14 @@
 				{#if inst?.tren}
 					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
 						<strong class="text-ink">Tren instansi:</strong> {inst.tren.teks}.
-						{#if d.sinyal}Catatan histori: {d.sinyal}.{/if}
+						{#if d.sinyal}Catatan histori: {d.sinyal.replace(/Relatif Longgar/g, "Pesaing Relatif Sedikit").replace(/Histori Longgar/g, "Histori Pesaing Sedikit").replace(/Berpotensi Melonggar/g, "Berpotensi Berkurang")}.{/if}
 						{#if inst.fill24 != null}
 							Kursi terisi instansi 2024 <strong class="text-ink">{persen(inst.fill24)}</strong>.
 						{/if}
 					</p>
 				{/if}
 				<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
-					Zona longgar bukan jaminan lulus. Kamu tetap harus lolos ambang batas SKD dan masuk peringkat
+					Pesaing sedikit bukan jaminan lulus. Kamu tetap harus lolos ambang batas SKD dan masuk peringkat
 					3× kuota untuk ikut SKB.
 				</p>
 				<a href="/tentang-data#estimasi" class="mt-3 inline-flex min-h-8 items-center text-sm font-semibold text-brand-deep hover:underline">
