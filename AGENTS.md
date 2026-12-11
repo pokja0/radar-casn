@@ -42,7 +42,7 @@ src/routes/formasi/[id]/           # detail formasi
 src/routes/bandingkan/             # perbandingan 2-4 formasi
 src/routes/instansi/               # ringkasan 23 instansi
 src/routes/tentang-data/           # sumber, metodologi, disclaimer
-src/lib/components/                # Header, Footer, Autocomplete, FilterPanel, FormasiCard
+src/lib/components/                # Header, Footer, Autocomplete, MultiSelect, FormasiCard
 src/lib/server/data.ts             # indeks, filter, sort, Haversine (server-only)
 src/lib/server/detail.ts           # detail formasi (server-only)
 src/lib/stores/compare.svelte.ts   # pilihan bandingkan di localStorage
@@ -147,32 +147,38 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   diulang di URL, maksimal 4 tiap filter. Instansi, jabatan, dan jurusan saling
   mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi statis tanpa
   mempertimbangkan filter lain.
-- Urutan jenjang untuk opsi filter dan saran Jurusan: S-1, S-2, S-3, diploma,
+- Urutan jenjang untuk saran Jurusan dan ringkasan jurusan di kartu: S-1, S-2, S-3, diploma,
   lalu SMA/sederajat. Aturannya di `src/lib/jenjang.ts`; hasil pencarian yang
   diketik tetap mengikuti relevansi Fuse.
-- `/formasi?tampilan=tabel` menampilkan tabel 100 baris per halaman. Jangan
-  merender seluruh baris sekaligus; tetap pakai pagination server. Tombol
-  Bandingkan ada di kolom formasi yang sticky supaya tetap terjangkau di HP.
 - `cari` adalah pencarian teks instansi, jabatan, lokasi, `geoNama`, dan
-  provinsi (plus singkatan `rsud`/`rsup`/`rs`/`kab.`) yang berlaku untuk kartu
-  dan tabel; gunakan debounce 350 ms dan reset `page` saat berubah.
-- **UI minimalis.** Filter usia dan STR sengaja dihapus (terlalu banyak filter);
-  param `usia`/`str` lama di URL diabaikan. Usia dan STR tetap tampil di detail.
+  provinsi (plus singkatan `rsud`/`rsup`/`rs`/`kab.`) yang berlaku untuk daftar
+  kartu; gunakan debounce 350 ms dan reset `page` saat berubah.
+- **UI minimalis** (keputusan pemilik, 11 Des 2026): setiap elemen harus membantu
+  keputusan “formasi mana yang peluangnya tinggi untukku”. Sudah dihapus: filter
+  usia, STR, jenjang, rumpun; urutan `peluang` (rasio) dan `skd`; tampilan tabel
+  (`tampilan=tabel`); lompat-ke-halaman; di beranda blok kuota terbesar, komposisi
+  jenis, cakupan, radar pelamar, zona, dan “susun pilihanmu”; di detail rekap
+  2021/2024, tren/sinyal histori, catatan rekap tipis/provinsi sumber; di kartu chip
+  “Rawan”, “Tantangan SKD”, “acuan kasar”, “kisaran”, “titik perkiraan”; di
+  bandingkan baris proyeksi pelamar, dasar data, lulusan lokal, kampus, median SKD,
+  provinsi, acuan SKD, kursi terisi. Param URL lama diabaikan tanpa error. Filter
+  yang tersisa (jurusan, lokasi, instansi, jabatan, provinsi, jenis, cari) tampil
+  langsung tanpa panel samping. Kartu hanya punya satu badge (zona).
   Catatan di daftar `/formasi` cukup satu kalimat (estimasi + tanggal rekap BKN +
   tautan “Cara hitung”); rincian metodologi tinggal di `/tentang-data`. Jangan
   menambah paragraf penjelasan di daftar atau panel filter.
 - `sort=lolos` (default saat jurusan dipilih) mengurutkan estimasi **pesaing lolos
   ambang per kursi** = `estRasio` × porsi ikut SKD × tingkat lolos 2024 (jabatan →
   instansi → acuan median). Dihitung di `#lib/server/data.ts` saat boot, bukan di JSON.
-  `sort=peluang` (“Pesaing paling sedikit”) tetap rasio murni. Zona tidak berubah.
+  Pilihan urutan: `lolos`, `kuota`, `jarak`. Zona tidak berubah.
   Hanya bila tidak ada penyempit sama sekali (`tanpaPenyempit()` di `types.ts`), `sort=lolos`
   menaruh formasi wajib STR di belakang dan UI menampilkan tip satu baris. Jurusan tidak
   pernah wajib; default tanpa jurusan tetap `kuota`.
-- Formasi 1 kursi diberi tanda “Rawan: 1 kursi”; rasio < 1 diberi catatan
-  “pelamar < kursi” (penentunya ambang SKD).
+- Di detail, formasi 1 kursi diberi catatan “Rawan: 1 kursi” (kecuali sudah ada
+  callout “Tantangan utama: ambang SKD”, cukup satu).
 - Kartu menampilkan 2 jurusan pertama + “+N jurusan lain” (`jurusanRingkas`, dihitung
   server per halaman) supaya formasi kembar beda kualifikasi bisa dibedakan.
-- `sort=peluang`/`lolos` tanpa `jenis` menaruh jalur non-UMUM (disabilitas/Papua/cum
+- `sort=lolos` tanpa `jenis` menaruh jalur non-UMUM (disabilitas/Papua/cum
   laude) di belakang (tanpa teks penjelasan di daftar). Jangan mencampurnya lagi.
 - Label zona di UI: `tinggi` → “Pesaing sedikit”, `sedang` → “Pesaing cukup banyak”,
   `ketat` → “Pesaing banyak” (`zonaMeta`); ambang muncul di tooltip dan detail. Jangan
@@ -182,7 +188,7 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   `belum`.
 - Formasi 1 kursi atau rasio ≥ 1 : 100 menampilkan kisaran rasio
   (`perluRentang()`/`rasioRentang()` di `#lib/format`).
-- Tanda “Tantangan utama: ambang SKD” memakai `tantanganSkd(fill24, rasio24)`:
+- Callout detail “Tantangan utama: ambang SKD” memakai `tantanganSkd(fill24, rasio24)`:
   kursi terisi 2024 < 60% padahal pesertanya cukup.
 - Tampilkan tanggal rekap BKN (“data pelamar per …”) di tempat angka pelamar
   muncul; catatan basi bila > `HARI_REKAP_BASI` (3) hari.
@@ -234,7 +240,7 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   nasional untuk semua instansi. Jangan mengarang tautan nasional. Contoh
   dokumen resmi BKN ada di `/tentang-data#sumber`.
 - **Jurusan tidak wajib di `/formasi`.** Tanpa jurusan, halaman menampilkan
-  semua formasi secara berpaginasi (20 kartu atau 100 baris tabel per halaman)
+  semua formasi secara berpaginasi (20 kartu per halaman)
   supaya pengguna bisa menjelajah lewat instansi/jabatan. Jangan memblokir
   daftar lagi.
 - **Jangan biarkan filter mereset scroll.** Semua `goto()` dari filter memakai
@@ -278,15 +284,12 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   samakan dengan `identitas.css` bila palet berubah.
 - **Ekspor PDF jangan mengambil style animasi.** Render dari data dan sanitasi
   karakter seperti `≈`, `≤`, `–`, `—` untuk font PDF.
-- **Label `Lulusan lokal ≤35 thn`** berarti lulusan PDDikti TA 2024 usia maksimal
-  35 tahun di provinsi penempatan, bukan jumlah pelamar. Jangan hapus
-  keterangannya dari halaman perbandingan.
 - **Error page ada di `+error.svelte`.** Jangan mengembalikan halaman error
   default tanpa branding/noindex.
 - **Acuan SKD kasar.** Jabatan tanpa data 2024 memakai gabungan semua jabatan di
   instansi (atau induk 2024, mis. KLHK untuk Kehutanan; n ≥ 20), lalu gabungan
-  nasional per jenis. `skdTingkat` = `kasar-instansi`/`kasar-nasional`; UI wajib
-  memberi label “acuan kasar”.
+  nasional per jenis. `skdTingkat` = `kasar-instansi`/`kasar-nasional`; detail dan
+  bandingkan wajib memberi label “acuan kasar” (kartu tidak, demi minimalis).
 - **Alias ejaan jurusan.** Nama yang hanya beda spasi/tanda baca digabung di
   `build-explorer-data.mjs` (6 ejaan, 4.458 jurusan aktif). Slug lama ada di
   `src/lib/data/jurusan-alias.json` dan `/formasi?jurusan=<lama>` di-redirect 301.

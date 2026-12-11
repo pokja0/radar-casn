@@ -13,7 +13,7 @@ Bayesian dengan rekap pelamar BKN.
 | Rute | Isi |
 |---|---|
 | `/` | Hero, pencarian jurusan + lokasi, radar pelamar BKN, grafik ringkasan, instansi terbesar |
-| `/formasi` | Daftar hasil dengan filter, sorting (termasuk jarak), tampilan kartu/tabel, dan pagination |
+| `/formasi` | Daftar kartu dengan filter, urutan peluang lolos/kuota/jarak, dan pagination |
 | `/formasi/[id]` | Detail formasi, kualifikasi, histori, dan SKD acuan |
 | `/bandingkan` | Perbandingan 2–4 formasi side-by-side |
 | `/instansi` | Ringkasan 23 instansi + pelamar BKN terkini + histori 2021/2024 |

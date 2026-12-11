@@ -7,14 +7,9 @@
 		rasio,
 		labelJenis,
 		lokasiTanpaInstansi,
-		labelSkdTingkat,
-		perluRentang,
-		persen,
 		pesaingAngka,
-		rasioRentang,
 		rentangSkd,
-		rupiahSingkat,
-		tantanganSkd
+		rupiahSingkat
 	} from '#lib/format';
 	import type { HasilFormasi } from '#lib/types';
 
@@ -55,9 +50,6 @@
 				<Icon nama="lokasi" class="mt-0.5 size-4 shrink-0 text-brand" />
 				<span class="min-w-0 wrap-break-word">
 					{lokasiTeks}
-					{#if item.jarak != null && item.geoSumber === 'instansi'}
-						<span class="text-[12px] font-medium whitespace-nowrap text-ochre" title="Lokasi penempatan tidak terbaca, jadi urutan jarak memakai kantor pusat instansi.">· titik perkiraan</span>
-					{/if}
 				</span>
 			</p>
 		</div>
@@ -72,17 +64,8 @@
 					<a href="/tentang-data#estimasi" class="underline decoration-brand-line underline-offset-4 hover:text-brand-deep" title="Proyeksi pelamar per kursi saat pendaftaran ditutup, diperbarui dengan data pelamar BKN">Proyeksi rasio</a>
 				</dt>
 				<dd class="mt-1 text-base font-bold text-ink">{rasio(item.estRasio)}</dd>
-				{#if item.estRasio != null && item.estRasio < 0.95}
-					<dd class="text-[12px] font-medium text-ochre" title="Proyeksi pelamar lebih sedikit dari kursi. Penentunya ambang SKD, bukan jumlah pesaing.">
-						pelamar &lt; kursi
-					</dd>
-				{:else if perluRentang(item)}
-					<dd class="text-[12px] font-medium text-muted" title="Rentang 80%. Formasi 1 kursi atau rasio ekstrem sangat peka, jadi lihat kisarannya.">
-						kisaran {rasioRentang(item.estLow, item.estHigh, item.kuota).replace('1 : ', '')}
-					</dd>
-				{/if}
 				{#if item.pesaingLolos != null}
-					<dd class="text-[12px] font-medium text-muted" title="Estimasi pesaing yang lolos ambang per kursi: proyeksi pelamar × tingkat lolos 2024 ({item.tingkatLolosSumber === 'jabatan' ? 'jabatan ini' : item.tingkatLolosSumber === 'instansi' ? 'instansi' : 'acuan nasional'}).">
+					<dd class="text-[12px] font-medium text-muted" title="Estimasi pesaing yang lolos ambang SKD per kursi">
 						≈ {pesaingAngka(item.pesaingLolos)} lolos ambang
 					</dd>
 				{/if}
@@ -90,11 +73,8 @@
 			<div>
 				<dt class="font-medium text-muted" title="Rentang nilai SKD peserta yang lulus akhir 2024 pada jenis formasi ini">SKD lulus</dt>
 				<dd class="mt-1 text-base font-bold text-ink">
-					{rentangSkd(item.skdMin, item.skdMax)}{#if item.skdN != null && item.skdN < 5}<span class="ms-0.5 text-[12px] font-semibold text-ochre" title="Data tipis: hanya {item.skdN} peserta lulus akhir 2024 sebagai acuan">*</span>{/if}
+					{rentangSkd(item.skdMin, item.skdMax)}
 				</dd>
-				{#if labelSkdTingkat(item.skdTingkat)}
-					<dd class="text-[12px] font-medium text-ochre" title="Jabatan ini tidak punya data 2024; acuan diambil dari gabungan jabatan {item.skdTingkat === 'kasar-instansi' ? 'di instansi yang sama' : 'nasional'}.">acuan kasar</dd>
-				{/if}
 			</div>
 		</dl>
 	</div>
@@ -102,22 +82,6 @@
 	<div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3">
 		<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
 			<ZoneBadge zona={item.zona} />
-			{#if item.kuota === 1 && item.zona !== 'belum'}
-				<span
-					class="inline-flex items-center rounded-control border border-line bg-surface-2 px-2 py-0.5 text-[12px] font-semibold text-ink"
-					title="Cuma 1 kursi: selisih satu-dua pelamar kuat saja sudah menentukan, jadi “pesaing sedikit” pun tetap rawan."
-				>
-					Rawan: 1 kursi
-				</span>
-			{/if}
-			{#if tantanganSkd(item.fill24, item.rasio24)}
-				<span
-					class="inline-flex items-center rounded-control border border-ochre-line bg-ochre-soft px-2 py-0.5 text-[12px] font-semibold text-ochre"
-					title="Tahun 2024 jabatan ini secara nasional hanya {persen(item.fill24)} kursi terisi: banyak pelamar gagal ambang batas SKD."
-				>
-					Tantangan utama: ambang SKD
-				</span>
-			{/if}
 			{#if item.jenis !== 'UMUM'}
 				<span class="text-sm font-medium text-muted">{labelJenis(item.jenis)}</span>
 			{/if}

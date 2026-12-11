@@ -7,15 +7,10 @@
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		angka,
-		dasarData,
 		labelJenis,
 		lokasiTanpaInstansi,
-		persen,
 		pesaingAngka,
-		estimasi,
 		rasio,
-		rasioAngka,
-		rentangEstimasi,
 		rentangSkd,
 		rupiahRentang
 	} from '#lib/format';
@@ -26,7 +21,6 @@
 
 	type Item = PageData['items'][number];
 
-	const tandaDataKosong = '—';
 	// Sama dengan token "Pagi Cerah" di src/lib/identitas.css (jsPDF butuh hex).
 	const warnaPdf = {
 		latar: '#FFF6E0',
@@ -253,17 +247,6 @@
 		arah?: 'tinggi' | 'rendah';
 	}
 
-	function ringkasKampus(teks: string | undefined): string {
-		if (!teks) return tandaDataKosong;
-		return teks.length > 70 ? `${teks.slice(0, 69)}…` : teks;
-	}
-
-	function skenarioRasio(item: Item): string {
-		const q = item.formasi.kuota;
-		if (item.formasi.estLow == null || item.formasi.estHigh == null || q <= 0) return '';
-		return `80%: ${rasioAngka(item.formasi.estLow / q)}–${rasioAngka(item.formasi.estHigh / q)} / kursi`;
-	}
-
 	function usiaMaks(usia: string): number | null {
 		const angka = [...usia.matchAll(/\d+/g)].map((m) => Number(m[0]));
 		return angka.length > 0 ? Math.max(...angka) : null;
@@ -280,20 +263,12 @@
 					: item.formasi.provinsi;
 		} },
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota), skor: (item) => item.formasi.kuota, arah: 'tinggi' },
-		{ label: 'Proyeksi rasio', nilai: (item) => rasio(item.formasi.estRasio), rincian: skenarioRasio, skor: (item) => item.formasi.estRasio, arah: 'rendah' },
-		{ label: 'Pesaing lolos ambang/kursi', nilai: (item) => (item.formasi.pesaingLolos == null ? '—' : `≈ ${pesaingAngka(item.formasi.pesaingLolos)}`), rincian: () => 'estimasi: pelamar × tingkat lolos 2024', skor: (item) => item.formasi.pesaingLolos ?? null, arah: 'rendah' },
-		{ label: 'Proyeksi pelamar', nilai: (item) => estimasi(item.formasi.estBase), rincian: (item) => `80%: ${rentangEstimasi(item.formasi.estLow, item.formasi.estHigh)}`, skor: (item) => item.formasi.estBase, arah: 'rendah' },
-		{ label: 'Dasar data histori', nilai: (item) => dasarData(item.formasi.keyakinan) },
-		{ label: 'Lulusan lokal ≤35 thn', nilai: (item) => angka(item.detail.suplaiLokal) },
-		{ label: 'Kampus utama daerah', nilai: (item) => ringkasKampus(item.detail.kampusUtama) },
-		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax), skor: (item) => item.formasi.skdMin, arah: 'rendah' },
-		{ label: 'Median SKD 2024', nilai: (item) => angka(item.formasi.skdMed), skor: (item) => item.formasi.skdMed, arah: 'rendah' },
+		{ label: 'Proyeksi rasio', nilai: (item) => rasio(item.formasi.estRasio), skor: (item) => item.formasi.estRasio, arah: 'rendah' },
+		{ label: 'Pesaing lolos ambang/kursi', nilai: (item) => (item.formasi.pesaingLolos == null ? '—' : `≈ ${pesaingAngka(item.formasi.pesaingLolos)}`), skor: (item) => item.formasi.pesaingLolos ?? null, arah: 'rendah' },
+		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax), rincian: (item) => (item.formasi.skdTingkat?.startsWith('kasar') ? 'acuan kasar' : ''), skor: (item) => item.formasi.skdMin, arah: 'rendah' },
 		{ label: 'Gaji', nilai: (item) => rupiahRentang(item.formasi.gajiMin, item.formasi.gajiMax), skor: (item) => item.formasi.gajiMax, arah: 'tinggi' },
 		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—', skor: (item) => usiaMaks(item.formasi.usia), arah: 'tinggi' },
-		{ label: 'Provinsi', nilai: (item) => (item.formasi.provinsi === 'NASIONAL' ? 'Nasional' : item.formasi.provinsi) },
-		{ label: 'Jenis', nilai: (item) => labelJenis(item.formasi.jenis) },
-		{ label: 'Acuan SKD', nilai: (item) => ({ instansi: 'Instansi', nasional: 'Nasional', 'kasar-instansi': 'Acuan kasar (instansi)', 'kasar-nasional': 'Acuan kasar (nasional)' } as Record<string, string>)[item.formasi.skdTingkat ?? ''] ?? '—' },
-		{ label: 'Kursi terisi 2024', nilai: (item) => persen(item.instansi?.fill24), skor: (item) => item.instansi?.fill24 ?? null, arah: 'rendah' }
+		{ label: 'Jenis', nilai: (item) => labelJenis(item.formasi.jenis) }
 	];
 
 	function skorBaris(row: Baris, item: Item): number | null {
@@ -466,7 +441,6 @@
 							<th
 								scope="row"
 								class="comparison-label-cell border-b border-line bg-paper p-3 text-sm leading-snug font-semibold text-ink group-last:border-b-0 sm:p-4"
-								title={row.label === 'Lulusan lokal ≤35 thn' ? 'Jumlah lulusan PDDikti TA 2024 berusia maksimal 35 tahun di provinsi penempatan, dari prodi yang diterima formasi. Bukan jumlah pelamar.' : undefined}
 							>
 								{row.label}
 							</th>
@@ -476,7 +450,7 @@
 									class="border-b border-l border-line p-3 text-sm leading-relaxed text-ink tabular-nums [overflow-wrap:break-word] group-last:border-b-0 sm:p-4 {disorot ? 'bg-field font-semibold' : ''}"
 								>
 									{row.nilai(item)}
-									{#if row.rincian}
+									{#if row.rincian?.(item)}
 										<span class="mt-0.5 block text-[12px] leading-relaxed font-normal text-muted">{row.rincian(item)}</span>
 									{/if}
 									{#if disorot}<span class="sr-only"> (nilai paling menguntungkan)</span>{/if}
@@ -488,20 +462,10 @@
 			</table>
 		</div>
 
-		<div class="mt-6 grid gap-x-8 gap-y-4 border-t border-line pt-5 text-sm leading-relaxed text-muted md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-			<p>
-				<strong class="text-ink">Lulusan lokal ≤35 thn</strong> adalah jumlah lulusan PDDikti TA 2024
-				yang berusia maksimal 35 tahun di provinsi penempatan, dari program studi yang diterima
-				formasi. Ini <strong class="text-ink">bukan jumlah pelamar</strong> atau kuota.
-			</p>
-			<p>
-				Jarak tidak ditampilkan karena koordinat fasilitas spesifik belum tersedia. Proyeksi rasio
-				dan pelamar memadukan histori dengan rekap pelamar BKN, bukan angka resmi. Tanda “{tandaDataKosong}” pada SKD berarti belum ada
-				acuan 2024 yang cocok, bukan nilai nol. Rasio dan estimasi pendaftar dibulatkan
-				ke angka ramah baca.
-				<a href="/tentang-data" class="font-semibold text-brand-deep underline underline-offset-2">Baca metodologi</a>
-			</p>
-		</div>
+		<p class="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-muted">
+			Proyeksi dan pesaing lolos adalah estimasi, bukan angka resmi BKN.
+			<a href="/tentang-data" class="font-semibold text-brand-deep underline underline-offset-2">Cara hitung</a>
+		</p>
 	{/if}
 </div>
 

@@ -3,7 +3,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import { motionStagger } from '#lib/motion';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { HARI_REKAP_BASI, angka, angka1, estimasi, persen, rasio, rentangEstimasi, rupiahSingkat, waktuWib } from '#lib/format';
+	import { HARI_REKAP_BASI, angka, angka1, rasio, rupiahSingkat, waktuWib } from '#lib/format';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -11,7 +11,7 @@
 
 <Seo
 	title="Info instansi CPNS 2026 — Radar CASN"
-	description={`Kuota, formasi, rasio, dan kursi terisi ${data.instansi.length} instansi CPNS 2026, plus estimasi pendaftar.`}
+	description={`Kursi, formasi, pelamar, dan perkiraan pesaing ${data.instansi.length} instansi CPNS 2026.`}
 	path="/instansi"
 />
 
@@ -27,10 +27,7 @@
 			<div class="min-w-0">
 				<h1 class="page-title font-heading font-black sm:text-5xl">Kenalan sama instansinya</h1>
 				<p class="page-intro mt-3 max-w-[55ch]">
-					Bandingin kuota 2026 sama histori 2021/2024 biar kelihatan polanya.
-					{#if data.bayes}
-						Sekarang juga ada jumlah pelamar nyata dari BKN per {waktuWib(data.bayes.rilisTerakhir)}.
-					{/if}
+					Kursi, pelamar saat ini, dan perkiraan pesaing tiap instansi.
 				</p>
 			</div>
 			<dl class="grid grid-cols-3 divide-x divide-line rounded-control border border-line bg-cream">
@@ -69,23 +66,14 @@
 
 	<div class="divide-y divide-line border-y border-line" use:motionStagger={{ amount: 0.02 }}>
 		{#each data.instansi as inst (inst.slug)}
-			<article data-motion-item class="grid grid-cols-2 gap-x-4 gap-y-4 py-5 sm:gap-x-6 sm:py-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,0.92fr)_minmax(9.5rem,0.76fr)] lg:gap-x-7">
+			<article data-motion-item class="grid grid-cols-2 gap-x-4 gap-y-4 py-5 sm:gap-x-6 sm:py-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(9.5rem,0.76fr)] lg:gap-x-7">
 				<div class="col-span-full min-w-0 lg:col-span-1">
 					<a href="/formasi?instansi={inst.slug}" class="inline-block rounded-xs underline-offset-4 hover:text-brand-deep hover:underline">
 						<h2 class="text-lg leading-snug font-bold sm:text-xl">{inst.nama}</h2>
 					</a>
 					<div class="mt-2 flex flex-wrap items-center gap-2">
 						<ZoneBadge zona={inst.zona} ringkas />
-						<span class="text-[13px] font-medium text-muted">{inst.tren.teks}</span>
 					</div>
-					{#if inst.historiWarisan}
-						<p class="mt-1.5 text-[12px] leading-relaxed text-ochre">Histori 2024 adalah data {inst.historiWarisan} sebelum dipecah.</p>
-					{/if}
-					{#if inst.rekapTipis && inst.pelamarKini != null}
-						<p class="mt-1.5 text-[12px] leading-relaxed text-ochre">
-							Data rekap tipis: baru muncul di {inst.nRilis} rilis BKN{#if inst.bukaTelat} (formasi tayang belakangan){/if}, proyeksi masih banyak bersandar pada model histori.
-						</p>
-					{/if}
 				</div>
 
 				<dl class="min-w-0 space-y-2 text-sm tabular-nums">
@@ -104,27 +92,8 @@
 						</dd>
 					</div>
 					<div class="flex items-baseline justify-between gap-2">
-						<dt class="text-muted">Proyeksi saat tutup</dt>
-						<dd class="font-semibold whitespace-nowrap" title="Kemungkinan besar (80%) {rentangEstimasi(inst.estLow, inst.estHigh)}">{estimasi(inst.estBase)}</dd>
-					</div>
-					<div class="flex items-baseline justify-between gap-2">
 						<dt class="text-muted">Proyeksi rasio</dt>
 						<dd class="font-semibold whitespace-nowrap">{rasio(inst.estRasio)}</dd>
-					</div>
-				</dl>
-
-				<dl class="min-w-0 space-y-2 border-l border-line pl-4 text-sm tabular-nums sm:pl-5 lg:pl-6">
-					<div class="flex items-baseline justify-between gap-2">
-						<dt class="text-muted">Kuota 2024</dt>
-						<dd class="font-semibold whitespace-nowrap">{angka(inst.kuota24)}</dd>
-					</div>
-					<div class="flex items-baseline justify-between gap-2">
-						<dt class="text-muted">Kursi terisi 2024</dt>
-						<dd class="font-semibold whitespace-nowrap">{persen(inst.fill24)}</dd>
-					</div>
-					<div class="flex items-baseline justify-between gap-2">
-						<dt class="text-muted" title="Peserta SKD per kursi">Rasio 2024</dt>
-						<dd class="font-semibold whitespace-nowrap">{rasio(inst.rasio24)}</dd>
 					</div>
 				</dl>
 
@@ -142,15 +111,11 @@
 	</div>
 
 	<p class="mt-5 max-w-[65ch] text-sm leading-relaxed text-muted">
-		Formasi per {data.generatedAt}.
-		{#if data.bayes}
-			Pelamar saat ini dari rekap BKN {waktuWib(data.bayes.rilisTerakhir)} (orang yang sudah memilih formasi, termasuk yang belum submit).
-			{#if data.rekapHari != null && data.rekapHari > HARI_REKAP_BASI}
-				<strong class="text-ochre">Rekap itu sudah {data.rekapHari} hari lalu, jadi pelamar sebenarnya kemungkinan sudah lebih banyak.</strong>
-			{/if}
+		{#if data.bayes}Pelamar saat ini dari rekap BKN {waktuWib(data.bayes.rilisTerakhir)}.{/if}
+		{#if data.rekapHari != null && data.rekapHari > HARI_REKAP_BASI}
+			<span class="text-ochre">Rekap sudah {data.rekapHari} hari lalu; pelamar sebenarnya kemungkinan lebih banyak.</span>
 		{/if}
-		<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline underline-offset-2">Proyeksi</a>
-		menggabungkan histori dan data pelamar nyata, bukan angka resmi BKN. Angka dibulatkan supaya ramah baca.
-		Rasio 2024 dihitung dari peserta SKD, jadi lebih kecil dari rasio pelamar.
+		Proyeksi adalah estimasi, bukan angka resmi BKN.
+		<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline underline-offset-2">Cara hitung</a>
 	</p>
 </div>

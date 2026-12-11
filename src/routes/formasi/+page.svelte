@@ -5,25 +5,16 @@
 	import { tanpaPenyempit } from '#lib/types';
 	import { motionPress, motionReveal, motionStagger } from '#lib/motion';
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
-	import CompareToggle from '#lib/components/CompareToggle.svelte';
-	import FilterPanel from '#lib/components/FilterPanel.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import MultiSelect from '#lib/components/MultiSelect.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
 	import FormasiCard from '#lib/components/FormasiCard.svelte';
-	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		angka,
 		labelJenis,
 		lokasiTanpaInstansi,
 		HARI_REKAP_BASI,
-		perluRentang,
-		pesaingAngka,
-		rasioRentang,
-		rentangSkd,
-		rasio,
-		rupiahSingkat,
 		waktuWib
 	} from '#lib/format';
 	import type { PageData } from './$types';
@@ -63,9 +54,7 @@
 				data.q.instansi?.length ||
 				data.q.jabatan?.length ||
 				data.q.provinsi ||
-				data.q.jenis ||
-				data.q.jenjang ||
-				data.q.rumpun
+				data.q.jenis
 		)
 	);
 
@@ -123,14 +112,6 @@
 		);
 	}
 
-	function resetFilter() {
-		const params = new URLSearchParams(page.url.search);
-		for (const key of ['provinsi', 'jenis', 'instansi', 'jabatan', 'jenjang', 'rumpun', 'page']) {
-			params.delete(key);
-		}
-		terapkan(params);
-	}
-
 	function resetSemua() {
 		const params = new URLSearchParams(page.url.search);
 		for (const key of [
@@ -143,8 +124,6 @@
 			'jenis',
 			'instansi',
 			'jabatan',
-			'jenjang',
-			'rumpun',
 			'page'
 		]) {
 			params.delete(key);
@@ -179,15 +158,6 @@
 		terapkanCari();
 	}
 
-	function lompatHalaman(event: SubmitEvent) {
-		event.preventDefault();
-		const form = event.currentTarget as HTMLFormElement;
-		const field = form.elements.namedItem('ke') as HTMLInputElement | null;
-		const nomor = Number(field?.value);
-		if (!Number.isFinite(nomor)) return;
-		halaman(Math.min(Math.max(1, Math.trunc(nomor)), data.hasil.totalPages));
-	}
-
 	function halaman(n: number) {
 		atur('page', String(n));
 		if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' });
@@ -207,28 +177,10 @@
 		return hasil;
 	}
 
-	function urlTampilan(mode: 'kartu' | 'tabel'): string {
-		const params = new URLSearchParams(page.url.search);
-		if (mode === 'tabel') params.set('tampilan', 'tabel');
-		else params.delete('tampilan');
-		params.delete('page');
-		const qs = params.toString();
-		return `/formasi${qs ? `?${qs}` : ''}`;
-	}
-
-	function hrefDetail(id: number): string {
-		return `/formasi/${id}${data.detailQuery ? `?${data.detailQuery}` : ''}`;
-	}
-
-	function lokasiTabel(lokasi: string, instansi: string, provinsi: string): string {
-		const bagian = lokasiTanpaInstansi(lokasi, instansi);
-		if (bagian.length > 0) return bagian.join(', ');
-		return provinsi === 'NASIONAL' ? 'Penempatan nasional' : provinsi;
-	}
 </script>
 
 <Seo
-	title={`${data.tampilan === 'tabel' ? 'Tabel' : 'Cari'} formasi CPNS 2026 — Radar CASN`}
+	title="Cari formasi CPNS 2026 — Radar CASN"
 	description={`Jelajahi ${angka(data.hasil.total)} formasi CPNS 2026. Filter instansi, jabatan, jurusan, dan lokasi; lihat estimasi persaingan dan SKD 2024.`}
 />
 
@@ -243,39 +195,14 @@
 		<div class="min-w-0">
 			<h1 class="page-title">Cari formasi yang pas</h1>
 			<p class="page-intro mt-2 max-w-[65ch]">
-				{#if data.tampilan === 'tabel'}
-					Tabel {angka(data.hasil.total)} formasi, dengan {data.hasil.pageSize} baris per halaman.
-				{:else if data.jurusanTerpilih}
+				{#if data.jurusanTerpilih}
 					{angka(data.hasil.total)} formasi buat jurusan <strong class="text-ink">{data.jurusanTerpilih.n}</strong>.
 				{:else}
 					{angka(data.hasil.total)} formasi.
-					{#if !(data.q.instansi?.length ?? 0) && !(data.q.jabatan?.length ?? 0)}
-						Pilih jurusan, instansi, atau jabatan buat mempersempit hasil.
-					{/if}
 				{/if}
 			</p>
 		</div>
 		<div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-			<div class="inline-flex min-h-11 rounded-control border border-line bg-surface p-0.5" role="group" aria-label="Tampilan hasil">
-				<a
-					href={urlTampilan('kartu')}
-					aria-current={data.tampilan === 'kartu' ? 'page' : undefined}
-					class="inline-flex items-center rounded-md px-2.5 text-sm sm:px-3 font-semibold transition-colors {data.tampilan === 'kartu'
-						? 'bg-brand-soft text-brand-deep'
-						: 'text-muted hover:bg-paper hover:text-ink'}"
-				>
-					Kartu
-				</a>
-				<a
-					href={urlTampilan('tabel')}
-					aria-current={data.tampilan === 'tabel' ? 'page' : undefined}
-					class="inline-flex items-center rounded-md px-2.5 text-sm sm:px-3 font-semibold transition-colors {data.tampilan === 'tabel'
-						? 'bg-brand-soft text-brand-deep'
-						: 'text-muted hover:bg-paper hover:text-ink'}"
-				>
-					Tabel
-				</a>
-			</div>
 			<label for="sort" class="sr-only">Urutkan</label>
 			<select
 				id="sort"
@@ -284,10 +211,8 @@
 				onchange={(event) => atur('sort', event.currentTarget.value)}
 			>
 				<option value="lolos">Peluang lolos tertinggi</option>
-				<option value="peluang">Pesaing paling sedikit</option>
-				<option value="jarak">Jarak terdekat</option>
 				<option value="kuota">Kuota terbesar</option>
-				<option value="skd">SKD terendah</option>
+				<option value="jarak">Jarak terdekat</option>
 			</select>
 			<ShareButton
 				title="Formasi CPNS 2026 — Radar CASN"
@@ -298,7 +223,7 @@
 	</header>
 
 	<section class="mt-5 rounded-card border border-line bg-cream p-3 sm:p-5" aria-label="Jurusan, lokasi, instansi, dan jabatan">
-		<div class="grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-4 xl:grid-cols-4">
+		<div class="grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-4 xl:grid-cols-3">
 			<div class="col-span-2 min-w-0 sm:col-span-1">
 				<label for="cari-jurusan" class="field-label flex min-h-8 items-center">Jurusan kamu</label>
 				<Autocomplete
@@ -365,24 +290,35 @@
 					onchange={(values) => aturBanyak('jabatan', values)}
 				/>
 			</div>
-		</div>
-
-		{#if data.jurusanTerpilih || data.wilayahTerpilih}
-			<div class="mt-3 flex flex-wrap gap-1.5">
-				{#if data.jurusanTerpilih}
-					<span class="chip chip-active max-w-full wrap-anywhere">
-						{data.jurusanTerpilih.n}
-						<button type="button" onclick={() => atur('jurusan', null)} aria-label="Hapus jurusan" class="text-muted hover:text-ink">×</button>
-					</span>
-				{/if}
-				{#if data.wilayahTerpilih}
-					<span class="chip chip-active max-w-full wrap-anywhere">
-						{data.wilayahTerpilih.n}
-						<button type="button" onclick={() => aturWilayah(null)} aria-label="Hapus lokasi" class="text-muted hover:text-ink">×</button>
-					</span>
-				{/if}
+			<div class="min-w-0">
+				<label for="filter-provinsi" class="field-label flex min-h-8 items-center">Provinsi</label>
+				<select
+					id="filter-provinsi"
+					class="select-field appearance-auto text-sm"
+					value={data.q.provinsi ?? ''}
+					onchange={(event) => atur('provinsi', event.currentTarget.value)}
+				>
+					<option value="">Semua provinsi</option>
+					{#each data.options.provinsi as provinsi (provinsi)}
+						<option value={provinsi}>{provinsi === 'NASIONAL' ? 'Nasional (kantor pusat)' : provinsi}</option>
+					{/each}
+				</select>
 			</div>
-		{/if}
+			<div class="min-w-0">
+				<label for="filter-jenis" class="field-label flex min-h-8 items-center">Jenis formasi</label>
+				<select
+					id="filter-jenis"
+					class="select-field appearance-auto text-sm"
+					value={data.q.jenis ?? ''}
+					onchange={(event) => atur('jenis', event.currentTarget.value)}
+				>
+					<option value="">Semua jenis</option>
+					{#each data.options.jenis as jenis (jenis)}
+						<option value={jenis}>{labelJenis(jenis)}</option>
+					{/each}
+				</select>
+			</div>
+		</div>
 	</section>
 
 	{#if butuhLokasi}
@@ -422,23 +358,7 @@
 		</div>
 	{/if}
 
-	<div class="mt-6 grid min-w-0 gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-8">
-		<aside class="hidden rounded-card bg-surface-2 p-4 lg:sticky lg:top-20 lg:block">
-			<FilterPanel idPrefix="desktop" options={data.options} q={data.q} onchange={atur} onreset={resetFilter} />
-		</aside>
-
-		<div class="min-w-0">
-			<details class="mb-4 rounded-card bg-surface-2 p-3 lg:hidden">
-				<summary class="cursor-pointer rounded-sm px-1 py-1 text-base font-bold">
-					<span class="inline-flex items-center gap-2 align-middle">
-						<Icon nama="filter" class="size-4 shrink-0 text-brand-deep" />
-						Filter tambahan
-					</span>
-				</summary>
-				<div class="mt-3 border-t border-line pt-3">
-					<FilterPanel idPrefix="mobile" options={data.options} q={data.q} onchange={atur} onreset={resetFilter} />
-				</div>
-			</details>
+	<div class="mt-6 min-w-0">
 
 			<h2 class="mb-3 text-xl font-extrabold leading-snug">Hasil formasi</h2>
 			<div class="grid gap-2 sm:flex sm:flex-wrap sm:items-center">
@@ -505,11 +425,6 @@
 						</button>
 					{/if}
 				</p>
-				{#if data.hasil.asal}
-					<p>Urutan jarak memakai titik kantor pemerintah/ibu kota</p>
-				{:else}
-					<p>Pilih lokasi buat mengaktifkan urutan jarak</p>
-				{/if}
 			</div>
 
 			<p class="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-muted">
@@ -532,90 +447,6 @@
 					<a href="/formasi" class="btn-secondary mt-4 text-sm">Ulangi dari awal</a>
 				</div>
 			{:else}
-				{#if data.tampilan === 'tabel'}
-					<div class="card-base mt-4 overflow-clip" use:motionReveal={{ y: 6, duration: 0.22 }}>
-						<p class="flex items-center gap-2 border-b border-line bg-surface-2 px-3 py-2 text-[12px] text-muted xl:hidden">
-							<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-								<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
-							</svg>
-							Geser tabel ke samping buat lihat kuota, SKD, dan gaji.
-						</p>
-						<!-- svelte-ignore a11y_no_noninteractive_tabindex (Area gulir tabel dapat difokuskan dengan keyboard.) -->
-						<div class="overflow-x-auto focus-visible:outline-offset-[-2px]" role="region" aria-label="Tabel hasil formasi" tabindex="0">
-							<table class="w-full min-w-[820px] border-separate border-spacing-0 text-left text-sm tabular-nums">
-								<caption class="sr-only">
-									Tabel formasi CPNS 2026, {data.hasil.pageSize} baris per halaman
-								</caption>
-								<thead class="bg-surface-2 text-sm text-muted">
-										<tr>
-											<th scope="col" class="sticky left-0 z-20 w-44 border-r border-line bg-surface-2 px-3 py-2.5 font-semibold sm:w-64">Formasi</th>
-											<th scope="col" class="px-3 py-2.5 font-semibold">Jenis</th>
-											<th scope="col" class="px-3 py-2.5 text-right font-semibold">Kuota</th>
-											<th scope="col" class="px-3 py-2.5 text-right font-semibold">
-													<a href="/tentang-data#estimasi" class="whitespace-nowrap underline decoration-brand-line underline-offset-4 hover:decoration-current">Proyeksi rasio</a>
-												</th>
-											<th scope="col" class="px-3 py-2.5 text-right font-semibold">SKD lulus</th>
-											<th scope="col" class="px-3 py-2.5 text-right font-semibold">Gaji</th>
-											<th scope="col" class="px-3 py-2.5 font-semibold">Zona</th>
-										</tr>
-								</thead>
-								<tbody>
-									{#each data.hasil.items as item (item.id)}
-											<tr class="group align-top even:bg-paper hover:bg-surface-2">
-												<th
-													scope="row"
-													class="sticky left-0 z-10 border-r border-line bg-surface px-3 py-3 text-left font-normal group-even:bg-paper group-hover:bg-surface-2"
-												>
-													<a
-														href={hrefDetail(item.id)}
-														class="block wrap-break-word font-bold leading-snug text-ink underline-offset-4 hover:text-brand-deep hover:underline"
-													>
-														{item.jabatan}
-													</a>
-													<span class="mt-1 block wrap-break-word text-[12px] font-semibold text-muted">
-														{item.instansi}
-													</span>
-													<span class="mt-0.5 block wrap-break-word text-[12px] text-muted">
-														{lokasiTabel(item.lokasi, item.instansi, item.provinsi)}
-													</span>
-													<div class="mt-2">
-														<CompareToggle id={item.id} />
-													</div>
-												</th>
-												<td class="px-3 py-3 text-[13px] text-muted">{labelJenis(item.jenis)}</td>
-												<td class="px-3 py-3 text-right font-semibold">{angka(item.kuota)}</td>
-												<td class="px-3 py-3 whitespace-nowrap text-right">
-													{rasio(item.estRasio)}
-													{#if item.pesaingLolos != null}
-														<span class="block text-[12px] text-muted" title="Estimasi pesaing yang lolos ambang per kursi">≈ {pesaingAngka(item.pesaingLolos)} lolos ambang</span>
-													{/if}
-													{#if perluRentang(item)}
-														<span class="block text-[12px] text-muted" title="Rentang 80%: formasi 1 kursi/rasio ekstrem, angka tunggal kurang bisa dipegang">kisaran {rasioRentang(item.estLow, item.estHigh, item.kuota).replace('1 : ', '')}</span>
-													{/if}
-												</td>
-												<td class="px-3 py-3 whitespace-nowrap text-right">
-													{rentangSkd(item.skdMin, item.skdMax)}
-												</td>
-												<td class="px-3 py-3 whitespace-nowrap text-right">
-													{#if item.gajiMin == null && item.gajiMax == null}
-														Belum tersedia
-													{:else}
-														{rupiahSingkat(item.gajiMin)} hingga {rupiahSingkat(item.gajiMax)}
-													{/if}
-												</td>
-												<td class="px-3 py-3">
-													<ZoneBadge zona={item.zona} ringkas />
-												</td>
-											</tr>
-									{/each}
-								</tbody>
-							</table>
-						</div>
-						<p class="border-t border-line bg-surface-2 px-3 py-2 text-[12px] leading-relaxed text-muted">
-							Klik nama jabatan buat buka detail. Tiap halaman memuat {data.hasil.pageSize} baris.
-						</p>
-					</div>
-				{:else}
 					{#key `${data.queryString}|${data.hasil.page}`}
 						<div
 							class="mt-4 space-y-3 pb-4"
@@ -628,7 +459,6 @@
 							{/each}
 						</div>
 					{/key}
-				{/if}
 
 				{#if data.hasil.totalPages > 1}
 					<nav class="mt-4 border-t border-line pt-4" aria-label="Navigasi halaman">
@@ -673,29 +503,9 @@
 								{/if}
 							{/each}
 							</div>
-							<form onsubmit={lompatHalaman} class="flex items-center gap-1.5">
-								<label for="ke-halaman" class="text-[12px] text-muted">Ke</label>
-								<input
-									id="ke-halaman"
-									name="ke"
-									type="number"
-									min="1"
-									max={data.hasil.totalPages}
-									value={data.hasil.page}
-									inputmode="numeric"
-									class="h-10 w-16 rounded-control border border-field-line bg-surface px-2 text-center text-sm text-ink focus:border-brand-strong"
-								/>
-								<button
-									type="submit"
-									class="inline-flex min-h-10 items-center whitespace-nowrap rounded-control border border-line bg-surface px-2.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand-line hover:bg-brand-soft"
-								>
-									Buka
-								</button>
-							</form>
 						</div>
 					</nav>
 				{/if}
 			{/if}
-		</div>
 	</div>
 </div>

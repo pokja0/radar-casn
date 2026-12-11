@@ -158,11 +158,11 @@ export interface Instansi {
 	dibatasiLantai?: boolean;
 }
 
-export type SortKey = 'lolos' | 'peluang' | 'jarak' | 'kuota' | 'skd';
+export type SortKey = 'lolos' | 'jarak' | 'kuota';
 
 /** Benar bila pengguna belum menyempitkan daftar (tanpa jurusan/instansi/jabatan/cari/dll). */
 export const tanpaPenyempit = (q: QueryFormasi): boolean =>
-	!q.jurusan && !q.cari && !q.jenjang && !q.rumpun && !q.provinsi &&
+	!q.jurusan && !q.cari && !q.provinsi &&
 	!q.instansi?.length && !q.jabatan?.length;
 
 export interface QueryFormasi {
@@ -171,8 +171,6 @@ export interface QueryFormasi {
 	wilayah?: string;
 	lat?: number;
 	lon?: number;
-	jenjang?: string;
-	rumpun?: string;
 	jabatan?: string[];
 	provinsi?: string;
 	jenis?: string;

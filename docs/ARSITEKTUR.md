@@ -112,11 +112,10 @@ terpisah dari SvelteKit.
 
 | Berkas | Peran |
 |---|---|
-| `src/routes/formasi/+page.server.ts` | Parse query, panggil `cariFormasi`, kirim hasil + opsi filter; pilih 20 kartu atau 100 baris tabel |
-| `src/routes/formasi/+page.svelte` | Layout hasil, sort, filter, pagination bernomor, reset filter, toggle kartu/tabel, share |
+| `src/routes/formasi/+page.server.ts` | Parse query, panggil `cariFormasi`, kirim hasil + opsi filter; 20 kartu per halaman |
+| `src/routes/formasi/+page.svelte` | Layout hasil, sort, filter (jurusan, lokasi, instansi, jabatan, provinsi, jenis), pagination bernomor, reset filter, share |
 | `src/lib/components/Autocomplete.svelte` | Fuse.js client-side untuk 4.464 jurusan / 514 wilayah |
 | `src/lib/components/MultiSelect.svelte` | Instansi/jabatan multi-pilih, maksimal 4; panel lazy, pilihan lokal, debounce 180 ms |
-| `src/lib/components/FilterPanel.svelte` | Select provinsi, jenis, jenjang, rumpun |
 | `src/lib/components/Seo.svelte` | Title, description, OG/Twitter, dan gambar preview per halaman |
 | `src/lib/components/LoadingBar.svelte` | Bar progres tipis saat navigasi SvelteKit |
 | `src/lib/components/ShareButton.svelte` | Web Share API + fallback salin tautan; tombol ada di formasi, detail, bandingkan, footer |
@@ -135,31 +134,30 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 | `cari` | `statistisi`, `rsud kerinci` | Pencarian teks instansi, jabatan, lokasi, titik geolokasi, dan provinsi; semua kata harus cocok. Singkatan `rsud`/`rsup`/`rs`/`kab.` ikut dikenali |
 | `wilayah` | `35.78` | Kode kota/kabupaten; sumber jarak |
 | `lat`, `lon` | `-7.28`, `112.66` | Lokasi perangkat (mengalahkan `wilayah`) |
-| `jenjang` | `D-III` | Formasi yang menerima minimal satu jurusan jenjang ini |
-| `rumpun` | `Ekonomi, Akuntansi & Manajemen` | Filter rumpun |
 | `provinsi` | `JAWA TIMUR` | Provinsi penempatan efektif (ikut kab/kota hasil geolokasi; `NASIONAL` hanya bila lokasi tidak terbaca) |
-| `jenis` | `UMUM` | Jenis formasi. Tanpa `jenis`, `sort=peluang`/`lolos` menaruh jalur non-UMUM di belakang |
+| `jenis` | `UMUM` | Jenis formasi. Tanpa `jenis`, `sort=lolos` menaruh jalur non-UMUM di belakang |
 | `instansi` | `kementerian-keuangan` (boleh diulang) | Slug instansi; maksimal 4 |
 | `jabatan` | `Statistisi Ahli Pertama` (boleh diulang) | Nama jabatan; maksimal 4; opsi mengikuti instansi/jurusan |
-| `sort` | `lolos\|peluang\|jarak\|kuota\|skd` | Urutan hasil. `lolos` (default bila ada jurusan) = estimasi pesaing lolos ambang per kursi; `peluang` = rasio pelamar per kursi |
-| `tampilan` | `tabel` | Mode tabel 100 baris; tanpa ini kartu 20 per halaman |
-| `page` | `2` | Halaman (20 kartu atau 100 baris tabel) |
+| `sort` | `lolos\|jarak\|kuota` | Urutan hasil. `lolos` (default bila ada jurusan) = estimasi pesaing lolos ambang per kursi |
+| `page` | `2` | Halaman (20 kartu) |
+
+Param lama `jenjang`, `rumpun`, `usia`, `str`, `tampilan`, serta `sort=peluang|skd`
+dihapus demi UI minimalis dan diabaikan tanpa error.
 
 ### Alur server
 
 1. `load` mem-parse query dan memvalidasi nilai.
 2. `cariFormasi` mengambil daftar id formasi dari `jurusan-map.json`; bila
-   `jurusan` kosong, dipakai seluruh formasi. Ukuran halaman 20 untuk kartu dan
-   100 untuk `tampilan=tabel`.
-3. Setiap id di-join ke baris `formasi.json`, lalu difilter jenjang/rumpun
-   (indeks balik `formasi → jurusan`), provinsi, jenis, dan instansi
+   `jurusan` kosong, dipakai seluruh formasi. Ukuran halaman 20.
+3. Setiap id di-join ke baris `formasi.json`, lalu difilter provinsi, jenis,
+   instansi, jabatan, dan `cari`
    (logika yang sama dipakai `getOpsiCascading()`).
 4. Jarak dihitung dengan Haversine bila ada `wilayah`/`lat`/`lon`.
 5. Facet provinsi/jenis dihitung dari hasil terfilter untuk ditampilkan.
-6. Sort: `estRasio` (proyeksi Bayesian) naik, `jarak` naik, `kuota` turun, atau
-   `skdMin` naik; nilai kosong selalu di akhir. Tie-break kuota terbesar lalu
-   nama jabatan. Untuk `peluang` tanpa `jenis`, formasi UMUM selalu di depan
-   jalur khusus (disabilitas/Papua/cum laude).
+6. Sort: `pesaingLolos` naik, `jarak` naik, atau `kuota` turun; nilai kosong
+   selalu di akhir. Tie-break kuota terbesar lalu nama jabatan. Untuk `lolos`
+   tanpa `jenis`, formasi UMUM selalu di depan jalur khusus
+   (disabilitas/Papua/cum laude).
 7. Potong sesuai ukuran halaman, kirim ke halaman. Tidak ada dataset penuh di
    payload.
 8. Hasil `cariFormasi()` dan `getOpsiCascading()` di-cache maksimal 64 entri di
@@ -187,12 +185,9 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
   filter instansi, opsi jabatan tanpa filter jabatan, dan whitelist jurusan tanpa
   filter jurusan. `getOpsiCascading()` di server menghitungnya dari dataset.
 - Filter memakai `<select>` dan langsung menavigasi; pagination memakai tombol
-  prev/next, nomor halaman, dan input “Ke” yang menulis `page` ke URL. Mode
-  tabel menampilkan 100 baris dengan kolom formasi, jenis, kuota, estimasi
-  rasio, SKD, gaji, dan zona; kolom pertama sticky saat digeser di layar kecil
-  dan berisi tombol Bandingkan.
-- Pencarian `cari` memakai debounce 350 ms dan berlaku untuk tampilan kartu
-  maupun tabel. Semua kata kueri harus ada di nama instansi atau jabatan.
+  prev/next dan nomor halaman yang menulis `page` ke URL.
+- Pencarian `cari` memakai debounce 350 ms dan berlaku untuk daftar kartu.
+  Semua kata kueri harus ada di nama instansi atau jabatan.
 - Sort membandingkan nilai secara langsung, bukan selisih `Infinity`; nilai
   kosong selalu di akhir. Ini juga berlaku untuk SKD dan jarak.
 - Pilihan bandingkan disimpan di `localStorage` (maksimal 4), lalu dikirim ke
@@ -228,9 +223,9 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 
 ### Unduh adu formasi
 
-Label **Lulusan lokal ≤35 thn** berarti lulusan PDDikti TA 2024 berusia maksimal
-35 tahun di provinsi penempatan, dari prodi yang diterima formasi—bukan jumlah
-pelamar. Keterangan ini tampil di bawah tabel perbandingan.
+Baris perbandingan: instansi, lokasi, kuota, proyeksi rasio, pesaing lolos
+ambang/kursi, SKD lulus akhir 2024 (dengan catatan “acuan kasar” bila perlu),
+gaji, usia, dan jenis.
 
 - `/bandingkan` menyediakan menu **Unduh**:
   - **PDF** — `jspdf` + `jspdf-autotable`, A4 landscape, tabel vektor dan

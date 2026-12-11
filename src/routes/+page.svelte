@@ -3,8 +3,8 @@
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { motionCount, motionGrow, motionHero, motionLift, motionPress, motionReveal, motionStagger, motionWave } from '#lib/motion';
-	import { AMBANG_ZONA, HARI_REKAP_BASI, angka, angka1, angkaEstimasi, labelJenis, persen, rasio, waktuWib } from '#lib/format';
+	import { motionCount, motionHero, motionPress, motionReveal, motionStagger } from '#lib/motion';
+	import { angka } from '#lib/format';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -31,25 +31,6 @@
 		if (wilayah) params.set('wilayah', wilayah.value);
 		goto(`/formasi?${params.toString()}`);
 	}
-
-	const WARNA_JENIS: Record<string, string> = {
-		UMUM: 'var(--color-brand)',
-		'PUTRA/PUTRI PAPUA': 'var(--color-sun-strong)',
-		'PENYANDANG DISABILITAS': 'var(--color-lilac)',
-		'LULUSAN TERBAIK': 'var(--color-mint)'
-	};
-	let totalJenis = $derived(data.jenis.reduce((total, item) => total + item.formasi, 0));
-
-	let zonaList = $derived.by(() => {
-		const daftar = [
-			{ label: `Pesaing sedikit (<${AMBANG_ZONA.longgar} per kursi)`, nilai: data.zona.tinggi, kelas: 'bg-mint' },
-			{ label: `Pesaing cukup banyak (${AMBANG_ZONA.longgar}–${AMBANG_ZONA.ketat})`, nilai: data.zona.sedang, kelas: 'bg-sun-strong' },
-			{ label: `Pesaing banyak (≥${AMBANG_ZONA.ketat} per kursi)`, nilai: data.zona.ketat, kelas: 'bg-coral' },
-			{ label: 'Belum ada estimasi', nilai: data.zona.belum ?? 0, kelas: 'bg-sand-strong' }
-		].filter((item) => item.nilai > 0);
-		const total = daftar.reduce((acc, item) => acc + item.nilai, 0);
-		return daftar.map((item) => ({ ...item, porsi: total > 0 ? item.nilai / total : 0 }));
-	});
 
 	const statistik = $derived([
 		{ label: 'Kursi', ikon: 'kursi', nilai: data.ringkas.kuota, ket: 'kursi menunggu diisi', tile: 'bg-sun text-ink' },
@@ -92,10 +73,6 @@
 				<a href="/formasi" class="inline-flex min-h-9 items-center gap-1.5 rounded-sm font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">
 					<Icon nama="formasi" class="size-4 shrink-0" />
 					Jelajahi semua formasi
-				</a>
-				<a href="/formasi?tampilan=tabel" class="inline-flex min-h-9 items-center gap-1.5 rounded-sm font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">
-					<Icon nama="tabel" class="size-4 shrink-0" />
-					Lihat tabel lengkap
 				</a>
 			</div>
 		</div>
@@ -143,9 +120,6 @@
 						Cari formasi
 					</button>
 				</div>
-				<p class="mt-3 text-sm leading-relaxed text-muted">
-					Pilih jurusan dari saran yang muncul. Tambahin lokasi kalau mau urutkan dari yang terdekat.
-				</p>
 			</form>
 		</div>
 	</div>
@@ -154,9 +128,6 @@
 <section class="container-page py-8 sm:py-12" aria-labelledby="judul-angka">
 	<div class="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
 		<h2 id="judul-angka" class="text-section font-extrabold tracking-tight">CPNS 2026 dalam angka</h2>
-		<a href="/formasi?tampilan=tabel" class="text-sm font-semibold text-brand-deep underline underline-offset-4 hover:text-ink">
-			Buka tabel lengkap
-		</a>
 	</div>
 	<dl class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4" use:motionStagger>
 		{#each statistik as item (item.label)}
@@ -175,184 +146,7 @@
 		{/each}
 	</dl>
 	<p class="mt-4 text-sm leading-relaxed text-muted">
-		Data resmi SSCASN BKN. Estimasi mengikuti <a href="/tentang-data" class="font-semibold text-brand-deep hover:underline">metodologi terbuka</a>. Data Non-PII, tanpa data pelamar.
-	</p>
-</section>
-
-<section class="border-y border-line bg-surface" aria-labelledby="judul-kuota">
-	<div class="container-page grid min-w-0 gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
-		<div class="min-w-0">
-			<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-				<h2 id="judul-kuota" class="text-section font-extrabold tracking-tight">Kuota terbesar</h2>
-				<a href="/instansi" class="text-sm font-semibold text-brand-deep underline underline-offset-4 hover:text-ink">Semua instansi</a>
-			</div>
-			<p class="mt-1 text-sm text-muted">6 instansi dengan kursi terbanyak.</p>
-			<ul class="mt-4 border-t border-line" use:motionStagger>
-				{#each data.instansi as inst, i (inst.slug)}
-					{@const bagianKursi = inst.kuota / data.ringkas.kuota * 100}
-					<li class="border-b border-line" data-motion-item>
-						<a href={`/formasi?instansi=${inst.slug}`} class="group block py-3">
-							<div class="flex items-baseline justify-between gap-3">
-								<span class="min-w-0 text-sm font-semibold group-hover:text-brand-deep group-hover:underline">{inst.nama}</span>
-								<span class="shrink-0 text-base font-extrabold tabular-nums">{angka(inst.kuota)}</span>
-							</div>
-							<div class="mt-2 h-2 overflow-clip rounded-full bg-surface-2" aria-hidden="true">
-								<div class="bar-grow h-full rounded-full {i === 0 ? 'bg-sun-strong' : 'bg-brand'}" style:width={`${bagianKursi}%`} use:motionGrow={{ delay: i * 0.035 }}></div>
-							</div>
-							<div class="mt-1 flex items-center justify-between gap-2 text-[12px] text-muted tabular-nums">
-								<span>{angka(inst.formasi)} formasi</span>
-								<span>{persen(bagianKursi)} dari kursi</span>
-							</div>
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</div>
-
-		<div class="min-w-0 border-t border-line pt-7 lg:border-t-0 lg:border-s lg:ps-8 lg:pt-0">
-			<section aria-labelledby="judul-jenis">
-				<h2 id="judul-jenis" class="text-xl font-extrabold sm:text-2xl">Komposisi jenis formasi</h2>
-				<p class="mt-1 text-sm text-muted">Porsi dari {angka(totalJenis)} formasi.</p>
-				<div class="bar-grow mt-4 flex h-3 gap-0.5 overflow-clip rounded-full bg-surface-2" aria-hidden="true" use:motionGrow>
-					{#each data.jenis as item (item.jenis)}
-						<div
-							style:flex-grow={item.formasi}
-							style:background={WARNA_JENIS[item.jenis] ?? 'var(--color-muted)'}
-						></div>
-					{/each}
-				</div>
-				<dl class="mt-2">
-					{#each data.jenis as item (item.jenis)}
-						<div class="flex items-baseline justify-between gap-2 border-b border-line py-2.5 text-sm">
-							<dt class="flex min-w-0 items-center gap-2">
-								<span class="size-3 shrink-0 rounded-full" style:background={WARNA_JENIS[item.jenis] ?? 'var(--color-muted)'} aria-hidden="true"></span>
-								{labelJenis(item.jenis)}
-							</dt>
-							<dd class="shrink-0 font-semibold tabular-nums">
-								{angka(item.formasi)} <span class="ms-1 text-[12px] font-medium text-muted">{persen(totalJenis ? item.formasi / totalJenis * 100 : 0)}</span>
-							</dd>
-						</div>
-					{/each}
-				</dl>
-			</section>
-
-			<section class="mt-6 rounded-card border border-mint-line bg-mint-soft p-4 sm:p-5" aria-labelledby="judul-cakupan" use:motionReveal>
-				<h2 id="judul-cakupan" class="flex items-center gap-2 text-lg font-extrabold">
-					<Icon nama="data" class="size-5 shrink-0 text-mint-ink" />
-					Cakupan data
-				</h2>
-				<p class="mt-1 text-sm text-muted">Kursi resmi yang sudah tayang di API.</p>
-				<p class="mt-2 font-heading text-3xl font-black tracking-tight text-mint-ink tabular-nums"><span use:motionCount={{ nilai: data.ringkas.resmi.cakupan, desimal: 1 }}>{angka1(data.ringkas.resmi.cakupan)}</span>%</p>
-				<p class="mt-1 text-sm text-muted">
-					{angka(data.ringkas.kuota)} dari {angka(data.ringkas.resmi.kuota)} kursi resmi.
-				</p>
-				{#if data.ringkas.resmi.belumTayang.length > 0}
-					<p class="mt-3 border-t border-mint-line pt-3 text-sm leading-relaxed text-muted">
-						<strong class="text-ink">{new Intl.ListFormat('id-ID').format(data.ringkas.resmi.belumTayang)}</strong>
-						belum tayang di SSCASN.
-					</p>
-				{/if}
-			</section>
-		</div>
-	</div>
-</section>
-
-{#if data.pelamar}
-	{@const p = data.pelamar}
-	<section class="container-page pt-8 sm:pt-12" aria-labelledby="judul-pelamar">
-		<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-			<h2 id="judul-pelamar" class="text-section font-extrabold tracking-tight">Radar pelamar</h2>
-			<span class="text-sm text-muted">Rekap BKN {waktuWib(p.waktu)}</span>
-		</div>
-		<p class="mt-1 max-w-[65ch] text-sm leading-relaxed text-muted">
-			Bukan tebakan lagi: ini jumlah orang yang sudah memilih formasi menurut BKN. Pendaftaran ditutup {waktuWib(p.tutup)}.
-		</p>
-		{#if p.hari != null && p.hari > HARI_REKAP_BASI}
-			<p class="mt-2 max-w-[65ch] rounded-control border border-ochre-line bg-ochre-soft px-3 py-2 text-sm leading-relaxed text-ink">
-				<strong>Data pelamar per {waktuWib(p.waktu)}</strong> ({p.hari} hari lalu). BKN belum merilis rekap yang lebih baru,
-				jadi jumlah pelamar sebenarnya kemungkinan sudah lebih tinggi. Proyeksi saat ditutup sudah memperhitungkan sisa waktu.
-			</p>
-		{/if}
-		{#if p.rekapTipis.length > 0}
-			<p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-muted">
-				<strong class="text-ink">Data rekap tipis:</strong> {new Intl.ListFormat('id-ID').format(p.rekapTipis)} baru
-				muncul di satu rilis BKN, jadi proyeksinya masih banyak bersandar pada model histori.
-			</p>
-		{/if}
-		<dl class="mt-4 grid gap-px overflow-clip rounded-card border border-line bg-line sm:grid-cols-3">
-			<div class="bg-cream p-4 sm:p-5">
-				<dt class="text-sm font-semibold text-muted">Pelamar saat ini</dt>
-				<dd class="mt-1 text-2xl font-black tabular-nums">{angka(p.total)}</dd>
-				<dd class="mt-1 text-sm text-muted">{angka(p.submit)} sudah submit ({persen(p.total ? (p.submit / p.total) * 100 : 0)})</dd>
-			</div>
-			<div class="bg-field p-4 sm:p-5">
-				<dt class="text-sm font-semibold text-muted">Proyeksi saat ditutup</dt>
-				<dd class="mt-1 text-2xl font-black tabular-nums">≈ {angkaEstimasi(p.proyeksi)}</dd>
-				<dd class="mt-1 text-sm text-muted">Kemungkinan besar {angkaEstimasi(p.proyeksiLow)}–{angkaEstimasi(p.proyeksiHigh)}</dd>
-			</div>
-			<div class="bg-cream p-4 sm:p-5">
-				<dt class="text-sm font-semibold text-muted">Tebakan sebelum ada data</dt>
-				<dd class="mt-1 text-2xl font-black tabular-nums text-muted">≈ {angkaEstimasi(p.priorTotal)}</dd>
-				<dd class="mt-1 text-sm text-muted">Model histori saja. Data nyata menggeser semua proyeksi.</dd>
-			</div>
-		</dl>
-		<div class="mt-5 grid gap-6 sm:grid-cols-2">
-			{#each [{ judul: 'Paling ramai sekarang', daftar: p.teramai }, { judul: 'Paling sepi sekarang', daftar: p.tersepi }] as kolom (kolom.judul)}
-				<div class="min-w-0">
-					<h3 class="text-base font-extrabold">{kolom.judul}</h3>
-					<ul class="mt-2 border-t border-line">
-						{#each kolom.daftar as inst (inst.slug)}
-							<li class="border-b border-line">
-								<a href={`/formasi?instansi=${inst.slug}`} class="flex items-baseline justify-between gap-3 py-2.5 text-sm hover:text-brand-deep">
-									<span class="min-w-0 font-semibold hover:underline">{inst.nama}</span>
-									<span class="shrink-0 font-bold tabular-nums">{rasio(inst.rasioKini)}</span>
-								</a>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-		</div>
-		<p class="mt-3 text-sm text-muted">
-			Rasio = pelamar per kursi saat ini dan masih akan naik sampai pendaftaran ditutup.
-			<a href="/instansi" class="font-semibold text-brand-deep underline underline-offset-4 hover:text-ink">Lihat semua instansi</a>
-		</p>
-	</section>
-{/if}
-
-<section class="container-page py-8 sm:py-12" aria-labelledby="judul-zona">
-	<div class="grid gap-5 rounded-card border border-sun-line bg-field p-4 sm:p-7 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-12" use:motionReveal>
-		<div>
-			<h2 id="judul-zona" class="flex items-center gap-2.5 text-section font-extrabold tracking-tight">
-				<span class="grid size-11 shrink-0 place-items-center rounded-control bg-sun text-ink sm:size-13" use:motionWave><Icon nama="radar" class="size-6 sm:size-7" /></span>
-				Zona persaingan
-			</h2>
-			<p class="mt-1 text-base text-muted">Dari proyeksi pelamar per kursi tiap formasi, sudah memakai data pelamar BKN.</p>
-			<a href="/tentang-data#estimasi" class="mt-2 inline-block text-sm font-semibold text-brand-deep underline underline-offset-4 hover:text-ink">Cara hitungnya</a>
-		</div>
-		<div class="min-w-0">
-			<div class="bar-grow flex h-4 gap-0.5 overflow-clip rounded-full bg-surface" aria-hidden="true" use:motionGrow>
-				{#each zonaList as z (z.label)}
-					<div class="{z.kelas}" style:width={`${z.porsi * 100}%`}></div>
-				{/each}
-			</div>
-			<dl class="mt-2 divide-y divide-sun-line">
-				{#each zonaList as z (z.label)}
-					<div class="flex items-baseline justify-between gap-3 py-2.5 text-sm">
-						<dt class="flex items-center gap-2 font-semibold">
-							<span class="size-3 shrink-0 rounded-full {z.kelas}" aria-hidden="true"></span>{z.label}
-						</dt>
-						<dd class="font-bold tabular-nums">
-							{angka(z.nilai)} <span class="ms-1 text-[12px] font-medium text-muted">({persen(z.porsi * 100)})</span>
-						</dd>
-					</div>
-				{/each}
-			</dl>
-		</div>
-	</div>
-	<p class="mt-5 border-t border-line pt-3 text-sm leading-relaxed text-muted">
-		Formasi bersumber dari SSCASN BKN. Histori 2021/2024 bersumber dari pengumuman resmi instansi.
-		<a href="/tentang-data#sumber" class="font-semibold text-brand-deep hover:underline">Lihat detail sumber</a>
+		Data resmi SSCASN BKN{#if data.ringkas.resmi.belumTayang.length > 0} ({new Intl.ListFormat('id-ID').format(data.ringkas.resmi.belumTayang)} belum tayang){/if}. Estimasi mengikuti <a href="/tentang-data" class="font-semibold text-brand-deep hover:underline">metodologi terbuka</a>.
 	</p>
 </section>
 
@@ -372,26 +166,6 @@
 				</li>
 			{/each}
 		</ul>
-	</div>
-</section>
-
-<section class="container-page pt-8 sm:pt-12" aria-labelledby="judul-langkah">
-	<h2 id="judul-langkah" class="text-section font-extrabold tracking-tight">Susun pilihanmu</h2>
-	<div class="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-4" use:motionStagger>
-		<a href="/instansi" class="lift grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-card border border-line bg-surface p-4 shadow-soft sm:p-6" data-motion-item use:motionLift>
-			<span class="grid size-11 place-items-center rounded-control bg-mint-soft text-mint-ink"><Icon nama="instansi" class="size-6" /></span>
-			<span>
-				<span class="block text-base font-extrabold sm:text-lg">Lihat per instansi</span>
-				<span class="mt-1 block text-sm leading-relaxed text-muted">Telusuri kuota, kursi terisi, dan estimasi pendapatan di {data.ringkas.instansi} instansi.</span>
-			</span>
-		</a>
-		<a href="/bandingkan" class="lift grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-card border border-brand-line bg-brand-soft p-4 shadow-soft sm:p-6" data-motion-item use:motionLift>
-			<span class="grid size-11 place-items-center rounded-control bg-brand-strong text-accent-ink"><Icon nama="bandingkan" class="size-6" /></span>
-			<span>
-				<span class="block text-base font-extrabold sm:text-lg">Bandingkan 2 sampai 4 formasi</span>
-				<span class="mt-1 block text-sm leading-relaxed text-muted">Tandai pilihanmu di daftar formasi, lalu lihat kuota dan SKD acuan berdampingan.</span>
-			</span>
-		</a>
 	</div>
 </section>
 

@@ -108,10 +108,8 @@ export interface Bayes {
 	generatedAt: string;
 }
 
-// Indeks balik: formasi -> jurusan, jenjang, rumpun.
+// Indeks balik: formasi -> jurusan.
 const FORMASI_JURUSAN = new Map<number, string[]>();
-const FORMASI_JENJANG = new Map<number, Set<string>>();
-const FORMASI_RUMPUN = new Map<number, Set<string>>();
 
 for (const [slug, ids] of Object.entries(JURUSAN_MAP)) {
 	const jurusan = JURUSAN_BY_SLUG.get(slug);
@@ -123,20 +121,6 @@ for (const [slug, ids] of Object.entries(JURUSAN_MAP)) {
 			FORMASI_JURUSAN.set(id, list);
 		}
 		list.push(slug);
-
-		let jenjang = FORMASI_JENJANG.get(id);
-		if (!jenjang) {
-			jenjang = new Set();
-			FORMASI_JENJANG.set(id, jenjang);
-		}
-		jenjang.add(jurusan.j);
-
-		let rumpun = FORMASI_RUMPUN.get(id);
-		if (!rumpun) {
-			rumpun = new Set();
-			FORMASI_RUMPUN.set(id, rumpun);
-		}
-		rumpun.add(jurusan.r);
 	}
 }
 
@@ -242,18 +226,11 @@ const JABATAN_BY_INSTANSI = new Map(
 	])
 );
 
-const JENJANG = [...new Set(JURUSAN.map((j) => j.j))]
-	.filter(Boolean)
-	.sort((a, b) => peringkatJenjang(a) - peringkatJenjang(b) || a.localeCompare(b, 'id'));
-const RUMPUN = [...new Set(JURUSAN.map((j) => j.r))].filter(Boolean).sort();
-
 export function getFilterOptions() {
 	return {
 		provinsi: PROVINSI,
 		jenis: JENIS,
-		instansi: INSTANSI.map((i) => ({ slug: i.slug, nama: i.nama })),
-		jenjang: JENJANG,
-		rumpun: RUMPUN
+		instansi: INSTANSI.map((i) => ({ slug: i.slug, nama: i.nama }))
 	};
 }
 
@@ -403,8 +380,6 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 	for (const id of ids) {
 		const formasi = FORMASI.get(id);
 		if (!formasi) continue;
-		if (params.jenjang && !FORMASI_JENJANG.get(id)?.has(params.jenjang)) continue;
-		if (params.rumpun && !FORMASI_RUMPUN.get(id)?.has(params.rumpun)) continue;
 		if (params.provinsi && formasi.provinsi !== params.provinsi) continue;
 		if (params.jenis && formasi.jenis !== params.jenis) continue;
 		if (instansiNamaSet.size > 0 && !instansiNamaSet.has(formasi.instansi)) continue;
@@ -425,18 +400,16 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 	const sort = params.sort ?? sortDefault(params);
 	const nilai = {
 		lolos: (f: HasilFormasi) => f.pesaingLolos ?? Number.POSITIVE_INFINITY,
-		peluang: (f: HasilFormasi) => f.estRasio ?? Number.POSITIVE_INFINITY,
 		jarak: (f: HasilFormasi) => f.jarak ?? Number.POSITIVE_INFINITY,
-		kuota: (f: HasilFormasi) => -f.kuota,
-		skd: (f: HasilFormasi) => f.skdMin ?? Number.POSITIVE_INFINITY
+		kuota: (f: HasilFormasi) => -f.kuota
 	}[sort];
 
-	// Urutan peluang: jalur khusus (disabilitas/Papua/cum laude) ditaruh di belakang kecuali
-	// pengguna memilih jenis formasi, karena syaratnya tidak berlaku untuk semua orang.
-	// Urutan lolos tanpa penyempit apa pun (jurusan/instansi/jabatan/cari/provinsi/jenjang/
-	// rumpun): formasi wajib STR (tenaga kesehatan) juga ditaruh di
-	// belakang supaya penjelajah umum tidak salah kesan formasi spesialis "paling mudah".
-	const urutPeluang = sort === 'peluang' || sort === 'lolos';
+	// Urutan peluang lolos: jalur khusus (disabilitas/Papua/cum laude) ditaruh di belakang
+	// kecuali pengguna memilih jenis formasi, karena syaratnya tidak berlaku untuk semua orang.
+	// Tanpa penyempit apa pun (jurusan/instansi/jabatan/cari/provinsi), formasi wajib STR
+	// (tenaga kesehatan) juga ditaruh di belakang supaya penjelajah umum tidak salah kesan
+	// formasi spesialis "paling mudah".
+	const urutPeluang = sort === 'lolos';
 	const strBelakang = sort === 'lolos' && tanpaPenyempit(params);
 	const grup = (f: HasilFormasi) =>
 		(urutPeluang && !params.jenis && f.jenis !== 'UMUM' ? 2 : 0) + (strBelakang && f.str ? 1 : 0);
@@ -517,8 +490,6 @@ export function getOpsiCascading(
 			return false;
 		if (skip !== 'jurusan' && jurusanSet && !jurusanSet.has(id)) return false;
 		if (!cocokCari(formasi, kata)) return false;
-		if (params.jenjang && !FORMASI_JENJANG.get(id)?.has(params.jenjang)) return false;
-		if (params.rumpun && !FORMASI_RUMPUN.get(id)?.has(params.rumpun)) return false;
 		if (params.provinsi && formasi.provinsi !== params.provinsi) return false;
 		if (params.jenis && formasi.jenis !== params.jenis) return false;
 		return true;

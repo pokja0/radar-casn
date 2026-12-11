@@ -33,11 +33,6 @@
 			<h2 class="text-base font-extrabold">Jelajahi</h2>
 			<ul class="mt-3 space-y-2 text-sm leading-relaxed">
 				<li><a class="text-ink hover:text-brand-deep" href="/formasi">Cari formasi</a></li>
-				<li>
-					<a class="text-ink hover:text-brand-deep" href="/formasi?tampilan=tabel">
-						Tabel lengkap
-					</a>
-				</li>
 				<li><a class="text-ink hover:text-brand-deep" href="/instansi">Kenalan sama instansi</a></li>
 				<li><a class="text-ink hover:text-brand-deep" href="/bandingkan">Adu formasi</a></li>
 			</ul>

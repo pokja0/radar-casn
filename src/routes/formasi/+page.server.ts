@@ -11,7 +11,7 @@ import {
 import { umurHari } from '#lib/format';
 import type { QueryFormasi, SortKey } from '#lib/types';
 
-const SORT: SortKey[] = ['lolos', 'peluang', 'jarak', 'kuota', 'skd'];
+const SORT: SortKey[] = ['lolos', 'jarak', 'kuota'];
 
 const teks = (value: string | null): string | undefined => {
 	const trimmed = value?.trim();
@@ -48,8 +48,6 @@ export const load = ({ url }: { url: URL }) => {
 		wilayah: teks(qp.get('wilayah')),
 		lat: Number.isFinite(lat) && Math.abs(lat) <= 90 ? lat : undefined,
 		lon: Number.isFinite(lon) && Math.abs(lon) <= 180 ? lon : undefined,
-		jenjang: teks(qp.get('jenjang')),
-		rumpun: teks(qp.get('rumpun')),
 		provinsi: teks(qp.get('provinsi'))?.toUpperCase(),
 		jenis: teks(qp.get('jenis')),
 		instansi: daftar('instansi'),
@@ -58,16 +56,13 @@ export const load = ({ url }: { url: URL }) => {
 		page: Number(qp.get('page') ?? 1)
 	};
 
-	const tampilan = qp.get('tampilan') === 'tabel' ? 'tabel' : 'kartu';
-	const hasil = cariFormasi(q, tampilan === 'tabel' ? 100 : 20);
+	const hasil = cariFormasi(q, 20);
 	const perluBatas = Boolean(
 		q.instansi?.length ||
 			q.jabatan?.length ||
 			q.cari ||
 			q.provinsi ||
-			q.jenis ||
-			q.jenjang ||
-			q.rumpun
+			q.jenis
 	);
 	const opsi = getOpsiCascading(q, { jurusan: perluBatas });
 
@@ -80,7 +75,6 @@ export const load = ({ url }: { url: URL }) => {
 
 	return {
 		hasil,
-		tampilan,
 		options: getFilterOptions(),
 		opsi: { instansi: opsi.instansi, jabatan: opsi.jabatan },
 		batasJurusan: opsi.jurusan,
