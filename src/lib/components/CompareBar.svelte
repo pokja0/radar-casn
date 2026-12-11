@@ -9,6 +9,8 @@
 	let href = $derived.by(() => {
 		const params = new URLSearchParams();
 		params.set('ids', compare.ids.join(','));
+		const jurusan = page.url.searchParams.get('jurusan');
+		if (jurusan) params.set('jurusan', jurusan);
 		const wilayah = page.url.searchParams.get('wilayah');
 		const lat = page.url.searchParams.get('lat');
 		const lon = page.url.searchParams.get('lon');

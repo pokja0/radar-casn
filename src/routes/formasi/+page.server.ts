@@ -67,6 +67,7 @@ export const load = ({ url }: { url: URL }) => {
 	const opsi = getOpsiCascading(q, { jurusan: perluBatas });
 
 	const detail = new URLSearchParams();
+	if (q.jurusan) detail.set('jurusan', q.jurusan);
 	if (q.wilayah) detail.set('wilayah', q.wilayah);
 	if (q.lat != null && q.lon != null) {
 		detail.set('lat', q.lat.toFixed(4));

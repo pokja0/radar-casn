@@ -37,11 +37,23 @@
 			? bagianLokasi
 			: [f.provinsi === 'NASIONAL' ? 'Penempatan nasional' : f.provinsi]
 	);
-	const kualifikasi = $derived(
+	const normalJurusan = (nama: string) => nama.toUpperCase().replace(/[^A-Z0-9]+/g, '');
+	const kualifikasiAsli = $derived(
 		(d.kualifikasi ?? '')
 			.split('|')
 			.map((item) => item.trim())
 			.filter(Boolean)
+	);
+	/** Teks kualifikasi yang cocok dengan jurusan terpilih (?jurusan=), untuk badge. */
+	const jurusanUtama = $derived.by(() => {
+		const utama = data.jurusanUtama;
+		if (!utama || kualifikasiAsli.length === 0) return null;
+		const kunci = normalJurusan(utama.n);
+		return kualifikasiAsli.find((k) => normalJurusan(k) === kunci) ?? utama.n;
+	});
+	// Jurusan terpilih selalu di depan; sisanya urutan asli SSCASN.
+	const kualifikasi = $derived(
+		jurusanUtama ? [jurusanUtama, ...kualifikasiAsli.filter((k) => k !== jurusanUtama)] : kualifikasiAsli
 	);
 
 	const pg = $derived(ambangBatas(f.jenis));
@@ -153,9 +165,16 @@
 					</p>
 					<ul class="mt-4 flex flex-wrap gap-2">
 						{#each kualifikasi.slice(0, 10) as syarat (syarat)}
-							<li class="min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium wrap-break-word text-muted">
-								{syarat}
-							</li>
+							{#if syarat === jurusanUtama}
+								<li class="min-w-0 rounded-lg border border-peluang-line bg-peluang-soft px-3 py-2 text-sm font-semibold wrap-break-word text-ink">
+									{syarat}
+									<span class="ml-1 inline-flex items-center rounded-full bg-surface px-1.5 align-[1px] text-[12px] leading-[18px] font-semibold whitespace-nowrap text-peluang">Jurusanmu</span>
+								</li>
+							{:else}
+								<li class="min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium wrap-break-word text-muted">
+									{syarat}
+								</li>
+							{/if}
 						{/each}
 					</ul>
 					{#if kualifikasi.length > 10}

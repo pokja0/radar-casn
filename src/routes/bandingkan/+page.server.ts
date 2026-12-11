@@ -1,4 +1,4 @@
-import { cariInstansiNama, getWilayah, haversine } from '#lib/server/data';
+import { cariInstansiNama, getJurusan, getWilayah, haversine, slugJurusanAktif } from '#lib/server/data';
 import { getBanyakFormasi } from '#lib/server/detail';
 
 export const load = ({ url }: { url: URL }) => {
@@ -33,8 +33,13 @@ export const load = ({ url }: { url: URL }) => {
 		instansi: cariInstansiNama(item.formasi.instansi) ?? null
 	}));
 
+	// Konteks jurusan dari /formasi (?jurusan=): jurusan itu tampil pertama + badge.
+	const slugJurusan = slugJurusanAktif(url.searchParams.get('jurusan'));
+	const jurusan = slugJurusan ? getJurusan(slugJurusan) : undefined;
+
 	return {
 		ids,
+		jurusanUtama: jurusan ? { s: jurusan.s, n: jurusan.n } : null,
 		items,
 		asal,
 		wilayah: wilayah ? { k: wilayah.k, n: wilayah.n, p: wilayah.p } : null

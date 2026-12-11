@@ -1,18 +1,21 @@
 <script lang="ts">
 	/**
 	 * Dua jurusan pertama + tombol "lainnya (+N)". Daftar sisanya baru dirender
-	 * (dan bila perlu diambil dari server) saat tombol dibuka.
+	 * (dan bila perlu diambil dari server) saat tombol dibuka. `utama` = nama jurusan
+	 * terpilih pengguna; bila ada di `awal`, ia diberi badge "Jurusanmu".
 	 */
 	let {
 		id,
 		awal,
 		total,
-		semua = null
+		semua = null,
+		utama = null
 	}: {
 		id: number;
 		awal: string[];
 		total: number;
 		semua?: string[] | null;
+		utama?: string | null;
 	} = $props();
 
 	let buka = $state(false);
@@ -21,7 +24,9 @@
 	let gagal = $state(false);
 
 	let sisa = $derived(Math.max(0, total - awal.length));
-	let lainnya = $derived((semua ?? daftar ?? []).slice(awal.length));
+	// Saring nama yang sudah tampil (bukan slice) supaya urutan `awal` boleh berbeda
+	// dari urutan daftar lengkap, mis. saat jurusan terpilih dipindah ke depan.
+	let lainnya = $derived((semua ?? daftar ?? []).filter((nama) => !awal.includes(nama)));
 
 	async function toggle() {
 		buka = !buka;
@@ -41,7 +46,11 @@
 	}
 </script>
 
-{awal.join(', ')}{#if sisa > 0}{#if buka}<span role="status" aria-live="polite"
+{#each awal as nama, i (nama)}{i > 0 ? ', ' : ''}{#if utama && nama === utama}<strong class="font-semibold text-ink">{nama}</strong
+		>{' '}<span
+			class="inline-flex items-center rounded-full border border-peluang-line bg-peluang-soft px-1.5 align-[1px] text-[12px] leading-[18px] font-semibold whitespace-nowrap text-peluang"
+			>Jurusanmu</span
+		>{:else}{nama}{/if}{/each}{#if sisa > 0}{#if buka}<span role="status" aria-live="polite"
 			>{#if memuat}, memuat…{:else if gagal}, (gagal memuat, coba lagi){:else}, {lainnya.join(', ')}{/if}</span
 		>{/if}{buka ? ' · ' : ', '}<button
 		type="button"

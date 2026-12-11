@@ -45,7 +45,7 @@
 			{#if item.jurusanRingkas?.length}
 				<p class="mt-1 text-sm leading-relaxed wrap-break-word text-muted">
 					<span class="font-semibold text-ink">Jurusan:</span>
-					<JurusanRingkas id={item.id} awal={item.jurusanRingkas} total={item.jurusanTotal ?? item.jurusanRingkas.length} />
+					<JurusanRingkas id={item.id} awal={item.jurusanRingkas} total={item.jurusanTotal ?? item.jurusanRingkas.length} utama={item.jurusanUtama} />
 				</p>
 			{:else if item.jmlJurusan === 0}
 				<p class="mt-1 text-sm text-muted">Kualifikasi jurusan belum tersedia</p>

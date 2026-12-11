@@ -38,10 +38,13 @@
 		sorotan: '#FFF1C4'
 	};
 
+	/** Pertahankan konteks jurusan saat URL bandingkan diganti. */
+	const sufiksJurusan = () => (data.jurusanUtama ? `&jurusan=${data.jurusanUtama.s}` : '');
+
 	onMount(() => {
 		compare.muat();
 		if (data.items.length === 0 && compare.ids.length > 0) {
-			goto(`/bandingkan?ids=${compare.ids.join(',')}`, { replaceState: true });
+			goto(`/bandingkan?ids=${compare.ids.join(',')}${sufiksJurusan()}`, { replaceState: true });
 		}
 	});
 
@@ -234,7 +237,7 @@
 	function hapus(id: number) {
 		compare.hapus(id);
 		const sisa = data.items.filter((item) => item.formasi.id !== id).map((item) => item.formasi.id);
-		goto(sisa.length > 0 ? `/bandingkan?ids=${sisa.join(',')}` : '/bandingkan', {
+		goto(sisa.length > 0 ? `/bandingkan?ids=${sisa.join(',')}${sufiksJurusan()}` : '/bandingkan', {
 			replaceState: true
 		});
 	}
@@ -272,9 +275,21 @@
 		return provinsiTambahan(item.formasi.provinsi, lokasiTeks(item), item.formasi.instansi);
 	}
 
+	/** Nama jurusan terpilih bila formasi ini menerimanya (untuk badge "Jurusanmu"). */
+	function jurusanUtama(item: Item): string | null {
+		const utama = data.jurusanUtama;
+		return utama && item.jurusan.some((j) => j.s === utama.s) ? utama.n : null;
+	}
+
 	function namaJurusan(item: Item): string[] {
+		const utama = data.jurusanUtama?.s;
 		return [...item.jurusan]
-			.sort((a, b) => peringkatJenjang(a.j) - peringkatJenjang(b.j) || a.n.localeCompare(b.n, 'id'))
+			.sort(
+				(a, b) =>
+					Number(b.s === utama) - Number(a.s === utama) ||
+					peringkatJenjang(a.j) - peringkatJenjang(b.j) ||
+					a.n.localeCompare(b.n, 'id')
+			)
 			.map((j) => j.n);
 	}
 
@@ -335,9 +350,13 @@
 		return nilai != null && best != null && Math.abs(nilai - best) < 0.0001;
 	}
 
-	let detailSuffix = $derived(
-		data.wilayah ? `?wilayah=${data.wilayah.k}` : ''
-	);
+	let detailSuffix = $derived.by(() => {
+		const q = new URLSearchParams();
+		if (data.jurusanUtama) q.set('jurusan', data.jurusanUtama.s);
+		if (data.wilayah) q.set('wilayah', data.wilayah.k);
+		const teks = q.toString();
+		return teks ? `?${teks}` : '';
+	});
 </script>
 
 <Seo
@@ -496,7 +515,7 @@
 									{#if row.daftar && item.jurusan.length}
 										{@const nama = row.daftar(item)}
 										<span class="mt-0.5 block font-normal text-muted">
-											<JurusanRingkas id={item.formasi.id} awal={nama.slice(0, 2)} total={nama.length} semua={nama} />
+											<JurusanRingkas id={item.formasi.id} awal={nama.slice(0, 2)} total={nama.length} semua={nama} utama={jurusanUtama(item)} />
 										</span>
 									{/if}
 									{#if row.rincian?.(item)}

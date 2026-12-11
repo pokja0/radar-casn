@@ -1,6 +1,6 @@
 # Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-12 (fakta 2021/2024, provinsi di lokasi)
+> Status: aktif · Terakhir diverifikasi: 2026-12-12 (fakta 2021/2024, provinsi di lokasi, badge Jurusanmu)
 
 ## Tujuan
 
@@ -197,6 +197,10 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   dari `GET /formasi/[id]/jurusan` saat tombol dibuka; jangan kirim semua nama jurusan di
   daftar. `/bandingkan` punya baris “Jurusan yang bisa mendaftar” (jumlah + tombol yang sama,
   CSV memuat daftar lengkap). Formasi tanpa kualifikasi ditampilkan “—”, bukan “0 jurusan”.
+  Bila `jurusan` dipilih, jurusan itu jadi nama pertama + badge “Jurusanmu” (chip peluang)
+  di kartu (`jurusanUtama` dari `ringkasJurusan()`), detail, dan `/bandingkan`; sisanya tetap
+  urut jenjang. Param `jurusan` diteruskan ke detail, CompareBar, dan tautan bandingkan;
+  slug lama dikenali lewat `slugJurusanAktif()`. Tanpa jurusan terpilih, tidak ada badge.
 - `sort=lolos` tanpa `jenis` menaruh jalur non-UMUM (disabilitas/Papua/cum
   laude) di belakang (tanpa teks penjelasan di daftar). Jangan mencampurnya lagi.
 - Label zona di UI: `tinggi` → “Pesaing sedikit”, `sedang` → “Pesaing cukup banyak”,

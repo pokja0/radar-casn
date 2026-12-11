@@ -255,10 +255,35 @@ export function jurusanUrutJenjang(id: number): Jurusan[] {
 		.sort((a, b) => peringkatJenjang(a.j) - peringkatJenjang(b.j) || a.n.localeCompare(b.n, 'id'));
 }
 
-/** Dua nama jurusan pertama + jumlah total, untuk kartu. */
-function ringkasJurusan(id: number): { jurusanRingkas: string[]; jurusanTotal: number } {
-	const daftar = jurusanUrutJenjang(id);
-	return { jurusanRingkas: daftar.slice(0, 2).map((j) => j.n), jurusanTotal: daftar.length };
+/** Slug jurusan dari URL → slug aktif (alias ejaan lama ikut dikenali). */
+export const slugJurusanAktif = (slug: string | null | undefined): string | undefined => {
+	if (!slug) return undefined;
+	const aktif = JURUSAN_ALIAS[slug] ?? slug;
+	return JURUSAN_BY_SLUG.has(aktif) ? aktif : undefined;
+};
+
+/** Pindahkan jurusan terpilih ke paling depan; urutan sisanya tetap. */
+export function utamakanJurusan<T extends { s: string }>(daftar: T[], utama?: string): T[] {
+	if (!utama) return daftar;
+	const i = daftar.findIndex((j) => j.s === utama);
+	return i <= 0 ? daftar : [daftar[i], ...daftar.slice(0, i), ...daftar.slice(i + 1)];
+}
+
+/**
+ * Dua nama jurusan pertama + jumlah total, untuk kartu. Bila `utama` (slug jurusan
+ * terpilih) diterima formasi ini, ia jadi nama pertama dan dikembalikan sebagai `jurusanUtama`.
+ */
+function ringkasJurusan(
+	id: number,
+	utama?: string
+): { jurusanRingkas: string[]; jurusanTotal: number; jurusanUtama?: string } {
+	const daftar = utamakanJurusan(jurusanUrutJenjang(id), utama);
+	const cocok = utama && daftar[0]?.s === utama ? daftar[0].n : undefined;
+	return {
+		jurusanRingkas: daftar.slice(0, 2).map((j) => j.n),
+		jurusanTotal: daftar.length,
+		...(cocok ? { jurusanUtama: cocok } : {})
+	};
 }
 
 export function getJurusanFormasi(id: number): Jurusan[] {
@@ -434,7 +459,7 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 	const awal = (page - 1) * pageSize;
 
 	const hasilPencarian: HasilPencarian = {
-		items: hasil.slice(awal, awal + pageSize).map((f) => ({ ...f, ...ringkasJurusan(f.id) })),
+		items: hasil.slice(awal, awal + pageSize).map((f) => ({ ...f, ...ringkasJurusan(f.id, jurusan?.s) })),
 		total,
 		page,
 		pageSize,

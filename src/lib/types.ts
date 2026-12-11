@@ -111,6 +111,8 @@ export interface HasilFormasi extends Formasi {
 	jurusanRingkas?: string[];
 	/** Jumlah jurusan yang bisa mendaftar (setelah alias digabung). */
 	jurusanTotal?: number;
+	/** Nama jurusan terpilih (filter `jurusan`) bila formasi menerimanya; tampil pertama + badge. */
+	jurusanUtama?: string;
 }
 
 export interface Instansi {

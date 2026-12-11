@@ -1,5 +1,12 @@
 import { error } from '@sveltejs/kit';
-import { META, getWilayah, haversine, cariInstansiNama } from '#lib/server/data';
+import {
+	META,
+	getWilayah,
+	haversine,
+	cariInstansiNama,
+	jurusanUrutJenjang,
+	slugJurusanAktif
+} from '#lib/server/data';
 import { getFormasiLengkap } from '#lib/server/detail';
 import { umurHari } from '#lib/format';
 
@@ -33,7 +40,14 @@ export const load = ({ params, url }: { params: { id: string }; url: URL }) => {
 
 	const instansi = cariInstansiNama(lengkap.formasi.instansi) ?? null;
 
+	// Jurusan terpilih dari daftar (?jurusan=): tampil pertama + badge bila diterima formasi ini.
+	const slugJurusan = slugJurusanAktif(url.searchParams.get('jurusan'));
+	const jurusanUtama = slugJurusan
+		? (jurusanUrutJenjang(id).find((j) => j.s === slugJurusan) ?? null)
+		: null;
+
 	const kembali = new URLSearchParams();
+	if (slugJurusan) kembali.set('jurusan', slugJurusan);
 	if (instansi) kembali.set('instansi', instansi.slug);
 	if (wilayah) kembali.set('wilayah', wilayah.k);
 
@@ -43,6 +57,7 @@ export const load = ({ params, url }: { params: { id: string }; url: URL }) => {
 		jarak,
 		asal,
 		kembali: kembali.toString(),
+		jurusanUtama: jurusanUtama ? { s: jurusanUtama.s, n: jurusanUtama.n } : null,
 		skdInfo: META.skd,
 		bayes: META.bayes ?? null,
 		rekapHari: umurHari(META.bayes?.rilisTerakhir),
