@@ -163,7 +163,8 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   bandingkan baris proyeksi pelamar, dasar data, lulusan lokal, kampus, median SKD,
   provinsi, acuan SKD, kursi terisi. Param URL lama diabaikan tanpa error. Filter
   yang tersisa (jurusan, lokasi, instansi, jabatan, provinsi, jenis, cari) tampil
-  langsung tanpa panel samping. Kartu hanya punya satu badge (zona).
+  langsung tanpa panel samping. Kartu hanya punya satu badge (zona), diikuti teks
+  jenis formasi untuk semua jenis termasuk “Umum”.
 - **Mobile-first.** Basis gaya = HP (360–390 px), breakpoint `sm`/`lg` untuk layar
   lebar. Semua target sentuh minimal 44 px (`min-h-11`, `min-w-11` untuk tombol ikon);
   tautan breadcrumb/judul memakai `-my-* py-*` supaya area sentuh besar tanpa

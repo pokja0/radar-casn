@@ -79,12 +79,12 @@
 		</dl>
 	</div>
 
-	<div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-3">
-		<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1.5">
+	<div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-3">
+		<div class="flex min-w-0 items-center gap-x-2">
 			<ZoneBadge zona={item.zona} />
-			{#if item.jenis !== 'UMUM'}
-				<span class="text-sm font-medium text-muted">{labelJenis(item.jenis)}</span>
-			{/if}
+			<span class="text-sm font-medium text-muted">{labelJenis(item.jenis)}</span>
+		</div>
+		<div class="flex min-w-0 flex-1 basis-[17rem] flex-wrap items-center justify-between gap-x-3 gap-y-2">
 			<span class="text-sm text-muted tabular-nums">
 				{#if item.gajiMin == null && item.gajiMax == null}
 					Gaji belum tersedia
@@ -92,7 +92,7 @@
 					{rupiahSingkat(item.gajiMin)} hingga {rupiahSingkat(item.gajiMax)}
 				{/if}
 			</span>
+			<CompareToggle id={item.id} />
 		</div>
-		<CompareToggle id={item.id} />
 	</div>
 </article>
