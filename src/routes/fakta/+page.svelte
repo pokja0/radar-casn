@@ -79,14 +79,14 @@
 	const riset = [
 		{ angka: '±28%', label: 'premi upah PNS', ket: 'PNS digaji sekitar 28% lebih tinggi dari pekerjaan alternatif pelamar yang nyaris lolos.', sumber: 'Kuipers 2023, 3,6 juta pelamar CPNS 2018–2019' },
 		{ angka: '25%', label: 'premi upah PNS lulusan perguruan tinggi', ket: 'Dibanding pegawai swasta yang setara. Untuk semua pegawai 21%, lulusan SMA 11%. Makin tinggi pendidikan, makin besar daya tarik PNS.', sumber: 'Fitria 2018, data IFLS 5 (2014)' },
-		{ angka: '79,6%', label: 'menyebut status penting', ket: 'Responden yang menilai status/gengsi “agak” atau “sangat” penting dalam memilih jadi PNS.', sumber: 'Kuipers 2025, survei pelamar Indonesia' },
+		{ angka: '69,4%', label: 'memilih kerja pemerintah', ket: 'Diberi dua tawaran kerja yang sama persis, 69,4% responden memilih yang di pemerintah. Kalau premi gaji PNS turun 10%, peminatnya hanya turun 3,4%; status ikut menjelaskan.', sumber: 'Kuipers 2022, survei di Indonesia' },
 		{ angka: '45,9%', label: 'formasi CPNS 2024 terisi di NTT', ket: 'Bali 83,2%, NTB 83,9%. Hampir semua formasi kosong itu sebenarnya punya pelamar; pelamarnya tidak lolos ambang SKD.', sumber: 'BKN Kanreg X, Majalah X-Media 2025' }
 	];
 
 	const literatur = [
 		{ ref: 'Kuipers, N. (2023). Failing the Test. American Political Science Review 117(3).', href: 'https://doi.org/10.1017/S0003055422001149', ket: 'Data administrasi 3,6 juta pelamar CPNS 2018–2019; premi upah sektor publik sekitar 28%.' },
-		{ ref: 'Kuipers, N. (2025). Explaining the Heightened Demand for Government Jobs. Dalam States against Nations, Cambridge University Press.', href: 'https://doi.org/10.1017/9781009589208.004', ket: 'Survei dan eksperimen pelamar Indonesia: premi upah 22–34%, minat hanya naik 3,7% per kenaikan premi 10%, dan 79,6% responden menyebut status penting.' },
-		{ ref: 'Fitria, R. (2018). Wage Premium of the Public Sector in Indonesia. Jurnal Wacana Kinerja 21(2).', href: 'https://jwk.lan.go.id/index.php/jwk/article/view/96', ket: 'Data IFLS 5 (2014), koreksi Heckman: premi upah PNS 21%, lulusan SMA 11%, lulusan perguruan tinggi 25%.' },
+		{ ref: 'Kuipers, N. P. (2022). Meritocracy Reconsidered: The Politics of Civil Service Recruitment. Disertasi PhD, University of California, Berkeley.', href: 'https://escholarship.org/content/qt8j72r9m3/qt8j72r9m3.pdf', ket: 'Survei di Indonesia: 69,4% responden memilih kerja pemerintah dibanding kerja swasta yang identik; premi gaji turun 10% hanya menurunkan peminat 3,4%; status ikut menjelaskan. Versi bukunya terbit 2025 di States against Nations (Cambridge University Press).' },
+		{ ref: 'Fitria, R. (2018). Wage Premium of the Public Sector in Indonesia. Jurnal Wacana Kinerja 21(2).', href: 'https://jwk.lan.go.id/index.php/jwk/article/view/96', ket: 'Data IFLS 5 (2014–2015), regresi OLS: premi upah PNS 21%, lulusan SMA 11%, lulusan perguruan tinggi 25% (dengan koreksi Heckman 20%, 13%, 26%).' },
 		{ ref: 'Buana, I. K. (2025). Membaca Ulang Keterisian Formasi CPNS 2024. Majalah X-Media BKN Kantor Regional X, edisi XXII.', href: 'https://denpasar.bkn.go.id/xmedia/2025-xxii-html/18-keterisian-formasi.html', ket: 'Keterisian formasi CPNS 2024 di Bali, NTB, dan NTT: 10.594 dari 20.710 formasi terisi; penyebab utamanya gagal ambang SKD, bukan sepi pelamar.' },
 		{ ref: 'Minza, W. M. (2015). Aspiring to Become a Civil Servant. Inside Indonesia / PSKK UGM.', href: 'https://cpps.ugm.ac.id/aspiring-to-become-a-civil-servant-by-wenty-marina-minza/', ket: 'Di kota yang minim industri, PNS dikejar karena stabil dan bergengsi.' },
 		{ ref: 'BPS. Tingkat Pengangguran Terbuka menurut Provinsi, Agustus 2021 & 2024 (via SIMREG Bappenas).', href: 'https://simreg.bappenas.go.id/home/pemantauan/tpt', ket: 'Dipakai untuk menguji hubungan pengangguran daerah dengan persaingan formasi pemda.' }
@@ -181,7 +181,7 @@
 				</div>
 			</dl>
 			<p class="mt-4 text-sm leading-relaxed text-muted">
-				Yang benar-benar ramai adalah formasi jumbo: kebutuhan 50+ rata-rata diisi {angka1(kBesar.medRasio)} pelamar per
+				Yang benar-benar ramai adalah formasi jumbo: kebutuhan 50+ mediannya {angka1(kBesar.medRasio)} pelamar per
 				kebutuhan, kira-kira {angka1((kBesar.medRasio ?? 0) / (k1.medRasio ?? 1))}× formasi kebutuhan 1. Banyak orang
 				mengira “kebutuhan banyak = peluang besar”, jadi semua datang ke sana.
 			</p>

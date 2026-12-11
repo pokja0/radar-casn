@@ -192,6 +192,9 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   pernah wajib; default tanpa jurusan tetap `kuota`.
 - Di detail, formasi 1 kursi diberi catatan “Rawan: 1 kursi” (kecuali sudah ada
   callout “Tantangan utama: ambang SKD”, cukup satu).
+  Keputusan terbuka (12 Des 2026): label “Rawan: 1 kursi” belum diubah walau /fakta Temuan 1
+  menunjukkan kebutuhan 1 tidak lebih ramai; yang lebih berat adalah skor minimal masuk SKB.
+  Tanyakan pemilik sebelum mengubahnya.
 - Kartu menampilkan 2 jurusan pertama + tombol “lainnya (+N)” (`JurusanRingkas.svelte`;
   `jurusanRingkas`/`jurusanTotal` dihitung server per halaman). Daftar lengkap baru diambil
   dari `GET /formasi/[id]/jurusan` saat tombol dibuka; jangan kirim semua nama jurusan di
@@ -233,9 +236,12 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   bertolak belakang akibat campuran instansi. Temuan 6 memuat win rate jenjang 2024 + satu kalimat
   pola 2021 per jenjang (angka 2021 ditulis di teks, dihitung manual dari Detail_SKD/Lulus_Akhir
   untuk 215 instansi yang punya keduanya). “Apa kata riset” dan daftar literatur **hanya riset/data
-  Indonesia** (riset luar negeri seperti Krueger dan Dal Bó/Meksiko sudah dihapus): Kuipers 2023
-  & 2025, Fitria 2018 (IFLS 5), BKN Kanreg X 2025 (keterisian formasi 2024), Minza 2015, BPS TPT.
-  Angka riset sudah dicek ke sumber; jangan menambah angka riset tanpa membaca sumbernya.
+  Indonesia** (riset luar negeri seperti Krueger dan Dal Bó/Meksiko sudah dihapus): Kuipers 2022
+  (disertasi terbuka) & 2023, Fitria 2018 (IFLS 5, angka OLS), BKN Kanreg X 2025 (keterisian
+  formasi 2024), Minza 2015, BPS TPT. Semua angka riset di /fakta sudah dicek ke sumber terbuka
+  (12 Des 2026). Angka Kuipers 2025 di docs/LITERATUR-ESTIMASI.md (0,37; 79,6%; premi 22–34%)
+  belum bisa dicek karena bab bukunya berbayar; jangan tampilkan di /fakta sebelum ada yang
+  membaca bukunya. Jangan menambah angka riset tanpa membaca sumbernya.
 - Grafik beranda memakai SVG/CSS tanpa library chart. Agregat dihitung di server
   (`hitungZona()`, `hitungJenis()`); jangan mengirim seluruh baris ke browser
   hanya untuk menggambar grafik.
