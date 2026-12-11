@@ -1,6 +1,6 @@
 # Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-11 (perbaikan audit ronde 2)
+> Status: aktif · Terakhir diverifikasi: 2026-12-12 (fakta 2021/2024, provinsi di lokasi)
 
 ## Tujuan
 
@@ -144,7 +144,13 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
 - Dataset besar hanya diimpor dari `#lib/server/*`; jangan pernah dari
   komponen client.
 - Lokasi penempatan ditampilkan lengkap; jangan memakai “+N unit” atau
-  mengulang nama instansi yang sudah ada di atas kartu.
+  mengulang nama instansi yang sudah ada di atas kartu. Provinsi efektif ditambahkan
+  sebagai keterangan kecil (Title Case) lewat `provinsiTambahan()` di `#lib/format`:
+  kartu (`… · Sulawesi Selatan`) dan baris Lokasi `/bandingkan`; dilewati bila
+  `NASIONAL` atau namanya sudah tertulis. CSV/PDF bandingkan punya kolom “Provinsi”.
+  Segmen lokasi berupa angka murni (nomor internal SSCASN di awal lokasi
+  Kemdiktisaintek, mis. “4725 | Universitas …”) disaring `lokasiTanpaInstansi()`;
+  data JSON tetap utuh.
 - Semua state filter ada di URL agar bisa dibagikan. Instansi/jabatan boleh
   diulang di URL, maksimal 4 tiap filter. Instansi, jabatan, dan jurusan saling
   mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi statis tanpa
@@ -215,6 +221,8 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   `scripts/build-fakta-formasi.py`, ±7 KB). Jangan edit angkanya manual; jalankan ulang skrip bila
   data 2021/2024 di Scraping CASN berubah. Grafik memakai `BarFakta.svelte` (batang CSS, label teks,
   hijau = longgar, koral = ramai). TPT provinsi di skrip adalah BPS Agustus 2021/2024 via SIMREG.
+  Teks `/fakta` memakai istilah SSCASN “kebutuhan” (Jumlah Kebutuhan, “pelamar per kebutuhan”),
+  bukan “kursi”/“kuota” (keputusan pemilik, 11 Des 2026).
 - Grafik beranda memakai SVG/CSS tanpa library chart. Agregat dihitung di server
   (`hitungZona()`, `hitungJenis()`); jangan mengirim seluruh baris ke browser
   hanya untuk menggambar grafik.

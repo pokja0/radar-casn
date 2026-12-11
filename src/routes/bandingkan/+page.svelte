@@ -11,6 +11,8 @@
 		angka,
 		labelJenis,
 		lokasiTanpaInstansi,
+		provinsiJudul,
+		provinsiTambahan,
 		pesaingAngka,
 		rasio,
 		rentangSkd,
@@ -248,10 +250,26 @@
 		rincian?: (item: Item) => string;
 		/** Nilai lebih lengkap khusus CSV. */
 		csv?: (item: Item) => string;
+		/** Hanya kolom CSV/PDF; tidak tampil sebagai baris tabel di layar. */
+		hanyaUnduhan?: boolean;
 		/** Daftar nama untuk tombol "lainnya (+N)". */
 		daftar?: (item: Item) => string[];
 		skor?: (item: Item) => number | null;
 		arah?: 'tinggi' | 'rendah';
+	}
+
+	function lokasiTeks(item: Item): string {
+		const bagian = lokasiTanpaInstansi(item.formasi.lokasi, item.formasi.instansi);
+		return bagian.length > 0
+			? bagian.join(', ')
+			: item.formasi.provinsi === 'NASIONAL'
+				? 'Penempatan nasional'
+				: item.formasi.provinsi;
+	}
+
+	/** Provinsi efektif (Title Case); kosong bila nasional atau sudah tertulis di lokasi. */
+	function provinsiLokasi(item: Item): string {
+		return provinsiTambahan(item.formasi.provinsi, lokasiTeks(item), item.formasi.instansi);
 	}
 
 	function namaJurusan(item: Item): string[] {
@@ -267,14 +285,17 @@
 
 	const baris: Baris[] = [
 		{ label: 'Instansi', nilai: (item) => item.formasi.instansi },
-		{ label: 'Lokasi', nilai: (item) => {
-			const bagian = lokasiTanpaInstansi(item.formasi.lokasi, item.formasi.instansi);
-			return bagian.length > 0
-				? bagian.join(', ')
-				: item.formasi.provinsi === 'NASIONAL'
-					? 'Penempatan nasional'
-					: item.formasi.provinsi;
-		} },
+		{
+			label: 'Lokasi',
+			nilai: lokasiTeks,
+			rincian: provinsiLokasi,
+			csv: lokasiTeks
+		},
+		{
+			label: 'Provinsi',
+			nilai: (item) => (item.formasi.provinsi === 'NASIONAL' ? '—' : provinsiJudul(item.formasi.provinsi) || '—'),
+			hanyaUnduhan: true
+		},
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota), skor: (item) => item.formasi.kuota, arah: 'tinggi' },
 		{ label: 'Proyeksi rasio', nilai: (item) => rasio(item.formasi.estRasio), skor: (item) => item.formasi.estRasio, arah: 'rendah' },
 		{ label: 'Pesaing lolos ambang/kursi', nilai: (item) => (item.formasi.pesaingLolos == null ? '—' : `≈ ${pesaingAngka(item.formasi.pesaingLolos)}`), skor: (item) => item.formasi.pesaingLolos ?? null, arah: 'rendah' },
@@ -458,7 +479,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					{#each baris as row (row.label)}
+					{#each baris.filter((row) => !row.hanyaUnduhan) as row (row.label)}
 						<tr class="group">
 							<th
 								scope="row"

@@ -216,7 +216,33 @@ export function pecahLokasi(lokasi: string): string[] {
 export function lokasiTanpaInstansi(lokasi: string, instansi: string): string[] {
 	const bagian = pecahLokasi(lokasi);
 	const target = instansi.trim().toLowerCase();
-	return bagian.filter((part) => part.trim().toLowerCase() !== target);
+	// Segmen angka murni (mis. "4725" di awal lokasi Kemdiktisaintek) adalah nomor
+	// internal SSCASN, bukan kode kampus; disembunyikan di tampilan, data tetap utuh.
+	return bagian.filter((part) => part.trim().toLowerCase() !== target && !/^\d+$/.test(part.trim()));
+}
+
+const SINGKATAN_PROVINSI = new Set(['DKI', 'DI']);
+
+/** "SULAWESI SELATAN" → "Sulawesi Selatan"; singkatan DKI/DI tetap kapital. */
+export function provinsiJudul(provinsi: string | null | undefined): string {
+	return (provinsi ?? '')
+		.trim()
+		.split(/\s+/)
+		.filter(Boolean)
+		.map((kata) => (SINGKATAN_PROVINSI.has(kata.toUpperCase()) ? kata.toUpperCase() : kata.charAt(0).toUpperCase() + kata.slice(1).toLowerCase()))
+		.join(' ');
+}
+
+/**
+ * Provinsi efektif sebagai keterangan tambahan lokasi. Kosong bila NASIONAL/tidak ada,
+ * atau bila namanya sudah tertulis di teks yang tampil (lokasi, instansi).
+ */
+export function provinsiTambahan(provinsi: string | null | undefined, ...sudahTampil: string[]): string {
+	const p = (provinsi ?? '').trim();
+	if (!p || p.toUpperCase() === 'NASIONAL') return '';
+	const cari = p.toLowerCase();
+	if (sudahTampil.some((teks) => teks.toLowerCase().includes(cari))) return '';
+	return provinsiJudul(p);
 }
 
 export function singkatInstansi(nama: string, maks = 44): string {

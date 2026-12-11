@@ -9,6 +9,7 @@
 		labelJenis,
 		lokasiTanpaInstansi,
 		pesaingAngka,
+		provinsiTambahan,
 		rentangSkd,
 		rupiahSingkat
 	} from '#lib/format';
@@ -30,6 +31,7 @@
 				? 'Penempatan nasional'
 				: item.provinsi
 	);
+	let provinsiLokasi = $derived(provinsiTambahan(item.provinsi, lokasiTeks, item.instansi));
 	let href = $derived(`/formasi/${item.id}${query ? `?${query}` : ''}`);
 </script>
 
@@ -51,7 +53,7 @@
 			<p class="mt-1 flex items-start gap-1.5 text-sm leading-relaxed text-muted">
 				<Icon nama="lokasi" class="mt-0.5 size-4 shrink-0 text-brand" />
 				<span class="min-w-0 wrap-break-word">
-					{lokasiTeks}
+					{lokasiTeks}{#if provinsiLokasi}<span class="text-ink/80">{` · ${provinsiLokasi}`}</span>{/if}
 				</span>
 			</p>
 		</div>
