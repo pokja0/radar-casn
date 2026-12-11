@@ -1,4 +1,5 @@
-export type Zona = 'tinggi' | 'sedang' | 'ketat';
+/** 'belum' = belum ada estimasi (mis. kualifikasi jurusan belum tersedia). */
+export type Zona = 'tinggi' | 'sedang' | 'ketat' | 'belum';
 export type GeoSumber = 'kota' | 'provinsi' | 'instansi';
 export type GeoAkurasi = 'kantor' | 'ibukota' | 'instansi' | 'centroid';
 
@@ -48,7 +49,7 @@ export interface Formasi {
 	skdMed: number | null;
 	skdMax: number | null;
 	skdN: number | null;
-	skdTingkat: 'instansi' | 'nasional' | null;
+	skdTingkat: 'instansi' | 'nasional' | 'kasar-instansi' | 'kasar-nasional' | null;
 	/** Estimasi model historis sebelum diperbarui data pelamar BKN (skala peserta SKD). */
 	priorLow: number | null;
 	priorBase: number | null;
@@ -60,9 +61,22 @@ export interface Formasi {
 	geoSumber: GeoSumber;
 	geoNama: string;
 	geoAkurasi: GeoAkurasi;
+	/** Kursi terisi (%) jabatan ini secara nasional 2024. */
+	fill24: number | null;
+	/** Peserta SKD per kursi jabatan ini secara nasional 2024. */
+	rasio24: number | null;
+	/**
+	 * Dihitung di server (bukan dari JSON): perkiraan porsi peserta yang lolos sampai akhir
+	 * berdasarkan 2024, dan pesaing yang diperkirakan lolos ambang per kursi.
+	 */
+	tingkatLolos?: number | null;
+	tingkatLolosSumber?: 'jabatan' | 'instansi' | 'nasional' | null;
+	pesaingLolos?: number | null;
 }
 
 export interface FormasiDetail {
+	/** Provinsi asli di data sumber bila berbeda dari provinsi efektif (kab/kota). */
+	provinsiSumber?: string;
 	sinyal?: string;
 	kualifikasi?: string;
 	catatan?: string;
@@ -93,6 +107,8 @@ export interface FormasiDetail {
 
 export interface HasilFormasi extends Formasi {
 	jarak: number | null;
+	/** Ringkasan jurusan yang diterima (maks. 2 nama) untuk membedakan kartu kembar. */
+	jurusanRingkas?: string[];
 }
 
 export interface Instansi {
@@ -133,9 +149,21 @@ export interface Instansi {
 	historiWarisan: string | null;
 	estDiperbarui: boolean;
 	bobotData?: number;
+	/** Jumlah rilis rekap BKN yang memuat instansi ini. */
+	nRilis?: number;
+	/** true bila instansi baru muncul di < 2 rilis: estimasi masih rapuh. */
+	rekapTipis?: boolean;
+	bukaTelat?: boolean;
+	bukaEfektif?: string | null;
+	dibatasiLantai?: boolean;
 }
 
-export type SortKey = 'peluang' | 'jarak' | 'kuota' | 'skd';
+export type SortKey = 'lolos' | 'peluang' | 'jarak' | 'kuota' | 'skd';
+
+/** Benar bila pengguna belum menyempitkan daftar (tanpa jurusan/instansi/jabatan/cari/dll). */
+export const tanpaPenyempit = (q: QueryFormasi): boolean =>
+	!q.jurusan && !q.cari && !q.jenjang && !q.rumpun && !q.provinsi && !q.str &&
+	!q.instansi?.length && !q.jabatan?.length;
 
 export interface QueryFormasi {
 	jurusan?: string;
@@ -149,6 +177,10 @@ export interface QueryFormasi {
 	provinsi?: string;
 	jenis?: string;
 	instansi?: string[];
+	/** Batas usia maksimum (tahun) yang masih bisa kamu daftar, mis. 30 → formasi dengan batas usia ≥ 30. */
+	usia?: number;
+	/** 'wajib' | 'tidak' */
+	str?: 'wajib' | 'tidak';
 	sort?: SortKey;
 	page?: number;
 }

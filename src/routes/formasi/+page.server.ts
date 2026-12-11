@@ -1,13 +1,22 @@
+import { redirect } from '@sveltejs/kit';
 import {
+	META,
+	aliasJurusan,
 	cariFormasi,
 	getFilterOptions,
 	getJurusan,
 	getOpsiCascading,
 	getWilayah
 } from '#lib/server/data';
+import { umurHari } from '#lib/format';
 import type { QueryFormasi, SortKey } from '#lib/types';
 
-const SORT: SortKey[] = ['peluang', 'jarak', 'kuota', 'skd'];
+const SORT: SortKey[] = ['lolos', 'peluang', 'jarak', 'kuota', 'skd'];
+
+const usiaParam = (value: string | null): number | undefined => {
+	const n = Number(value);
+	return Number.isInteger(n) && n >= 18 && n <= 60 ? n : undefined;
+};
 
 const teks = (value: string | null): string | undefined => {
 	const trimmed = value?.trim();
@@ -16,6 +25,14 @@ const teks = (value: string | null): string | undefined => {
 
 export const load = ({ url }: { url: URL }) => {
 	const qp = url.searchParams;
+	// Ejaan jurusan yang digabung: arahkan URL lama ke slug aktif.
+	const slugLama = qp.get('jurusan');
+	const slugBaru = slugLama ? aliasJurusan(slugLama) : undefined;
+	if (slugBaru) {
+		const baru = new URL(url);
+		baru.searchParams.set('jurusan', slugBaru);
+		redirect(301, `${baru.pathname}${baru.search}`);
+	}
 	const sortParam = qp.get('sort');
 	const sort = SORT.includes(sortParam as SortKey) ? (sortParam as SortKey) : undefined;
 	const latRaw = qp.get('lat');
@@ -38,10 +55,12 @@ export const load = ({ url }: { url: URL }) => {
 		lon: Number.isFinite(lon) && Math.abs(lon) <= 180 ? lon : undefined,
 		jenjang: teks(qp.get('jenjang')),
 		rumpun: teks(qp.get('rumpun')),
-		provinsi: teks(qp.get('provinsi')),
+		provinsi: teks(qp.get('provinsi'))?.toUpperCase(),
 		jenis: teks(qp.get('jenis')),
 		instansi: daftar('instansi'),
 		jabatan: daftar('jabatan'),
+		usia: usiaParam(qp.get('usia')),
+		str: qp.get('str') === 'wajib' ? 'wajib' : qp.get('str') === 'tidak' ? 'tidak' : undefined,
 		sort,
 		page: Number(qp.get('page') ?? 1)
 	};
@@ -55,7 +74,9 @@ export const load = ({ url }: { url: URL }) => {
 			q.provinsi ||
 			q.jenis ||
 			q.jenjang ||
-			q.rumpun
+			q.rumpun ||
+			q.usia ||
+			q.str
 	);
 	const opsi = getOpsiCascading(q, { jurusan: perluBatas });
 
@@ -75,6 +96,9 @@ export const load = ({ url }: { url: URL }) => {
 		q,
 		queryString: url.searchParams.toString(),
 		detailQuery: detail.toString(),
+		rekap: META.bayes
+			? { waktu: META.bayes.rilisTerakhir, hari: umurHari(META.bayes.rilisTerakhir) }
+			: null,
 		jurusanTerpilih: q.jurusan ? (getJurusan(q.jurusan) ?? null) : null,
 		wilayahTerpilih: q.wilayah ? (getWilayah(q.wilayah) ?? null) : null
 	};

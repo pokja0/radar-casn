@@ -19,6 +19,11 @@
 		rentangEstimasi,
 		rentangSkd,
 		rupiahRentang,
+		HARI_REKAP_BASI,
+		perluRentang,
+		pesaingAngka,
+		rasioRentang,
+		tantanganSkd,
 		waktuWib,
 		zonaArti
 	} from '#lib/format';
@@ -45,7 +50,7 @@
 
 	let gajiStat = $derived(
 		f.gajiMin == null
-			? '—'
+			? 'Belum tersedia'
 			: `Rp${angka1(f.gajiMin / 1e6)}–${angka1((f.gajiMax ?? f.gajiMin) / 1e6)} jt`
 	);
 
@@ -59,11 +64,15 @@
 	const skala = 550;
 	const inst = $derived(data.instansi);
 	const skdTipis = $derived(f.skdN != null && f.skdN < 5);
+	const pakaiRentang = $derived(perluRentang(f));
+	const fillJabatan = $derived(d.jabFill24 ?? f.fill24);
+	const skdJadiTantangan = $derived(tantanganSkd(fillJabatan, d.jabRasio24 ?? f.rasio24));
+	const rekapBasi = $derived(data.rekapHari != null && data.rekapHari > HARI_REKAP_BASI);
 </script>
 
 <Seo
 	title={`${f.jabatan} — ${f.instansi} | Radar CASN`}
-	description={`${f.jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, estimasi rasio ${rasio(f.estRasio)}, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}.`}
+	description={`${f.jabatan} di ${f.instansi}. Kuota ${angka(f.kuota)}, ${f.zona === 'belum' ? 'belum ada estimasi pelamar' : `estimasi rasio ${rasio(f.estRasio)}`}${f.skdMin != null ? `, SKD acuan ${rentangSkd(f.skdMin, f.skdMax)}` : ''}.`}
 	path={`/formasi/${f.id}`}
 />
 
@@ -95,6 +104,12 @@
 						{f.provinsi === 'NASIONAL' ? 'Penempatan nasional' : f.provinsi}
 					</span>
 				</p>
+				{#if d.provinsiSumber}
+					<p class="mt-1 text-[12px] leading-relaxed text-muted">
+						Di data sumber tertulis {d.provinsiSumber === 'NASIONAL' ? 'Nasional' : d.provinsiSumber}; kami pakai provinsi lokasi
+						penempatannya ({f.geoNama}).
+					</p>
+				{/if}
 				<div class="mt-4 flex flex-wrap items-center gap-2">
 					<ZoneBadge zona={f.zona} />
 					<span class="chip">{labelJenis(f.jenis)}</span>
@@ -116,7 +131,10 @@
 	<dl class="grid grid-cols-2 gap-px overflow-clip rounded-card border border-line bg-line lg:grid-cols-5" aria-label="Ringkasan cepat">
 		{#each [
 			{ label: 'Kuota', nilai: angka(f.kuota) },
-			{ label: 'Proyeksi rasio', nilai: rasio(f.estRasio) },
+			{
+				label: 'Proyeksi rasio',
+				nilai: f.zona === 'belum' ? 'Belum ada' : pakaiRentang ? rasioRentang(f.estLow, f.estHigh, f.kuota) : rasio(f.estRasio)
+			},
 			{ label: 'Proyeksi pelamar', nilai: estimasi(f.estBase) },
 			{ label: 'SKD lulus akhir', nilai: rentangSkd(f.skdMin, f.skdMax) },
 			{ label: 'Gaji', nilai: gajiStat }
@@ -132,12 +150,15 @@
 		<div class="min-w-0 divide-y divide-line">
 			<section class="pt-2 pb-6 sm:pb-8">
 				<h2 class="text-xl font-bold tracking-tight sm:text-2xl">Siapa yang boleh daftar?</h2>
-				<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted sm:text-base">
-					Ada {angka(f.jmlJurusan)} jurusan yang diterima. Cek daftar di bawah, siapa tahu jurusanmu masuk.
-				</p>
 				{#if kualifikasi.length === 0}
-					<p class="mt-4 text-sm text-muted">Rincian jurusannya belum tersedia di snapshot ini.</p>
+					<p class="mt-4 max-w-[56ch] rounded-control border border-ochre-line bg-ochre-soft px-3 py-2 text-sm leading-relaxed text-ink">
+						<strong>Kualifikasi belum tersedia.</strong> Data SSCASN untuk formasi ini belum memuat daftar jurusan,
+						jadi formasi ini tidak muncul saat kamu mencari lewat jurusan. Cek langsung syaratnya di SSCASN BKN.
+					</p>
 				{:else}
+					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted sm:text-base">
+						Ada {angka(f.jmlJurusan)} jurusan yang diterima. Cek daftar di bawah, siapa tahu jurusanmu masuk.
+					</p>
 					<ul class="mt-4 flex flex-wrap gap-2">
 						{#each kualifikasi.slice(0, 10) as syarat (syarat)}
 							<li class="min-w-0 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium wrap-break-word text-muted">
@@ -217,8 +238,14 @@
 					</p>
 					{#if f.skdTingkat}
 						<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
-							Acuan {f.skdTingkat === 'instansi' ? f.instansi : 'nasional jabatan'} 2024
-							dengan {angka(f.skdN)} peserta lulus akhir (Non-PII).
+							{#if f.skdTingkat === 'kasar-instansi' || f.skdTingkat === 'kasar-nasional'}
+								<strong class="text-ochre">Acuan kasar.</strong> Jabatan ini tidak punya data lulus akhir 2024, jadi
+								rentangnya digabung dari semua jabatan {f.skdTingkat === 'kasar-instansi' ? `di ${f.instansi} (atau induknya)` : 'nasional'}
+								dengan jenis formasi sama ({angka(f.skdN)} peserta lulus akhir, Non-PII). Anggap gambaran umum saja.
+							{:else}
+								Acuan {f.skdTingkat === 'instansi' ? f.instansi : 'nasional jabatan'} 2024
+								dengan {angka(f.skdN)} peserta lulus akhir (Non-PII).
+							{/if}
 						</p>
 						{#if skdTipis}
 							<p class="mt-2 max-w-[56ch] rounded-control border border-ochre-line bg-ochre-soft px-3 py-2 text-sm leading-relaxed text-ink">
@@ -243,9 +270,57 @@
 					<h2 class="text-xl font-bold tracking-tight sm:text-2xl">Kenapa zona ini?</h2>
 					<ZoneBadge zona={f.zona} />
 				</div>
-				<p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-ink sm:text-base">
-					Proyeksi <strong>{rasio(f.estRasio)}</strong> saat pendaftaran ditutup. {zonaArti[f.zona]}
-				</p>
+				{#if f.zona === 'belum'}
+					<p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-ink sm:text-base">
+						{zonaArti.belum} Jadi kami nggak menebak zonanya. Pakai jumlah kursi dan acuan SKD di atas sebagai
+						pegangan dulu.
+					</p>
+				{:else}
+					<p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-ink sm:text-base">
+						Proyeksi <strong>{rasio(f.estRasio)}</strong> saat pendaftaran ditutup{#if pakaiRentang}, dengan kisaran
+							<strong>{rasioRentang(f.estLow, f.estHigh, f.kuota)}</strong>{/if}. {zonaArti[f.zona]}
+					</p>
+					{#if pakaiRentang}
+						<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
+							{f.kuota === 1 ? 'Formasi ini cuma 1 kursi' : 'Rasionya sangat tinggi'}, jadi selisih beberapa pelamar saja
+							sudah menggeser angkanya jauh. Lihat kisarannya, jangan angka tunggalnya.
+						</p>
+					{/if}
+				{/if}
+				{#if f.pesaingLolos != null}
+					<p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-ink">
+						<strong>Peluang lolos (estimasi):</strong> sekitar <strong>{pesaingAngka(f.pesaingLolos)}</strong> pesaing
+						yang diperkirakan lolos ambang per kursi. Angka ini = proyeksi pelamar × porsi yang ikut SKD × tingkat lolos
+						2024 ({persen((f.tingkatLolos ?? 0) * 100)}, acuan {f.tingkatLolosSumber === 'jabatan'
+							? 'jabatan ini'
+							: f.tingkatLolosSumber === 'instansi'
+								? 'instansi'
+								: 'nasional'}).
+						{#if f.estRasio != null && f.estRasio < 0.95}
+							Pelamarnya diproyeksikan lebih sedikit dari kursi, jadi penentunya ambang SKD, bukan jumlah pesaing.
+						{:else if f.pesaingLolos < 1}Artinya kalau kamu lolos ambang SKD, peluangmu besar.{/if}
+					</p>
+				{/if}
+				{#if f.kuota === 1 && f.zona !== 'belum'}
+					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
+						<strong class="text-ink">Rawan: 1 kursi.</strong> Satu-dua pelamar kuat saja sudah cukup menutup peluang,
+						jadi zona longgar pun belum tentu aman.
+					</p>
+				{/if}
+				{#if skdJadiTantangan}
+					<p class="mt-3 max-w-[56ch] rounded-control border border-ochre-line bg-ochre-soft px-3 py-2 text-sm leading-relaxed text-ink">
+						<strong>Tantangan utama: ambang SKD.</strong> Tahun 2024 jabatan ini secara nasional hanya
+						{persen(fillJabatan)} kursi terisi, karena banyak pelamar tidak lolos ambang batas. Jadi yang
+						menentukan bukan cuma jumlah pesaing, tapi juga persiapan SKD kamu.
+					</p>
+				{/if}
+				{#if inst?.rekapTipis && inst.pelamarKini != null}
+					<p class="mt-3 max-w-[56ch] rounded-control border border-ochre-line bg-ochre-soft px-3 py-2 text-sm leading-relaxed text-ink">
+						<strong>Data rekap tipis.</strong> {inst.nama} baru muncul di {angka(inst.nRilis ?? 1)} rilis rekap BKN
+						{#if inst.bukaTelat}(formasinya tayang belakangan){/if}, jadi proyeksi masih bersandar pada model histori.
+						Angkanya bisa bergeser cukup jauh di rilis berikutnya.
+					</p>
+				{/if}
 				{#if inst?.pelamarKini != null}
 					<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">
 						Data nyata BKN per {waktuWib(data.bayes?.rilisTerakhir)}: {inst.nama} sudah dilamar
@@ -313,7 +388,8 @@
 						<dd class="mt-1 text-sm leading-relaxed text-muted">
 							Kemungkinan besar (80%) {rentangEstimasi(f.estLow, f.estHigh)}<br />
 							Dasar data: {dasarData(f.keyakinan)}
-							{#if inst?.estDiperbarui}<br />Diperbarui dengan data BKN {waktuWib(data.bayes?.rilisTerakhir)}{/if}
+							{#if inst?.estDiperbarui}<br />Data pelamar per {waktuWib(data.bayes?.rilisTerakhir)}{/if}
+							{#if rekapBasi}<br /><span class="text-ochre">Rekap BKN sudah {data.rekapHari} hari lalu; pelamar sebenarnya kemungkinan sudah lebih banyak.</span>{/if}
 						</dd>
 					</div>
 					<div class="py-3">

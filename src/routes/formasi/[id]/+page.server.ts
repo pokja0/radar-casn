@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { META, getWilayah, haversine, cariInstansiNama } from '#lib/server/data';
 import { getFormasiLengkap } from '#lib/server/detail';
+import { umurHari } from '#lib/format';
 
 export const load = ({ params, url }: { params: { id: string }; url: URL }) => {
 	const id = Number(params.id);
@@ -44,6 +45,7 @@ export const load = ({ params, url }: { params: { id: string }; url: URL }) => {
 		kembali: kembali.toString(),
 		skdInfo: META.skd,
 		bayes: META.bayes ?? null,
+		rekapHari: umurHari(META.bayes?.rilisTerakhir),
 		wilayah: wilayah ? { k: wilayah.k, n: wilayah.n, p: wilayah.p } : null
 	};
 };

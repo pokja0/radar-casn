@@ -141,6 +141,11 @@ export const zonaMeta: Record<Zona, { label: string; singkat: string; kelas: str
 		label: 'Persaingan ketat',
 		singkat: 'Ketat',
 		kelas: 'border-brick-line bg-brick-soft text-brick'
+	},
+	belum: {
+		label: 'Belum ada estimasi',
+		singkat: 'Belum ada',
+		kelas: 'border-line bg-surface-2 text-muted'
 	}
 };
 
@@ -150,7 +155,8 @@ export const AMBANG_ZONA = { longgar: 10, ketat: 40 } as const;
 export const zonaArti: Record<Zona, string> = {
 	tinggi: `Proyeksi kurang dari ${AMBANG_ZONA.longgar} pelamar per kursi.`,
 	sedang: `Proyeksi ${AMBANG_ZONA.longgar} sampai ${AMBANG_ZONA.ketat} pelamar per kursi.`,
-	ketat: `Proyeksi ${AMBANG_ZONA.ketat} pelamar per kursi atau lebih.`
+	ketat: `Proyeksi ${AMBANG_ZONA.ketat} pelamar per kursi atau lebih.`,
+	belum: 'Belum ada proyeksi pelamar karena data kualifikasi/riwayat formasi ini belum tersedia.'
 };
 
 export interface AmbangBatas {
@@ -226,3 +232,85 @@ export function singkatInstansi(nama: string, maks = 44): string {
 export function kodeWilayahDariUrl(value: string | null): string | undefined {
 	return value && /^\d{2}\.\d{2}$/.test(value) ? value : undefined;
 }
+
+/**
+ * Rentang rasio pelamar per kursi dari rentang estimasi 80%, mis. “1 : 400–2.700”.
+ * Dipakai untuk formasi 1 kursi atau rasio sangat tinggi, supaya angka tunggal tidak
+ * terkesan presisi.
+ */
+export function rasioRentang(
+	low: number | null | undefined,
+	high: number | null | undefined,
+	kuota: number | null | undefined
+): string {
+	if (low == null || high == null || !kuota) return '—';
+	const a = rasioAngka(low / kuota);
+	const b = rasioAngka(high / kuota);
+	return a === b ? `1 : ${a}` : `1 : ${a}–${b}`;
+}
+
+/** Ambang rasio yang dianggap ekstrem; di atas ini rentang ditampilkan di samping rasio. */
+export const RASIO_EKSTREM = 100;
+
+/** Perlu tampilkan rentang? Formasi 1 kursi atau rasio ekstrem. */
+export const perluRentang = (f: {
+	kuota: number;
+	estRasio: number | null;
+	estLow: number | null;
+	estHigh: number | null;
+}): boolean =>
+	f.estRasio != null && f.estLow != null && f.estHigh != null && (f.kuota === 1 || f.estRasio >= RASIO_EKSTREM);
+
+/** Kursi terisi 2024 di bawah ini → ambang SKD jadi tantangan utama, bukan jumlah pesaing. */
+export const AMBANG_FILL_RENDAH = 60;
+
+/**
+ * Ambang SKD jadi tantangan utama bila kursi 2024 tidak terisi padahal pesertanya cukup.
+ * Kalau peserta 2024 lebih sedikit dari kursi (rasio < 1), kursi kosong karena kurang
+ * pelamar, bukan karena gagal SKD; maka ambangnya diskalakan dengan rasio.
+ */
+export function tantanganSkd(
+	fill24: number | null | undefined,
+	rasio24: number | null | undefined
+): boolean {
+	if (fill24 == null || !Number.isFinite(fill24) || fill24 >= AMBANG_FILL_RENDAH) return false;
+	if (rasio24 == null || !Number.isFinite(rasio24)) return false;
+	return fill24 < AMBANG_FILL_RENDAH * Math.min(rasio24, 1);
+}
+
+/** Batas usia maksimum dari teks seperti “18 – 35 tahun”. */
+export function usiaMaks(usia: string | null | undefined): number | null {
+	const angkaUsia = (usia ?? '').match(/\d+/g);
+	if (!angkaUsia?.length) return null;
+	return Number(angkaUsia[angkaUsia.length - 1]);
+}
+
+/** Pilihan filter usia: nilai = usia kamu (batas atas kelompok). */
+export const OPSI_USIA = [
+	{ nilai: 28, label: 'Sampai 28 tahun' },
+	{ nilai: 30, label: '29–30 tahun' },
+	{ nilai: 35, label: '31–35 tahun' },
+	{ nilai: 40, label: '36–40 tahun' }
+] as const;
+
+/** Rekap pelamar BKN dianggap basi setelah sekian hari. */
+export const HARI_REKAP_BASI = 3;
+
+/** Umur rekap dalam hari penuh (dibulatkan ke bawah). */
+export function umurHari(iso: string | null | undefined, sekarang = Date.now()): number | null {
+	if (!iso) return null;
+	const t = Date.parse(iso);
+	if (Number.isNaN(t)) return null;
+	return Math.max(0, Math.floor((sekarang - t) / 86_400_000));
+}
+
+/** Pesaing yang diperkirakan lolos ambang per kursi, mis. “<1”, “2,4”, “15”. */
+export function pesaingAngka(value: number | null | undefined): string {
+	if (value == null || !Number.isFinite(value)) return '—';
+	if (value < 0.95) return '<1';
+	if (value < 10) return angka1(value);
+	return nf.format(Math.round(value));
+}
+
+export const labelSkdTingkat = (tingkat: string | null | undefined): string =>
+	tingkat === 'kasar-instansi' || tingkat === 'kasar-nasional' ? 'acuan kasar' : '';

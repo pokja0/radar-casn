@@ -4,7 +4,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { motionCount, motionGrow, motionHero, motionLift, motionPress, motionReveal, motionStagger, motionWave } from '#lib/motion';
-	import { AMBANG_ZONA, angka, angka1, angkaEstimasi, labelJenis, persen, rasio, waktuWib } from '#lib/format';
+	import { AMBANG_ZONA, HARI_REKAP_BASI, angka, angka1, angkaEstimasi, labelJenis, persen, rasio, waktuWib } from '#lib/format';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -44,8 +44,9 @@
 		const daftar = [
 			{ label: `Longgar (<${AMBANG_ZONA.longgar} per kursi)`, nilai: data.zona.tinggi, kelas: 'bg-mint' },
 			{ label: `Sedang (${AMBANG_ZONA.longgar}–${AMBANG_ZONA.ketat})`, nilai: data.zona.sedang, kelas: 'bg-sun-strong' },
-			{ label: `Ketat (≥${AMBANG_ZONA.ketat} per kursi)`, nilai: data.zona.ketat, kelas: 'bg-coral' }
-		];
+			{ label: `Ketat (≥${AMBANG_ZONA.ketat} per kursi)`, nilai: data.zona.ketat, kelas: 'bg-coral' },
+			{ label: 'Belum ada estimasi', nilai: data.zona.belum ?? 0, kelas: 'bg-sand-strong' }
+		].filter((item) => item.nilai > 0);
 		const total = daftar.reduce((acc, item) => acc + item.nilai, 0);
 		return daftar.map((item) => ({ ...item, porsi: total > 0 ? item.nilai / total : 0 }));
 	});
@@ -266,6 +267,18 @@
 		<p class="mt-1 max-w-[65ch] text-sm leading-relaxed text-muted">
 			Bukan tebakan lagi: ini jumlah orang yang sudah memilih formasi menurut BKN. Pendaftaran ditutup {waktuWib(p.tutup)}.
 		</p>
+		{#if p.hari != null && p.hari > HARI_REKAP_BASI}
+			<p class="mt-2 max-w-[65ch] rounded-control border border-ochre-line bg-ochre-soft px-3 py-2 text-sm leading-relaxed text-ink">
+				<strong>Data pelamar per {waktuWib(p.waktu)}</strong> ({p.hari} hari lalu). BKN belum merilis rekap yang lebih baru,
+				jadi jumlah pelamar sebenarnya kemungkinan sudah lebih tinggi. Proyeksi saat ditutup sudah memperhitungkan sisa waktu.
+			</p>
+		{/if}
+		{#if p.rekapTipis.length > 0}
+			<p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-muted">
+				<strong class="text-ink">Data rekap tipis:</strong> {new Intl.ListFormat('id-ID').format(p.rekapTipis)} baru
+				muncul di satu rilis BKN, jadi proyeksinya masih banyak bersandar pada model histori.
+			</p>
+		{/if}
 		<dl class="mt-4 grid gap-px overflow-clip rounded-card border border-line bg-line sm:grid-cols-3">
 			<div class="bg-cream p-4 sm:p-5">
 				<dt class="text-sm font-semibold text-muted">Pelamar saat ini</dt>

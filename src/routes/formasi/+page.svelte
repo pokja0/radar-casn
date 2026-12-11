@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import { onMount } from 'svelte';
+	import { tanpaPenyempit } from '#lib/types';
 	import { motionPress, motionReveal, motionStagger } from '#lib/motion';
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
@@ -16,9 +17,14 @@
 		angka,
 		labelJenis,
 		lokasiTanpaInstansi,
+		HARI_REKAP_BASI,
+		perluRentang,
+		pesaingAngka,
+		rasioRentang,
 		rentangSkd,
 		rasio,
-		rupiahSingkat
+		rupiahSingkat,
+		waktuWib
 	} from '#lib/format';
 	import type { PageData } from './$types';
 
@@ -46,7 +52,7 @@
 	});
 
 	let sortAktif = $derived(
-		data.q.sort ?? (data.q.jurusan ? 'peluang' : data.q.wilayah ? 'jarak' : 'kuota')
+		data.q.sort ?? (data.q.jurusan ? 'lolos' : data.q.wilayah ? 'jarak' : 'kuota')
 	);
 	let butuhLokasi = $derived(sortAktif === 'jarak' && !data.hasil.asal);
 	let adaFilter = $derived(
@@ -59,7 +65,9 @@
 				data.q.provinsi ||
 				data.q.jenis ||
 				data.q.jenjang ||
-				data.q.rumpun
+				data.q.rumpun ||
+				data.q.usia ||
+				data.q.str
 		)
 	);
 
@@ -119,7 +127,7 @@
 
 	function resetFilter() {
 		const params = new URLSearchParams(page.url.search);
-		for (const key of ['provinsi', 'jenis', 'instansi', 'jabatan', 'jenjang', 'rumpun', 'page']) {
+		for (const key of ['provinsi', 'jenis', 'instansi', 'jabatan', 'jenjang', 'rumpun', 'usia', 'str', 'page']) {
 			params.delete(key);
 		}
 		terapkan(params);
@@ -139,6 +147,8 @@
 			'jabatan',
 			'jenjang',
 			'rumpun',
+			'usia',
+			'str',
 			'page'
 		]) {
 			params.delete(key);
@@ -277,6 +287,7 @@
 				value={sortAktif}
 				onchange={(event) => atur('sort', event.currentTarget.value)}
 			>
+				<option value="lolos">Peluang lolos tertinggi</option>
 				<option value="peluang">Persaingan terlonggar</option>
 				<option value="jarak">Jarak terdekat</option>
 				<option value="kuota">Kuota terbesar</option>
@@ -445,7 +456,7 @@
 					class="flex min-h-11 min-w-0 grow items-center sm:min-w-60 gap-2 rounded-control border border-field-line bg-surface px-3 focus-within:border-brand-strong has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-deep"
 					role="search"
 				>
-					<label for="cari-formasi" class="sr-only">Cari nama instansi atau jabatan</label>
+					<label for="cari-formasi" class="sr-only">Cari instansi, jabatan, atau lokasi</label>
 					<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-muted" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 						<circle cx="11" cy="11" r="7" />
 						<path d="m16.5 16.5 4 4" stroke-linecap="round" />
@@ -455,7 +466,7 @@
 						type="search"
 						value={cariTeks}
 						oninput={ubahCari}
-						placeholder="Cari nama instansi atau jabatan…"
+						placeholder="Cari instansi, jabatan, atau lokasi…"
 						autocomplete="off"
 						spellcheck="false"
 						enterkeyhint="search"
@@ -506,8 +517,27 @@
 			</div>
 
 			<p class="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-muted">
-				<strong class="text-ink">Zona</strong> dihitung dari proyeksi pelamar per kursi tiap formasi (sudah memakai data pelamar BKN).
+				<strong class="text-ink">Zona</strong> dihitung dari proyeksi pelamar per kursi tiap formasi
+				{#if data.rekap}(memakai data pelamar BKN per <strong class="text-ink">{waktuWib(data.rekap.waktu)}</strong>){/if}.
 				Longgar bukan berarti pasti lulus, ya: ambang batas SKD tetap berlaku.
+				{#if data.rekap?.hari != null && data.rekap.hari > HARI_REKAP_BASI}
+					<span class="mt-1 block text-ochre">Rekap BKN terakhir sudah {data.rekap.hari} hari lalu; jumlah pelamar sebenarnya kemungkinan sudah lebih tinggi.</span>
+				{/if}
+				{#if data.q.provinsi}
+					<span class="mt-1 block">Provinsi mengikuti lokasi penempatan (kab/kota), bukan label induk di data sumber. Formasi kantor pusat masuk “Nasional (kantor pusat)”.</span>
+				{/if}
+				{#if sortAktif === 'lolos' && tanpaPenyempit(data.q)}
+					<span class="mt-1 block rounded-control border border-ochre-line bg-ochre-soft px-2 py-1 text-ink">
+						Saran: pilih jurusan atau instansi supaya urutan ini lebih relevan buat kamu. Selama belum ada filter,
+						formasi yang wajib STR (tenaga kesehatan) ditaruh di belakang.
+					</span>
+				{/if}
+				{#if sortAktif === 'lolos'}
+					<span class="mt-1 block"><strong class="text-ink">Peluang lolos</strong> = estimasi pesaing yang lolos ambang per kursi (proyeksi pelamar × tingkat lolos 2024 jabatan itu). Anggap ini rambu, bukan jaminan.</span>
+				{/if}
+				{#if (sortAktif === 'peluang' || sortAktif === 'lolos') && !data.q.jenis}
+					<span class="mt-1 block">Jalur khusus (disabilitas, Papua, cum laude) diurutkan di belakang. Pilih <strong class="text-ink">Jenis formasi</strong> di filter buat melihatnya lebih dulu.</span>
+				{/if}
 				<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">Cek cara hitungnya</a>
 			</p>
 
@@ -574,6 +604,12 @@
 												<td class="px-3 py-3 text-right font-semibold">{angka(item.kuota)}</td>
 												<td class="px-3 py-3 whitespace-nowrap text-right">
 													{rasio(item.estRasio)}
+													{#if item.pesaingLolos != null}
+														<span class="block text-[12px] text-muted" title="Estimasi pesaing yang lolos ambang per kursi">≈ {pesaingAngka(item.pesaingLolos)} lolos ambang</span>
+													{/if}
+													{#if perluRentang(item)}
+														<span class="block text-[12px] text-muted" title="Rentang 80%: formasi 1 kursi/rasio ekstrem, angka tunggal kurang bisa dipegang">kisaran {rasioRentang(item.estLow, item.estHigh, item.kuota).replace('1 : ', '')}</span>
+													{/if}
 												</td>
 												<td class="px-3 py-3 whitespace-nowrap text-right">
 													{rentangSkd(item.skdMin, item.skdMax)}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { OPSI_USIA } from '#lib/format';
 	import type { QueryFormasi } from '#lib/types';
 
 	let {
@@ -17,11 +18,16 @@
 		};
 		q: QueryFormasi;
 		idPrefix?: string;
-		onchange: (nama: 'provinsi' | 'jenis' | 'instansi' | 'jenjang' | 'rumpun', nilai: string) => void;
+		onchange: (
+			nama: 'provinsi' | 'jenis' | 'instansi' | 'jenjang' | 'rumpun' | 'usia' | 'str',
+			nilai: string
+		) => void;
 		onreset: () => void;
 	} = $props();
 
-	let jumlahAktif = $derived([q.provinsi, q.jenis, q.jenjang, q.rumpun].filter(Boolean).length);
+	let jumlahAktif = $derived(
+		[q.provinsi, q.jenis, q.jenjang, q.rumpun, q.usia, q.str].filter(Boolean).length
+	);
 
 	const labelJenis: Record<string, string> = {
 		UMUM: 'Umum',
@@ -58,7 +64,7 @@
 		>
 			<option value="">Semua provinsi</option>
 			{#each options.provinsi as provinsi (provinsi)}
-				<option value={provinsi}>{provinsi === 'NASIONAL' ? 'Nasional' : provinsi}</option>
+				<option value={provinsi}>{provinsi === 'NASIONAL' ? 'Nasional (kantor pusat)' : provinsi}</option>
 			{/each}
 		</select>
 	</div>
@@ -75,6 +81,41 @@
 			{#each options.jenis as jenis (jenis)}
 				<option value={jenis}>{labelJenis[jenis] ?? jenis}</option>
 			{/each}
+		</select>
+		{#if !q.jenis}
+			<p class="mt-1 text-sm leading-relaxed text-muted">
+				Saat diurutkan “persaingan terlonggar”, jalur khusus (disabilitas, Papua, cum laude) ditaruh di belakang.
+			</p>
+		{/if}
+	</div>
+
+	<div>
+		<label for={`${idPrefix}-usia`} class="field-label">Usia kamu saat daftar</label>
+		<select
+			id={`${idPrefix}-usia`}
+			class="select-field appearance-auto text-sm"
+			value={q.usia ? String(q.usia) : ''}
+			onchange={(event) => onchange('usia', event.currentTarget.value)}
+		>
+			<option value="">Semua batas usia</option>
+			{#each OPSI_USIA as opsi (opsi.nilai)}
+				<option value={String(opsi.nilai)}>{opsi.label}</option>
+			{/each}
+		</select>
+		<p class="mt-1 text-sm leading-relaxed text-muted">Hanya formasi yang batas usia maksimumnya masih cukup buat kamu.</p>
+	</div>
+
+	<div>
+		<label for={`${idPrefix}-str`} class="field-label">STR (surat tanda registrasi)</label>
+		<select
+			id={`${idPrefix}-str`}
+			class="select-field appearance-auto text-sm"
+			value={q.str ?? ''}
+			onchange={(event) => onchange('str', event.currentTarget.value)}
+		>
+			<option value="">Semua</option>
+			<option value="tidak">Tidak wajib STR</option>
+			<option value="wajib">Wajib STR</option>
 		</select>
 	</div>
 

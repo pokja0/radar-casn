@@ -4,7 +4,7 @@
 	import type { Zona } from '#lib/types';
 
 	let { zona, ringkas = false }: { zona: Zona; ringkas?: boolean } = $props();
-	const ikon = { tinggi: 'naik', sedang: 'sedang', ketat: 'waspada' } as const;
+	const ikon = { tinggi: 'naik', sedang: 'sedang', ketat: 'waspada', belum: 'data' } as const;
 </script>
 
 <span

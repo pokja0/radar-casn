@@ -11,6 +11,7 @@
 		labelJenis,
 		lokasiTanpaInstansi,
 		persen,
+		pesaingAngka,
 		estimasi,
 		rasio,
 		rasioAngka,
@@ -280,6 +281,7 @@
 		} },
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota), skor: (item) => item.formasi.kuota, arah: 'tinggi' },
 		{ label: 'Proyeksi rasio', nilai: (item) => rasio(item.formasi.estRasio), rincian: skenarioRasio, skor: (item) => item.formasi.estRasio, arah: 'rendah' },
+		{ label: 'Pesaing lolos ambang/kursi', nilai: (item) => (item.formasi.pesaingLolos == null ? '—' : `≈ ${pesaingAngka(item.formasi.pesaingLolos)}`), rincian: () => 'estimasi: pelamar × tingkat lolos 2024', skor: (item) => item.formasi.pesaingLolos ?? null, arah: 'rendah' },
 		{ label: 'Proyeksi pelamar', nilai: (item) => estimasi(item.formasi.estBase), rincian: (item) => `80%: ${rentangEstimasi(item.formasi.estLow, item.formasi.estHigh)}`, skor: (item) => item.formasi.estBase, arah: 'rendah' },
 		{ label: 'Dasar data histori', nilai: (item) => dasarData(item.formasi.keyakinan) },
 		{ label: 'Lulusan lokal ≤35 thn', nilai: (item) => angka(item.detail.suplaiLokal) },
@@ -290,7 +292,7 @@
 		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—', skor: (item) => usiaMaks(item.formasi.usia), arah: 'tinggi' },
 		{ label: 'Provinsi', nilai: (item) => (item.formasi.provinsi === 'NASIONAL' ? 'Nasional' : item.formasi.provinsi) },
 		{ label: 'Jenis', nilai: (item) => labelJenis(item.formasi.jenis) },
-		{ label: 'Acuan SKD', nilai: (item) => (item.formasi.skdTingkat === 'instansi' ? 'Instansi' : item.formasi.skdTingkat === 'nasional' ? 'Nasional' : '—') },
+		{ label: 'Acuan SKD', nilai: (item) => ({ instansi: 'Instansi', nasional: 'Nasional', 'kasar-instansi': 'Acuan kasar (instansi)', 'kasar-nasional': 'Acuan kasar (nasional)' } as Record<string, string>)[item.formasi.skdTingkat ?? ''] ?? '—' },
 		{ label: 'Kursi terisi 2024', nilai: (item) => persen(item.instansi?.fill24), skor: (item) => item.instansi?.fill24 ?? null, arah: 'rendah' }
 	];
 

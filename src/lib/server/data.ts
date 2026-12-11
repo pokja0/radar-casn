@@ -2,9 +2,11 @@ import formasiRaw from '#lib/data/formasi.json';
 import instansiRaw from '#lib/data/instansi.json';
 import jurusanIndexRaw from '#lib/data/jurusan-index.json';
 import jurusanMapRaw from '#lib/data/jurusan-map.json';
+import jurusanAliasRaw from '#lib/data/jurusan-alias.json';
 import metaRaw from '#lib/data/meta.json';
 import wilayahRaw from '#lib/data/wilayah.json';
 import { peringkatJenjang } from '#lib/jenjang';
+import { usiaMaks } from '#lib/format';
 import type {
 	Formasi,
 	HasilFormasi,
@@ -15,6 +17,7 @@ import type {
 	Wilayah,
 	Zona
 } from '#lib/types';
+import { tanpaPenyempit } from '#lib/types';
 
 const cols = formasiRaw.cols as string[];
 
@@ -27,6 +30,9 @@ for (const row of formasiRaw.rows as unknown[][]) {
 }
 
 export const JURUSAN: Jurusan[] = jurusanIndexRaw as Jurusan[];
+const JURUSAN_ALIAS = jurusanAliasRaw as Record<string, string>;
+/** Slug jurusan lama (ejaan yang digabung) → slug aktif; undefined bila bukan alias. */
+export const aliasJurusan = (slug: string): string | undefined => JURUSAN_ALIAS[slug];
 const JURUSAN_MAP = jurusanMapRaw as Record<string, number[]>;
 const JURUSAN_BY_SLUG = new Map(JURUSAN.map((j) => [j.s, j]));
 
@@ -90,6 +96,8 @@ export interface Bayes {
 	ambang: { longgar: number; ketat: number };
 	interval: number;
 	zona: Record<Zona, number>;
+	rekapTipis?: string[];
+	floorSatuRilis?: number;
 	backtest: {
 		keterangan: string;
 		instansi: number;
@@ -133,6 +141,47 @@ for (const [slug, ids] of Object.entries(JURUSAN_MAP)) {
 	}
 }
 
+// ------------------------------------------------------------- peluang lolos
+// Tingkat lolos 2024 = lulus akhir ÷ peserta SKD = kursi terisi ÷ rasio peserta per kursi.
+// Hanya terukur bila kursi tidak penuh (< 95%); bila penuh, angka itu cuma batas bawah,
+// jadi dipakai nilai acuan (median jabatan yang tidak penuh). Fallback: instansi 2024,
+// lalu acuan nasional. Pesaing lolos per kursi = proyeksi pelamar per kursi × porsi
+// pelamar yang ikut SKD × tingkat lolos.
+const R_SKD = (metaRaw as { bayes?: { rasioSkdPerPelamar?: number } }).bayes?.rasioSkdPerPelamar ?? 0.65;
+const tingkatDari = (fill: number | null | undefined, rasio: number | null | undefined) => {
+	if (fill == null || rasio == null || !(rasio > 0)) return null;
+	return { nilai: Math.min(1, fill / 100 / rasio), penuh: fill >= 95 };
+};
+const sampelLolos: number[] = [];
+for (const f of FORMASI.values()) {
+	const t = tingkatDari(f.fill24, f.rasio24);
+	if (t && !t.penuh && (f.rasio24 ?? 0) >= 1) sampelLolos.push(t.nilai);
+}
+sampelLolos.sort((a, b) => a - b);
+export const TINGKAT_LOLOS_ACUAN = sampelLolos.length ? sampelLolos[Math.floor(sampelLolos.length / 2)] : 0.19;
+const INSTANSI_BY_NAMA_AWAL = new Map((instansiRaw as Instansi[]).map((i) => [i.nama, i]));
+for (const f of FORMASI.values()) {
+	let sumber: Formasi['tingkatLolosSumber'] = null;
+	let p: number | null = null;
+	const tj = tingkatDari(f.fill24, f.rasio24);
+	const inst = INSTANSI_BY_NAMA_AWAL.get(f.instansi);
+	const ti = tingkatDari(inst?.fill24, inst?.rasio24);
+	if (tj) {
+		p = tj.penuh ? Math.max(tj.nilai, TINGKAT_LOLOS_ACUAN) : tj.nilai;
+		sumber = 'jabatan';
+	} else if (ti) {
+		p = ti.penuh ? Math.max(ti.nilai, TINGKAT_LOLOS_ACUAN) : ti.nilai;
+		sumber = 'instansi';
+	} else {
+		p = TINGKAT_LOLOS_ACUAN;
+		sumber = 'nasional';
+	}
+	p = Math.min(1, Math.max(0.02, p));
+	f.tingkatLolos = Math.round(p * 1000) / 1000;
+	f.tingkatLolosSumber = sumber;
+	f.pesaingLolos = f.estRasio == null ? null : Math.round(f.estRasio * R_SKD * p * 10) / 10;
+}
+
 const PROVINSI = [...new Set([...FORMASI.values()].map((f) => f.provinsi))]
 	.filter(Boolean)
 	.sort((a, b) => (a === 'NASIONAL' ? 1 : b === 'NASIONAL' ? -1 : a.localeCompare(b, 'id')));
@@ -148,9 +197,43 @@ const kataCari = (value?: string) =>
 				.split(/\s+/)
 				.filter(Boolean)
 		: [];
-const cocokCari = (formasi: Formasi, kata: string[]) =>
-	kata.length === 0 ||
-	kata.every((k) => `${formasi.instansi} ${formasi.jabatan}`.toLowerCase().includes(k));
+// Teks yang dicari: instansi, jabatan, lokasi penempatan, titik geolokasi, dan provinsi,
+// supaya “Makassar” atau “RSUD Kerinci” juga ketemu.
+const TEKS_CARI = new Map<number, string>();
+const SINGKATAN: [string, string][] = [
+	['rs umum daerah', 'rsud'],
+	['rumah sakit umum daerah', 'rsud'],
+	['rumah sakit umum pusat', 'rsup'],
+	['rumah sakit', 'rs'],
+	['kabupaten', 'kab.'],
+	['kab.', 'kabupaten'],
+	['puskesmas', 'pkm']
+];
+for (const formasi of FORMASI.values()) {
+	let teks = `${formasi.instansi} ${formasi.jabatan} ${formasi.lokasi} ${formasi.geoNama} ${formasi.provinsi}`.toLowerCase();
+	// Singkatan umum supaya “RSUD Kerinci” cocok dengan “RS UMUM DAERAH KABUPATEN KERINCI”.
+	for (const [panjang, singkat] of SINGKATAN) if (teks.includes(panjang)) teks += ` ${singkat}`;
+	TEKS_CARI.set(formasi.id, teks);
+}
+const cocokCari = (formasi: Formasi, kata: string[]) => {
+	if (kata.length === 0) return true;
+	const teks = TEKS_CARI.get(formasi.id) ?? '';
+	return kata.every((k) => teks.includes(k));
+};
+
+const USIA_MAKS = new Map<number, number | null>();
+for (const formasi of FORMASI.values()) USIA_MAKS.set(formasi.id, usiaMaks(formasi.usia));
+
+/** Filter usia & STR: dipakai bersama oleh cariFormasi dan getOpsiCascading. */
+function cocokSyarat(formasi: Formasi, params: QueryFormasi): boolean {
+	if (params.usia != null) {
+		const maks = USIA_MAKS.get(formasi.id);
+		if (maks != null && maks < params.usia) return false;
+	}
+	if (params.str === 'wajib' && !formasi.str) return false;
+	if (params.str === 'tidak' && formasi.str) return false;
+	return true;
+}
 const NORM_BY_ID = new Map<number, string>();
 const JABATAN_BY_NORM = new Map<string, string>();
 const JABATAN_PER_INSTANSI = new Map<string, Set<string>>();
@@ -199,6 +282,17 @@ export const cariInstansiNama = (nama: string): Instansi | undefined =>
 
 export function getFormasi(id: number): Formasi | undefined {
 	return FORMASI.get(id);
+}
+
+/** Dua nama jurusan pertama (urut jenjang) + sisanya sebagai hitungan. */
+function ringkasJurusan(id: number): string[] {
+	const daftar = (FORMASI_JURUSAN.get(id) ?? [])
+		.map((slug) => JURUSAN_BY_SLUG.get(slug))
+		.filter((j): j is Jurusan => Boolean(j))
+		.sort((a, b) => peringkatJenjang(a.j) - peringkatJenjang(b.j) || a.n.localeCompare(b.n, 'id'));
+	const nama = daftar.slice(0, 2).map((j) => j.n);
+	if (daftar.length > 2) nama.push(`+${daftar.length - 2} jurusan lain`);
+	return nama;
 }
 
 export function getJurusanFormasi(id: number): Jurusan[] {
@@ -250,7 +344,7 @@ function asalJarak(params: QueryFormasi): AsalJarak | null {
 }
 
 export function sortDefault(params: QueryFormasi): SortKey {
-	if (params.jurusan) return 'peluang';
+	if (params.jurusan) return 'lolos';
 	if (params.wilayah || params.lat != null) return 'jarak';
 	return 'kuota';
 }
@@ -331,6 +425,7 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		if (jabatanSet.size > 0 && !jabatanSet.has(NORM_BY_ID.get(id) ?? normalJabatan(formasi.jabatan)))
 			continue;
 		if (!cocokCari(formasi, kata)) continue;
+		if (!cocokSyarat(formasi, params)) continue;
 
 		facetProvinsi[formasi.provinsi] = (facetProvinsi[formasi.provinsi] ?? 0) + 1;
 		facetJenis[formasi.jenis] = (facetJenis[formasi.jenis] ?? 0) + 1;
@@ -344,13 +439,27 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 
 	const sort = params.sort ?? sortDefault(params);
 	const nilai = {
+		lolos: (f: HasilFormasi) => f.pesaingLolos ?? Number.POSITIVE_INFINITY,
 		peluang: (f: HasilFormasi) => f.estRasio ?? Number.POSITIVE_INFINITY,
 		jarak: (f: HasilFormasi) => f.jarak ?? Number.POSITIVE_INFINITY,
 		kuota: (f: HasilFormasi) => -f.kuota,
 		skd: (f: HasilFormasi) => f.skdMin ?? Number.POSITIVE_INFINITY
 	}[sort];
 
+	// Urutan peluang: jalur khusus (disabilitas/Papua/cum laude) ditaruh di belakang kecuali
+	// pengguna memilih jenis formasi, karena syaratnya tidak berlaku untuk semua orang.
+	// Urutan lolos tanpa penyempit apa pun (jurusan/instansi/jabatan/cari/provinsi/jenjang/
+	// rumpun/STR): formasi wajib STR (tenaga kesehatan) juga ditaruh di
+	// belakang supaya penjelajah umum tidak salah kesan formasi spesialis "paling mudah".
+	const urutPeluang = sort === 'peluang' || sort === 'lolos';
+	const strBelakang = sort === 'lolos' && tanpaPenyempit(params);
+	const grup = (f: HasilFormasi) =>
+		(urutPeluang && !params.jenis && f.jenis !== 'UMUM' ? 2 : 0) + (strBelakang && f.str ? 1 : 0);
+
 	hasil.sort((a, b) => {
+		const ga = grup(a);
+		const gb = grup(b);
+		if (ga !== gb) return ga - gb;
 		const va = nilai(a);
 		const vb = nilai(b);
 		// Bandingkan langsung supaya nilai kosong (Infinity) tetap di akhir.
@@ -364,7 +473,7 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 	const awal = (page - 1) * pageSize;
 
 	const hasilPencarian: HasilPencarian = {
-		items: hasil.slice(awal, awal + pageSize),
+		items: hasil.slice(awal, awal + pageSize).map((f) => ({ ...f, jurusanRingkas: ringkasJurusan(f.id) })),
 		total,
 		page,
 		pageSize,
@@ -427,6 +536,7 @@ export function getOpsiCascading(
 		if (params.rumpun && !FORMASI_RUMPUN.get(id)?.has(params.rumpun)) return false;
 		if (params.provinsi && formasi.provinsi !== params.provinsi) return false;
 		if (params.jenis && formasi.jenis !== params.jenis) return false;
+		if (!cocokSyarat(formasi, params)) return false;
 		return true;
 	};
 
@@ -469,7 +579,7 @@ export function getOpsiCascading(
 }
 
 export function hitungZona(): Record<Zona, number> {
-	const hasil: Record<Zona, number> = { tinggi: 0, sedang: 0, ketat: 0 };
+	const hasil: Record<Zona, number> = { tinggi: 0, sedang: 0, ketat: 0, belum: 0 };
 	for (const formasi of FORMASI.values()) hasil[formasi.zona]++;
 	return hasil;
 }
@@ -493,3 +603,6 @@ export function hitungJenis(): RingkasanJenis[] {
 	}
 	return [...hasil.values()].sort((a, b) => b.formasi - a.formasi);
 }
+
+/** Semua id formasi (untuk sitemap). */
+export const idFormasi = (): number[] => [...FORMASI.keys()];

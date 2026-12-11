@@ -1,5 +1,5 @@
 import { casnSnapshot } from '#lib/casn-snapshot';
-import { META } from '#lib/server/data';
+import { META, TINGKAT_LOLOS_ACUAN, hitungZona } from '#lib/server/data';
 
 interface Kalibrasi {
 	generated_at?: string;
@@ -17,6 +17,8 @@ export const load = () => {
 		meta: META,
 		snapshot: { source: casnSnapshot.source, generatedAt: casnSnapshot.generatedAt },
 		kalibrasi,
-		validasi: kalibrasi.validation_metrics ?? {}
+		validasi: kalibrasi.validation_metrics ?? {},
+		zonaFinal: hitungZona(),
+		tingkatLolosAcuan: TINGKAT_LOLOS_ACUAN
 	};
 };

@@ -1,3 +1,4 @@
+import { umurHari } from '#lib/format';
 import { INSTANSI, META } from '#lib/server/data';
 
 export const load = () => {
@@ -7,6 +8,7 @@ export const load = () => {
 		totalFormasi: INSTANSI.reduce((acc, i) => acc + i.formasi, 0),
 		referensi: META.referensiResmi,
 		generatedAt: META.sumberGeneratedAt,
-		bayes: META.bayes ?? null
+		bayes: META.bayes ?? null,
+		rekapHari: umurHari(META.bayes?.rilisTerakhir)
 	};
 };

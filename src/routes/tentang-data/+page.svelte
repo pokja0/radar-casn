@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte';
-	import { AMBANG_ZONA, angka, angka1, angkaEstimasi, waktuWib, zonaArti, zonaMeta } from '#lib/format';
+	import { AMBANG_ZONA, angka, angka1, angkaEstimasi, persen, waktuWib, zonaArti, zonaMeta } from '#lib/format';
 	import { site } from '#lib/site';
 	import type { PageData } from './$types';
 
@@ -76,11 +76,14 @@
 		}
 	];
 
-	const zona = (['tinggi', 'sedang', 'ketat'] as const).map((z) => ({
-		label: zonaMeta[z].label,
-		kelas: zonaMeta[z].kelas,
-		arti: zonaArti[z]
-	}));
+	const zona = $derived(
+		(['tinggi', 'sedang', 'ketat', 'belum'] as const).map((z) => ({
+			label: zonaMeta[z].label,
+			kelas: zonaMeta[z].kelas,
+			arti: zonaArti[z],
+			jumlah: data.zonaFinal[z] ?? 0
+		}))
+	);
 	const bayes = $derived(data.meta.bayes ?? null);
 </script>
 
@@ -228,7 +231,9 @@
 						<li>
 							<strong class="text-ink">Posterior per instansi.</strong> Rekap BKN terakhir tiap instansi menggeser
 							prior lewat pembaruan normal konjugat pada skala log. Bobot data makin besar saat pendaftaran makin
-							dekat tutup, karena ekstrapolasinya makin pendek.
+							dekat tutup, karena ekstrapolasinya makin pendek. Instansi yang formasinya tayang belakangan dihitung
+							dari jam buka efektifnya sendiri, dan instansi yang baru muncul di satu rekap tidak boleh turun di bawah
+							{angka1((bayes?.floorSatuRilis ?? 0.5) * 100)}% prior (ditandai “data rekap tipis”).
 						</li>
 						<li>
 							<strong class="text-ink">Formasi.</strong> BKN belum merilis pelamar per formasi, jadi tiap formasi
@@ -246,6 +251,19 @@
 						Angka utama adalah median. Rentang yang ditampilkan adalah <strong class="text-ink">interval 80%</strong>:
 						kira-kira 8 dari 10 hasil nyata diharapkan jatuh di dalamnya.
 					</p>
+					<h3 class="pt-2 text-lg font-bold text-ink">Peluang lolos (urutan default saat memilih jurusan)</h3>
+					<p class="max-w-[60ch]">
+						Rasio pelamar per kursi belum cerita soal ambang batas. Banyak pelamar di jabatan tertentu gugur di SKD,
+						jadi kursi 2024 tidak terisi penuh. Karena itu Radar CASN juga menghitung <strong class="text-ink">estimasi
+						pesaing yang lolos ambang per kursi</strong> = proyeksi pelamar per kursi × porsi pelamar yang ikut SKD
+						(±65%) × tingkat lolos 2024. Tingkat lolos = kursi terisi ÷ peserta SKD per kursi jabatan itu; bila kursinya
+						dulu penuh, angka itu cuma batas bawah sehingga dipakai acuan median (±{persen(data.tingkatLolosAcuan * 100)}).
+						Tanpa data jabatan dipakai data instansi, lalu acuan nasional.
+					</p>
+					<p class="max-w-[60ch]">
+						Urutan “peluang lolos” mengasumsikan kamu lolos ambang SKD. Persiapan SKD tetap kuncinya, ya. Ini estimasi,
+						bukan angka resmi BKN, dan model zona di bawah tidak berubah.
+					</p>
 					<h3 class="pt-2 text-lg font-bold text-ink">Zona persaingan</h3>
 					<p class="max-w-[60ch]">
 						Zona dihitung <strong class="text-ink">per formasi</strong> dari proyeksi pelamar per kursi saat
@@ -256,13 +274,16 @@
 						{#each zona as z (z.label)}
 							<li class="grid justify-items-start gap-2 py-3">
 								<span class="rounded-control border px-3 py-1 text-sm font-semibold {z.kelas}">{z.label}</span>
-								<span class="text-sm leading-relaxed text-muted">{z.arti}</span>
+								<span class="text-sm leading-relaxed text-muted">{z.arti} Saat ini <strong class="text-ink tabular-nums">{angka(z.jumlah)}</strong> formasi.</span>
 							</li>
 						{/each}
 					</ul>
 					<p class="max-w-[60ch]">
 						Sebagai gambaran, {AMBANG_ZONA.longgar} pelamar per kursi kira-kira setara 6 sampai 7 peserta SKD per kursi.
-						Zona longgar tetap menuntut kamu lolos ambang batas dan masuk peringkat 3× kuota.
+						Zona longgar tetap menuntut kamu lolos ambang batas dan masuk peringkat 3× kuota. Karena sebagian besar
+						formasi masuk zona longgar, kartu formasi juga diberi tanda <strong class="text-ink">“Tantangan utama: ambang SKD”</strong>
+						bila tahun 2024 jabatan itu hanya mengisi kurang dari 60% kursinya padahal pesertanya cukup. Formasi 1 kursi atau rasio ≥ 1 : 100 ditampilkan
+						dengan kisarannya.
 					</p>
 				</div>
 				<div class="min-w-0 self-start rounded-card bg-surface-2 p-4 sm:p-5">

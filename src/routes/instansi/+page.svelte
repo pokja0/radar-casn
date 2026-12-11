@@ -3,7 +3,7 @@
 	import Seo from '#lib/components/Seo.svelte';
 	import { motionStagger } from '#lib/motion';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
-	import { angka, angka1, estimasi, persen, rasio, rentangEstimasi, rupiahSingkat, waktuWib } from '#lib/format';
+	import { HARI_REKAP_BASI, angka, angka1, estimasi, persen, rasio, rentangEstimasi, rupiahSingkat, waktuWib } from '#lib/format';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -81,6 +81,11 @@
 					{#if inst.historiWarisan}
 						<p class="mt-1.5 text-[12px] leading-relaxed text-ochre">Histori 2024 adalah data {inst.historiWarisan} sebelum dipecah.</p>
 					{/if}
+					{#if inst.rekapTipis && inst.pelamarKini != null}
+						<p class="mt-1.5 text-[12px] leading-relaxed text-ochre">
+							Data rekap tipis: baru muncul di {inst.nRilis} rilis BKN{#if inst.bukaTelat} (formasi tayang belakangan){/if}, proyeksi masih banyak bersandar pada model histori.
+						</p>
+					{/if}
 				</div>
 
 				<dl class="min-w-0 space-y-2 text-sm tabular-nums">
@@ -140,6 +145,9 @@
 		Formasi per {data.generatedAt}.
 		{#if data.bayes}
 			Pelamar saat ini dari rekap BKN {waktuWib(data.bayes.rilisTerakhir)} (orang yang sudah memilih formasi, termasuk yang belum submit).
+			{#if data.rekapHari != null && data.rekapHari > HARI_REKAP_BASI}
+				<strong class="text-ochre">Rekap itu sudah {data.rekapHari} hari lalu, jadi pelamar sebenarnya kemungkinan sudah lebih banyak.</strong>
+			{/if}
 		{/if}
 		<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline underline-offset-2">Proyeksi</a>
 		menggabungkan histori dan data pelamar nyata, bukan angka resmi BKN. Angka dibulatkan supaya ramah baca.

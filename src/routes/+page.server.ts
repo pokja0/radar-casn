@@ -1,4 +1,5 @@
 import { casnSnapshot } from '#lib/casn-snapshot';
+import { umurHari } from '#lib/format';
 import { INSTANSI, JURUSAN, META, hitungJenis, hitungZona } from '#lib/server/data';
 
 export const load = () => {
@@ -21,6 +22,8 @@ export const load = () => {
 	const pelamar = b
 		? {
 				waktu: b.rilisTerakhir,
+				hari: umurHari(b.rilisTerakhir),
+				rekapTipis: INSTANSI.filter((i) => i.rekapTipis && i.pelamarKini != null).map((i) => i.nama),
 				total: b.pelamarTerakhir,
 				submit: b.submitTerakhir,
 				tutup: b.jadwal.tutup,
