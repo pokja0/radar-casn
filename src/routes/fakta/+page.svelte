@@ -18,15 +18,9 @@
 	const k1 = $derived(k24.find((r) => r.bin === '1')!);
 	const kBesar = $derived(k24.find((r) => r.bin === '50+')!);
 
-	const pelamar = $derived<BarBaris[]>(
-		k24.map((r) => ({ label: keb(r.bin), nilai: r.medPelamar, ket: `10% teramai: ${angka(r.p90Pelamar)}+`, sorot: r.bin === '50+' ? 'waspada' : 'netral' }))
-	);
 	const maksRasio = $derived(Math.max(...k24.map((r) => r.medRasio ?? 0), ...f.kuota2021.map((r) => r.medRasio ?? 0)));
 	const rasio24 = $derived<BarBaris[]>(k24.map((r) => ({ label: keb(r.bin), nilai: r.medRasio, ket: `${angka(r.formasi)} formasi` })));
 	const rasio21 = $derived<BarBaris[]>(f.kuota2021.map((r) => ({ label: keb(r.bin), nilai: r.medRasio, ket: `${angka(r.formasi)} formasi` })));
-	const peluang = $derived<BarBaris[]>(
-		k24.map((r) => ({ label: keb(r.bin), nilai: r.peluang, sorot: r.bin === '1' ? 'baik' : r.bin === '50+' ? 'waspada' : 'netral' }))
-	);
 	const prodi = $derived<BarBaris[]>(
 		f.prodi.map((r) => ({ label: `${r.bin} prodi`, nilai: r.medRasio, ket: `${angka(r.formasi)} formasi`, sorot: r.bin === '1' ? 'baik' : r.bin === '>25' ? 'waspada' : 'netral' }))
 	);
@@ -68,7 +62,7 @@
 	const skd = $derived(f.sejenis.skdMinSkb2024);
 
 	const isi = [
-		{ id: 'kebutuhan', judul: 'Jumlah kebutuhan: besar belum tentu lebih mudah' },
+		{ id: 'kebutuhan', judul: 'Kebutuhan 1 orang: tidak lebih ramai, tapi skor harus tertinggi' },
 		{ id: 'prodi', judul: 'Jumlah prodi: faktor paling kuat' },
 		{ id: 'dipecah', judul: 'Jabatan yang tidak dipecah jadi rebutan' },
 		{ id: 'favorit', judul: 'Instansi dan jabatan favorit' },
@@ -81,19 +75,19 @@
 		{ id: 'cara-pakai', judul: 'Cara pakai temuan ini' }
 	];
 
+	// Hanya riset/data tentang Indonesia (keputusan pemilik, 12 Des 2026).
 	const riset = [
 		{ angka: '±28%', label: 'premi upah PNS', ket: 'PNS digaji sekitar 28% lebih tinggi dari pekerjaan alternatif pelamar yang nyaris lolos.', sumber: 'Kuipers 2023, 3,6 juta pelamar CPNS 2018–2019' },
-		{ angka: '0,37', label: 'kepekaan terhadap gaji', ket: 'Kenaikan premi gaji 10% hanya menaikkan minat jadi PNS sekitar 3,7%. Gaji bukan penggerak utama.', sumber: 'Kuipers 2025, survei & eksperimen pelamar Indonesia' },
-		{ angka: '79,6%', label: 'menyebut status penting', ket: 'Responden yang menilai status/gengsi “agak” atau “sangat” penting dalam memilih jadi PNS.', sumber: 'Kuipers 2025' },
-		{ angka: '±2', label: 'elastisitas penerimaan gaji', ket: 'Di Meksiko, tawaran gaji lebih tinggi menaikkan jumlah dan mutu pelamar; lokasi terpencil menurunkan minat, tapi gaji bisa menutup selisihnya.', sumber: 'Dal Bó, Finan & Rossi 2013' }
+		{ angka: '25%', label: 'premi upah PNS lulusan perguruan tinggi', ket: 'Dibanding pegawai swasta yang setara. Untuk semua pegawai 21%, lulusan SMA 11%. Makin tinggi pendidikan, makin besar daya tarik PNS.', sumber: 'Fitria 2018, data IFLS 5 (2014)' },
+		{ angka: '79,6%', label: 'menyebut status penting', ket: 'Responden yang menilai status/gengsi “agak” atau “sangat” penting dalam memilih jadi PNS.', sumber: 'Kuipers 2025, survei pelamar Indonesia' },
+		{ angka: '45,9%', label: 'formasi CPNS 2024 terisi di NTT', ket: 'Bali 83,2%, NTB 83,9%. Hampir semua formasi kosong itu sebenarnya punya pelamar; pelamarnya tidak lolos ambang SKD.', sumber: 'BKN Kanreg X, Majalah X-Media 2025' }
 	];
 
 	const literatur = [
-		{ ref: 'Krueger, A. B. (1988). The Determinants of Queues for Federal Jobs. ILR Review 41(4).', href: 'https://ideas.repec.org/a/sae/ilrrev/v41y1988i4p567-581.html', ket: 'Antrean pelamar kerja pemerintah membesar saat gajinya relatif lebih tinggi dari swasta.' },
-		{ ref: 'Dal Bó, Finan & Rossi (2013). Strengthening State Capabilities. Quarterly Journal of Economics 128(3).', href: 'https://econpapers.repec.org/RePEc:oup:qjecon:v:128:y:2013:i:3:p:1169-1218', ket: 'Eksperimen acak: gaji lebih tinggi menarik pelamar lebih banyak dan lebih cakap; jarak dan kondisi daerah menurunkan penerimaan.' },
 		{ ref: 'Kuipers, N. (2023). Failing the Test. American Political Science Review 117(3).', href: 'https://doi.org/10.1017/S0003055422001149', ket: 'Data administrasi 3,6 juta pelamar CPNS 2018–2019; premi upah sektor publik sekitar 28%.' },
-		{ ref: 'Kuipers, N. (2025). Explaining the Heightened Demand for Government Jobs. Dalam States against Nations, Cambridge University Press.', href: 'https://doi.org/10.1017/9781009589208.004', ket: 'Premi upah 22–34%, elastisitas permintaan 0,37, dan 79,6% responden menyebut status penting.' },
-		{ ref: 'Fitria, R. (2018). Wage Premium of the Public Sector in Indonesia. Jurnal Wacana Kinerja 21(2).', href: 'https://jwk.lan.go.id/index.php/jwk/article/view/96', ket: 'Data IFLS 5: premi upah sektor publik lebih besar untuk lulusan perguruan tinggi.' },
+		{ ref: 'Kuipers, N. (2025). Explaining the Heightened Demand for Government Jobs. Dalam States against Nations, Cambridge University Press.', href: 'https://doi.org/10.1017/9781009589208.004', ket: 'Survei dan eksperimen pelamar Indonesia: premi upah 22–34%, minat hanya naik 3,7% per kenaikan premi 10%, dan 79,6% responden menyebut status penting.' },
+		{ ref: 'Fitria, R. (2018). Wage Premium of the Public Sector in Indonesia. Jurnal Wacana Kinerja 21(2).', href: 'https://jwk.lan.go.id/index.php/jwk/article/view/96', ket: 'Data IFLS 5 (2014), koreksi Heckman: premi upah PNS 21%, lulusan SMA 11%, lulusan perguruan tinggi 25%.' },
+		{ ref: 'Buana, I. K. (2025). Membaca Ulang Keterisian Formasi CPNS 2024. Majalah X-Media BKN Kantor Regional X, edisi XXII.', href: 'https://denpasar.bkn.go.id/xmedia/2025-xxii-html/18-keterisian-formasi.html', ket: 'Keterisian formasi CPNS 2024 di Bali, NTB, dan NTT: 10.594 dari 20.710 formasi terisi; penyebab utamanya gagal ambang SKD, bukan sepi pelamar.' },
 		{ ref: 'Minza, W. M. (2015). Aspiring to Become a Civil Servant. Inside Indonesia / PSKK UGM.', href: 'https://cpps.ugm.ac.id/aspiring-to-become-a-civil-servant-by-wenty-marina-minza/', ket: 'Di kota yang minim industri, PNS dikejar karena stabil dan bergengsi.' },
 		{ ref: 'BPS. Tingkat Pengangguran Terbuka menurut Provinsi, Agustus 2021 & 2024 (via SIMREG Bappenas).', href: 'https://simreg.bappenas.go.id/home/pemantauan/tpt', ket: 'Dipakai untuk menguji hubungan pengangguran daerah dengan persaingan formasi pemda.' }
 	];
@@ -164,23 +158,11 @@
 		<!-- 1 -->
 		<section id="kebutuhan" class="mt-10 scroll-mt-24 sm:mt-12">
 			<p class="text-sm font-bold text-brand-deep">Temuan 1</p>
-			<h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Jumlah kebutuhan: besar belum tentu lebih mudah</h2>
+			<h2 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Kebutuhan 1 orang tidak lebih ramai, tapi menuntut skor tertinggi</h2>
 			<p class="mt-3 text-base leading-relaxed text-muted">
-				Semua orang berpikir “kebutuhan banyak, peluang besar”, jadi semua orang datang ke sana. Jumlah
-				pelamarnya naik jauh lebih cepat daripada jumlah kebutuhannya.
-			</p>
-			<div class="mt-6">
-				<BarFakta judul="Jumlah pelamar per formasi, 2024" satuan="orang (median)" baris={pelamar} format={bulat} />
-			</div>
-			<p class="mt-4 text-sm leading-relaxed text-muted">
-				Klaim yang sering beredar (“di atas 19 orang pelamarnya ribuan”) agak berlebihan: median formasi
-				kebutuhan 20–49 sekitar {angka(k24[4].medPelamar)} orang. Ribuan pelamar baru umum di kebutuhan 50 ke atas.
-			</p>
-
-			<h3 class="mt-8 text-lg font-bold">Lalu bagaimana dengan formasi kebutuhan 1 orang?</h3>
-			<p class="mt-2 text-base leading-relaxed text-muted">
-				Banyak yang menghindarinya karena terasa “rawan”. Cara paling adil untuk mengujinya: bandingkan
-				<strong class="text-ink">jabatan yang sama di instansi yang sama</strong>, yang beda hanya jumlah kebutuhannya.
+				Kita bandingkan <strong class="text-ink">jabatan yang sama di instansi yang sama</strong>, yang beda hanya
+				jumlah kebutuhannya. Hasilnya, formasi kebutuhan 1 orang justru sedikit lebih sepi per orang yang dibutuhkan,
+				di 2021 maupun 2024.
 			</p>
 			<dl class="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-mint-line bg-mint-line">
 				<div class="bg-mint-soft p-4 sm:p-5">
@@ -199,9 +181,22 @@
 				</div>
 			</dl>
 			<p class="mt-4 text-sm leading-relaxed text-muted">
-				Di kedua tahun arahnya sama: formasi kebutuhan 1 orang <strong class="text-ink">tidak lebih ramai, cenderung
-				sedikit lebih sepi</strong> per orang yang dibutuhkan. Bedanya tidak besar.
+				Yang benar-benar ramai adalah formasi jumbo: kebutuhan 50+ rata-rata diisi {angka1(kBesar.medRasio)} pelamar per
+				kebutuhan, kira-kira {angka1((kBesar.medRasio ?? 0) / (k1.medRasio ?? 1))}× formasi kebutuhan 1. Banyak orang
+				mengira “kebutuhan banyak = peluang besar”, jadi semua datang ke sana.
 			</p>
+
+			<div class="mt-6 rounded-card border border-sun-line bg-sun-soft p-4 sm:p-5">
+				<p class="flex items-center gap-2 text-sm font-bold text-sun-ink">
+					<Icon nama="waspada" class="size-5 shrink-0" />Tapi ada harganya
+				</p>
+				<p class="mt-2 text-sm leading-relaxed text-ink">
+					Di formasi kebutuhan 1 orang, cuma 3 skor SKD terbaik yang lanjut ke SKB. Skor minimal masuk SKB-nya
+					(median {angka1(skd['1_vs_10+'].medA)}) sekitar <strong>{angka1(skd['1_vs_10+'].medA - skd['1_vs_10+'].medB)} poin lebih tinggi</strong>
+					dibanding formasi kebutuhan 10+ ({angka1(skd['1_vs_10+'].medB)}). Kalau try out SKD-mu kuat, ini peluang bagus.
+					Kalau masih pas-pasan, formasi dengan beberapa kebutuhan memberi ruang napas.
+				</p>
+			</div>
 
 			<details class="mt-6 rounded-card border border-line bg-surface p-4 sm:p-5">
 				<summary class="cursor-pointer text-sm font-bold text-ink">Kenapa grafik mentah 2021 dan 2024 kelihatan bertolak belakang?</summary>
@@ -216,28 +211,6 @@
 					<BarFakta judul="Seleksi 2021 (mentah)" satuan="pelamar per kebutuhan (median)" baris={rasio21} format={satu} maks={maksRasio} />
 				</div>
 			</details>
-
-			<div class="mt-6">
-				<BarFakta judul="Peluang rata-rata pelamar lolos akhir, 2024" satuan="lulus akhir ÷ peserta SKD (median)" baris={peluang} format={pct} />
-			</div>
-
-			<div class="mt-6 rounded-card border border-sun-line bg-sun-soft p-4 sm:p-5">
-				<p class="flex items-center gap-2 text-sm font-bold text-sun-ink">
-					<Icon nama="waspada" class="size-5 shrink-0" />Tapi ada harganya
-				</p>
-				<p class="mt-2 text-sm leading-relaxed text-ink">
-					Di formasi kebutuhan 1 orang, cuma 3 skor SKD terbaik yang lanjut ke SKB. Pada jabatan dan instansi yang
-					sama, skor minimal masuk SKB-nya (median {angka1(skd['1_vs_10+'].medA)}) sekitar
-					<strong>{angka1(skd['1_vs_10+'].medA - skd['1_vs_10+'].medB)} poin lebih tinggi</strong> dibanding formasi
-					kebutuhan 10+ ({angka1(skd['1_vs_10+'].medB)}).
-				</p>
-				<p class="mt-2 text-sm leading-relaxed text-ink">
-					<strong>Kesimpulannya:</strong> pesaingnya tidak lebih banyak, tapi kamu harus jadi yang terbaik. Kalau skor
-					try out SKD-mu kuat, ini peluang bagus. Kalau masih pas-pasan, formasi dengan beberapa kebutuhan memberi ruang napas.
-					Formasi kebutuhan 50+ jelas paling berat: {angka1(kBesar.medRasio)} pelamar per kebutuhan, kira-kira
-					{angka1((kBesar.medRasio ?? 0) / (k1.medRasio ?? 1))}× formasi kebutuhan 1.
-				</p>
-			</div>
 		</section>
 
 		<!-- 2 -->
@@ -483,10 +456,10 @@
 				{/each}
 			</dl>
 			<p class="mt-4 text-sm leading-relaxed text-muted">
-				Riset luar negeri juga menemukan antrean pelamar kerja pemerintah memanjang saat gajinya relatif tinggi
-				(Krueger 1988). Untuk Indonesia, gengsi lebih menentukan daripada gaji, cocok dengan ramainya instansi dan
-				jabatan favorit di Temuan 4. Soal pengangguran daerah, uji kami di Temuan 8 tidak menemukan pengaruh pada
-				ramai-sepinya formasi tertentu.
+				Riset di Indonesia sepakat: PNS dibayar lebih dan dianggap bergengsi, terutama bagi lulusan perguruan tinggi.
+				Itu sebabnya instansi dan jabatan favorit di Temuan 4 selalu penuh. Data BKN juga mengingatkan bahwa formasi
+				kosong biasanya bukan karena tanpa pelamar, tapi karena tidak ada yang lolos ambang SKD. Soal pengangguran
+				daerah, uji kami di Temuan 8 tidak menemukan pengaruh pada ramai-sepinya formasi.
 			</p>
 		</section>
 

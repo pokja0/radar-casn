@@ -1,6 +1,6 @@
 # Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-12 (fakta 2021/2024, provinsi di lokasi, badge Jurusanmu)
+> Status: aktif · Terakhir diverifikasi: 2026-12-12 (fakta: riset Indonesia & Temuan 1 ringkas; provinsi di lokasi; badge Jurusanmu)
 
 ## Tujuan
 
@@ -227,6 +227,15 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   hijau = longgar, koral = ramai). TPT provinsi di skrip adalah BPS Agustus 2021/2024 via SIMREG.
   Teks `/fakta` memakai istilah SSCASN “kebutuhan” (Jumlah Kebutuhan, “pelamar per kebutuhan”),
   bukan “kursi”/“kuota” (keputusan pemilik, 11 Des 2026).
+  Isi `/fakta` (keputusan pemilik, 11–12 Des 2026): 9 temuan + “Apa kata riset” + cara pakai +
+  metode. Temuan 1 = kebutuhan 1 orang tidak lebih ramai (uji jabatan & instansi sama) tapi skor
+  masuk SKB lebih tinggi; grafik mentah 2021 vs 2024 sengaja di `<details>` karena terlihat
+  bertolak belakang akibat campuran instansi. Temuan 6 memuat win rate jenjang 2024 + satu kalimat
+  pola 2021 per jenjang (angka 2021 ditulis di teks, dihitung manual dari Detail_SKD/Lulus_Akhir
+  untuk 215 instansi yang punya keduanya). “Apa kata riset” dan daftar literatur **hanya riset/data
+  Indonesia** (riset luar negeri seperti Krueger dan Dal Bó/Meksiko sudah dihapus): Kuipers 2023
+  & 2025, Fitria 2018 (IFLS 5), BKN Kanreg X 2025 (keterisian formasi 2024), Minza 2015, BPS TPT.
+  Angka riset sudah dicek ke sumber; jangan menambah angka riset tanpa membaca sumbernya.
 - Grafik beranda memakai SVG/CSS tanpa library chart. Agregat dihitung di server
   (`hitungZona()`, `hitungJenis()`); jangan mengirim seluruh baris ke browser
   hanya untuk menggambar grafik.
@@ -264,6 +273,13 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
 - **`audit_summary.json` bisa lebih tua dari scrape terbaru.** Bandingkan
   `generated_at` dengan `scraped_at_utc` di `output/` Scraping CASN.
 - **Jangan klaim cakupan 100%.** API baru memuat 23 dari 24 instansi; Kemenpora belum tayang.
+- **Data 2021 tidak punya nama jurusan maupun kampus.** Kolom `pendidikan` 2021 di
+  `Detail_SKD`/`Detail_Final`/`Lulus_Akhir` berupa kode 7 angka BKN (mis. `5100208`) tanpa
+  tabel kode→nama di mana pun di `../Scraping CASN`; 2024 berisi nama. Tidak ada kolom
+  universitas di tahun mana pun, jadi analisis jurusan × kampus tidak bisa. Awalan kode hanya
+  bisa dipakai menebak jenjang (3x SMA/SMK, 44 D-III, 41/46 diploma lain, 50–52 S-1, 60–62
+  S-2/spesialis, 71 profesi). Win rate per kode 2021 tidak andal karena hasil akhir sebagian
+  instansi tidak lengkap terekstrak (mis. Kemenag 2021).
 - **Sumber 2021/2024 adalah PDF per instansi.** Setiap pengumuman formasi, hasil
   SKD, dan hasil akhir ditandatangani pimpinan instansi; tidak ada satu PDF
   nasional untuk semua instansi. Jangan mengarang tautan nasional. Contoh
