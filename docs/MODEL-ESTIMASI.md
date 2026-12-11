@@ -1,7 +1,9 @@
 # Catatan model estimasi pendaftar 2026
 
 Dokumen ini mencatat hasil uji model alternatif dan keputusan yang diambil.
-Model produksi tetap model di `Scraping CASN/scripts/01_build_clean_datasets.R`.
+Model yang tampil di Radar CASN adalah **prior** dari
+`Scraping CASN/scripts/01_build_clean_datasets.R` yang diperbarui secara
+Bayesian dengan rekap pelamar BKN (`scripts/build-estimasi-bayes.mjs`).
 
 ## Cek data SSCASN
 
@@ -11,7 +13,10 @@ Model produksi tetap model di `Scraping CASN/scripts/01_build_clean_datasets.R`.
 - Dibandingkan dengan snapshot 2 Desember: 0 ID baru, 0 ID hilang, 0 baris
   berubah. Kemenpora belum tayang.
 
-## Model produksi saat ini
+## Prior model (sebelum lapisan Bayesian)
+
+Angka berikut menggambarkan kualitas prior sebelum rekap BKN masuk. Backtest
+lapisan Bayesian ada di bagian bawah.
 
 - Backtest 5-fold grouped per instansi.
 - MdAPE 65,2% vs baseline naif 88,8%.
@@ -30,12 +35,12 @@ instansi, lebar jurusan, pool PDDikti nasional/lokal, tipe instansi, dan pulau.
    - MdAPE CV: **71,4%**.
    - Coverage interval: 74,1%.
    - BPS Sumut Statistisi: 13.143 pendaftar (26,7 per kursi) — jauh di atas
-     model produksi (2.055 / 4,2 per kursi).
+     prior (2.055 / 4,2 per kursi).
 2. **Regresi log-linear** (kuota, rasio historis, pool, wilayah).
    - MdAPE CV: **69,9%**.
    - BPS Sumut: 17.712 pendaftar.
 
-Keduanya lebih buruk dari model produksi (65,2%) dan mengabaikan efek
+Keduanya lebih buruk dari prior (65,2%) dan mengabaikan efek
 **surge kuota tingkat instansi** yang membuat rasio BPS Sumut turun drastis.
 Karena itu model alternatif **tidak dipasang**.
 
@@ -63,7 +68,7 @@ Dijalankan otomatis di `bun run sync:data`, atau sendiri setelah menambah rilis
 BKN baru: `node scripts/build-estimasi-bayes.mjs` (idempoten, prior asli
 disimpan di kolom `prior*`).
 
-1. **Prior**: estimasi model produksi (skala peserta SKD) dibagi `r = 0,65`
+1. **Prior**: estimasi model `01` (skala peserta SKD) dibagi `r = 0,65`
    (peserta SKD per pelamar BKN, pola 2024: ±3,9 jt pelamar → 2,86 jt lolos
    administrasi → ±90% hadir SKD), sd log r 0,15. Ragam prior instansi dari
    rentang 70% model lama.
@@ -87,3 +92,28 @@ lebar untuk horizon pendek). Proyeksi total pelamar saat tutup ±2,29 jt
 
 Keterbatasan: angka rekap diambil dari media yang mengutip BKN; per formasi
 belum ada data nyata; r dan bentuk kurva diasumsikan dari 2024.
+
+## Blend formasi 2026 (diterapkan 11 Des 2026)
+
+Setelah posterior instansi, estimasi per formasi dikoreksi oleh model GAM 2024
+dengan bobot kecil. Ini bukan pengganti prior; tujuannya menangkap efek lokasi
+dan prodi tanpa menggeser formasi niche secara ekstrem.
+
+- Bobot prior produksi: **90%**; koreksi GAM: **10%**.
+- Guardrail 100% prior: formasi 1 kursi, jalur non-UMUM, prodi eksklusif, dan
+  formasi tanpa histori/GAM.
+- Batas perubahan: 0,5×–2× prior.
+- Total pelamar per instansi dipertahankan.
+- Hasil: 27.072 formasi diterapkan, 1.611 formasi prior 0/kosong dilewati,
+  398 zona berubah. Zona final: longgar 22.875, sedang 3.845, ketat 1.963.
+- Formasi Statistisi Kemenimipas 3419 tetap longgar (2 → 2,14).
+
+Skrip: `scripts/apply-blend-2026.mjs`; peta dibuat oleh
+`Scraping CASN/scripts/14_blend_prior_2026.py`. Peta harus cocok dengan
+`estBase`; jika tidak, `sync:data` gagal dan peta perlu diregenerasi.
+
+## Rujukan
+
+Lihat `docs/LITERATUR-ESTIMASI.md` untuk literatur perilaku pelamar, small-area
+estimation untuk count, zero-inflation, dan evaluasi interval. Hasil backtest
+fitur level formasi ada di `docs/BACKTEST-FORMASI.md`.

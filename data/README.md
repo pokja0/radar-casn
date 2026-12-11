@@ -54,7 +54,7 @@ geografis pada formasi.
 
 ## `instansi-koordinat.json`
 
-- Isi: 22 instansi CPNS 2026, koordinat kantor pusat, akurasi, dan sumber OSM.
+- Isi: 23 instansi CPNS 2026, koordinat kantor pusat, akurasi, dan sumber OSM.
 - Asal: Nominatim/Overpass OpenStreetMap, diperiksa 2 Desember 2026.
 - Dipakai untuk: fallback jarak ketika lokasi penempatan tidak menyebut
   kota/kabupaten atau provinsi.

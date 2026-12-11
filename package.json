@@ -14,7 +14,7 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"sync:data": "node scripts/sync-snapshot.mjs && node scripts/build-explorer-data.mjs && node scripts/build-estimasi-bayes.mjs && node scripts/validate-data.mjs",
+		"sync:data": "node scripts/sync-snapshot.mjs && node scripts/build-explorer-data.mjs && node scripts/build-estimasi-bayes.mjs && node scripts/apply-blend-2026.mjs && node scripts/validate-data.mjs",
 		"validate:data": "node scripts/validate-data.mjs",
 		"build:icons": "node scripts/build-icons.mjs",
 		"build:skd": "node scripts/build-skd-jenis.mjs",

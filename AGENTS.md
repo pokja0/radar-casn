@@ -12,7 +12,9 @@ bandingkan 2–4 formasi. Proyek ini adalah **konsumen data** dari
 ## Stack
 
 SvelteKit 3 + Svelte 5 (runes), TypeScript, Vite 8, Tailwind CSS 4, Fuse.js,
-Bun 1.4, adapter-vercel. PWA dengan manifest + service worker.
+GSAP, Bun 1.4, adapter-vercel. Estimasi persaingan memakai prior model historis
+yang diperbarui secara Bayesian dari rekap pelamar BKN. PWA dengan manifest +
+service worker.
 
 ## Perintah
 
@@ -25,7 +27,7 @@ Jalankan dari root proyek (path berisi spasi, selalu kutip).
 | Build produksi | `bun run build` | Memakai adapter-vercel |
 | Pratinjau build | `bun run preview` | |
 | Bangun arsip statis | `python3 arsip-statis/build.py` | Sumber lokal dari Scraping CASN dan Pitulabs |
-| Sinkron data | `bun run sync:data` | Snapshot + dataset + validasi |
+| Sinkron data | `bun run sync:data` | Snapshot + dataset + Bayesian + blend + validasi |
 | Validasi saja | `bun run validate:data` | Gagal bila tidak cocok audit |
 | Regenerasi ikon | `bun run build:icons` | Butuh `static/pitulabs-icon.png` |
 | Regenerasi SKD | `bun run build:skd` | Butuh `Detail_Final.csv` 148 MB; hasil nasional + per instansi |
@@ -47,9 +49,12 @@ src/lib/stores/compare.svelte.ts   # pilihan bandingkan di localStorage
 src/lib/data/*.json                # HASIL GENERATE, jangan edit manual
 src/lib/casn-snapshot.ts           # HASIL GENERATE, angka headline
 static/data/*.json                 # autocomplete jurusan/wilayah
-data/                              # referensi wilayah + koordinat instansi
-scripts/                           # sync-snapshot, build-explorer-data, validate, icons
+data/                              # referensi wilayah, koordinat, SKD, rekap pelamar BKN
+scripts/                           # sync-snapshot, build-explorer-data, build-estimasi-bayes, apply-blend-2026, validate, icons
 docs/ARSITEKTUR.md                 # kontrak URL, skema koordinat, checklist
+docs/MODEL-ESTIMASI.md             # prior, Bayesian, backtest
+docs/LITERATUR-ESTIMASI.md         # rujukan model count & evaluasi interval
+docs/BACKTEST-FORMASI.md           # hasil uji fitur formasi 2024
 arsip-statis/                      # template dan build landing + Explorer offline
 ```
 
@@ -62,6 +67,8 @@ Semua angka berasal dari `../Scraping CASN`:
 - `produk_lynk_id/clean_data/ringkasan_instansi_2026.csv` — 23 instansi.
 - `produk_lynk_id/clean_data/audit_summary.json` — sumber kebenaran angka.
 - `produk_lynk_id/clean_data/calibration_params.json` — parameter estimasi.
+- `data/pelamar-bkn-2026.json` — rekap pelamar BKN per instansi (rilis 1, 4, dan
+  8 Des 2026); dasar pembaruan Bayesian.
 
 Snapshot 11 Desember 2026 memuat 23 instansi, 28.683 formasi, 142.954 kursi,
 dan 4.464 jurusan.
@@ -92,22 +99,34 @@ Dataset referensi lokal:
 - Ambang batas ditentukan oleh `jenis_formasi`; jangan hardcode 311 untuk semua
   formasi. Helper: `ambangBatas()` di `src/lib/format.ts`.
 - Teks lengkap: `site.legalBasis` (PDF), `#dasar-hukum` di `/tentang-data`,
-  dan rangkuman rinci di `docs/DASAR-HUKUM.md`. Hasil uji model estimasi
-  alternatif ada di `docs/MODEL-ESTIMASI.md` (model produksi tetap yang lama).
+  dan rangkuman rinci di `docs/DASAR-HUKUM.md`. Model estimasi produksi adalah
+  prior dari `01` yang diperbarui Bayesian dengan rekap BKN; backtest dan
+  catatan model ada di `docs/MODEL-ESTIMASI.md`.
 
 ## Alur data
 
-1. `bun run sync:data` menjalankan tiga skrip berurutan.
+1. `bun run sync:data` menjalankan lima skrip berurutan.
 2. `sync-snapshot.mjs` menulis `src/lib/casn-snapshot.ts` dari audit summary.
 3. `build-explorer-data.mjs` membaca CSV, mencocokkan lokasi ke kota/provinsi/
    instansi, mengambil SKD hybrid dari `data/skd-2024-per-*.json`, lalu
    menulis `src/lib/data/*.json` + `static/data/*.json`.
-4. `validate-data.mjs` mencocokkan jumlah, join, kuota, zona, dan geolokasi
+4. `build-estimasi-bayes.mjs` memperbarui estimasi formasi/instansi dari prior
+   `01` + rilis BKN di `data/pelamar-bkn-2026.json`. Hasilnya ada di `meta.bayes`,
+   kolom `est*`, dan `zona`; prior asli disimpan di `prior*`/`zonaSinyal`.
+5. `apply-blend-2026.mjs` menerapkan kandidat blend dari
+   `../Scraping CASN/produk_lynk_id/clean_data/candidate_blend_2026_map.json`:
+   prior tetap dominan (90%), koreksi GAM 10%, guardrail formasi 1 kursi/jalur
+   khusus/prodi eksklusif/OLS, total per instansi dipertahankan. Peta harus
+   cocok dengan `estBase`; kalau tidak, skrip gagal dan minta regenerasi `14`.
+6. `validate-data.mjs` mencocokkan jumlah, join, kuota, zona, dan geolokasi
    dengan audit summary; keluar 1 bila gagal.
-5. Halaman memakai `src/lib/server/data.ts` (SSR) dan hanya mengirim hasil
+7. Halaman memakai `src/lib/server/data.ts` (SSR) dan hanya mengirim hasil
    terfilter ke browser. Autocomplete memuat JSON statis saat fokus.
-6. `bun run build` menghasilkan fungsi Vercel. Build Vercel **tidak** membaca
+8. `bun run build` menghasilkan fungsi Vercel. Build Vercel **tidak** membaca
    `../Scraping CASN`; dataset hasil sync harus sudah di-commit.
+
+`bun run build:skd` berdiri sendiri, bukan bagian dari `sync:data`, dan hanya
+perlu dijalankan bila `Detail_Final.csv` berubah.
 
 ## Konvensi
 
@@ -125,6 +144,9 @@ Dataset referensi lokal:
   diulang di URL, maksimal 4 tiap filter. Instansi, jabatan, dan jurusan saling
   mengunci lewat `getOpsiCascading()`; jangan mengembalikan opsi statis tanpa
   mempertimbangkan filter lain.
+- Urutan opsi `jenjang` di filter bukan alfabetis: S-1, S-2, S-3, diploma, lalu
+  SMA/sederajat. Jaga `URUTAN_JENJANG` di `src/lib/server/data.ts` bila jenjang
+  berubah.
 - `/formasi?tampilan=tabel` menampilkan tabel 100 baris per halaman. Jangan
   merender seluruh baris sekaligus; tetap pakai pagination server. Tombol
   Bandingkan ada di kolom formasi yang sticky supaya tetap terjangkau di HP.
@@ -167,9 +189,9 @@ Dataset referensi lokal:
   `vite.config.ts`, bukan `svelte.config.js`.
 - **`src/lib/data/*.json` dan `casn-snapshot.ts` generated.** Edit skripnya,
   lalu jalankan `bun run sync:data`. Jangan tambal angka manual.
-- **Dataset eksplorer ±27 MB** (`formasi.json` 8 MB, `formasi-detail.json`
-  17 MB, `jurusan-map.json` 1 MB). Jangan impor ke komponen client.
-- **`jurusan_x_formasi_2026.csv` 104 MB.** Jangan pernah dikirim ke browser.
+- **Dataset eksplorer ±36 MB** (`formasi.json` 12 MB, `formasi-detail.json`
+  22 MB, `jurusan-map.json` 1,2 MB). Jangan impor ke komponen client.
+- **`jurusan_x_formasi_2026.csv` ±113 MB.** Jangan pernah dikirim ke browser.
 - **`audit_summary.json` bisa lebih tua dari scrape terbaru.** Bandingkan
   `generated_at` dengan `scraped_at_utc` di `output/` Scraping CASN.
 - **Jangan klaim cakupan 100%.** API baru memuat 23 dari 24 instansi; Kemenpora belum tayang.
@@ -259,9 +281,24 @@ Dataset referensi lokal:
   resmi dari `../Pitulabs/Logo` dan regenerasi ikon PWA bila lencana berubah.
 - **Istilah UI “fill rate” diganti “kursi terisi”.** “Fill rate” hanya boleh
   muncul di kode/nama kolom internal, bukan di teks yang dibaca pengguna.
-- **Jangan mengganti model estimasi pendaftar tanpa backtest.** RF kuantil dan
-  regresi log-linear sudah diuji dan lebih buruk dari model produksi
-  (`docs/MODEL-ESTIMASI.md`).
+- **Estimasi produksi = prior `01` + update Bayesian + blend formasi.**
+  `build-estimasi-bayes.mjs` idempoten; prior asli disimpan di
+  `prior*`/`zonaSinyal`. `apply-blend-2026.mjs` kemudian menerapkan koreksi
+  10% dengan guardrail. Jangan mengedit `est*` atau `zona` di JSON secara manual.
+- **Peta blend harus cocok dengan prior.** `apply-blend-2026.mjs` menolak
+  menerapkan `candidate_blend_2026_map.json` bila `estBase` sudah berubah.
+  Regenerasi dengan `python3 scripts/14_blend_prior_2026.py` di Scraping CASN,
+  lalu jalankan `bun run sync:data`. Jangan memakai peta lama setelah scrape
+  atau rilis BKN berubah.
+- **Rekap BKN adalah referensi manual.** Tambahkan rilis baru di
+  `data/pelamar-bkn-2026.json` (waktu, total, per instansi, sumber), lalu
+  jalankan `bun run sync:data`. Jangan mengarang angka per instansi.
+- **Ambang zona 10/40.** `AMBANG_ZONA` di `src/lib/format.ts` harus sama dengan
+  `AMBANG` di `build-estimasi-bayes.mjs`. Setelah blend, `zona` adalah hasil
+  proyeksi final; `zonaSinyal` tetap menyimpan sinyal lama untuk tren kuota.
+- **Jangan mengganti model estimasi tanpa backtest.** RF kuantil dan regresi
+  log-linear sudah diuji dan lebih buruk dari prior; backtest Bayesian ada di
+  `docs/MODEL-ESTIMASI.md`.
 - **Folder proyek berisi spasi.** Selalu kutip path di shell.
 
 ## Definition of done
@@ -269,6 +306,7 @@ Dataset referensi lokal:
 - [ ] `bun run check` 0 error dan `bun run build` sukses.
 - [ ] `bun run build:skd` dijalankan bila `Detail_Final.csv` berubah, lalu
       `bun run sync:data`; validasi OK.
+- [ ] Langkah Bayesian berjalan; `meta.bayes` terisi dan zona konsisten.
 - [ ] Angka headline sama dengan `audit_summary.json`.
 - [ ] Tidak ada PII atau CSV besar yang masuk repo.
 - [ ] Lighthouse mobile ≥ 90 untuk performance, accessibility, best practices,

@@ -1,8 +1,8 @@
 # Arsitektur Radar CASN
 
-Dokumen ini menjelaskan rancangan teknis antarmuka publik: alur data, komponen
-halaman `/formasi`, skema koordinat, prosedur pembaruan koordinat, checklist
-validasi, dan rencana integrasi logo/sosial media.
+Dokumen ini menjelaskan rancangan teknis antarmuka publik: alur data termasuk
+estimasi Bayesian, komponen halaman `/formasi`, skema koordinat, prosedur
+pembaruan koordinat, checklist validasi, dan integrasi logo/sosial media.
 
 ## 1. Ringkasan
 
@@ -11,6 +11,10 @@ Angka dan disclaimer tidak dibuat bercanda.
 
 - SvelteKit 3 + Svelte 5 (runes) + TypeScript, Vite 8, Bun 1.4.
 - Tailwind CSS 4 untuk styling; Fuse.js untuk autocomplete jurusan/wilayah.
+- GSAP untuk animasi; semua action menghormati `prefers-reduced-motion` dan
+  konten tetap tampil tanpa JavaScript.
+- Estimasi persaingan: prior model historis + update Bayesian dari rekap
+  pelamar BKN; zona dihitung per formasi.
 - SSR di Vercel (`@sveltejs/adapter-vercel`). Dataset besar hanya dibaca di
   server; browser menerima HTML hasil filter dan dua berkas autocomplete kecil.
 - PWA: manifest, service worker, ikon 192/512.
@@ -23,6 +27,9 @@ Angka dan disclaimer tidak dibuat bercanda.
   formasi, hasil SKD, dan hasil akhir; masing-masing ditandatangani pimpinan
   instansi. Tidak ada satu PDF nasional untuk seluruh instansi. Arsip portal
   SSCASN 2024 masih tersedia di `sscasn-2024.bkn.go.id`.
+- **Rekap pelamar 2026:** rilis BKN per instansi yang dihimpun di
+  `data/pelamar-bkn-2026.json`; dipakai untuk estimasi Bayesian, bukan angka
+  resmi pelamar per formasi.
 - **Publikasi:** situs hanya menampilkan agregat Non-PII. PDF mentah dan data
   pribadi pelamar tidak dipublikasikan.
 - **Jangan tampilkan** tautan repo, path `produk_lynk_id`, atau nama pipeline
@@ -34,10 +41,11 @@ Angka dan disclaimer tidak dibuat bercanda.
 Scraping CASN/clean_data/*.csv + audit_summary.json
         │
         ▼  bun run sync:data
-scripts/build-skd-jenis.mjs      → data/skd-2024-per-jenis.json (SKD per jenis)
 scripts/sync-snapshot.mjs        → src/lib/casn-snapshot.ts (angka ringkas)
 scripts/build-explorer-data.mjs  → src/lib/data/*.json (dataset eksplorer)
                                     static/data/*.json (autocomplete)
+scripts/build-estimasi-bayes.mjs → update est*/zona dari data/pelamar-bkn-2026.json
+scripts/apply-blend-2026.mjs     → koreksi formasi 10% + guardrail + total instansi tetap
 scripts/validate-data.mjs        → gagal bila tidak konsisten dengan audit
         │
         ▼  SSR (server load)
@@ -47,19 +55,47 @@ src/lib/server/data.ts + detail.ts
 +page.svelte (HTML + data terfilter)
 ```
 
+`bun run build:skd` adalah perintah terpisah untuk agregat SKD; perintah itu
+bukan bagian dari `sync:data`.
+
 Aturan penting:
 
 - Komponen Svelte **tidak** membaca CSV dan tidak melakukan fetch CSV.
 - Semua angka headline memakai `src/lib/casn-snapshot.ts`.
 - Dataset eksplorer hanya diimpor oleh modul `*.server.ts`.
-- `jurusan_x_formasi_2026.csv` (104 MB) tidak pernah dikirim ke browser.
+- `jurusan_x_formasi_2026.csv` (±113 MB) tidak pernah dikirim ke browser.
+
+### Estimasi Bayesian
+
+- **Prior:** estimasi model historis `01` (skala peserta SKD), dikonversi ke
+  skala pelamar BKN dengan rasio `r = 0,65` dan sd log 0,15.
+- **Kurva nasional:** `log(pelamar) = log N + k·log(tau)`; `k` diperbarui dari
+  rilis BKN dengan prior pola 2024.
+- **Posterior per instansi:** update konjugat normal memakai rekap terakhir;
+  formasi mewarisi koreksi instansi, interval yang ditampilkan 80%.
+- **Sumber rekap:** `data/pelamar-bkn-2026.json` (rilis 1, 4, dan 8 Des 2026;
+  terakhir 886.583 pelamar dan 359.451 submit).
+- **Output:** `meta.bayes`, `estLow/estBase/estHigh`, `estRasio`, dan `zona` di
+  `formasi.json`; `pelamarKini`, `riwayatPelamar`, `estDiperbarui`, dan
+  `bobotData` di `instansi.json`. Prior asli disimpan di `prior*`/`zonaSinyal`.
+- **Ambang zona:** longgar <10, sedang 10–40, ketat ≥40 pelamar per kursi.
+- **Backtest** 22 instansi: MdAPE 5,9% vs prior 50,7%; cakupan interval 80%
+  cenderung lebar untuk horizon pendek. Angka per formasi tetap alokasi model,
+  bukan rilis BKN per formasi.
+- Skrip idempoten. Untuk rilis baru, tambah objek di `data/pelamar-bkn-2026.json`,
+  lalu jalankan `bun run sync:data`.
+- Setelah Bayesian, `apply-blend-2026.mjs` menerapkan koreksi GAM 10% untuk
+  formasi non-special. Formasi 1 kursi/jalur khusus/prodi eksklusif/OLS tetap
+  memakai prior; total per instansi dipertahankan. Peta blend harus cocok
+  dengan `estBase`, jika tidak proses gagal dan minta regenerasi `14`.
 
 ### Arsip statis
 
 `arsip-statis/build.py` memakai tanggal dan angka dari `audit_summary.json`
-serta menyalin Explorer HTML dari Scraping CASN. Landing berbagi palet dan
-font sorotan dengan situs melalui `src/lib/identitas.css`. Plus Jakarta Sans
-diambil dari seri universitas Pitu Labs. Build arsip berjalan terpisah dari SvelteKit.
+serta menyalin Explorer HTML dari Scraping CASN. Landing memakai alias
+`--pitu-*` yang dipetakan dari token Pagi Cerah di `src/lib/identitas.css`;
+Plus Jakarta Sans diambil dari seri universitas Pitu Labs. Build arsip berjalan
+terpisah dari SvelteKit.
 
 ## 3. Rancangan halaman `/formasi`
 
@@ -110,8 +146,9 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
    (indeks balik `formasi → jurusan`), provinsi, jenis, dan instansi.
 4. Jarak dihitung dengan Haversine bila ada `wilayah`/`lat`/`lon`.
 5. Facet provinsi/jenis dihitung dari hasil terfilter untuk ditampilkan.
-6. Sort: `estRasio` naik, `jarak` naik, `kuota` turun, atau `skdMin` naik; nilai
-   kosong selalu di akhir. Tie-break kuota terbesar lalu nama jabatan.
+6. Sort: `estRasio` (proyeksi Bayesian) naik, `jarak` naik, `kuota` turun, atau
+   `skdMin` naik; nilai kosong selalu di akhir. Tie-break kuota terbesar lalu
+   nama jabatan.
 7. Potong sesuai ukuran halaman, kirim ke halaman. Tidak ada dataset penuh di
    payload.
 8. Hasil `cariFormasi()` dan `getOpsiCascading()` di-cache maksimal 64 entri di
@@ -120,8 +157,8 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 
 ### Alur client
 
-- `Autocomplete` memuat `/data/jurusan-index.json` (356 KB) atau
-  `/data/wilayah.json` (40 KB) saat input pertama kali difokuskan, lalu
+- `Autocomplete` memuat `/data/jurusan-index.json` (±515 KB) atau
+  `/data/wilayah.json` (±68 KB) saat input pertama kali difokuskan, lalu
   membangun indeks Fuse. Tidak ada data formasi yang diunduh.
 - Dropdown autocomplete harus bisa keluar dari section hero. Dekorasi hero
   memakai wrapper overflow sendiri; jangan memasang `overflow-hidden` pada
@@ -207,13 +244,16 @@ pelamar. Keterangan ini tampil di bawah tabel perbandingan.
 
 ### Visualisasi beranda
 
-Bagian “CPNS 2026 dalam angka” di `/` memakai SVG/CSS tanpa library chart:
+Beranda menampilkan “CPNS 2026 dalam angka” dan “Radar pelamar” memakai SVG/CSS
+tanpa library chart:
 
 - kartu angka: instansi, formasi, kursi, jurusan;
 - bar kuota 6 instansi teratas, dihitung dari `INSTANSI` dan total kursi;
 - donut komposisi formasi per jenis dari `hitungJenis()`;
 - bar cakupan kursi resmi dari snapshot (92,8%);
-- strip zona peluang dari `hitungZona()`.
+- strip zona peluang dari `hitungZona()` (hasil proyeksi Bayesian);
+- panel “Radar pelamar”: rekap BKN terakhir, proyeksi total + interval 80%,
+  prior, serta instansi teramai/tersepi.
 
 Semua agregat dihitung di server. Tautan bar mengarah ke `/formasi?instansi=...`;
 tautan sumber mengarah ke `/tentang-data#sumber`. Animasi bar dinonaktifkan
@@ -224,12 +264,15 @@ otomatis oleh aturan `prefers-reduced-motion`.
 `haversine(lat1, lon1, lat2, lon2)` di `src/lib/server/data.ts`, radius 6.371 km,
 dibulatkan satu desimal. Titik tujuan berurutan:
 
-1. centroid kota/kabupaten yang terdeteksi pada `lokasi_penempatan`;
-2. centroid provinsi penempatan;
-3. koordinat kantor pusat instansi.
+1. kantor bupati/walikota;
+2. ibu kota kabupaten/kota;
+3. kantor gubernur;
+4. ibu kota provinsi;
+5. kantor pusat instansi.
 
-Label UI selalu `≈` karena titik bisa berupa centroid. Jika sumber bukan
-kota/kabupaten, kartu menambahkan “(perkiraan)”.
+Jarak tidak ditampilkan sebagai angka di kartu atau halaman detail. Jika titik
+jatuh ke kantor pusat instansi (`geoSumber = 'instansi'`), kartu hanya
+menambahkan label “titik perkiraan”. Angka km dipakai untuk urutan `sort=jarak`.
 
 ## 4. Skema koordinat dan join
 
@@ -320,6 +363,11 @@ Padanan JSON:
 `scripts/build-explorer-data.mjs` melakukan join ini sekali saat build data,
 sehingga request tidak perlu join lagi.
 
+`formasi.json` juga menyimpan kolom `priorLow`, `priorBase`, `priorHigh`, dan
+`zonaSinyal`; `instansi.json` menyimpan `pelamarKini`, `submitKini`,
+`riwayatPelamar`, `tren`, `estDiperbarui`, dan `bobotData` dari langkah
+Bayesian. Jangan mengedit kolom-kolom itu secara manual.
+
 ## 5. Pengambilan koordinat
 
 Sumber yang dipakai:
@@ -344,13 +392,13 @@ Prosedur pembaruan:
 
 Urutan titik lokasi:
 
-| Prioritas | Titik | `geoAkurasi` | Label UI |
+| Prioritas | Titik | `geoAkurasi` | Tampilan |
 |---|---|---|---|
-| 1 | Kantor bupati/walikota | `kantor` | `(titik: Kantor Bupati …)` |
-| 2 | Ibu kota kabupaten/kota | `ibukota` | `(perkiraan: Ibu kota …)` |
-| 3 | Kantor gubernur | `kantor` | `(titik: Kantor Gubernur …)` |
-| 4 | Ibu kota provinsi | `ibukota` | `(perkiraan: Ibu kota …)` |
-| 5 | Kantor pusat instansi | `instansi` | `(perkiraan: Kantor pusat …)` |
+| 1 | Kantor bupati/walikota | `kantor` | Titik presisi; nama kantor ada di `geoNama` |
+| 2 | Ibu kota kabupaten/kota | `ibukota` | Titik pusat ibu kota; tanpa angka km |
+| 3 | Kantor gubernur | `kantor` | Titik presisi; tanpa angka km |
+| 4 | Ibu kota provinsi | `ibukota` | Titik pusat ibu kota; tanpa angka km |
+| 5 | Kantor pusat instansi | `instansi` | Kartu menampilkan “titik perkiraan”; detail menyebut `geoNama` |
 
 Cakupan saat ini: 32/38 kantor gubernur dan 312/514 kantor bupati/walikota
 terpetakan langsung. Sisanya memakai ibu kota, bukan centroid kabupaten.
@@ -374,6 +422,10 @@ Otomatis (`bun run validate:data`):
 - [ ] Total sumber geolokasi = jumlah formasi.
 - [ ] Tidak ada kolom PII (`nik`, `email`, `no_hp`, dst.).
 - [ ] `meta.json` konsisten dengan hasil hitung ulang.
+- [ ] `meta.bayes` terisi; rilis terakhir dan proyeksi total tidak kosong.
+- [ ] `prior*`/`zonaSinyal` ada dan `zona` konsisten dengan `AMBANG_ZONA`
+      (longgar <10, ketat ≥40).
+- [ ] `data/pelamar-bkn-2026.json` memuat rilis terbaru beserta sumbernya.
 
 Manual sebelum publikasi:
 
@@ -409,39 +461,50 @@ socials: {
 
 ## 8. Catatan performa
 
-- Dataset server ±27 MB (formasi + detail + pemetaan) tidak masuk bundle client.
+- Dataset server ±36 MB (formasi ±12 MB, detail ±22 MB, pemetaan ±1,2 MB)
+  tidak masuk bundle client.
 - Skor SKD memakai rentang lulus akhir 2024 per **jabatan + jenis formasi**
   dari `data/skd-2024-per-jenis.json`; hybrid memakai
   `data/skd-2024-per-instansi.json` bila instansi punya minimal 20 lulusan
   akhir. Keduanya dibangun dari `Detail_Final.csv` (123.274 lulus akhir).
   Tidak boleh dicampur antar jenis.
-- JS client terbesar ±54 KB (Fuse.js + runtime SvelteKit), CSS ±39 KB.
+- JS client memuat runtime SvelteKit, Fuse.js, dan GSAP; CSS dan font
+  di-self-host.
 - Font Plus Jakarta Sans di-self-host (satu berkas woff2 ±27 KB).
 - Autocomplete dimuat saat fokus, bukan saat first paint.
 - Uji Lighthouse mobile lokal pada 11 Desember 2026 menghasilkan skor 100
   untuk performa, aksesibilitas, praktik terbaik, dan SEO di beranda, formasi,
   detail formasi, instansi, dan bandingkan.
 
-## 9. Palet krim, beige, dan merah
+## 9. Palet “Pagi Cerah”
+
+Situs memakai palet Pagi Cerah. Token sumber ada di `src/lib/identitas.css`
+(`--cerah-*`) dan dipetakan ke Tailwind lewat `@theme` di `src/app.css`.
+Landing arsip memakai alias `--pitu-*`.
 
 | Token | Nilai | Pemakaian |
 |---|---|---|
-| `--color-paper` | `#FFFAF0` | Latar situs dan landing arsip |
-| `--color-surface` | `#FFFAF0` | Bidang baca dan kontrol |
-| `--color-cream` | `#FFF4E2` | Bidang radar, filter, dan footer |
-| `--color-surface-2` | `#FBF0DB` | Bidang pendamping |
-| `--color-field` | `#F3DFC0` | Panel hangat dan sorotan perbandingan |
-| `--color-beige` | `#E2C29A` | Bidang aksen dan sorotan data |
-| `--color-ink` | `#232527` | Judul, angka, dan teks utama |
-| `--color-muted` | `#564638` | Teks pendamping |
-| `--color-brand-strong` | `#E8101E` | Tombol utama dengan teks putih dan sorotan pada pencarian serta grafik |
-| `--color-brand-deep` | `#A4131C` | Tautan dan hover tombol |
+| `--color-paper` | `#FFFCF5` | Latar utama |
+| `--color-surface` | `#FFFFFF` | Kartu, formulir, panel |
+| `--color-cream` | `#FFF6E0` | Bidang hero dan angka di kartu |
+| `--color-surface-2` | `#EEF4FF` | Panel filter, footer, kotak catatan |
+| `--color-ink` | `#1C2433` | Judul dan teks utama |
+| `--color-muted` | `#4F596B` | Teks pendamping |
+| `--color-brand-strong` | `#1F5BE0` | Aksi utama dengan teks putih |
+| `--color-brand-deep` | `#1743B3` | Hover, tautan, dan garis fokus |
+| `--color-sun` | `#FFC83D` | Stabilo, sorotan, angka kursi |
+| `--color-mint` | `#14A670` | Peluang tinggi, berhasil, jawaban benar |
+| `--color-coral` | `#F2674F` | Waspada dan jawaban salah (bukan merah alarm) |
+| `--color-lilac` | `#8B6CF0` | Kategori data pendamping |
 
-Token dasar di `src/lib/identitas.css` dipakai situs dan landing arsip. Status
-memakai warna dan label teks. Ikon PWA memakai latar krim. `theme-color` dan
-`background_color` PWA memakai gading.
-Ikon fungsi berbagi komponen `src/lib/components/Icon.svelte`. Judul beranda
-pasangkan Noto Sans 900 dengan satu baris Playfair Display Italic berwarna
-arang. Radar dan bidang diagonal berada di lapisan dekoratif terpisah dari
-formulir, sehingga daftar saran tetap bisa keluar dari panel. Sistem visual
-dan alasan pemilihan warna ada di `design.md`.
+Aturan:
+
+- Satu aksi utama per bagian, biru dengan teks putih.
+- Kuning untuk menyorot, bukan untuk teks; teks di atas kuning memakai `ink`
+  atau `sun-ink`.
+- Status selalu punya label teks + ikon (`ZoneBadge`); warna hanya penguat.
+- Token try out: `benar` (mint), `salah` (coral), dan `ragu` (`sun-strong`).
+- Judul memakai Noto Sans 900 dengan stabilo kuning (`.stabilo`), bukan italic;
+  isi memakai Plus Jakarta Sans. Playfair Display hanya dipertahankan sebagai
+  alias untuk landing arsip.
+- Ikon fungsi memakai `Icon.svelte`; sistem visual lengkap ada di `design.md`.

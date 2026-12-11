@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-10T22:07:31.459Z",
+ "generatedAt": "2026-12-11T05:34:33.611Z",
  "sumberGeneratedAt": "2026-12-11 06:05:30 WITA",
  "kalibrasiGeneratedAt": "2026-11-29 13:33:45 WITA",
  "counts": {
@@ -161,6 +161,23 @@
    "sdLogR": 0.15,
    "sdDalamInstansiMin": 0.3
   },
-  "generatedAt": "2026-12-10T23:40:18.888Z"
+  "generatedAt": "2026-12-11T05:34:34.387Z"
+ },
+ "blend": {
+  "metode": "Prior produksi + koreksi GAM 10% dengan guardrail formasi 1 kursi/non-UMUM/prodi eksklusif/OLS; total per instansi dipertahankan",
+  "weightPrior": 0.9,
+  "cap": [
+   0.5,
+   2
+  ],
+  "guardrail": 18525,
+  "zoneChanges": 398,
+  "zona": {
+   "tinggi": 22875,
+   "sedang": 3845,
+   "ketat": 1963
+  },
+  "sumber": "candidate_blend_2026_map.json",
+  "appliedAt": "2026-12-11"
  }
 }

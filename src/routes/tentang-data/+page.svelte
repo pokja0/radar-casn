@@ -210,8 +210,8 @@
 			<div class="mt-4 grid gap-5 sm:grid-cols-[minmax(0,1.35fr)_minmax(0,0.9fr)] sm:gap-6">
 				<div class="min-w-0 space-y-3 text-sm leading-relaxed text-muted">
 					<p class="max-w-[60ch]">
-						Proyeksi dibuat dalam dua lapis, memakai cara berpikir <strong class="text-ink">Bayesian</strong>:
-						mulai dari tebakan awal, lalu diperbarui setiap ada data nyata.
+						Proyeksi dibuat dalam beberapa lapis, memakai cara berpikir <strong class="text-ink">Bayesian</strong>:
+						mulai dari tebakan awal, diperbarui dengan data nyata, lalu dikoreksi secara hati-hati di level formasi.
 					</p>
 					<ol class="max-w-[60ch] list-decimal space-y-2 ps-5">
 						<li>
@@ -234,6 +234,12 @@
 							<strong class="text-ink">Formasi.</strong> BKN belum merilis pelamar per formasi, jadi tiap formasi
 							mewarisi koreksi instansinya. Pembagian antarformasi tetap mengikuti pola histori jabatan dan lokasi,
 							dan ketidakpastiannya ikut dihitung.
+						</li>
+						<li>
+							<strong class="text-ink">Koreksi formasi.</strong> Model GAM 2024 dipakai sebagai koreksi kecil
+							(10%) untuk formasi non-special yang punya histori. Formasi 1 kursi, jalur khusus, prodi eksklusif,
+							dan fallback tanpa histori tetap memakai prior, supaya formasi niche tidak bergeser ekstrem.
+							Total pelamar per instansi tidak berubah.
 						</li>
 					</ol>
 					<p class="max-w-[60ch]">
@@ -303,7 +309,9 @@
 				Galat model histori per formasi masih besar (rentang 70% aslinya rata-rata selebar 5×), karena itu
 				label lama “keyakinan tinggi” kami ganti menjadi <strong class="text-ink">dasar data</strong>: kuat, sedang,
 				atau tipis. Uji Bayesian di atas masih jangka pendek (beberapa hari ke depan); proyeksi ke hari penutupan
-				lebih tidak pasti, makanya intervalnya lebih lebar. Parameter model histori: elastisitas kuota
+				lebih tidak pasti, makanya intervalnya lebih lebar. Koreksi GAM di level formasi juga baru diuji pada data
+				2024: ia membantu rata-rata, tetapi bisa salah besar untuk formasi niche, sehingga bobotnya kecil dan
+				dibatasi guardrail. Parameter model histori: elastisitas kuota
 				β = {data.kalibrasi.beta_kuota_elasticity ?? '—'}, suplai regional γ = {data.kalibrasi.gamma_regional_supply ?? '—'}.
 			</p>
 
