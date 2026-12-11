@@ -65,9 +65,7 @@
 				data.q.provinsi ||
 				data.q.jenis ||
 				data.q.jenjang ||
-				data.q.rumpun ||
-				data.q.usia ||
-				data.q.str
+				data.q.rumpun
 		)
 	);
 
@@ -127,7 +125,7 @@
 
 	function resetFilter() {
 		const params = new URLSearchParams(page.url.search);
-		for (const key of ['provinsi', 'jenis', 'instansi', 'jabatan', 'jenjang', 'rumpun', 'usia', 'str', 'page']) {
+		for (const key of ['provinsi', 'jenis', 'instansi', 'jabatan', 'jenjang', 'rumpun', 'page']) {
 			params.delete(key);
 		}
 		terapkan(params);
@@ -147,8 +145,6 @@
 			'jabatan',
 			'jenjang',
 			'rumpun',
-			'usia',
-			'str',
 			'page'
 		]) {
 			params.delete(key);
@@ -517,28 +513,14 @@
 			</div>
 
 			<p class="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-muted">
-				<strong class="text-ink">Zona</strong> dihitung dari proyeksi pelamar per kursi tiap formasi
-				{#if data.rekap}(memakai data pelamar BKN per <strong class="text-ink">{waktuWib(data.rekap.waktu)}</strong>){/if}.
-				Longgar bukan berarti pasti lulus, ya: ambang batas SKD tetap berlaku.
+				Zona &amp; peluang lolos adalah estimasi{#if data.rekap} (data pelamar BKN per {waktuWib(data.rekap.waktu)}){/if}, bukan jaminan.
+				<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">Cara hitung</a>
 				{#if data.rekap?.hari != null && data.rekap.hari > HARI_REKAP_BASI}
-					<span class="mt-1 block text-ochre">Rekap BKN terakhir sudah {data.rekap.hari} hari lalu; jumlah pelamar sebenarnya kemungkinan sudah lebih tinggi.</span>
-				{/if}
-				{#if data.q.provinsi}
-					<span class="mt-1 block">Provinsi mengikuti lokasi penempatan (kab/kota), bukan label induk di data sumber. Formasi kantor pusat masuk “Nasional (kantor pusat)”.</span>
+					<span class="mt-1 block text-ochre">Rekap BKN sudah {data.rekap.hari} hari lalu; pelamar sebenarnya kemungkinan lebih banyak.</span>
 				{/if}
 				{#if sortAktif === 'lolos' && tanpaPenyempit(data.q)}
-					<span class="mt-1 block rounded-control border border-ochre-line bg-ochre-soft px-2 py-1 text-ink">
-						Saran: pilih jurusan atau instansi supaya urutan ini lebih relevan buat kamu. Selama belum ada filter,
-						formasi yang wajib STR (tenaga kesehatan) ditaruh di belakang.
-					</span>
+					<span class="mt-1 block">Tip: pilih jurusan atau instansi biar urutannya lebih pas.</span>
 				{/if}
-				{#if sortAktif === 'lolos'}
-					<span class="mt-1 block"><strong class="text-ink">Peluang lolos</strong> = estimasi pesaing yang lolos ambang per kursi (proyeksi pelamar × tingkat lolos 2024 jabatan itu). Anggap ini rambu, bukan jaminan.</span>
-				{/if}
-				{#if (sortAktif === 'peluang' || sortAktif === 'lolos') && !data.q.jenis}
-					<span class="mt-1 block">Jalur khusus (disabilitas, Papua, cum laude) diurutkan di belakang. Pilih <strong class="text-ink">Jenis formasi</strong> di filter buat melihatnya lebih dulu.</span>
-				{/if}
-				<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">Cek cara hitungnya</a>
 			</p>
 
 			{#if data.hasil.items.length === 0}

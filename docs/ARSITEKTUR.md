@@ -139,8 +139,6 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
 | `rumpun` | `Ekonomi, Akuntansi & Manajemen` | Filter rumpun |
 | `provinsi` | `JAWA TIMUR` | Provinsi penempatan efektif (ikut kab/kota hasil geolokasi; `NASIONAL` hanya bila lokasi tidak terbaca) |
 | `jenis` | `UMUM` | Jenis formasi. Tanpa `jenis`, `sort=peluang`/`lolos` menaruh jalur non-UMUM di belakang |
-| `usia` | `28\|30\|35\|40` | Usia pengguna; hanya formasi dengan batas usia maksimum ≥ nilai ini |
-| `str` | `wajib\|tidak` | Formasi yang wajib/tidak wajib STR |
 | `instansi` | `kementerian-keuangan` (boleh diulang) | Slug instansi; maksimal 4 |
 | `jabatan` | `Statistisi Ahli Pertama` (boleh diulang) | Nama jabatan; maksimal 4; opsi mengikuti instansi/jurusan |
 | `sort` | `lolos\|peluang\|jarak\|kuota\|skd` | Urutan hasil. `lolos` (default bila ada jurusan) = estimasi pesaing lolos ambang per kursi; `peluang` = rasio pelamar per kursi |
@@ -154,8 +152,8 @@ berpaginasi, sehingga pengguna bisa mulai dari instansi atau jabatan.
    `jurusan` kosong, dipakai seluruh formasi. Ukuran halaman 20 untuk kartu dan
    100 untuk `tampilan=tabel`.
 3. Setiap id di-join ke baris `formasi.json`, lalu difilter jenjang/rumpun
-   (indeks balik `formasi → jurusan`), provinsi, jenis, instansi, usia, dan STR
-   (`cocokSyarat()`, dipakai juga oleh `getOpsiCascading()`).
+   (indeks balik `formasi → jurusan`), provinsi, jenis, dan instansi
+   (logika yang sama dipakai `getOpsiCascading()`).
 4. Jarak dihitung dengan Haversine bila ada `wilayah`/`lat`/`lon`.
 5. Facet provinsi/jenis dihitung dari hasil terfilter untuk ditampilkan.
 6. Sort: `estRasio` (proyeksi Bayesian) naik, `jarak` naik, `kuota` turun, atau

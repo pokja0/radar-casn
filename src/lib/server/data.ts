@@ -6,7 +6,6 @@ import jurusanAliasRaw from '#lib/data/jurusan-alias.json';
 import metaRaw from '#lib/data/meta.json';
 import wilayahRaw from '#lib/data/wilayah.json';
 import { peringkatJenjang } from '#lib/jenjang';
-import { usiaMaks } from '#lib/format';
 import type {
 	Formasi,
 	HasilFormasi,
@@ -221,19 +220,6 @@ const cocokCari = (formasi: Formasi, kata: string[]) => {
 	return kata.every((k) => teks.includes(k));
 };
 
-const USIA_MAKS = new Map<number, number | null>();
-for (const formasi of FORMASI.values()) USIA_MAKS.set(formasi.id, usiaMaks(formasi.usia));
-
-/** Filter usia & STR: dipakai bersama oleh cariFormasi dan getOpsiCascading. */
-function cocokSyarat(formasi: Formasi, params: QueryFormasi): boolean {
-	if (params.usia != null) {
-		const maks = USIA_MAKS.get(formasi.id);
-		if (maks != null && maks < params.usia) return false;
-	}
-	if (params.str === 'wajib' && !formasi.str) return false;
-	if (params.str === 'tidak' && formasi.str) return false;
-	return true;
-}
 const NORM_BY_ID = new Map<number, string>();
 const JABATAN_BY_NORM = new Map<string, string>();
 const JABATAN_PER_INSTANSI = new Map<string, Set<string>>();
@@ -425,7 +411,6 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 		if (jabatanSet.size > 0 && !jabatanSet.has(NORM_BY_ID.get(id) ?? normalJabatan(formasi.jabatan)))
 			continue;
 		if (!cocokCari(formasi, kata)) continue;
-		if (!cocokSyarat(formasi, params)) continue;
 
 		facetProvinsi[formasi.provinsi] = (facetProvinsi[formasi.provinsi] ?? 0) + 1;
 		facetJenis[formasi.jenis] = (facetJenis[formasi.jenis] ?? 0) + 1;
@@ -449,7 +434,7 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 	// Urutan peluang: jalur khusus (disabilitas/Papua/cum laude) ditaruh di belakang kecuali
 	// pengguna memilih jenis formasi, karena syaratnya tidak berlaku untuk semua orang.
 	// Urutan lolos tanpa penyempit apa pun (jurusan/instansi/jabatan/cari/provinsi/jenjang/
-	// rumpun/STR): formasi wajib STR (tenaga kesehatan) juga ditaruh di
+	// rumpun): formasi wajib STR (tenaga kesehatan) juga ditaruh di
 	// belakang supaya penjelajah umum tidak salah kesan formasi spesialis "paling mudah".
 	const urutPeluang = sort === 'peluang' || sort === 'lolos';
 	const strBelakang = sort === 'lolos' && tanpaPenyempit(params);
@@ -536,7 +521,6 @@ export function getOpsiCascading(
 		if (params.rumpun && !FORMASI_RUMPUN.get(id)?.has(params.rumpun)) return false;
 		if (params.provinsi && formasi.provinsi !== params.provinsi) return false;
 		if (params.jenis && formasi.jenis !== params.jenis) return false;
-		if (!cocokSyarat(formasi, params)) return false;
 		return true;
 	};
 

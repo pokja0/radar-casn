@@ -13,11 +13,6 @@ import type { QueryFormasi, SortKey } from '#lib/types';
 
 const SORT: SortKey[] = ['lolos', 'peluang', 'jarak', 'kuota', 'skd'];
 
-const usiaParam = (value: string | null): number | undefined => {
-	const n = Number(value);
-	return Number.isInteger(n) && n >= 18 && n <= 60 ? n : undefined;
-};
-
 const teks = (value: string | null): string | undefined => {
 	const trimmed = value?.trim();
 	return trimmed ? trimmed : undefined;
@@ -59,8 +54,6 @@ export const load = ({ url }: { url: URL }) => {
 		jenis: teks(qp.get('jenis')),
 		instansi: daftar('instansi'),
 		jabatan: daftar('jabatan'),
-		usia: usiaParam(qp.get('usia')),
-		str: qp.get('str') === 'wajib' ? 'wajib' : qp.get('str') === 'tidak' ? 'tidak' : undefined,
 		sort,
 		page: Number(qp.get('page') ?? 1)
 	};
@@ -74,9 +67,7 @@ export const load = ({ url }: { url: URL }) => {
 			q.provinsi ||
 			q.jenis ||
 			q.jenjang ||
-			q.rumpun ||
-			q.usia ||
-			q.str
+			q.rumpun
 	);
 	const opsi = getOpsiCascading(q, { jurusan: perluBatas });
 

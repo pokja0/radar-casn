@@ -285,14 +285,6 @@ export function usiaMaks(usia: string | null | undefined): number | null {
 	return Number(angkaUsia[angkaUsia.length - 1]);
 }
 
-/** Pilihan filter usia: nilai = usia kamu (batas atas kelompok). */
-export const OPSI_USIA = [
-	{ nilai: 28, label: 'Sampai 28 tahun' },
-	{ nilai: 30, label: '29–30 tahun' },
-	{ nilai: 35, label: '31–35 tahun' },
-	{ nilai: 40, label: '36–40 tahun' }
-] as const;
-
 /** Rekap pelamar BKN dianggap basi setelah sekian hari. */
 export const HARI_REKAP_BASI = 3;
 

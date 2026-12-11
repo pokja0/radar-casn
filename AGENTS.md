@@ -156,22 +156,24 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
 - `cari` adalah pencarian teks instansi, jabatan, lokasi, `geoNama`, dan
   provinsi (plus singkatan `rsud`/`rsup`/`rs`/`kab.`) yang berlaku untuk kartu
   dan tabel; gunakan debounce 350 ms dan reset `page` saat berubah.
-- Filter `usia` (usia pengguna; formasi dengan batas usia maksimum ≥ nilai) dan
-  `str` (`wajib`/`tidak`) ada di URL dan ikut `getOpsiCascading()` lewat
-  `cocokSyarat()`.
+- **UI minimalis.** Filter usia dan STR sengaja dihapus (terlalu banyak filter);
+  param `usia`/`str` lama di URL diabaikan. Usia dan STR tetap tampil di detail.
+  Catatan di daftar `/formasi` cukup satu kalimat (estimasi + tanggal rekap BKN +
+  tautan “Cara hitung”); rincian metodologi tinggal di `/tentang-data`. Jangan
+  menambah paragraf penjelasan di daftar atau panel filter.
 - `sort=lolos` (default saat jurusan dipilih) mengurutkan estimasi **pesaing lolos
   ambang per kursi** = `estRasio` × porsi ikut SKD × tingkat lolos 2024 (jabatan →
   instansi → acuan median). Dihitung di `#lib/server/data.ts` saat boot, bukan di JSON.
   `sort=peluang` (“Persaingan terlonggar”) tetap rasio murni. Zona tidak berubah.
   Hanya bila tidak ada penyempit sama sekali (`tanpaPenyempit()` di `types.ts`), `sort=lolos`
-  menaruh formasi wajib STR di belakang dan UI menampilkan saran ringan. Jurusan tidak
+  menaruh formasi wajib STR di belakang dan UI menampilkan tip satu baris. Jurusan tidak
   pernah wajib; default tanpa jurusan tetap `kuota`.
 - Formasi 1 kursi diberi tanda “Rawan: 1 kursi”; rasio < 1 diberi catatan
   “pelamar < kursi” (penentunya ambang SKD).
 - Kartu menampilkan 2 jurusan pertama + “+N jurusan lain” (`jurusanRingkas`, dihitung
   server per halaman) supaya formasi kembar beda kualifikasi bisa dibedakan.
 - `sort=peluang`/`lolos` tanpa `jenis` menaruh jalur non-UMUM (disabilitas/Papua/cum
-  laude) di belakang, dengan catatan di UI. Jangan mencampurnya lagi.
+  laude) di belakang (tanpa teks penjelasan di daftar). Jangan mencampurnya lagi.
 - Zona `belum` (“Belum ada estimasi”) untuk formasi tanpa prior; jangan
   kembalikan ke `sedang`. Tipe `Zona` dan semua `Record<Zona, …>` wajib memuat
   `belum`.

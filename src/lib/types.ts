@@ -162,7 +162,7 @@ export type SortKey = 'lolos' | 'peluang' | 'jarak' | 'kuota' | 'skd';
 
 /** Benar bila pengguna belum menyempitkan daftar (tanpa jurusan/instansi/jabatan/cari/dll). */
 export const tanpaPenyempit = (q: QueryFormasi): boolean =>
-	!q.jurusan && !q.cari && !q.jenjang && !q.rumpun && !q.provinsi && !q.str &&
+	!q.jurusan && !q.cari && !q.jenjang && !q.rumpun && !q.provinsi &&
 	!q.instansi?.length && !q.jabatan?.length;
 
 export interface QueryFormasi {
@@ -177,10 +177,6 @@ export interface QueryFormasi {
 	provinsi?: string;
 	jenis?: string;
 	instansi?: string[];
-	/** Batas usia maksimum (tahun) yang masih bisa kamu daftar, mis. 30 → formasi dengan batas usia ≥ 30. */
-	usia?: number;
-	/** 'wajib' | 'tidak' */
-	str?: 'wajib' | 'tidak';
 	sort?: SortKey;
 	page?: number;
 }
