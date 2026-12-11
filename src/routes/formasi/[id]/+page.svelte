@@ -160,8 +160,8 @@
 					</ul>
 					{#if kualifikasi.length > 10}
 						<details class="mt-3">
-							<summary class="w-fit cursor-pointer py-2 text-sm font-semibold text-brand-deep hover:underline active:text-ink">
-								Lihat {kualifikasi.length - 10} jurusan lainnya
+							<summary class="inline-flex min-h-11 w-fit cursor-pointer items-center text-sm font-semibold text-brand-deep hover:underline active:text-ink">
+								lainnya (+{kualifikasi.length - 10})
 							</summary>
 							<ul class="mt-2 flex flex-wrap gap-2">
 								{#each kualifikasi.slice(10) as syarat (syarat)}

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Icon from '#lib/components/Icon.svelte';
+	import JurusanRingkas from '#lib/components/JurusanRingkas.svelte';
+	import { peringkatJenjang } from '#lib/jenjang';
 	import Seo from '#lib/components/Seo.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
 	import { goto } from '$app/navigation';
@@ -80,6 +82,7 @@
 			const isi = data.items.map((item) => [
 				item.formasi.jabatan,
 				...baris.map((row) => {
+					if (row.csv) return row.csv(item);
 					const nilai = row.nilai(item);
 					const rincian = row.rincian?.(item);
 					return rincian ? `${nilai} (${rincian})` : nilai;
@@ -243,8 +246,18 @@
 		label: string;
 		nilai: (item: Item) => string;
 		rincian?: (item: Item) => string;
+		/** Nilai lebih lengkap khusus CSV. */
+		csv?: (item: Item) => string;
+		/** Daftar nama untuk tombol "lainnya (+N)". */
+		daftar?: (item: Item) => string[];
 		skor?: (item: Item) => number | null;
 		arah?: 'tinggi' | 'rendah';
+	}
+
+	function namaJurusan(item: Item): string[] {
+		return [...item.jurusan]
+			.sort((a, b) => peringkatJenjang(a.j) - peringkatJenjang(b.j) || a.n.localeCompare(b.n, 'id'))
+			.map((j) => j.n);
 	}
 
 	function usiaMaks(usia: string): number | null {
@@ -268,7 +281,16 @@
 		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax), rincian: (item) => (item.formasi.skdTingkat?.startsWith('kasar') ? 'acuan kasar' : ''), skor: (item) => item.formasi.skdMin, arah: 'rendah' },
 		{ label: 'Gaji', nilai: (item) => rupiahRentang(item.formasi.gajiMin, item.formasi.gajiMax), skor: (item) => item.formasi.gajiMax, arah: 'tinggi' },
 		{ label: 'Usia', nilai: (item) => item.formasi.usia || '—', skor: (item) => usiaMaks(item.formasi.usia), arah: 'tinggi' },
-		{ label: 'Jenis', nilai: (item) => labelJenis(item.formasi.jenis) }
+		{ label: 'Jenis', nilai: (item) => labelJenis(item.formasi.jenis) },
+		{
+			label: 'Jurusan yang bisa mendaftar',
+			nilai: (item) => (item.jurusan.length ? `${angka(item.jurusan.length)} jurusan` : '—'),
+			csv: (item) =>
+				item.jurusan.length ? `${item.jurusan.length} jurusan: ${namaJurusan(item).join('; ')}` : '—',
+			daftar: (item) => namaJurusan(item),
+			skor: (item) => item.jurusan.length || null,
+			arah: 'tinggi'
+		}
 	];
 
 	function skorBaris(row: Baris, item: Item): number | null {
@@ -450,6 +472,12 @@
 									class="border-b border-l border-line p-3 text-sm leading-relaxed text-ink tabular-nums [overflow-wrap:break-word] group-last:border-b-0 sm:p-4 {disorot ? 'bg-field font-semibold' : ''}"
 								>
 									{row.nilai(item)}
+									{#if row.daftar && item.jurusan.length}
+										{@const nama = row.daftar(item)}
+										<span class="mt-0.5 block font-normal text-muted">
+											<JurusanRingkas id={item.formasi.id} awal={nama.slice(0, 2)} total={nama.length} semua={nama} />
+										</span>
+									{/if}
 									{#if row.rincian?.(item)}
 										<span class="mt-0.5 block text-[12px] leading-relaxed font-normal text-muted">{row.rincian(item)}</span>
 									{/if}

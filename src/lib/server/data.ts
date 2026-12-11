@@ -247,15 +247,18 @@ export function getFormasi(id: number): Formasi | undefined {
 	return FORMASI.get(id);
 }
 
-/** Dua nama jurusan pertama (urut jenjang) + sisanya sebagai hitungan. */
-function ringkasJurusan(id: number): string[] {
-	const daftar = (FORMASI_JURUSAN.get(id) ?? [])
+/** Semua jurusan formasi, urut jenjang (S-1, S-2, S-3, diploma, SMA) lalu nama. */
+export function jurusanUrutJenjang(id: number): Jurusan[] {
+	return (FORMASI_JURUSAN.get(id) ?? [])
 		.map((slug) => JURUSAN_BY_SLUG.get(slug))
 		.filter((j): j is Jurusan => Boolean(j))
 		.sort((a, b) => peringkatJenjang(a.j) - peringkatJenjang(b.j) || a.n.localeCompare(b.n, 'id'));
-	const nama = daftar.slice(0, 2).map((j) => j.n);
-	if (daftar.length > 2) nama.push(`+${daftar.length - 2} jurusan lain`);
-	return nama;
+}
+
+/** Dua nama jurusan pertama + jumlah total, untuk kartu. */
+function ringkasJurusan(id: number): { jurusanRingkas: string[]; jurusanTotal: number } {
+	const daftar = jurusanUrutJenjang(id);
+	return { jurusanRingkas: daftar.slice(0, 2).map((j) => j.n), jurusanTotal: daftar.length };
 }
 
 export function getJurusanFormasi(id: number): Jurusan[] {
@@ -431,7 +434,7 @@ export function cariFormasi(params: QueryFormasi, pageSize = 20): HasilPencarian
 	const awal = (page - 1) * pageSize;
 
 	const hasilPencarian: HasilPencarian = {
-		items: hasil.slice(awal, awal + pageSize).map((f) => ({ ...f, jurusanRingkas: ringkasJurusan(f.id) })),
+		items: hasil.slice(awal, awal + pageSize).map((f) => ({ ...f, ...ringkasJurusan(f.id) })),
 		total,
 		page,
 		pageSize,

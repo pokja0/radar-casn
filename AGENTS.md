@@ -184,8 +184,11 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   pernah wajib; default tanpa jurusan tetap `kuota`.
 - Di detail, formasi 1 kursi diberi catatan “Rawan: 1 kursi” (kecuali sudah ada
   callout “Tantangan utama: ambang SKD”, cukup satu).
-- Kartu menampilkan 2 jurusan pertama + “+N jurusan lain” (`jurusanRingkas`, dihitung
-  server per halaman) supaya formasi kembar beda kualifikasi bisa dibedakan.
+- Kartu menampilkan 2 jurusan pertama + tombol “lainnya (+N)” (`JurusanRingkas.svelte`;
+  `jurusanRingkas`/`jurusanTotal` dihitung server per halaman). Daftar lengkap baru diambil
+  dari `GET /formasi/[id]/jurusan` saat tombol dibuka; jangan kirim semua nama jurusan di
+  daftar. `/bandingkan` punya baris “Jurusan yang bisa mendaftar” (jumlah + tombol yang sama,
+  CSV memuat daftar lengkap). Formasi tanpa kualifikasi ditampilkan “—”, bukan “0 jurusan”.
 - `sort=lolos` tanpa `jenis` menaruh jalur non-UMUM (disabilitas/Papua/cum
   laude) di belakang (tanpa teks penjelasan di daftar). Jangan mencampurnya lagi.
 - Label zona di UI: `tinggi` → “Pesaing sedikit”, `sedang` → “Pesaing cukup banyak”,

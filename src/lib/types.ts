@@ -109,6 +109,8 @@ export interface HasilFormasi extends Formasi {
 	jarak: number | null;
 	/** Ringkasan jurusan yang diterima (maks. 2 nama) untuk membedakan kartu kembar. */
 	jurusanRingkas?: string[];
+	/** Jumlah jurusan yang bisa mendaftar (setelah alias digabung). */
+	jurusanTotal?: number;
 }
 
 export interface Instansi {

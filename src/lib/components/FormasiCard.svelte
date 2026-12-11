@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CompareToggle from '#lib/components/CompareToggle.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import JurusanRingkas from '#lib/components/JurusanRingkas.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		angka,
@@ -41,7 +42,8 @@
 			<p class="mt-1 text-sm font-semibold text-muted">{item.instansi}</p>
 			{#if item.jurusanRingkas?.length}
 				<p class="mt-1 text-sm leading-relaxed wrap-break-word text-muted">
-					<span class="font-semibold text-ink">Jurusan:</span> {item.jurusanRingkas.join(', ')}
+					<span class="font-semibold text-ink">Jurusan:</span>
+					<JurusanRingkas id={item.id} awal={item.jurusanRingkas} total={item.jurusanTotal ?? item.jurusanRingkas.length} />
 				</p>
 			{:else if item.jmlJurusan === 0}
 				<p class="mt-1 text-sm text-muted">Kualifikasi jurusan belum tersedia</p>

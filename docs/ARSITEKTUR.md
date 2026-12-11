@@ -555,4 +555,4 @@ Aturan:
 - `/sitemap.xml` (server route) + `robots.txt`.
 - `skdTingkat` bisa `kasar-instansi`/`kasar-nasional` (selalu berlabel “acuan kasar”).
 - `tingkatLolos`, `tingkatLolosSumber`, `pesaingLolos` dihitung di `#lib/server/data.ts`
-  saat modul dimuat; `jurusanRingkas` ditambahkan per item halaman hasil.
+  saat modul dimuat; `jurusanRingkas` + `jurusanTotal` ditambahkan per item halaman hasil; daftar lengkap lewat `GET /formasi/[id]/jurusan`.
