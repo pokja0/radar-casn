@@ -1,6 +1,9 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { onMount } from 'svelte';
 	import PersainganInstansi from '#lib/components/PersainganInstansi.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import MultiSelect from '#lib/components/MultiSelect.svelte';
 	import Seo from '#lib/components/Seo.svelte';
 	import { motionStagger } from '#lib/motion';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
@@ -17,30 +20,120 @@
 
 	let { data }: { data: PageData } = $props();
 
-	let deskripsiSeo = $derived(
-		data.aktif
-			? `Cek persaingan CPNS 2026 di ${data.aktif.nama}: ${angka(data.aktif.kuota)} kursi, rekap pelamar BKN terbaru, estimasi rasio, serta riwayat SKD 2024 dan 2021.`
-			: `Cek persaingan ${data.instansi.length} instansi CPNS 2026: kursi, pelamar BKN terbaru, estimasi rasio, dan riwayat skor SKD 2024 serta 2021.`
+	const profilTunggal = $derived(data.profiles.length === 1 ? data.profiles[0] : null);
+	let judulSeo = $derived(
+		profilTunggal
+			? `Persaingan ${profilTunggal.instansi.nama} | Radar CASN`
+			: data.profiles.length > 1
+				? `Persaingan ${data.profiles.length} instansi CPNS 2026 | Radar CASN`
+				: 'Persaingan instansi CPNS 2026 | Radar CASN'
 	);
+	let deskripsiSeo = $derived(
+		profilTunggal
+			? `Cek persaingan CPNS 2026 di ${profilTunggal.instansi.nama}: ${angka(profilTunggal.instansi.kuota)} kursi, rekap pelamar BKN terbaru, estimasi rasio, serta riwayat SKD 2024 dan 2021.`
+			: data.profiles.length > 1
+				? `Bandingkan persaingan CPNS 2026 di ${data.profiles.length} instansi pilihanmu: kursi, pelamar BKN terbaru, estimasi rasio, dan riwayat SKD 2024 serta 2021.`
+				: `Cek persaingan ${data.instansi.length} instansi CPNS 2026: kursi, pelamar BKN terbaru, estimasi rasio, dan riwayat skor SKD 2024 serta 2021.`
+	);
+	let kanonik = $derived(
+		profilTunggal ? `/instansi?instansi=${profilTunggal.instansi.slug}` : '/instansi'
+	);
+
+	// Kolom formasi mengikuti model /formasi: debounce 350 ms, tanpa tombol submit.
+	// svelte-ignore state_referenced_locally
+	let cariTeks = $state(data.cari);
+	// svelte-ignore state_referenced_locally
+	let kunciCari = $state(data.cari);
+	let cariTimer: ReturnType<typeof setTimeout> | undefined;
+	let adaPilihan = $derived(data.profiles.length > 0);
+
+	$effect(() => {
+		const dariUrl = data.cari;
+		if (dariUrl !== kunciCari && !cariTimer) {
+			kunciCari = dariUrl;
+			cariTeks = dariUrl;
+		}
+	});
+
+	onMount(() => () => {
+		if (cariTimer) clearTimeout(cariTimer);
+	});
+
+	function terapkan(params: URLSearchParams) {
+		const qs = params.toString();
+		goto(`/instansi${qs ? `?${qs}` : ''}`, { reset: false });
+	}
+
+	function aturInstansi(values: string[]) {
+		if (cariTimer) {
+			clearTimeout(cariTimer);
+			cariTimer = undefined;
+		}
+		if (values.length === 0) {
+			goto('/instansi', { reset: false });
+			return;
+		}
+		const params = new URLSearchParams();
+		for (const slug of values) params.append('instansi', slug);
+		const cari = cariTeks.trim();
+		if (cari) params.set('cari', cari);
+		terapkan(params);
+	}
+
+	function terapkanCari() {
+		if (!data.slugs.length) return;
+		const params = new URLSearchParams();
+		for (const slug of data.slugs) params.append('instansi', slug);
+		const nilai = cariTeks.trim();
+		if (nilai) params.set('cari', nilai);
+		terapkan(params);
+	}
+
+	function ubahCari(event: Event) {
+		cariTeks = (event.currentTarget as HTMLInputElement).value;
+		if (!adaPilihan) return;
+		if (cariTimer) clearTimeout(cariTimer);
+		cariTimer = setTimeout(() => {
+			cariTimer = undefined;
+			terapkanCari();
+		}, 350);
+	}
+
+	function kirimCari() {
+		if (cariTimer) clearTimeout(cariTimer);
+		cariTimer = undefined;
+		terapkanCari();
+	}
+
+	function hapusCari() {
+		cariTeks = '';
+		if (cariTimer) {
+			clearTimeout(cariTimer);
+			cariTimer = undefined;
+		}
+		if (!data.slugs.length) {
+			goto('/instansi', { reset: false });
+			return;
+		}
+		terapkanCari();
+	}
 </script>
 
-<Seo
-	title={data.aktif
-		? `Persaingan ${data.aktif.nama} | Radar CASN`
-		: 'Persaingan instansi CPNS 2026 | Radar CASN'}
-	description={deskripsiSeo}
-	path={data.aktif ? '/instansi?instansi=' + data.aktif.slug : '/instansi'}
-/>
+<Seo title={judulSeo} description={deskripsiSeo} path={kanonik} />
 
 <header class="border-b border-line bg-surface">
 	<div class="container-page py-6 sm:py-8">
 		<nav class="text-sm text-muted" aria-label="Breadcrumb">
 			<a href="/" class="-my-3 inline-block py-3 hover:text-ink hover:underline">Beranda</a>
 			<span class="px-1.5" aria-hidden="true">/</span>
-			{#if data.aktif}
+			{#if profilTunggal}
 				<a href="/instansi" class="-my-3 inline-block py-3 hover:text-ink hover:underline">Instansi</a>
 				<span class="px-1.5" aria-hidden="true">/</span>
-				<span class="text-ink" aria-current="page">{singkatInstansi(data.aktif.nama, 36)}</span>
+				<span class="text-ink" aria-current="page">{singkatInstansi(profilTunggal.instansi.nama, 36)}</span>
+			{:else if data.profiles.length > 1}
+				<a href="/instansi" class="-my-3 inline-block py-3 hover:text-ink hover:underline">Instansi</a>
+				<span class="px-1.5" aria-hidden="true">/</span>
+				<span class="text-ink" aria-current="page">{data.profiles.length} instansi</span>
 			{:else}
 				<span class="text-ink" aria-current="page">Instansi</span>
 			{/if}
@@ -52,8 +145,8 @@
 					Bagaimana persaingan di <span class="stabilo">instansimu</span>?
 				</h1>
 				<p class="page-intro mt-3 max-w-[56ch]">
-					Pilih instansi dan opsional ketik formasinya untuk melihat pelamar 2026, estimasi pesaing,
-					serta riwayat SKD 2024 dan 2021.
+					Pilih satu sampai tiga instansi dan opsional ketik formasinya untuk melihat pelamar 2026,
+					estimasi pesaing, serta riwayat SKD 2024 dan 2021.
 				</p>
 			</div>
 			<dl class="hidden grid-cols-3 divide-x divide-line rounded-control border border-line bg-cream sm:grid">
@@ -75,9 +168,79 @@
 </header>
 
 <div class="container-page pt-6 sm:pt-8">
-	<PersainganInstansi {data} />
+	<section
+		class="rounded-card border border-line bg-cream p-3 sm:p-5"
+		aria-label="Filter instansi dan formasi"
+	>
+		<div class="grid gap-3 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:items-start">
+			<div class="min-w-0">
+				<span class="field-label flex min-h-8 flex-wrap items-center gap-x-1">
+					Instansi <span class="font-normal text-muted">(maks. 3)</span>
+				</span>
+				<MultiSelect
+					options={data.instansi.map((inst) => ({
+						value: inst.slug,
+						label: inst.nama,
+						detail: `${angka(inst.formasi)} formasi · ${angka(inst.kuota)} kursi`
+					}))}
+					values={data.slugs}
+					max={3}
+					placeholder="Semua instansi"
+					searchLabel="Cari instansi…"
+					onchange={aturInstansi}
+				/>
+			</div>
 
-	{#if !data.aktif}
+			<div class="min-w-0">
+				<label for="cari-formasi-instansi" class="field-label flex min-h-8 items-center">
+					Formasi <span class="font-normal text-muted">(opsional)</span>
+				</label>
+				<form
+					onsubmit={(event) => {
+						event.preventDefault();
+						kirimCari();
+					}}
+					class="flex min-h-11 min-w-0 items-center gap-2 rounded-control border border-field-line bg-surface px-3 focus-within:border-brand-strong has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-deep"
+					role="search"
+				>
+					<Icon nama="cari" class="size-4 shrink-0 text-muted" />
+					<input
+						id="cari-formasi-instansi"
+						type="search"
+						value={cariTeks}
+						oninput={ubahCari}
+						placeholder={adaPilihan ? 'Ketik jabatan atau lokasi…' : 'Pilih instansi dulu'}
+						autocomplete="off"
+						spellcheck="false"
+						enterkeyhint="search"
+						disabled={!adaPilihan}
+						class="min-w-0 flex-1 self-stretch bg-transparent py-2 text-base text-ink placeholder:text-muted focus:outline-none disabled:cursor-not-allowed"
+					/>
+					{#if cariTeks}
+						<button
+							type="button"
+							onclick={hapusCari}
+							class="-my-1 flex size-11 shrink-0 items-center justify-center rounded-full text-muted hover:bg-paper hover:text-ink"
+							aria-label="Hapus pencarian formasi"
+						>
+							<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+								<path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
+							</svg>
+						</button>
+					{/if}
+				</form>
+				{#if !adaPilihan}
+					<p class="mt-1 text-[12px] text-muted">Pilih instansi dulu buat mencari formasi.</p>
+				{/if}
+			</div>
+		</div>
+	</section>
+
+	{#if data.profiles.length > 0}
+		{#each data.profiles as profil (profil.instansi.slug)}
+			<PersainganInstansi {data} {profil} />
+		{/each}
+	{:else}
 		{#if data.referensi.instansi_belum_tayang && data.referensi.instansi_belum_tayang.length > 0}
 			<div class="my-6 grid gap-2 rounded-card bg-field p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline sm:gap-5 sm:px-5">
 				<p class="flex items-center gap-2 text-sm font-bold text-ink">

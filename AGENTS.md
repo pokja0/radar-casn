@@ -42,7 +42,7 @@ src/routes/+page.svelte            # beranda + pencarian cepat
 src/routes/formasi/                # daftar + filter + sorting + pagination
 src/routes/formasi/[id]/           # detail formasi
 src/routes/bandingkan/             # perbandingan 2-4 formasi
-src/routes/instansi/               # cek persaingan 23 instansi (+ formasi opsional & histori SKD 2021/2024)
+src/routes/instansi/               # cek persaingan hingga 3 instansi (multi-select; formasi opsional & histori SKD 2021/2024)
 src/routes/tentang-data/           # sumber, metodologi, disclaimer
 src/routes/fakta/                  # fakta data 2021/2024 + peringkat pelamar & median SKD tertinggi
 src/lib/components/                # Header, Footer, Autocomplete, MultiSelect, FormasiCard, PersainganInstansi, PeringkatFakta
@@ -180,6 +180,11 @@ Dataset referensi lokal:
   yang tersisa (jurusan, lokasi, instansi, jabatan, provinsi, jenis, cari) tampil
   langsung tanpa panel samping. Kartu hanya punya satu badge (zona), diikuti teks
   jenis formasi untuk semua jenis termasuk “Umum”.
+- **Filter `/instansi` mengikuti model `/formasi`.** `instansi` boleh diulang di URL
+  maksimal 3 (MultiSelect + chip), pilihan langsung navigasi tanpa tombol submit,
+  dan kolom formasi memakai debounce 350 ms. Menghapus chip terakhir kembali ke
+  daftar awal `/instansi` serta membersihkan `cari`/`formasi`; profil tiap instansi
+  ditumpuk. Canonical hanya untuk satu instansi; kombinasi multi memakai `/instansi`.
 - **Mobile-first.** Basis gaya = HP (360–390 px), breakpoint `sm`/`lg` untuk layar
   lebar. Semua target sentuh minimal 44 px (`min-h-11`, `min-w-11` untuk tombol ikon);
   tautan breadcrumb/judul memakai `-my-* py-*` supaya area sentuh besar tanpa

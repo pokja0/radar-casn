@@ -574,3 +574,17 @@ Aturan:
 - **ID publik stabil:** `data/registri-id-2026.json` menjaga pemetaan UUID formasi SSCASN ke ID
   integer publik lewat `src/lib/data/id-publik.json`; `data/tautan-sebelum-7-des.json` memberi
   tautan formasi asal untuk URL yang sempat dibagikan sebelum 7 Desember 2026.
+
+## Tambahan ronde 4 (12 Des 2026)
+
+- **Filter `/instansi` multi-instansi.** `instansi` boleh diulang di URL maksimal 3
+  (`?instansi=<slug>&instansi=<slug>`); nilai ganda, tidak dikenal, atau lebih dari 3
+  dipotong di server. Filter memakai `MultiSelect` seperti `/formasi` (panel cari,
+  checkbox, chip `×`), pilihan langsung navigasi tanpa tombol submit, dan kolom
+  formasi memakai debounce 350 ms. Menghapus chip terakhir kembali ke daftar awal
+  `/instansi` dan membersihkan `cari`/`formasi`.
+- **Profil ditumpuk.** Setiap instansi terpilih menampilkan satu profil
+  `PersainganInstansi` berurutan; ID heading, formasi pilihan, dan anchor dibuat unik
+  per slug. Pencarian formasi berlaku per profil (instansi masing-masing).
+- **Canonical.** Satu instansi tetap `/instansi?instansi=<slug>`; kombinasi 2–3
+  instansi memakai `/instansi` agar tidak membuat ribuan URL kombinasi terindeks.

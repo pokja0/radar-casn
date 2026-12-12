@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import type { PageData } from '../../routes/instansi/$types';
-	import Icon from '#lib/components/Icon.svelte';
 	import ShareButton from '#lib/components/ShareButton.svelte';
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
@@ -20,75 +18,40 @@
 		waktuWib
 	} from '#lib/format';
 
-	let { data }: { data: PageData } = $props();
-	const inst = $derived(data.aktif);
-	const f = $derived(data.formasi);
+	type Profil = PageData['profiles'][number];
+
+	let { data, profil }: { data: PageData; profil: Profil } = $props();
+	const inst = $derived(profil.instansi);
+	const f = $derived(profil.formasi);
 	const rekapBasi = $derived(data.rekapHari != null && data.rekapHari > HARI_REKAP_BASI);
 
-	function gantiInstansi(slug: string) {
-		if (!slug) return;
+	/** Pertahankan semua instansi terpilih saat membuat tautan filter. */
+	function tautanDasar() {
 		const params = new URLSearchParams();
-		params.set('instansi', slug);
+		for (const slug of data.slugs) params.append('instansi', slug);
+		return `/instansi?${params.toString()}`;
+	}
+
+	function tautanDenganCari(tambahan: Record<string, string> = {}) {
+		const params = new URLSearchParams();
+		for (const slug of data.slugs) params.append('instansi', slug);
 		if (data.cari) params.set('cari', data.cari);
-		goto(`/instansi?${params.toString()}`, { reset: false });
+		for (const [key, value] of Object.entries(tambahan)) params.set(key, value);
+		return `/instansi?${params.toString()}`;
+	}
+
+	function tautanBagikan() {
+		const params = new URLSearchParams({ instansi: inst.slug });
+		if (data.cari) params.set('cari', data.cari);
+		return `/instansi?${params.toString()}`;
 	}
 </script>
 
-<form
-	method="GET"
-	action="/instansi"
-	class="grid gap-3 rounded-card border border-line bg-cream p-4 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] sm:items-end sm:p-5"
-	aria-label="Cek persaingan instansi dan formasi"
->
-	<label class="min-w-0">
-		<span class="field-label">Instansi</span>
-		<select
-			required
-			name="instansi"
-			class="select-field w-full min-w-0 appearance-auto"
-			value={inst?.slug ?? ''}
-			onchange={(event) => gantiInstansi(event.currentTarget.value)}
-		>
-			<option value="" disabled>Pilih instansi…</option>
-			{#each data.instansi as i (i.slug)}
-				<option value={i.slug}>{i.nama}</option>
-			{/each}
-		</select>
-	</label>
-
-	<label class="min-w-0">
-		<span class="field-label">
-			Formasi <span class="font-normal text-muted">(opsional)</span>
-		</span>
-		<input
-			class="select-field w-full"
-			type="search"
-			name="cari"
-			list={data.daftarJabatan.length > 0 ? 'opsi-jabatan-instansi' : undefined}
-			placeholder="Ketik jabatan atau lokasi…"
-			value={data.cari}
-			autocomplete="off"
-		/>
-		{#if data.daftarJabatan.length > 0}
-			<datalist id="opsi-jabatan-instansi">
-				{#each data.daftarJabatan as jab, idx (idx)}
-					<option value={judulJabatan(jab)}></option>
-				{/each}
-			</datalist>
-		{/if}
-	</label>
-
-	<button class="btn-primary min-h-11 whitespace-nowrap" type="submit">
-		<Icon nama="cari" class="size-4 shrink-0" />
-		Cek persaingan
-	</button>
-</form>
-
 {#if inst}
-	<section class="mt-7 max-w-4xl" aria-labelledby="judul-profil">
+	<section class="mt-7 max-w-4xl" aria-labelledby={`judul-profil-${inst.slug}`}>
 		<div class="flex flex-wrap items-start justify-between gap-3">
 			<div class="min-w-0">
-				<h2 id="judul-profil" class="text-2xl font-extrabold wrap-break-word sm:text-3xl">
+				<h2 id={`judul-profil-${inst.slug}`} class="text-2xl font-extrabold wrap-break-word sm:text-3xl">
 					{inst.nama}
 				</h2>
 				<div class="mt-2.5 flex flex-wrap items-center gap-2">
@@ -103,10 +66,8 @@
 				<ShareButton
 					title={`Persaingan ${inst.nama} — Radar CASN`}
 					text={`Cek persaingan CPNS 2026 di ${inst.nama}: ${angka(inst.kuota)} kursi, estimasi rasio ${rasio(inst.estRasio)}, dan riwayat SKD 2024 serta 2021.`}
+					url={tautanBagikan()}
 				/>
-				<a href="/instansi" class="btn-secondary px-4 py-2 text-sm whitespace-nowrap">
-					Semua instansi
-				</a>
 			</div>
 		</div>
 
@@ -159,33 +120,27 @@
 			<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline underline-offset-2">Cara hitung</a>
 		</p>
 
-		{#if data.hasil && !f}
+		{#if profil.hasil && !f}
 			<div class="mt-7 rounded-card border border-line bg-surface p-4 sm:p-5">
 				<div class="flex flex-wrap items-baseline justify-between gap-2">
 					<h3 class="text-lg font-bold">Formasi yang cocok dengan “{data.cari}”</h3>
 					<a
-						href="/instansi?instansi={inst.slug}"
+						href={tautanDasar()}
 						class="inline-flex min-h-11 items-center text-sm font-semibold whitespace-nowrap text-muted hover:text-ink hover:underline"
 					>
 						Hapus kata kunci
 					</a>
 				</div>
-				{#if data.hasil.total > 0}
+				{#if profil.hasil.total > 0}
 					<p class="mt-1 text-sm text-muted">
-						Pilih satu formasi buat lihat estimasi pesaing dan riwayat SKD jabatannya. Nampilin {data.hasil.items.length} dari {angka(data.hasil.total)} formasi.
+						Pilih satu formasi buat lihat estimasi pesaing dan riwayat SKD jabatannya. Nampilin {profil.hasil.items.length} dari {angka(profil.hasil.total)} formasi.
 					</p>
 					<ul class="mt-3 divide-y divide-line border-y border-line">
-						{#each data.hasil.items as item (item.id)}
+						{#each profil.hasil.items as item (item.id)}
 							<li>
 								<a
 									class="flex min-h-11 flex-wrap items-center justify-between gap-2 py-3 hover:bg-paper"
-									href={'/instansi?' +
-										new URLSearchParams({
-											instansi: inst.slug,
-											...(data.cari ? { cari: data.cari } : {}),
-											formasi: String(item.id)
-										}).toString() +
-										'#formasi-pilihan'}
+									href={tautanDenganCari({ formasi: String(item.id) }) + `#formasi-pilihan-${inst.slug}`}
 								>
 									<span class="min-w-0 flex-1">
 										<strong class="block wrap-break-word text-brand-deep">
@@ -200,12 +155,12 @@
 							</li>
 						{/each}
 					</ul>
-					{#if data.hasil.total > data.hasil.items.length}
+					{#if profil.hasil.total > profil.hasil.items.length}
 						<a
 							class="mt-2 inline-flex min-h-11 items-center text-sm font-semibold whitespace-nowrap text-brand-deep underline underline-offset-2"
 							href={'/formasi?' + new URLSearchParams({ instansi: inst.slug, cari: data.cari }).toString()}
 						>
-							Lihat semua {angka(data.hasil.total)} formasi
+							Lihat semua {angka(profil.hasil.total)} formasi
 						</a>
 					{/if}
 				{:else}
@@ -218,14 +173,14 @@
 
 		{#if f}
 			<section
-				id="formasi-pilihan"
+				id={`formasi-pilihan-${inst.slug}`}
 				class="mt-7 scroll-mt-24 rounded-card border border-sun-line bg-field p-4 sm:p-5"
-				aria-labelledby="judul-formasi-pilihan"
+				aria-labelledby={`judul-formasi-pilihan-${inst.slug}`}
 			>
 				<div class="flex flex-wrap items-start justify-between gap-2">
 					<div class="min-w-0">
 						<p class="text-sm font-semibold text-muted">Formasi pilihan</p>
-						<h3 id="judul-formasi-pilihan" class="mt-0.5 text-lg font-extrabold wrap-break-word sm:text-xl">
+						<h3 id={`judul-formasi-pilihan-${inst.slug}`} class="mt-0.5 text-lg font-extrabold wrap-break-word sm:text-xl">
 							{judulJabatan(f.jabatan)}
 						</h3>
 						<p class="mt-1 text-sm wrap-break-word text-muted">
@@ -235,14 +190,10 @@
 					<div class="flex flex-wrap items-center gap-2">
 						<ZoneBadge zona={f.zona} />
 						<a
-							href={'/instansi?' +
-								new URLSearchParams({
-									instansi: inst.slug,
-									...(data.cari && (data.hasil?.total ?? 0) > 1 ? { cari: data.cari } : {})
-								}).toString()}
+							href={data.cari && (profil.hasil?.total ?? 0) > 1 ? tautanDenganCari() : tautanDasar()}
 							class="inline-flex min-h-11 items-center px-2 text-sm font-semibold whitespace-nowrap text-muted hover:text-ink hover:underline"
 						>
-							{data.cari && (data.hasil?.total ?? 0) > 1 ? 'Pilih formasi lain' : 'Tutup formasi'}
+							{data.cari && (profil.hasil?.total ?? 0) > 1 ? 'Pilih formasi lain' : 'Tutup formasi'}
 						</a>
 					</div>
 				</div>
@@ -299,7 +250,7 @@
 			</p>
 
 			<dl class="mt-4 grid gap-3 sm:grid-cols-2">
-				{#each data.histori as h (h.tahun)}
+				{#each profil.histori as h (h.tahun)}
 					{@const r = f ? h.jab : h.rekap}
 					<div class="rounded-card border border-line bg-surface p-4 sm:p-5">
 						<dt class="text-base font-extrabold text-brand-deep">Seleksi {h.tahun}</dt>

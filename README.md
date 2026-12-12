@@ -16,7 +16,7 @@ Bayesian dengan rekap pelamar BKN.
 | `/formasi` | Daftar kartu dengan filter, urutan peluang lolos/kuota/jarak, dan pagination |
 | `/formasi/[id]` | Detail formasi, kualifikasi, histori, dan SKD acuan |
 | `/bandingkan` | Perbandingan 2–4 formasi side-by-side |
-| `/instansi` | Ringkasan 23 instansi + pelamar BKN terkini + histori 2021/2024 |
+| `/instansi` | Pilih hingga 3 instansi: pelamar BKN terkini, estimasi rasio, dan histori 2021/2024 (profil ditumpuk) |
 | `/tentang-data` | Sumber dataset, metodologi prior + Bayesian, geolokasi, disclaimer |
 | `/tentang` | Profil proyek dan tautan sosial |
 
