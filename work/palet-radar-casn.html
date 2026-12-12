@@ -1,0 +1,216 @@
+<div id="radar-palet-preview">
+  <div class="viz-row" role="group" aria-label="Pilihan palet">
+    <button class="btn" type="button" data-palet="vanila" aria-pressed="false">Vanila–apricot</button>
+    <button class="btn" type="button" data-palet="biru" aria-pressed="true">Putih, biru muda, merah</button>
+  </div>
+
+  <div class="viz-dotted-background rp-stage">
+    <section class="rp-site" aria-label="Pratinjau beranda Radar CASN">
+      <header class="rp-header">
+        <div class="rp-brand"><strong>Radar CASN</strong><span>by Pitu Labs</span></div>
+        <span class="rp-nav">Formasi <span>Instansi</span></span>
+      </header>
+      <div class="rp-hero">
+        <div class="rp-radar" aria-hidden="true"><span></span></div>
+        <div class="rp-intro">
+          <p class="rp-eyebrow">CPNS 2026 · Data SSCASN BKN</p>
+          <h2>Cari formasi CPNS <em>yang pas</em> buat jurusan dan lokasimu.</h2>
+          <p class="rp-lead">Bandingkan kuota, estimasi persaingan, dan SKD acuan.</p>
+        </div>
+        <div class="rp-search" aria-label="Contoh panel pencarian">
+          <div class="rp-fields">
+            <div><strong>Jurusan kamu</strong><span class="rp-field"><i data-lucide="search" aria-hidden="true"></i> Contoh: Akuntansi</span></div>
+            <div><strong>Lokasi kamu</strong><span class="rp-field"><i data-lucide="search" aria-hidden="true"></i> Contoh: Surabaya</span></div>
+          </div>
+          <div class="rp-actions">
+            <span class="rp-cta">Cari formasi <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+            <span class="rp-link">Jelajahi semua formasi</span>
+          </div>
+        </div>
+      </div>
+      <div class="rp-stats">
+        <span><strong>28.683</strong> formasi</span>
+        <span><strong>142.954</strong> kursi</span>
+      </div>
+    </section>
+  </div>
+
+  <ul class="rp-swatches" aria-label="Kode warna">
+    <li data-warna="dasar"><i aria-hidden="true"></i><span>Latar <code>#FFFFFF</code></span></li>
+    <li data-warna="panel"><i aria-hidden="true"></i><span>Bidang <code>#EAF5FF</code></span></li>
+    <li data-warna="aksen"><i aria-hidden="true"></i><span>Tombol <code>#B42332</code></span></li>
+    <li data-warna="teks"><i aria-hidden="true"></i><span>Teks <code>#17324D</code></span></li>
+  </ul>
+  <p class="sr-only" aria-live="polite" data-status></p>
+</div>
+
+<style>
+  #radar-palet-preview { display: grid; gap: 12px; }
+  #radar-palet-preview .rp-stage { padding: clamp(8px, 2.6vw, 22px); }
+  #radar-palet-preview .rp-site {
+    --rp-dasar: #FFFFFF;
+    --rp-panel: #EAF5FF;
+    --rp-aksen: #B42332;
+    --rp-teks: #17324D;
+    --rp-tautan: #215D8B;
+    --rp-garis: #CDDEEB;
+    --rp-redup: #4C657B;
+    --rp-radar: #7FB3DA;
+    --rp-kartu: #FFFFFF;
+    --rp-cta-teks: #FFFFFF;
+    width: 100%;
+    max-width: 665px;
+    min-width: 0;
+    margin-inline: auto;
+    background: var(--rp-dasar);
+    color: var(--rp-teks);
+    border: 1px solid var(--rp-garis);
+    border-radius: 16px;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  #radar-palet-preview .rp-header, #radar-palet-preview .rp-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 18px;
+    padding: 13px clamp(14px, 3.5vw, 24px);
+  }
+  #radar-palet-preview .rp-header { border-bottom: 1px solid var(--rp-garis); }
+  #radar-palet-preview .rp-brand { display: grid; line-height: 1.15; }
+  #radar-palet-preview .rp-brand strong { font-size: 16px; font-weight: 800; letter-spacing: -.035em; }
+  #radar-palet-preview .rp-brand span { font-size: 11px; color: var(--rp-redup); }
+  #radar-palet-preview .rp-nav { display: flex; gap: 14px; color: var(--rp-tautan); font-size: 12px; font-weight: 600; }
+  #radar-palet-preview .rp-hero {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(19px, 5vw, 36px) clamp(14px, 4.5vw, 32px) 23px;
+    background: linear-gradient(126deg, var(--rp-panel), var(--rp-dasar));
+  }
+  #radar-palet-preview .rp-radar {
+    position: absolute;
+    z-index: -1;
+    top: -77px;
+    right: -28px;
+    width: 233px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at center,
+      transparent 32%, var(--rp-garis) 32% 32.8%, transparent 33% 48%,
+      var(--rp-garis) 48% 48.8%, transparent 49% 64%,
+      var(--rp-garis) 64% 64.8%, transparent 65%);
+    pointer-events: none;
+  }
+  #radar-palet-preview .rp-radar span {
+    position: absolute;
+    top: 69%;
+    left: 37%;
+    width: 8px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--rp-radar);
+  }
+  #radar-palet-preview .rp-intro { display: grid; gap: 9px; max-width: 500px; }
+  #radar-palet-preview .rp-eyebrow { color: var(--rp-tautan); font-size: 11px; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+  #radar-palet-preview .rp-intro h2 { margin: 0; color: var(--rp-teks); font-size: clamp(25px, 5.6vw, 39px); line-height: 1.1; font-weight: 850; letter-spacing: -.043em; text-wrap: balance; }
+  #radar-palet-preview .rp-intro em { color: var(--rp-tautan); font-family: Georgia, serif; font-weight: 700; }
+  #radar-palet-preview .rp-lead { margin: 0; color: var(--rp-redup); }
+  #radar-palet-preview .rp-search {
+    display: grid;
+    gap: 12px;
+    margin-top: 17px;
+    padding: clamp(10px, 2.5vw, 14px);
+    background: var(--rp-kartu);
+    border: 1px solid var(--rp-garis);
+    border-radius: 12px;
+    box-shadow: 0 5px 14px color-mix(in srgb, var(--rp-teks) 7%, transparent);
+  }
+  #radar-palet-preview .rp-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  #radar-palet-preview .rp-fields > div { display: grid; min-width: 0; gap: 4px; }
+  #radar-palet-preview .rp-fields strong { font-size: 12px; font-weight: 650; }
+  #radar-palet-preview .rp-field {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 7px 9px;
+    color: var(--rp-redup);
+    border: 1px solid var(--rp-garis);
+    border-radius: 7px;
+    font-size: 13px;
+  }
+  #radar-palet-preview .rp-field svg, #radar-palet-preview .rp-cta svg { flex: 0 0 15px; width: 15px; height: 15px; }
+  #radar-palet-preview .rp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; }
+  #radar-palet-preview .rp-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 15px;
+    background: var(--rp-aksen);
+    color: var(--rp-cta-teks);
+    border-radius: 8px;
+    font-weight: 750;
+  }
+  #radar-palet-preview .rp-link { color: var(--rp-tautan); font-size: 13px; font-weight: 650; }
+  #radar-palet-preview .rp-stats { justify-content: flex-start; border-top: 1px solid var(--rp-garis); color: var(--rp-redup); }
+  #radar-palet-preview .rp-stats strong { color: var(--rp-teks); font-variant-numeric: tabular-nums; }
+  #radar-palet-preview .rp-swatches { display: flex; flex-wrap: wrap; gap: 8px 17px; margin: 0; padding: 0; list-style: none; }
+  #radar-palet-preview .rp-swatches li { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+  #radar-palet-preview .rp-swatches i { width: 14px; aspect-ratio: 1; background: var(--rp-swatch); border: 1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius: 4px; }
+  #radar-palet-preview .rp-swatches code { margin-inline-start: 3px; font-size: inherit; }
+  @media (max-width: 440px) {
+    #radar-palet-preview .rp-fields { grid-template-columns: 1fr; }
+    #radar-palet-preview .rp-nav span { display: none; }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('radar-palet-preview');
+    const site = root.querySelector('.rp-site');
+    const options = [...root.querySelectorAll('[data-palet]')];
+    const swatches = [...root.querySelectorAll('[data-warna]')];
+    const status = root.querySelector('[data-status]');
+    const themes = {
+      biru: { dasar: '#FFFFFF', panel: '#EAF5FF', aksen: '#B42332', teks: '#17324D', tautan: '#215D8B', garis: '#CDDEEB', redup: '#4C657B', radar: '#7FB3DA', kartu: '#FFFFFF' },
+      vanila: { dasar: '#FFFAF1', panel: '#F8F1E0', aksen: '#A84E2A', teks: '#4C3735', tautan: '#843C22', garis: '#E5D1C1', redup: '#6F5651', radar: '#E3865A', kartu: '#FFFDF8' }
+    };
+    const colors = { ...themes.biru };
+    const luminance = (hex) => hex.slice(1).match(/../g)
+      .map((pair) => parseInt(pair, 16) / 255)
+      .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+      .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+
+    function render() {
+      for (const [name, value] of Object.entries(colors)) site.style.setProperty('--rp-' + name, value);
+      site.style.setProperty('--rp-cta-teks', luminance(colors.aksen) > 0.179 ? '#142638' : '#FFFFFF');
+      for (const item of swatches) {
+        const value = colors[item.dataset.warna];
+        item.style.setProperty('--rp-swatch', value);
+        item.querySelector('code').textContent = value.toUpperCase();
+      }
+    }
+
+    for (const option of options) {
+      option.addEventListener('click', () => {
+        Object.assign(colors, themes[option.dataset.palet]);
+        for (const item of options) item.setAttribute('aria-pressed', String(item === option));
+        render();
+        status.textContent = 'Palet ' + option.textContent.trim() + ' ditampilkan.';
+      });
+    }
+    render();
+
+    if (globalThis.Tweak) {
+      const tweak = new Tweak({ container: site, onChange: render });
+      tweak.addColorPicker(colors, 'dasar', { label: 'Latar', reference: '--rp-dasar' });
+      tweak.addColorPicker(colors, 'panel', { label: 'Bidang', reference: '--rp-panel' });
+      tweak.addColorPicker(colors, 'aksen', { label: 'Tombol utama', reference: '--rp-aksen' });
+      tweak.addColorPicker(colors, 'teks', { label: 'Teks', reference: '--rp-teks' });
+    }
+  })();
+</script>

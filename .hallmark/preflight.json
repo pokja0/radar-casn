@@ -1,0 +1,11 @@
+{
+  "scanned": "2026-12-10",
+  "findings": {
+    "fonts": "src/lib/identitas.css (Noto Sans 900 and Playfair Display), src/app.css (Plus Jakarta Sans)",
+    "palette": "Desain 2 in Pitu Labs desain-instagram.md, cream, beige, charcoal and red",
+    "motion": "src/lib/motion.ts (GSAP with reduced motion)",
+    "framework": "package.json (SvelteKit, Svelte 5, Tailwind CSS 4)"
+  },
+  "preserve": ["Site content and snapshot", "Search, filtering, comparison and export wiring", "Official Pitu Labs mark and fonts"],
+  "introduce": ["Pitu Labs cream palette", "Search workbench home", "Editorial data layouts"]
+}

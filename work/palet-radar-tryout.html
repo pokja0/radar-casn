@@ -1,0 +1,283 @@
+<div id="radar-palettes-tryout">
+  <div class="viz-row" role="group" aria-label="Pilihan palet Radar CASN">
+    <button class="btn" type="button" data-palette="mint" aria-pressed="true">Biru tinta + mint</button>
+    <button class="btn" type="button" data-palette="honey" aria-pressed="false">Teal + madu</button>
+    <button class="btn" type="button" data-palette="lavender" aria-pressed="false">Indigo + lavender</button>
+  </div>
+
+  <div class="viz-dotted-background rt-stage">
+    <section class="rt-product" aria-label="Konsep antarmuka Radar CASN">
+      <header class="rt-header">
+        <div class="rt-brand"><strong>Radar CASN</strong><span>by Pitu Labs</span></div>
+        <div class="rt-nav" role="group" aria-label="Layar pratinjau">
+          <button type="button" data-screen="formasi" aria-controls="rt-formasi" aria-pressed="false">Formasi</button>
+          <button type="button" data-screen="tryout" aria-controls="rt-tryout" aria-pressed="true">Try out</button>
+        </div>
+      </header>
+
+      <div id="rt-tryout" class="rt-screen">
+        <div class="rt-banner">
+          <div><p class="rt-kicker">Latihan SKD</p><h2>Intelegensia umum</h2></div>
+          <div class="rt-timer"><i data-lucide="clock" aria-hidden="true"></i><div><span>Sisa waktu</span><strong>18:42</strong></div></div>
+        </div>
+        <div class="rt-content">
+          <div class="rt-progress">
+            <span>Soal <strong>12</strong> dari 30</span>
+            <progress value="12" max="30" aria-label="Soal ke-12 dari 30"></progress>
+          </div>
+          <fieldset class="rt-question">
+            <legend>Jika 5 paket latihan memuat 75 soal, berapa soal yang dimuat 8 paket dengan jumlah soal per paket yang sama?</legend>
+            <div class="rt-options">
+              <label><input type="radio" name="rt-answer" value="100"><span>A. 100 soal</span></label>
+              <label><input type="radio" name="rt-answer" value="112"><span>B. 112 soal</span></label>
+              <label><input type="radio" name="rt-answer" value="120" checked><span>C. 120 soal</span></label>
+              <label><input type="radio" name="rt-answer" value="125"><span>D. 125 soal</span></label>
+            </div>
+          </fieldset>
+          <div class="rt-actions">
+            <span class="rt-status rt-review">Ditandai ragu</span>
+            <span class="rt-action">Soal berikutnya <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="rt-formasi" class="rt-screen" hidden>
+        <div class="rt-banner rt-banner-formasi">
+          <div>
+            <p class="rt-kicker">CPNS 2026</p>
+            <h2>Cari formasi yang pas buat jurusanmu.</h2>
+          </div>
+          <span class="rt-data"><strong>28.683</strong> formasi</span>
+        </div>
+        <div class="rt-content">
+          <div class="rt-form">
+            <div class="rt-field"><strong>Jurusan kamu</strong><span><i data-lucide="search" aria-hidden="true"></i> Contoh: Akuntansi</span></div>
+            <div class="rt-field"><strong>Lokasi kamu</strong><span><i data-lucide="map-pin" aria-hidden="true"></i> Contoh: Surabaya</span></div>
+          </div>
+          <div class="rt-actions">
+            <span class="rt-link">Jelajahi semua formasi</span>
+            <span class="rt-action">Cari formasi <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <ul class="rt-swatches" aria-label="Kode palet aktif">
+    <li data-token="paper"><i aria-hidden="true"></i><span>Latar <code>#F7FAFC</code></span></li>
+    <li data-token="panel"><i aria-hidden="true"></i><span>Bidang <code>#E7F5F1</code></span></li>
+    <li data-token="accent"><i aria-hidden="true"></i><span>Aksi <code>#2057A4</code></span></li>
+    <li data-token="ink"><i aria-hidden="true"></i><span>Teks <code>#17324D</code></span></li>
+  </ul>
+  <p class="sr-only" aria-live="polite" data-announcement></p>
+</div>
+
+<style>
+  #radar-palettes-tryout { display: grid; gap: 12px; }
+  #radar-palettes-tryout .rt-stage { padding: clamp(8px, 2.8vw, 20px); }
+  #radar-palettes-tryout .rt-product {
+    --rt-paper: #F7FAFC;
+    --rt-panel: #E7F5F1;
+    --rt-accent: #2057A4;
+    --rt-accent-text: #FFFFFF;
+    --rt-ink: #17324D;
+    --rt-muted: #506777;
+    --rt-line: #D3E0E9;
+    --rt-white: #FFFFFF;
+    --rt-selected: color-mix(in srgb, var(--rt-accent) 10%, var(--rt-white));
+    width: 100%;
+    max-width: 660px;
+    min-width: 0;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--rt-line);
+    border-radius: 16px;
+    background: var(--rt-paper);
+    color: var(--rt-ink);
+    font: 14px/1.45 system-ui, sans-serif;
+  }
+  #radar-palettes-tryout .rt-product [hidden] { display: none; }
+  #radar-palettes-tryout .rt-header, #radar-palettes-tryout .rt-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 12px clamp(12px, 3vw, 23px);
+  }
+  #radar-palettes-tryout .rt-header {
+    background: var(--rt-white);
+    border-bottom: 1px solid var(--rt-line);
+  }
+  #radar-palettes-tryout .rt-brand { display: grid; line-height: 1.15; }
+  #radar-palettes-tryout .rt-brand strong { font-size: 16px; font-weight: 800; letter-spacing: -.025em; }
+  #radar-palettes-tryout .rt-brand span { font-size: 11px; color: var(--rt-muted); }
+  #radar-palettes-tryout .rt-nav { display: flex; gap: 4px; }
+  #radar-palettes-tryout .rt-nav button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 7px;
+    padding: 6px 9px;
+    background: var(--rt-white);
+    color: var(--rt-ink);
+    font: 650 12px system-ui, sans-serif;
+  }
+  #radar-palettes-tryout .rt-nav button[aria-pressed="true"] { background: var(--rt-selected); color: var(--rt-ink); }
+  #radar-palettes-tryout .rt-banner { background: var(--rt-panel); padding-block: clamp(14px, 3.8vw, 24px); }
+  #radar-palettes-tryout .rt-banner-formasi { min-height: 116px; }
+  #radar-palettes-tryout .rt-kicker { margin: 0; color: var(--rt-muted); font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .09em; }
+  #radar-palettes-tryout .rt-banner h2 { color: var(--rt-ink); margin: 3px 0 0; font: 800 clamp(22px, 4.4vw, 32px)/1.13 system-ui, sans-serif; letter-spacing: -.03em; }
+  #radar-palettes-tryout .rt-timer, #radar-palettes-tryout .rt-data {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 1px solid var(--rt-line);
+    border-radius: 8px;
+    background: var(--rt-white);
+    color: var(--rt-muted);
+  }
+  #radar-palettes-tryout .rt-timer span { display: block; font-size: 11px; }
+  #radar-palettes-tryout .rt-timer strong, #radar-palettes-tryout .rt-data strong { color: var(--rt-ink); font-variant-numeric: tabular-nums; font-weight: 800; }
+  #radar-palettes-tryout .rt-content { display: grid; gap: 14px; padding: clamp(12px, 3vw, 23px); }
+  #radar-palettes-tryout .rt-progress { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--rt-muted); }
+  #radar-palettes-tryout .rt-progress progress { width: min(115px, 38%); height: 6px; border: 0; border-radius: 999px; background: var(--rt-line); color: var(--rt-accent); }
+  #radar-palettes-tryout .rt-progress progress::-webkit-progress-bar { background: var(--rt-line); border-radius: 999px; }
+  #radar-palettes-tryout .rt-progress progress::-webkit-progress-value { background: var(--rt-accent); border-radius: 999px; }
+  #radar-palettes-tryout .rt-progress progress::-moz-progress-bar { background: var(--rt-accent); border-radius: 999px; }
+  #radar-palettes-tryout .rt-question { margin: 0; padding: 0; min-width: 0; border: 0; }
+  #radar-palettes-tryout .rt-question legend { padding: 0; margin-bottom: 9px; color: var(--rt-ink); font-weight: 650; line-height: 1.45; }
+  #radar-palettes-tryout .rt-options, #radar-palettes-tryout .rt-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #radar-palettes-tryout .rt-options label {
+    display: flex;
+    min-height: 44px;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border: 1px solid var(--rt-line);
+    border-radius: 7px;
+    background: var(--rt-white);
+    font-size: 13px;
+  }
+  #radar-palettes-tryout .rt-options label:has(:checked) { border-color: var(--rt-accent); background: var(--rt-selected); }
+  #radar-palettes-tryout .rt-options input { margin: 0; flex: 0 0 auto; accent-color: var(--rt-accent); }
+  #radar-palettes-tryout .rt-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  #radar-palettes-tryout .rt-action {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    min-height: 42px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: var(--rt-accent);
+    color: var(--rt-accent-text);
+    font-size: 13px;
+    font-weight: 750;
+  }
+  #radar-palettes-tryout .rt-status { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; }
+  #radar-palettes-tryout .rt-review { background: #FEF3D0; color: #744703; }
+  #radar-palettes-tryout .rt-field { display: grid; gap: 5px; font-size: 12px; }
+  #radar-palettes-tryout .rt-field > span { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 7px 9px; background: var(--rt-white); border: 1px solid var(--rt-line); border-radius: 7px; color: var(--rt-muted); }
+  #radar-palettes-tryout .rt-field svg, #radar-palettes-tryout .rt-timer svg, #radar-palettes-tryout .rt-action svg { width: 15px; height: 15px; flex: 0 0 15px; }
+  #radar-palettes-tryout .rt-link { color: var(--rt-accent); font-size: 13px; font-weight: 650; }
+  #radar-palettes-tryout .rt-swatches { display: flex; flex-wrap: wrap; gap: 7px 16px; padding: 0; margin: 0; list-style: none; }
+  #radar-palettes-tryout .rt-swatches li { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+  #radar-palettes-tryout .rt-swatches i { width: 14px; aspect-ratio: 1; background: var(--rt-swatch); border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 4px; }
+  #radar-palettes-tryout .rt-swatches code { margin-inline-start: 3px; font-size: inherit; }
+  @media (max-width: 410px) {
+    #radar-palettes-tryout .rt-form { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('radar-palettes-tryout');
+    const product = root.querySelector('.rt-product');
+    const buttons = [...root.querySelectorAll('[data-palette]')];
+    const screens = [...root.querySelectorAll('[data-screen]')];
+    const swatches = [...root.querySelectorAll('[data-token]')];
+    const announcement = root.querySelector('[data-announcement]');
+    const palettes = {
+      mint: { paper: '#F7FAFC', panel: '#E7F5F1', accent: '#2057A4', ink: '#17324D', muted: '#506777', line: '#D3E0E9' },
+      honey: { paper: '#FAFCFA', panel: '#FFF2CE', accent: '#145A61', ink: '#143437', muted: '#496564', line: '#CCDCD5' },
+      lavender: { paper: '#FAF8FF', panel: '#F0E9FF', accent: '#5840AD', ink: '#28203F', muted: '#605575', line: '#DDD4ED' }
+    };
+    const colors = { ...palettes.mint };
+    let paletteKey = 'mint';
+    let screenKey = 'tryout';
+
+    function luminance(hex) {
+      return hex.slice(1).match(/../g)
+        .map((pair) => Number.parseInt(pair, 16) / 255)
+        .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+        .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+    }
+
+    function render() {
+      for (const [token, value] of Object.entries(colors)) product.style.setProperty('--rt-' + token, value);
+      product.style.setProperty('--rt-accent-text', luminance(colors.accent) > 0.179 ? '#142638' : '#FFFFFF');
+      for (const item of swatches) {
+        const value = colors[item.dataset.token];
+        item.style.setProperty('--rt-swatch', value);
+        item.querySelector('code').textContent = value.toUpperCase();
+      }
+    }
+
+    function choose(button, group) {
+      for (const option of group) option.setAttribute('aria-pressed', String(option === button));
+      announcement.textContent = button.textContent.trim() + ' ditampilkan.';
+    }
+
+    function showPalette(key) {
+      const button = buttons.find((item) => item.dataset.palette === key);
+      if (!button) return;
+      paletteKey = key;
+      Object.assign(colors, palettes[key]);
+      choose(button, buttons);
+      render();
+    }
+
+    function showScreen(key) {
+      const screen = screens.find((item) => item.dataset.screen === key);
+      if (!screen) return;
+      screenKey = key;
+      for (const item of screens) {
+        root.querySelector('#' + item.getAttribute('aria-controls')).hidden = item !== screen;
+      }
+      choose(screen, screens);
+    }
+
+    function saveSelection() {
+      window.openai?.setWidgetState?.({ modelContent: { paletteKey, screenKey } })?.catch(() => {});
+    }
+
+    function restoreSelection(snapshot) {
+      const saved = snapshot?.modelContent;
+      if (!saved) return;
+      if (saved.paletteKey !== paletteKey) showPalette(saved.paletteKey);
+      if (saved.screenKey !== screenKey) showScreen(saved.screenKey);
+    }
+
+    for (const button of buttons) button.addEventListener('click', () => {
+      showPalette(button.dataset.palette);
+      saveSelection();
+    });
+    for (const screen of screens) screen.addEventListener('click', () => {
+      showScreen(screen.dataset.screen);
+      saveSelection();
+    });
+
+    render();
+    restoreSelection(window.openai?.widgetState);
+    window.addEventListener('openai:set_globals', (event) => restoreSelection(event.detail?.globals?.widgetState));
+
+    if (globalThis.Tweak) {
+      const tweak = new Tweak({ container: product, onChange: render });
+      tweak.addColorPicker(colors, 'paper', { label: 'Latar', reference: '--rt-paper' });
+      tweak.addColorPicker(colors, 'panel', { label: 'Bidang', reference: '--rt-panel' });
+      tweak.addColorPicker(colors, 'accent', { label: 'Aksi', reference: '--rt-accent' });
+      tweak.addColorPicker(colors, 'ink', { label: 'Teks', reference: '--rt-ink' });
+    }
+  })();
+</script>
