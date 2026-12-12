@@ -185,18 +185,6 @@ export const motionHero: Action<HTMLElement> = (node) => {
 				0.1
 			);
 
-		q('[data-hero-shape]').forEach((el, i) => {
-			gsap.to(el, {
-				y: i % 2 ? 10 : -12,
-				x: i % 3 ? 6 : -6,
-				rotation: i % 2 ? 6 : -6,
-				duration: 3.2 + i * 0.4,
-				ease: 'sine.inOut',
-				yoyo: true,
-				repeat: -1,
-				delay: 0.9 + i * 0.15
-			});
-		});
 	});
 
 	return { destroy: () => media.revert() };

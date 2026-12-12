@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Fuse from 'fuse.js';
+	import type Fuse from 'fuse.js';
 	import { onMount } from 'svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import { peringkatJenjang } from '#lib/jenjang';
@@ -20,6 +20,7 @@
 		placeholder,
 		id = 'autocomplete',
 		batas,
+		onedit,
 		onselect
 	}: {
 		tipe?: 'jurusan' | 'wilayah';
@@ -28,6 +29,7 @@
 		placeholder?: string;
 		id?: string;
 		batas?: string[];
+		onedit?: () => void;
 		onselect: (opsi: Opsi | null) => void;
 	} = $props();
 
@@ -39,7 +41,7 @@
 	let labelTerakhir = label;
 	let buka = $state(false);
 	let aktif = $state(-1);
-	let semua = $state<Opsi[]>([]);
+	let semua = $state.raw<Opsi[]>([]);
 	let fuse = $state<Fuse<Opsi> | null>(null);
 	let memuat = $state(false);
 	let siap = $state(false);
@@ -69,7 +71,7 @@
 		gagal = false;
 		try {
 			const url = tipe === 'jurusan' ? '/data/jurusan-index.json' : '/data/wilayah.json';
-			const res = await fetch(url);
+			const [res, { default: Fuse }] = await Promise.all([fetch(url), import('fuse.js')]);
 			if (!res.ok) throw new Error(`HTTP ${res.status}`);
 			const raw = (await res.json()) as unknown;
 			if (tipe === 'jurusan') {
@@ -134,6 +136,7 @@
 
 	function oninput(event: Event) {
 		teks = (event.currentTarget as HTMLInputElement).value;
+		onedit?.();
 		buka = true;
 		aktif = -1;
 		pastikanData();
@@ -141,6 +144,7 @@
 
 	function onkeydown(event: KeyboardEvent) {
 		if (event.key === 'Escape') {
+			aktif = -1;
 			buka = false;
 			return;
 		}
@@ -156,7 +160,7 @@
 			aktif = hasil.length === 0 ? -1 : (aktif + 1) % hasil.length;
 		} else if (event.key === 'ArrowUp') {
 			event.preventDefault();
-			aktif = hasil.length === 0 ? -1 : (aktif - 1 + hasil.length) % hasil.length;
+			aktif = hasil.length === 0 ? -1 : aktif <= 0 ? hasil.length - 1 : aktif - 1;
 		} else if (event.key === 'Enter' && aktif >= 0 && hasil[aktif]) {
 			event.preventDefault();
 			pilih(hasil[aktif]);
@@ -177,7 +181,7 @@
 			aria-expanded={buka}
 			aria-controls="{id}-list"
 			aria-autocomplete="list"
-			aria-activedescendant={aktif >= 0 ? `${id}-opsi-${aktif}` : undefined}
+			aria-activedescendant={buka && aktif >= 0 ? `${id}-opsi-${aktif}` : undefined}
 			autocomplete="off"
 			autocapitalize="none"
 			autocorrect="off"

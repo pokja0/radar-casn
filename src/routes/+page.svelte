@@ -70,9 +70,13 @@
 				Mulai dari jurusanmu, lalu cek kuota, <a href="/tentang-data" class="font-semibold text-ink underline decoration-sun decoration-2 underline-offset-4 hover:text-brand-deep">estimasi persaingan</a>, dan skor SKD acuan.
 			</p>
 			<div class="mt-3 flex flex-wrap gap-x-4 gap-y-0.5 text-sm sm:mt-6 sm:gap-x-6" data-hero-fade>
-				<a href="/formasi" class="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">
+				<a href="/formasi" class="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-semibold whitespace-nowrap text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">
 					<Icon nama="formasi" class="size-4 shrink-0" />
 					Jelajahi semua formasi
+				</a>
+				<a href="/instansi" class="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-semibold whitespace-nowrap text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">
+					<Icon nama="instansi" class="size-4 shrink-0" />
+					Cek persaingan instansi
 				</a>
 			</div>
 		</div>
@@ -95,6 +99,7 @@
 							id="cari-jurusan"
 							tipe="jurusan"
 							placeholder="Contoh: Akuntansi"
+							onedit={() => (jurusan = null)}
 							onselect={(opsi) => {
 								jurusan = opsi;
 								errorJurusan = '';
@@ -112,6 +117,7 @@
 							id="cari-wilayah"
 							tipe="wilayah"
 							placeholder="Contoh: Surabaya"
+							onedit={() => (wilayah = null)}
 							onselect={(opsi) => (wilayah = opsi)}
 						/>
 					</div>

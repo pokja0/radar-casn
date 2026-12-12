@@ -1,3 +1,5 @@
+import idPublikRaw from '#lib/data/id-publik.json';
+import tingkatSkdRaw from '#lib/data/tingkat-skd.json';
 import formasiRaw from '#lib/data/formasi.json';
 import instansiRaw from '#lib/data/instansi.json';
 import jurusanIndexRaw from '#lib/data/jurusan-index.json';
@@ -20,11 +22,15 @@ import { tanpaPenyempit } from '#lib/types';
 
 const cols = formasiRaw.cols as string[];
 
+const idPublik = idPublikRaw as Record<string, number>;
+const noSumber = new Map(Object.entries(idPublik).map(([no, id]) => [id, Number(no)]));
+export const nomorSumber = (id: number) => noSumber.get(id) ?? id;
 const FORMASI = new Map<number, Formasi>();
 for (const row of formasiRaw.rows as unknown[][]) {
 	const obj: Record<string, unknown> = {};
 	for (let i = 0; i < cols.length; i++) obj[cols[i]] = row[i] ?? null;
 	const formasi = obj as unknown as Formasi;
+	formasi.id = idPublik[formasi.id] ?? formasi.id;
 	FORMASI.set(formasi.id, formasi);
 }
 
@@ -32,7 +38,9 @@ export const JURUSAN: Jurusan[] = jurusanIndexRaw as Jurusan[];
 const JURUSAN_ALIAS = jurusanAliasRaw as Record<string, string>;
 /** Slug jurusan lama (ejaan yang digabung) → slug aktif; undefined bila bukan alias. */
 export const aliasJurusan = (slug: string): string | undefined => JURUSAN_ALIAS[slug];
-const JURUSAN_MAP = jurusanMapRaw as Record<string, number[]>;
+const JURUSAN_MAP: Record<string, number[]> = Object.fromEntries(
+	Object.entries(jurusanMapRaw).map(([slug, ids]) => [slug, ids.map((no) => idPublik[no] ?? no)])
+);
 const JURUSAN_BY_SLUG = new Map(JURUSAN.map((j) => [j.s, j]));
 
 const WILAYAH: Wilayah[] = wilayahRaw as Wilayah[];
@@ -125,44 +133,15 @@ for (const [slug, ids] of Object.entries(JURUSAN_MAP)) {
 }
 
 // ------------------------------------------------------------- peluang lolos
-// Tingkat lolos 2024 = lulus akhir ÷ peserta SKD = kursi terisi ÷ rasio peserta per kursi.
-// Hanya terukur bila kursi tidak penuh (< 95%); bila penuh, angka itu cuma batas bawah,
-// jadi dipakai nilai acuan (median jabatan yang tidak penuh). Fallback: instansi 2024,
-// lalu acuan nasional. Pesaing lolos per kursi = proyeksi pelamar per kursi × porsi
-// pelamar yang ikut SKD × tingkat lolos.
-const R_SKD = (metaRaw as { bayes?: { rasioSkdPerPelamar?: number } }).bayes?.rasioSkdPerPelamar ?? 0.65;
-const tingkatDari = (fill: number | null | undefined, rasio: number | null | undefined) => {
-	if (fill == null || rasio == null || !(rasio > 0)) return null;
-	return { nilai: Math.min(1, fill / 100 / rasio), penuh: fill >= 95 };
-};
-const sampelLolos: number[] = [];
+const tingkatSkd: Record<'jabatan' | 'instansi' | 'jenis', Record<string, number>> = tingkatSkdRaw;
+const porsiSkd = META.bayes?.rasioSkdPerPelamar ?? 0.65;
 for (const f of FORMASI.values()) {
-	const t = tingkatDari(f.fill24, f.rasio24);
-	if (t && !t.penuh && (f.rasio24 ?? 0) >= 1) sampelLolos.push(t.nilai);
-}
-sampelLolos.sort((a, b) => a - b);
-export const TINGKAT_LOLOS_ACUAN = sampelLolos.length ? sampelLolos[Math.floor(sampelLolos.length / 2)] : 0.19;
-const INSTANSI_BY_NAMA_AWAL = new Map((instansiRaw as Instansi[]).map((i) => [i.nama, i]));
-for (const f of FORMASI.values()) {
-	let sumber: Formasi['tingkatLolosSumber'] = null;
-	let p: number | null = null;
-	const tj = tingkatDari(f.fill24, f.rasio24);
-	const inst = INSTANSI_BY_NAMA_AWAL.get(f.instansi);
-	const ti = tingkatDari(inst?.fill24, inst?.rasio24);
-	if (tj) {
-		p = tj.penuh ? Math.max(tj.nilai, TINGKAT_LOLOS_ACUAN) : tj.nilai;
-		sumber = 'jabatan';
-	} else if (ti) {
-		p = ti.penuh ? Math.max(ti.nilai, TINGKAT_LOLOS_ACUAN) : ti.nilai;
-		sumber = 'instansi';
-	} else {
-		p = TINGKAT_LOLOS_ACUAN;
-		sumber = 'nasional';
-	}
-	p = Math.min(1, Math.max(0.02, p));
-	f.tingkatLolos = Math.round(p * 1000) / 1000;
-	f.tingkatLolosSumber = sumber;
-	f.pesaingLolos = f.estRasio == null ? null : Math.round(f.estRasio * R_SKD * p * 10) / 10;
+	const jabatan = tingkatSkd.jabatan[f.jenis + '|' + f.jabatan.trim().toUpperCase()];
+	const instansi = tingkatSkd.instansi[f.jenis + '|' + f.instansi];
+	const p = jabatan ?? instansi ?? tingkatSkd.jenis[f.jenis];
+	f.tingkatLolos = p ?? null;
+	f.tingkatLolosSumber = jabatan != null ? 'jabatan' : instansi != null ? 'instansi' : p != null ? 'nasional' : null;
+	f.pesaingLolos = f.estRasio == null || p == null ? null : Math.round(f.estRasio * porsiSkd * p * 10) / 10;
 }
 
 const PROVINSI = [...new Set([...FORMASI.values()].map((f) => f.provinsi))]

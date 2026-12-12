@@ -1,7 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { compare, MAKS_BANDING } from '#lib/stores/compare.svelte';
-	import { motionPress } from '#lib/motion';
 
 	let {
 		id,
@@ -11,7 +9,6 @@
 		ringkas?: boolean;
 	} = $props();
 
-	onMount(() => compare.muat());
 
 	let aktif = $derived(compare.ids.includes(id));
 	let penuh = $derived(!aktif && compare.ids.length >= MAKS_BANDING);
@@ -24,7 +21,6 @@
 <button
 	type="button"
 	onclick={klik}
-	use:motionPress
 	aria-pressed={aktif}
 	aria-label={penuh ? `Bandingkan, maksimal ${MAKS_BANDING} formasi` : aktif ? 'Dipilih, hapus dari perbandingan' : 'Bandingkan formasi ini'}
 	disabled={penuh}

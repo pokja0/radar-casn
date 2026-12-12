@@ -1,3 +1,4 @@
+import { konteksDaftar } from '#lib/filter-url';
 import { error } from '@sveltejs/kit';
 import {
 	META,
@@ -7,7 +8,7 @@ import {
 	jurusanUrutJenjang,
 	slugJurusanAktif
 } from '#lib/server/data';
-import { getFormasiLengkap } from '#lib/server/detail';
+import { getFormasiLengkap, tujuanTautanLama } from '#lib/server/detail';
 import { umurHari } from '#lib/format';
 
 export const load = ({ params, url }: { params: { id: string }; url: URL }) => {
@@ -46,17 +47,14 @@ export const load = ({ params, url }: { params: { id: string }; url: URL }) => {
 		? (jurusanUrutJenjang(id).find((j) => j.s === slugJurusan) ?? null)
 		: null;
 
-	const kembali = new URLSearchParams();
-	if (slugJurusan) kembali.set('jurusan', slugJurusan);
-	if (instansi) kembali.set('instansi', instansi.slug);
-	if (wilayah) kembali.set('wilayah', wilayah.k);
 
 	return {
 		...lengkap,
 		instansi,
 		jarak,
 		asal,
-		kembali: kembali.toString(),
+		kembali: konteksDaftar(url.searchParams).toString(),
+		tautanLama: tujuanTautanLama(id),
 		jurusanUtama: jurusanUtama ? { s: jurusanUtama.s, n: jurusanUtama.n } : null,
 		skdInfo: META.skd,
 		bayes: META.bayes ?? null,

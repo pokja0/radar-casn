@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T13:18:25.252Z",
+ "generatedAt": "2026-12-12T00:14:19.499Z",
  "sumberGeneratedAt": "2026-12-11 19:48:41 WITA",
  "kalibrasiGeneratedAt": "2026-11-29 13:33:45 WITA",
  "counts": {
@@ -191,7 +191,7 @@
    "floorSatuRilis": 0.5,
    "jedaMinJam": 6
   },
-  "generatedAt": "2026-12-11T13:18:26.235Z"
+  "generatedAt": "2026-12-12T00:14:21.700Z"
  },
  "blend": {
   "metode": "Prior produksi + koreksi GAM 10% dengan guardrail formasi 1 kursi/non-UMUM/prodi eksklusif/OLS; total per instansi dipertahankan; baris yang estBase-nya berubah sejak peta dibuat memakai faktor relatif blend/prior; zona dihitung ulang dari estRasio final",
@@ -215,6 +215,6 @@
    "belum": 263
   },
   "sumber": "candidate_blend_2026_map.json",
-  "appliedAt": "2026-12-11"
+  "appliedAt": "2026-12-12"
  }
 }

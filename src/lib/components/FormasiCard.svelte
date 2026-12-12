@@ -5,7 +5,7 @@
 	import ZoneBadge from '#lib/components/ZoneBadge.svelte';
 	import {
 		angka,
-		rasio,
+		rasioFormasi,
 		labelJenis,
 		judulJabatan,
 		lokasiTanpaInstansi,
@@ -66,9 +66,9 @@
 			</div>
 			<div>
 				<dt class="font-medium text-muted">
-					<span title="Proyeksi pelamar per kursi saat pendaftaran ditutup">Proyeksi rasio</span>
+					<span title="Proyeksi pelamar per kursi saat pendaftaran ditutup">Estimasi rasio</span>
 				</dt>
-				<dd class="mt-1 text-base font-bold text-ink">{rasio(item.estRasio)}</dd>
+				<dd class="mt-1 text-base font-bold text-ink">{rasioFormasi(item)}</dd>
 				{#if item.pesaingLolos != null}
 					<dd class="text-[12px] font-medium text-muted" title="Estimasi pesaing yang lolos ambang SKD per kursi">
 						≈ {pesaingAngka(item.pesaingLolos)} lolos ambang

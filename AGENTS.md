@@ -1,6 +1,6 @@
 # Radar CASN
 
-> Status: aktif · Terakhir diverifikasi: 2026-12-12 (fakta: riset Indonesia & Temuan 1 ringkas; provinsi di lokasi; sorot jurusan; audit 12 Des)
+> Status: aktif · Terakhir diverifikasi: 2026-12-12 (audit lengkap; persaingan /instansi + histori SKD 2021/2024; peringkat pelamar & median SKD /fakta; ID publik stabil)
 
 ## Tujuan
 
@@ -30,7 +30,8 @@ Jalankan dari root proyek (path berisi spasi, selalu kutip).
 | Sinkron data | `bun run sync:data` | Snapshot + dataset + Bayesian + blend + validasi |
 | Validasi saja | `bun run validate:data` | Gagal bila tidak cocok audit |
 | Regenerasi ikon | `bun run build:icons` | Butuh `static/pitulabs-icon.png` |
-| Fakta 2021/2024 | `python3 scripts/build-fakta-formasi.py` | Butuh pandas, pyarrow, scipy + `Detail_SKD.parquet`; tulis `src/lib/data/fakta-formasi.json` |
+| Fakta 2021/2024 | `bun run build:fakta` | Butuh pandas, pyarrow, scipy + `Detail_SKD.parquet`; tulis `src/lib/data/fakta-formasi.json` |
+| Histori SKD 2021/2024 | `bun run build:histori` | Python standar + `Detail_SKD.csv`; tulis `histori-skd.json` & `histori-jabatan.json` |
 | Regenerasi SKD | `bun run build:skd` | Butuh `Detail_Final.csv` 148 MB; hasil nasional + per instansi |
 | Sumber data lain | `CASN_DIR="/path/Scraping CASN" bun run sync:data` | |
 
@@ -41,12 +42,13 @@ src/routes/+page.svelte            # beranda + pencarian cepat
 src/routes/formasi/                # daftar + filter + sorting + pagination
 src/routes/formasi/[id]/           # detail formasi
 src/routes/bandingkan/             # perbandingan 2-4 formasi
-src/routes/instansi/               # ringkasan 23 instansi
+src/routes/instansi/               # cek persaingan 23 instansi (+ formasi opsional & histori SKD 2021/2024)
 src/routes/tentang-data/           # sumber, metodologi, disclaimer
-src/routes/fakta/                  # fakta data 2021/2024 untuk memilih formasi (grafik BarFakta)
-src/lib/components/                # Header, Footer, Autocomplete, MultiSelect, FormasiCard
+src/routes/fakta/                  # fakta data 2021/2024 + peringkat pelamar & median SKD tertinggi
+src/lib/components/                # Header, Footer, Autocomplete, MultiSelect, FormasiCard, PersainganInstansi, PeringkatFakta
 src/lib/server/data.ts             # indeks, filter, sort, Haversine (server-only)
-src/lib/server/detail.ts           # detail formasi (server-only)
+src/lib/server/detail.ts           # detail formasi & pemetaan tautan lama (server-only)
+src/lib/server/histori.ts          # riwayat SKD 2021/2024 instansi & jabatan serta peringkat arsip (server-only)
 src/lib/stores/compare.svelte.ts   # pilihan bandingkan di localStorage
 src/lib/data/*.json                # HASIL GENERATE, jangan edit manual
 src/lib/casn-snapshot.ts           # HASIL GENERATE, angka headline
@@ -88,6 +90,10 @@ Dataset referensi lokal:
   jabatan × jenis formasi, dibangun dari `Detail_Final.csv`.
 - `data/skd-2024-per-instansi.json` — agregat yang sama per instansi; dipakai
   hybrid bila `n >= 20`, selain itu fallback nasional.
+- `data/registri-id-2026.json` — registri UUID formasi SSCASN → ID publik integer
+  stabil (selisih terhadap nomor baris CSV ditulis ke `src/lib/data/id-publik.json`).
+- `data/tautan-sebelum-7-des.json` — petunjuk formasi asal untuk URL lama yang
+  dibagikan sebelum penomoran 7 Desember 2026.
 
 ## Dasar hukum
 
@@ -130,8 +136,9 @@ Dataset referensi lokal:
 8. `bun run build` menghasilkan fungsi Vercel. Build Vercel **tidak** membaca
    `../Scraping CASN`; dataset hasil sync harus sudah di-commit.
 
-`bun run build:skd` berdiri sendiri, bukan bagian dari `sync:data`, dan hanya
-perlu dijalankan bila `Detail_Final.csv` berubah.
+`bun run build:skd` dan `bun run build:histori` berdiri sendiri, bukan bagian dari
+`sync:data`, dan hanya perlu dijalankan bila data mentah `Detail_Final.csv` /
+`Detail_SKD.csv` berubah.
 
 ## Konvensi
 
@@ -232,7 +239,9 @@ perlu dijalankan bila `Detail_Final.csv` berubah.
   hijau = longgar, koral = ramai). TPT provinsi di skrip adalah BPS Agustus 2021/2024 via SIMREG.
   Teks `/fakta` memakai istilah SSCASN “kebutuhan” (Jumlah Kebutuhan, “pelamar per kebutuhan”),
   bukan “kursi”/“kuota” (keputusan pemilik, 11 Des 2026).
-  Isi `/fakta` (keputusan pemilik, 11–12 Des 2026): 9 temuan + “Apa kata riset” + cara pakai +
+  Isi `/fakta` (keputusan pemilik, 11–12 Des 2026): 9 temuan + peringkat pelamar & median SKD
+  tertinggi (`PeringkatFakta.svelte`: 2026 dari rekap BKN/estimasi + tab arsip 2024/2021 dari
+  `histori-skd.json`) + “Apa kata riset” + cara pakai +
   metode. Temuan 1 = kebutuhan 1 orang tidak lebih ramai (uji jabatan & instansi sama) tapi skor
   masuk SKB lebih tinggi; grafik mentah 2021 vs 2024 sengaja di `<details>` karena terlihat
   bertolak belakang akibat campuran instansi. Temuan 6 memuat win rate jenjang 2024 + satu kalimat

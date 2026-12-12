@@ -205,6 +205,46 @@ for (const kolom of cols) {
 // 9. Konsistensi meta
 cek(Math.abs(meta.eksplorer.geoPersenKota - (geo.kota / rows.length) * 100) < 0.2, 'persentase geolokasi tidak konsisten');
 
+// 10. Registri ID publik, tautan lama, tingkat SKD, dan histori SKD 2021/2024
+const registri = baca(join(root, 'data', 'registri-id-2026.json'));
+const idPublik = baca(join(dataDir, 'id-publik.json'));
+const tautanLama = baca(join(root, 'data', 'tautan-sebelum-7-des.json'));
+const tingkatSkd = baca(join(dataDir, 'tingkat-skd.json'));
+const historiSkd = baca(join(dataDir, 'histori-skd.json'));
+const historiJabatan = baca(join(dataDir, 'histori-jabatan.json'));
+
+cek(Array.isArray(registri) && registri.length >= rows.length, 'registri-id-2026 lebih kecil dari jumlah formasi');
+cek(new Set(registri).size === registri.length, 'registri-id-2026 memuat UUID duplikat');
+
+const idPublikAktif = new Set([...ids].map((no) => idPublik[no] ?? no));
+cek(idPublikAktif.size === rows.length, 'id publik aktif bentrok setelah pemetaan id-publik.json');
+for (const [idLama, tujuan] of Object.entries(tautanLama)) {
+	cek(Array.isArray(tujuan) && tujuan.length > 0, `tautan lama ${idLama} kosong`);
+	for (const t of tujuan) {
+		cek(idPublikAktif.has(t), `tautan lama ${idLama} menunjuk id publik tidak ada: ${t}`);
+	}
+}
+
+cek(typeof tingkatSkd.jenis?.UMUM === 'number', 'tingkat-skd.json tidak memuat jalur UMUM');
+for (const grup of ['jabatan', 'instansi', 'jenis']) {
+	for (const [k, v] of Object.entries(tingkatSkd[grup] ?? {})) {
+		cek(typeof v === 'number' && v >= 0 && v <= 1, `tingkat-skd.${grup}[${k}] di luar [0,1]: ${v}`);
+	}
+}
+
+cek(historiSkd.minSkor >= 20, `histori-skd.minSkor < 20: ${historiSkd.minSkor}`);
+for (const tahun of ['2024', '2021']) {
+	const p = historiSkd.peringkat?.[tahun];
+	cek(Boolean(p), `peringkat histori SKD ${tahun} kosong`);
+	for (const daftar of ['pesertaInstansi', 'medianInstansi', 'pesertaFormasi', 'medianFormasi']) {
+		cek(Array.isArray(p?.[daftar]) && p[daftar].length >= 3, `peringkat ${tahun}.${daftar} kurang dari 3 entri`);
+		for (const item of p?.[daftar] ?? []) {
+			if (item.median != null) cek(item.median > 0 && item.median <= 550 && item.n >= historiSkd.minSkor, `median tidak valid pada ${tahun}.${daftar}: ${item.nama}`);
+		}
+	}
+}
+cek(Object.keys(historiJabatan).length >= 20, 'histori-jabatan.json terlalu sedikit instansi');
+
 console.log('Validasi dataset Radar CASN');
 console.log(`  formasi     : ${rows.length}`);
 console.log(`  jurusan     : ${jurusan.length}`);

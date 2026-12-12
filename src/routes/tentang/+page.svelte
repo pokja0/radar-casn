@@ -80,7 +80,7 @@
 				<ul class="mt-2 divide-y divide-line border-y border-line text-base">
 					<li><a class="block py-3 text-ink hover:text-brand-deep hover:underline" href="/tentang-data">Sumber & metodologi data</a></li>
 					<li><a class="block py-3 text-ink hover:text-brand-deep hover:underline" href="/formasi">Cari formasi</a></li>
-					<li><a class="block py-3 text-ink hover:text-brand-deep hover:underline" href="/instansi">Kenalan sama instansi</a></li>
+					<li><a class="block py-3 text-ink hover:text-brand-deep hover:underline" href="/instansi">Persaingan instansi</a></li>
 					<li><a class="block py-3 text-ink hover:text-brand-deep hover:underline" href="/tentang-data#sumber">Sumber pengumuman resmi</a></li>
 				</ul>
 			</nav>

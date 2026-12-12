@@ -1,6 +1,8 @@
 import type { Zona } from './types';
 
 const nf = new Intl.NumberFormat('id-ID');
+const nf1 = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
 
 export const angka = (value: number | null | undefined): string =>
 	value == null || !Number.isFinite(value) ? '—' : nf.format(value);
@@ -8,12 +10,12 @@ export const angka = (value: number | null | undefined): string =>
 export const angka1 = (value: number | null | undefined): string =>
 	value == null || !Number.isFinite(value)
 		? '—'
-		: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 }).format(value);
+		: nf1.format(value);
 
 export const angka2 = (value: number | null | undefined): string =>
 	value == null || !Number.isFinite(value)
 		? '—'
-		: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(value);
+		: nf2.format(value);
 
 export const persen = (value: number | null | undefined): string => {
 	if (value == null || !Number.isFinite(value)) return '—';
@@ -229,9 +231,63 @@ export function lokasiTanpaInstansi(lokasi: string, instansi: string): string[] 
 
 const SINGKATAN_PROVINSI = new Set(['DKI', 'DI']);
 
-const SINGKATAN_JABATAN = new Set(['SDM', 'TI', 'IT', 'K3', 'PBJ', 'APBN', 'BMN', 'UPT', 'TNI', 'SAR']);
+const SINGKATAN_JABATAN = new Set([
+	'SDM',
+	'TI',
+	'IT',
+	'K3',
+	'PBJ',
+	'APBN',
+	'BMN',
+	'UPT',
+	'TNI',
+	'SAR',
+	'RSUP',
+	'RSUD',
+	'RS',
+	'RI',
+	'DKI',
+	'DI',
+	'EBTKE',
+	'BPKP',
+	'BPK',
+	'BKN',
+	'KPK',
+	'KPU',
+	'HAM'
+]);
 const ROMAWI = /^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)$/;
 const KATA_SAMBUNG = new Set(['dan', 'atau', 'di', 'ke', 'dari', 'pada', 'untuk', 'yang', 'serta']);
+
+/**
+ * Lokasi formasi arsip 2021/2024: buang pengulangan nama instansi, rapikan potongan
+ * baris PDF (mis. "Sakit Umum..." -> "Rumah Sakit Umum...", akhiran "dan" gantung),
+ * dan ubah huruf kapital semua ke Title Case.
+ */
+export function lokasiArsip(lokasi: string | null | undefined, instansi = ''): string {
+	if (!lokasi || lokasi.trim() === '-') return '';
+	const aliasInstansi = new Set([instansi.trim().toLowerCase()]);
+	if (instansi.toLowerCase().startsWith('kejaksaan')) aliasInstansi.add('kejaksaan republik indonesia');
+	if (instansi.toLowerCase().startsWith('mahkamah agung'))
+		aliasInstansi.add('mahkamah agung republik indonesia');
+
+	const mentah = lokasiTanpaInstansi(lokasi, instansi).filter(
+		(s) => !aliasInstansi.has(s.trim().toLowerCase())
+	);
+	const bersih: string[] = [];
+	for (let i = 0; i < mentah.length; i++) {
+		let s = mentah[i]
+			.replace(/^Sakit Umum\b/i, 'Rumah Sakit Umum')
+			.replace(/^Jenderal\b/i, 'Direktorat Jenderal')
+			.trim();
+		if (/\s+(?:dan|atau|serta)$/i.test(s)) {
+			if (bersih.length > 0) continue;
+			s = s.replace(/\s+(?:dan|atau|serta)$/i, '').trim();
+		}
+		if (s) bersih.push(judulJabatan(s));
+	}
+	return bersih.join(', ');
+}
 
 /**
  * Nama jabatan yang ditulis kapital semua di SSCASN (mis. “PENELAAH TEKNIS KEBIJAKAN”)
@@ -314,6 +370,9 @@ export const perluRentang = (f: {
 	estHigh: number | null;
 }): boolean =>
 	f.estRasio != null && f.estLow != null && f.estHigh != null && (f.kuota === 1 || f.estRasio >= RASIO_EKSTREM);
+
+export const rasioFormasi = (f: Parameters<typeof perluRentang>[0]): string =>
+	perluRentang(f) ? rasioRentang(f.estLow, f.estHigh, f.kuota) : rasio(f.estRasio);
 
 /** Kursi terisi 2024 di bawah ini → ambang SKD jadi tantangan utama, bukan jumlah pesaing. */
 export const AMBANG_FILL_RENDAH = 60;

@@ -3,7 +3,7 @@
 	import { navigating, page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { tanpaPenyempit } from '#lib/types';
-	import { motionPress, motionReveal, motionStagger } from '#lib/motion';
+	import { motionPress, motionStagger } from '#lib/motion';
 	import Autocomplete from '#lib/components/Autocomplete.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import MultiSelect from '#lib/components/MultiSelect.svelte';
@@ -210,36 +210,11 @@
 	<header class="mt-4 flex flex-wrap items-end justify-between gap-3">
 		<div class="min-w-0">
 			<h1 class="page-title">Cari formasi yang pas</h1>
-			<p class="page-intro mt-2 max-w-[65ch]">
-				{#if data.jurusanTerpilih}
-					{angka(data.hasil.total)} formasi buat jurusan <strong class="text-ink">{data.jurusanTerpilih.n}</strong>.
-				{:else}
-					{angka(data.hasil.total)} formasi.
-				{/if}
-			</p>
-		</div>
-		<div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-			<label for="sort" class="sr-only">Urutkan</label>
-			<select
-				id="sort"
-				class="select-field min-h-11 w-auto max-w-full appearance-auto px-2.5 py-2 text-sm"
-				value={sortAktif}
-				onchange={(event) => atur('sort', event.currentTarget.value)}
-			>
-				<option value="lolos">Peluang lolos tertinggi</option>
-				<option value="kuota">Kuota terbesar</option>
-				<option value="jarak">Jarak terdekat</option>
-			</select>
-			<ShareButton
-				title="Formasi CPNS 2026 — Radar CASN"
-				text={`Jelajahi ${angka(data.hasil.total)} formasi CPNS 2026 di Radar CASN.`}
-				kompak
-			/>
 		</div>
 	</header>
 
-	<section class="mt-5 rounded-card border border-line bg-cream p-3 sm:p-5" aria-label="Jurusan, lokasi, instansi, dan jabatan">
-		<div class="grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-4 xl:grid-cols-3">
+	<section class="mt-3 rounded-card border border-line bg-cream p-3 sm:p-5" aria-label="Jurusan, lokasi, instansi, dan jabatan">
+		<div class="grid grid-cols-2 gap-x-3 gap-y-2 sm:gap-x-4 sm:gap-y-4 xl:grid-cols-3">
 			<div class="col-span-2 min-w-0 sm:col-span-1">
 				<label for="cari-jurusan" class="field-label flex min-h-8 items-center">Jurusan kamu</label>
 				<Autocomplete
@@ -387,7 +362,27 @@
 
 	<div class="mt-6 min-w-0">
 
-			<h2 class="mb-3 text-xl font-extrabold leading-snug">Hasil formasi</h2>
+			<div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+				<h2 class="text-xl font-extrabold leading-snug">Hasil formasi</h2>
+		<div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+			<label for="sort" class="sr-only">Urutkan</label>
+			<select
+				id="sort"
+				class="select-field min-h-11 w-auto max-w-full appearance-auto px-2.5 py-2 text-sm"
+				value={sortAktif}
+				onchange={(event) => atur('sort', event.currentTarget.value)}
+			>
+				<option value="lolos">Pesaing lolos SKD tersedikit</option>
+				<option value="kuota">Kuota terbesar</option>
+				<option value="jarak">Jarak terdekat</option>
+			</select>
+			<ShareButton
+				title="Formasi CPNS 2026 — Radar CASN"
+				text={`Jelajahi ${angka(data.hasil.total)} formasi CPNS 2026 di Radar CASN.`}
+				kompak
+			/>
+		</div>
+			</div>
 			<div class="grid gap-2 sm:flex sm:flex-wrap sm:items-center">
 				<form
 					onsubmit={(event) => {
@@ -455,7 +450,7 @@
 			</div>
 
 			<p class="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-muted">
-				Zona &amp; peluang lolos adalah estimasi{data.rekap ? ` (data pelamar BKN per ${waktuWib(data.rekap.waktu)})` : ''}, bukan jaminan.
+				Zona dan jumlah pesaing adalah estimasi{data.rekap ? ` (data pelamar BKN per ${waktuWib(data.rekap.waktu)})` : ''}, bukan jaminan.
 				<a href="/tentang-data#estimasi" class="font-semibold text-brand-deep underline decoration-brand-line underline-offset-4 hover:decoration-current">Cara hitung</a>
 				{#if data.rekap?.hari != null && data.rekap.hari > HARI_REKAP_BASI}
 					<span class="mt-1 block text-ochre">Rekap BKN sudah {data.rekap.hari} hari lalu; pelamar sebenarnya kemungkinan lebih banyak.</span>
@@ -477,10 +472,10 @@
 					{#key `${data.queryString}|${data.hasil.page}`}
 						<div
 							class="mt-4 space-y-3 pb-4"
-							use:motionStagger={{ selector: '[data-motion-item]', y: 10, step: 0.04, duration: 0.32, amount: 0.02 }}
+							use:motionStagger={{ selector: '[data-motion-item]:nth-child(-n+2)', y: 10, step: 0.04, duration: 0.32, amount: 0.02 }}
 						>
 							{#each data.hasil.items as item (item.id)}
-								<div data-motion-item>
+								<div data-motion-item class="[content-visibility:auto] [contain-intrinsic-size:auto_310px]">
 									<FormasiCard {item} query={data.detailQuery} />
 								</div>
 							{/each}

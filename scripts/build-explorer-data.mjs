@@ -18,8 +18,9 @@
  *
  * Pemakaian: bun run sync:data   (dipanggil setelah sync-snapshot.mjs)
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { hitungTingkat } from './peluang-skd.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -408,6 +409,31 @@ function skdLulus(jabatan, jenis, instansi) {
 }
 
 const formasiRows = readCsv(join(cleanDir, 'formasi_2026_enriched.csv'));
+// Nomor CSV hanya dipakai untuk join snapshot; URL dan pilihan tersimpan memakai registri UUID.
+const registriPath = join(root, 'data', 'registri-id-2026.json');
+const registri = readJson(registriPath);
+const publikPerUuid = new Map(registri.map((uuid, i) => [uuid, i + 1]));
+const uuidValid = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+if (publikPerUuid.size !== registri.length || registri.some((uuid) => !uuidValid.test(uuid))) {
+	throw new Error('Registri ID publik tidak valid');
+}
+const identitas = (r) => JSON.stringify([r.instansi, r.nama_jabatan, r.lokasi_penempatan, r.jenis_formasi, r.kualifikasi_pendidikan].map((v) => v.trim()));
+const sumber = readCsv(join(casnDir, 'output', 'formasi_casn_nasional_2026.csv'),
+	(r) => [Number(r.no), { uuid: r.id, identitas: identitas(r) }]);
+const sumberPerNo = new Map(sumber);
+const publikPerNo = new Map();
+const uuidAktif = new Set();
+for (const r of formasiRows) {
+	const no = Number(r.no);
+	const raw = sumberPerNo.get(no);
+	if (!raw || !uuidValid.test(raw.uuid) || raw.identitas !== identitas(r) || uuidAktif.has(raw.uuid)) {
+		throw new Error(`UUID atau join CSV tidak cocok untuk formasi ${no}`);
+	}
+	uuidAktif.add(raw.uuid);
+	if (!publikPerUuid.has(raw.uuid)) publikPerUuid.set(raw.uuid, registri.push(raw.uuid));
+	publikPerNo.set(no, publikPerUuid.get(raw.uuid));
+}
+const tingkatSkd = hitungTingkat(readCsv(join(cleanDir, 'formasi_x_jenis_2024.csv')));
 const jurusanRows = readCsv(join(cleanDir, 'jurusan_x_formasi_2026.csv'), (r) => ({
 	no: r.no,
 	jurusan_2026: r.jurusan_2026,
@@ -802,6 +828,10 @@ const meta = {
 	atribusi: 'Data peta © OpenStreetMap contributors (ODbL)'
 };
 
+writeFileSync(registriPath + '.tmp', '[\n' + registri.map((id) => JSON.stringify(id)).join(',\n') + '\n]\n');
+renameSync(registriPath + '.tmp', registriPath);
+writeFileSync(join(outData, 'id-publik.json'), JSON.stringify(Object.fromEntries([...publikPerNo].filter(([no, id]) => no !== id))));
+writeFileSync(join(outData, 'tingkat-skd.json'), JSON.stringify(tingkatSkd));
 writeFileSync(join(outData, 'formasi.json'), JSON.stringify({ cols: COLS, rows }));
 writeFileSync(join(outData, 'formasi-detail.json'), JSON.stringify(details));
 writeFileSync(join(outData, 'jurusan-map.json'), JSON.stringify(jurusanMap));

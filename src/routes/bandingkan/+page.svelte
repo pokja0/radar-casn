@@ -15,7 +15,7 @@
 		provinsiJudul,
 		provinsiTambahan,
 		pesaingAngka,
-		rasio,
+		rasioFormasi,
 		rentangSkd,
 		rupiahRentang
 	} from '#lib/format';
@@ -313,7 +313,7 @@
 			hanyaUnduhan: true
 		},
 		{ label: 'Kuota', nilai: (item) => angka(item.formasi.kuota), skor: (item) => item.formasi.kuota, arah: 'tinggi' },
-		{ label: 'Proyeksi rasio', nilai: (item) => rasio(item.formasi.estRasio), skor: (item) => item.formasi.estRasio, arah: 'rendah' },
+		{ label: 'Estimasi rasio', nilai: (item) => rasioFormasi(item.formasi), skor: (item) => item.formasi.estRasio, arah: 'rendah' },
 		{ label: 'Pesaing lolos ambang/kursi', nilai: (item) => (item.formasi.pesaingLolos == null ? '—' : `≈ ${pesaingAngka(item.formasi.pesaingLolos)}`), skor: (item) => item.formasi.pesaingLolos ?? null, arah: 'rendah' },
 		{ label: 'SKD lulus akhir 2024', nilai: (item) => rentangSkd(item.formasi.skdMin, item.formasi.skdMax), rincian: (item) => (item.formasi.skdTingkat?.startsWith('kasar') ? 'acuan kasar' : ''), skor: (item) => item.formasi.skdMin, arah: 'rendah' },
 		{ label: 'Gaji', nilai: (item) => rupiahRentang(item.formasi.gajiMin, item.formasi.gajiMax), skor: (item) => item.formasi.gajiMax, arah: 'tinggi' },
@@ -450,7 +450,7 @@
 					Sorotan kuning menandai angka paling menguntungkan di tiap baris.
 				</p>
 			{/if}
-			<p class="lg:hidden">Geser tabel ke samping untuk melihat semua kolom.</p>
+			{#if data.items.length > 2}<p class="lg:hidden">Geser tabel ke samping untuk melihat semua kolom.</p>{/if}
 		</div>
 
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex (area tabel harus fokus agar bisa digeser dengan papan ketik) -->
@@ -475,7 +475,7 @@
 						</th>
 						{#each data.items as item (item.formasi.id)}
 							<th scope="col" class="min-w-0 border-b border-l border-line p-3 align-top sm:p-4">
-								<div class="flex items-start justify-between gap-1.5">
+								<div class="flex flex-col items-start justify-between gap-1.5 sm:flex-row">
 									<div class="min-w-0">
 										<a href="/formasi/{item.formasi.id}{detailSuffix}" class="text-base leading-snug font-bold text-ink [overflow-wrap:break-word] hover:text-brand-deep hover:underline">
 											{judulJabatan(item.formasi.jabatan)}
@@ -562,6 +562,16 @@
 		position: sticky;
 		inset-inline-start: 0;
 		z-index: 1;
+	}
+
+	@media (max-width: 39.99rem) {
+		.comparison-scroll { container-type: inline-size; }
+		.comparison-table {
+			--lebar-label: 4.75rem;
+			min-width: calc(var(--lebar-label) + (100cqw - var(--lebar-label)) / 2 * var(--jumlah-formasi));
+			overflow-wrap: anywhere;
+		}
+		th, td { padding: 0.5rem; }
 	}
 
 	@media (min-width: 40rem) {

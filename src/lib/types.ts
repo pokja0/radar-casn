@@ -66,7 +66,7 @@ export interface Formasi {
 	/** Peserta SKD per kursi jabatan ini secara nasional 2024. */
 	rasio24: number | null;
 	/**
-	 * Dihitung di server (bukan dari JSON): perkiraan porsi peserta yang lolos sampai akhir
+	 * Dihitung di server (bukan dari JSON): proporsi peserta yang lolos ambang SKD
 	 * berdasarkan 2024, dan pesaing yang diperkirakan lolos ambang per kursi.
 	 */
 	tingkatLolos?: number | null;

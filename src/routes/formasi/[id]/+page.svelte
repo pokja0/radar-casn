@@ -98,6 +98,20 @@
 			<span class="text-ink" aria-current="page">Detail</span>
 		</nav>
 
+		{#if data.tautanLama.length}
+			<details class="mt-3 rounded-control bg-ochre-soft px-3 text-sm">
+				<summary class="min-h-11 cursor-pointer py-3 font-semibold">Membuka tautan dari sebelum 7 Desember? Cek formasi asalnya</summary>
+				<ul class="divide-y divide-line pb-2">{#each data.tautanLama as lama (lama.id)}
+					<li>
+						<a class="block min-h-11 py-2.5 hover:underline" href={'/formasi/' + lama.id + (data.kembali ? '?' + data.kembali : '')}>
+							<strong class="block text-brand-deep">{judulJabatan(lama.jabatan)} ({labelJenis(lama.jenis)})</strong>
+							<span class="block text-muted">{lama.instansi}, {lokasiTanpaInstansi(lama.lokasi, lama.instansi).join(', ') || 'Penempatan instansi'}</span>
+						</a>
+					</li>
+				{/each}</ul>
+			</details>
+		{/if}
+
 		<div class="mt-5 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
 			<div class="min-w-0">
 				<h1 class="page-title max-w-4xl text-3xl font-black leading-tight wrap-break-word sm:text-5xl">
@@ -105,7 +119,7 @@
 				</h1>
 				<p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-base text-muted">
 					{#if data.instansi}
-						<a href="/formasi?instansi={data.instansi.slug}" class="-my-2.5 inline-block py-2.5 font-semibold text-ink underline decoration-line underline-offset-4 hover:text-brand-deep">
+						<a href="/instansi?instansi={data.instansi.slug}&formasi={f.id}" class="-my-2.5 inline-block py-2.5 font-semibold text-ink underline decoration-line underline-offset-4 hover:text-brand-deep">
 							{f.instansi}
 						</a>
 					{:else}
@@ -138,7 +152,7 @@
 		{#each [
 			{ label: 'Kuota', nilai: angka(f.kuota) },
 			{
-				label: 'Proyeksi rasio',
+				label: 'Estimasi rasio',
 				nilai: f.zona === 'belum' ? 'Belum ada' : pakaiRentang ? rasioRentang(f.estLow, f.estHigh, f.kuota) : rasio(f.estRasio)
 			},
 			{ label: 'Pesaing lolos ambang/kursi', nilai: f.pesaingLolos == null ? 'Belum ada' : `≈ ${pesaingAngka(f.pesaingLolos)}` },
@@ -274,9 +288,8 @@
 				{/if}
 				{#if f.pesaingLolos != null}
 					<p class="mt-3 max-w-[56ch] text-sm leading-relaxed text-ink">
-						<strong>Peluang lolos (estimasi):</strong> sekitar <strong>{pesaingAngka(f.pesaingLolos)}</strong> pesaing
+						Estimasi sekitar <strong>{pesaingAngka(f.pesaingLolos)}</strong> pesaing
 						lolos ambang SKD per kursi.
-						{#if f.estRasio != null && f.estRasio < 0.95}Pelamarnya lebih sedikit dari kursi, jadi penentunya ambang SKD.{:else if f.pesaingLolos < 1}Kalau kamu lolos ambang SKD, peluangmu besar.{/if}
 					</p>
 				{/if}
 				{#if f.kuota === 1 && !skdJadiTantangan}
@@ -289,7 +302,7 @@
 				{#if skdJadiTantangan}
 					<p class="mt-3 max-w-[56ch] rounded-control border border-ochre-line bg-ochre-soft px-3 py-2 text-sm leading-relaxed text-ink">
 						<strong>Tantangan utama: ambang SKD.</strong> Tahun 2024 hanya {persen(fillJabatan)} kursi jabatan ini
-						terisi karena banyak pelamar gagal ambang batas.
+						terisi. Siapkan skor SKD terbaikmu.
 					</p>
 				{/if}
 				<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted">

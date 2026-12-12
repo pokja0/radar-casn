@@ -33,7 +33,6 @@
 		if (!buka || semua || daftar) return;
 		gagal = false;
 		memuat = true;
-		gagal = false;
 		try {
 			const res = await fetch(`/formasi/${id}/jurusan`);
 			if (!res.ok) throw new Error(String(res.status));

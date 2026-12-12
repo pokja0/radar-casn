@@ -1,6 +1,16 @@
 import detailRaw from '#lib/data/formasi-detail.json';
 import type { Formasi, FormasiDetail } from '#lib/types';
-import { getFormasi, getJurusanFormasi } from './data';
+import { getFormasi, getJurusanFormasi, nomorSumber } from './data';
+
+import lamaRaw from '../../../data/tautan-sebelum-7-des.json';
+
+const lama = lamaRaw as Record<string, number[]>;
+export function tujuanTautanLama(id: number) {
+	return (lama[id] ?? []).flatMap((i) => {
+		const f = getFormasi(i);
+		return f ? [{ id: i, jabatan: f.jabatan, instansi: f.instansi, lokasi: f.lokasi, jenis: f.jenis }] : [];
+	});
+}
 
 const DETAIL = detailRaw as Record<string, FormasiDetail>;
 
@@ -15,7 +25,7 @@ export function getFormasiLengkap(id: number): FormasiLengkap | null {
 	if (!formasi) return null;
 	return {
 		formasi,
-		detail: DETAIL[String(id)] ?? {},
+		detail: DETAIL[String(nomorSumber(id))] ?? {},
 		jurusan: getJurusanFormasi(id)
 	};
 }

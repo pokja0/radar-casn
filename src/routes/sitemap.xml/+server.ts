@@ -16,6 +16,7 @@ export const GET = () => {
 		'/tentang-data',
 		'/tentang',
 		...INSTANSI.map((i) => `/formasi?instansi=${encodeURIComponent(i.slug)}`),
+		...INSTANSI.map((i) => `/instansi?instansi=${encodeURIComponent(i.slug)}`),
 		...idFormasi().map((id) => `/formasi/${id}`)
 	];
 	const isi = urls

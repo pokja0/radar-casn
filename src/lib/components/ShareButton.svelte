@@ -27,7 +27,15 @@
 		if (timer) clearTimeout(timer);
 	});
 
-	let tautan = $derived(url ?? page.url.href);
+	let tautan = $derived.by(() => {
+		const bagi = new URL(url ?? page.url.href, page.url.href);
+		if (bagi.searchParams.has('lat') || bagi.searchParams.has('lon')) {
+			bagi.searchParams.delete('lat');
+			bagi.searchParams.delete('lon');
+			if (!bagi.searchParams.has('wilayah') && bagi.searchParams.get('sort') === 'jarak') bagi.searchParams.delete('sort');
+		}
+		return bagi.href;
+	});
 
 	function kabari(teks: string) {
 		pesan = teks;

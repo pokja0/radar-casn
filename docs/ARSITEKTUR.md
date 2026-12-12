@@ -555,4 +555,22 @@ Aturan:
 - `/sitemap.xml` (server route) + `robots.txt`.
 - `skdTingkat` bisa `kasar-instansi`/`kasar-nasional` (selalu berlabel “acuan kasar”).
 - `tingkatLolos`, `tingkatLolosSumber`, `pesaingLolos` dihitung di `#lib/server/data.ts`
-  saat modul dimuat; `jurusanRingkas` + `jurusanTotal` ditambahkan per item halaman hasil; daftar lengkap lewat `GET /formasi/[id]/jurusan`.
+  saat modul dimuat dari `src/lib/data/tingkat-skd.json` (proporsi lolos ambang SKD 2024 per
+  jabatan → instansi → jalur, min. 20 peserta); `jurusanRingkas` + `jurusanTotal` ditambahkan per item halaman hasil; daftar lengkap lewat `GET /formasi/[id]/jurusan`.
+
+## Tambahan ronde 3 (12 Des 2026)
+
+- **Persaingan `/instansi` (`PersainganInstansi.svelte`):** memilih `?instansi=<slug>` menampilkan
+  profil persaingan 2026 (kursi, pelamar BKN, estimasi rasio & kisaran) serta riwayat SKD 2024 dan
+  2021 (peserta SKD, peserta per kursi, lolos ambang, median skor hadir). Parameter opsional `cari`
+  dan `formasi=<id>` memfilter formasi di instansi tersebut dan menampilkan riwayat SKD gabungan
+  jabatannya dari `src/lib/data/histori-jabatan.json` (termasuk pemetaan induk pemekaran kementerian
+  dan normalisasi awalan jenjang 2021 seperti `ASISTEN AHLI - DOSEN`). Canonical `/instansi?instansi=<slug>`
+  disertakan di `/sitemap.xml`.
+- **Peringkat `/fakta#peringkat` (`PeringkatFakta.svelte`):** menampilkan 5 besar instansi dengan
+  pelamar tercatat tertinggi & 5 besar formasi dengan estimasi pelamar tertinggi pada 2026, serta
+  tab arsip 2024/2021 untuk 5 besar peserta SKD terbanyak dan median SKD tertinggi (instansi &
+  formasi, minimal 20 skor hadir valid, dari `scripts/build-histori-skd.py` → `histori-skd.json`).
+- **ID publik stabil:** `data/registri-id-2026.json` menjaga pemetaan UUID formasi SSCASN ke ID
+  integer publik lewat `src/lib/data/id-publik.json`; `data/tautan-sebelum-7-des.json` memberi
+  tautan formasi asal untuk URL yang sempat dibagikan sebelum 7 Desember 2026.

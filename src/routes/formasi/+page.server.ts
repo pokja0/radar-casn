@@ -1,3 +1,4 @@
+import { konteksDaftar } from '#lib/filter-url';
 import { redirect } from '@sveltejs/kit';
 import {
 	META,
@@ -87,13 +88,6 @@ export const load = ({ url }: { url: URL }) => {
 	if (instansiTunggal) kanonik.set('instansi', instansiTunggal.slug);
 	if (q.jurusan) kanonik.set('jurusan', q.jurusan);
 
-	const detail = new URLSearchParams();
-	if (q.jurusan) detail.set('jurusan', q.jurusan);
-	if (q.wilayah) detail.set('wilayah', q.wilayah);
-	if (q.lat != null && q.lon != null) {
-		detail.set('lat', q.lat.toFixed(4));
-		detail.set('lon', q.lon.toFixed(4));
-	}
 
 	return {
 		hasil,
@@ -105,7 +99,7 @@ export const load = ({ url }: { url: URL }) => {
 		batasJurusan: opsi.jurusan,
 		q,
 		queryString: url.searchParams.toString(),
-		detailQuery: detail.toString(),
+		detailQuery: konteksDaftar(qp).toString(),
 		rekap: META.bayes
 			? { waktu: META.bayes.rilisTerakhir, hari: umurHari(META.bayes.rilisTerakhir) }
 			: null,

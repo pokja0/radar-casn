@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PeringkatFakta from '#lib/components/PeringkatFakta.svelte';
 	import BarFakta, { type BarBaris } from '#lib/components/BarFakta.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
@@ -71,6 +72,7 @@
 		{ id: 'histori', judul: 'Riwayat jabatan lebih bisa dipegang' },
 		{ id: 'kurang', judul: 'Yang ternyata nggak terlalu ngaruh' },
 		{ id: 'pesaing', judul: 'Pesaing aslimu lebih sedikit' },
+		{ id: 'peringkat', judul: 'Instansi dan formasi dengan pelamar dan skor tertinggi' },
 		{ id: 'riset', judul: 'Apa kata riset' },
 		{ id: 'cara-pakai', judul: 'Cara pakai temuan ini' }
 	];
@@ -132,7 +134,7 @@
 </header>
 
 <div class="container-page pt-8 sm:pt-10">
-	<div class="max-w-3xl">
+	<div class="max-w-3xl [&_p]:max-w-[65ch]">
 		<nav aria-label="Daftar isi" class="rounded-card bg-surface-2 p-4 sm:p-5">
 			<p class="text-sm font-bold text-ink">Isi halaman</p>
 			<ol class="mt-2 grid gap-x-6 sm:grid-cols-2">
@@ -166,18 +168,18 @@
 			</p>
 			<dl class="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-mint-line bg-mint-line">
 				<div class="bg-mint-soft p-4 sm:p-5">
-					<dt class="text-sm text-mint-ink">Kebutuhan 1 lebih sepi dari kebutuhan 2–9</dt>
+					<dt class="text-sm text-mint-ink">Kebutuhan 1 lebih sepi dari kebutuhan 2 sampai 9</dt>
 					<dd class="mt-1 text-2xl font-bold tabular-nums">{pct(s24['1_vs_2-9'].persenLebihSepi)}</dd>
-					<dd class="text-[12px] text-muted">kasus di 2024 · median {angka1(s24['1_vs_2-9'].medA)} vs {angka1(s24['1_vs_2-9'].medB)}</dd>
+					<dd class="text-[12px] text-muted">kasus di 2024, median {angka1(s24['1_vs_2-9'].medA)} vs {angka1(s24['1_vs_2-9'].medB)}</dd>
 					<dd class="mt-2 text-xl font-bold tabular-nums">{pct(s21['1_vs_2-9'].persenLebihSepi)}</dd>
-					<dd class="text-[12px] text-muted">kasus di 2021 · median {angka1(s21['1_vs_2-9'].medA)} vs {angka1(s21['1_vs_2-9'].medB)}</dd>
+					<dd class="text-[12px] text-muted">kasus di 2021, median {angka1(s21['1_vs_2-9'].medA)} vs {angka1(s21['1_vs_2-9'].medB)}</dd>
 				</div>
 				<div class="bg-mint-soft p-4 sm:p-5">
 					<dt class="text-sm text-mint-ink">Kebutuhan 1 lebih sepi dari kebutuhan 10+</dt>
 					<dd class="mt-1 text-2xl font-bold tabular-nums">{pct(s24['1_vs_10+'].persenLebihSepi)}</dd>
-					<dd class="text-[12px] text-muted">kasus di 2024 · median {angka1(s24['1_vs_10+'].medA)} vs {angka1(s24['1_vs_10+'].medB)}</dd>
+					<dd class="text-[12px] text-muted">kasus di 2024, median {angka1(s24['1_vs_10+'].medA)} vs {angka1(s24['1_vs_10+'].medB)}</dd>
 					<dd class="mt-2 text-xl font-bold tabular-nums">{pct(s21['1_vs_10+'].persenLebihSepi)}</dd>
-					<dd class="text-[12px] text-muted">kasus di 2021 · median {angka1(s21['1_vs_10+'].medA)} vs {angka1(s21['1_vs_10+'].medB)}</dd>
+					<dd class="text-[12px] text-muted">kasus di 2021, median {angka1(s21['1_vs_10+'].medA)} vs {angka1(s21['1_vs_10+'].medB)}</dd>
 				</div>
 			</dl>
 			<p class="mt-4 text-sm leading-relaxed text-muted">
@@ -198,17 +200,19 @@
 				</p>
 			</div>
 
-			<details class="mt-6 rounded-card border border-line bg-surface p-4 sm:p-5">
-				<summary class="-my-3 cursor-pointer py-3 text-sm font-bold text-ink">Kenapa grafik mentah 2021 dan 2024 kelihatan bertolak belakang?</summary>
-				<p class="mt-3 text-sm leading-relaxed text-muted">
-					Grafik di bawah mencampur semua instansi dan jabatan. Di 2021, formasi kebutuhan 1 orang terlihat paling
-					ramai, di 2024 justru termasuk paling sepi. Penyebabnya campuran instansi tiap tahun berbeda, bukan jumlah
-					kebutuhannya. Formasi kebutuhan 50+ di 2021 juga hanya {f.kuota2021[f.kuota2021.length - 1].formasi}, terlalu sedikit untuk
-					disimpulkan. Karena itu perbandingan setara di atas lebih bisa dipegang.
-				</p>
-				<div class="mt-5 grid gap-8 sm:grid-cols-2">
-					<BarFakta judul="Seleksi 2024 (mentah)" satuan="pelamar per kebutuhan (median)" baris={rasio24} format={satu} maks={maksRasio} />
-					<BarFakta judul="Seleksi 2021 (mentah)" satuan="pelamar per kebutuhan (median)" baris={rasio21} format={satu} maks={maksRasio} />
+			<details class="mt-6 rounded-card border border-line bg-surface px-4 py-1.5 sm:px-5">
+				<summary class="cursor-pointer py-2.5 text-sm font-bold text-ink">Kenapa grafik mentah 2021 dan 2024 kelihatan bertolak belakang?</summary>
+				<div class="pb-3">
+					<p class="mt-2 text-sm leading-relaxed text-muted">
+						Grafik di bawah mencampur semua instansi dan jabatan. Di 2021, formasi kebutuhan 1 orang terlihat paling
+						ramai, di 2024 justru termasuk paling sepi. Penyebabnya campuran instansi tiap tahun berbeda, bukan jumlah
+						kebutuhannya. Formasi kebutuhan 50+ di 2021 juga hanya {f.kuota2021[f.kuota2021.length - 1].formasi}, terlalu sedikit untuk
+						disimpulkan. Karena itu perbandingan setara di atas lebih bisa dipegang.
+					</p>
+					<div class="mt-5 grid gap-8 sm:grid-cols-2">
+						<BarFakta judul="Seleksi 2024 (mentah)" satuan="pelamar per kebutuhan (median)" baris={rasio24} format={satu} maks={maksRasio} />
+						<BarFakta judul="Seleksi 2021 (mentah)" satuan="pelamar per kebutuhan (median)" baris={rasio21} format={satu} maks={maksRasio} />
+					</div>
 				</div>
 			</details>
 		</section>
@@ -440,6 +444,8 @@
 		</section>
 
 		<!-- Riset -->
+		<PeringkatFakta {data} />
+
 		<section id="riset" class="mt-12 scroll-mt-24 sm:mt-14">
 			<h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Apa kata riset</h2>
 			<p class="mt-3 text-base leading-relaxed text-muted">

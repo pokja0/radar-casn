@@ -251,24 +251,16 @@
 						Angka utama adalah median. Rentang yang ditampilkan adalah <strong class="text-ink">interval 80%</strong>:
 						kira-kira 8 dari 10 hasil nyata diharapkan jatuh di dalamnya.
 					</p>
-					<h3 class="pt-2 text-lg font-bold text-ink">Peluang lolos (urutan default saat memilih jurusan)</h3>
+					<h3 class="pt-2 text-lg font-bold text-ink">Estimasi pesaing lolos SKD per kursi</h3>
 					<p class="max-w-[60ch]">
-						Rasio pelamar per kursi belum cerita soal ambang batas. Banyak pelamar di jabatan tertentu gugur di SKD,
-						jadi kursi 2024 tidak terisi penuh. Karena itu Radar CASN juga menghitung <strong class="text-ink">estimasi
-						pesaing yang lolos ambang per kursi</strong> = proyeksi pelamar per kursi × porsi pelamar yang ikut SKD
-						(±65%) × tingkat lolos 2024. Tingkat lolos = kursi terisi ÷ peserta SKD per kursi jabatan itu; bila kursinya
-						dulu penuh, angka itu cuma batas bawah sehingga dipakai acuan median (±{persen(data.tingkatLolosAcuan * 100)}).
-						Tanpa data jabatan dipakai data instansi, lalu acuan nasional.
-					</p>
-					<p class="max-w-[60ch]">
-						Urutan “peluang lolos” mengasumsikan kamu lolos ambang SKD. Persiapan SKD tetap kuncinya, ya. Ini estimasi,
-						bukan angka resmi BKN, dan model zona di bawah tidak berubah.
+						Urutan ini menempatkan lebih dulu formasi dengan estimasi pesaing lolos ambang paling sedikit per kursi.
+						Rasio pelamar dikalikan porsi peserta tahap SKD (65%) dan proporsi peserta SKD 2024 yang lolos ambang pada jalur yang sama.
+						Kami memakai kelompok jabatan dengan minimal 20 peserta, lalu instansi, lalu kelompok nasional pada jalur tersebut.
 					</p>
 					<h3 class="pt-2 text-lg font-bold text-ink">Zona persaingan</h3>
 					<p class="max-w-[60ch]">
-						Zona dihitung <strong class="text-ink">per formasi</strong> dari proyeksi pelamar per kursi saat
-						pendaftaran ditutup. Tren kuota instansi (naik/turun dibanding 2024) ditampilkan terpisah, karena
-						kuota yang naik belum tentu berarti pesaingnya sedikit.
+						Zona dihitung <strong class="text-ink">per formasi</strong> dari estimasi pelamar per kursi saat
+						pendaftaran ditutup.
 					</p>
 					<ul class="divide-y divide-line border-y border-line">
 						{#each zona as z (z.label)}
@@ -281,7 +273,7 @@
 					<p class="max-w-[60ch]">
 						Sebagai gambaran, {AMBANG_ZONA.longgar} pelamar per kursi kira-kira setara 6 sampai 7 peserta SKD per kursi.
 						Zona “pesaing sedikit” tetap menuntut kamu lolos ambang batas dan masuk peringkat 3× kuota. Karena sebagian besar
-						formasi masuk zona “pesaing sedikit”, kartu formasi juga diberi tanda <strong class="text-ink">“Tantangan utama: ambang SKD”</strong>
+						formasi masuk zona “pesaing sedikit”, halaman detail formasi juga menampilkan catatan <strong class="text-ink">“Tantangan utama: ambang SKD”</strong>
 						bila tahun 2024 jabatan itu hanya mengisi kurang dari 60% kursinya padahal pesertanya cukup. Formasi 1 kursi atau rasio ≥ 1 : 100 ditampilkan
 						dengan kisarannya.
 					</p>
@@ -294,7 +286,7 @@
 							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Rekap dipakai</dt><dd class="font-semibold">{bayes.jumlahRilis}</dd></div>
 							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Pelamar saat itu</dt><dd class="font-semibold">{angka(bayes.pelamarTerakhir)}</dd></div>
 							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Proyeksi saat tutup</dt><dd class="font-semibold">≈ {angkaEstimasi(bayes.proyeksiTotal)}</dd></div>
-							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Interval 80%</dt><dd class="font-semibold">{angkaEstimasi(bayes.proyeksiTotalLow)}–{angkaEstimasi(bayes.proyeksiTotalHigh)}</dd></div>
+							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Interval 80%</dt><dd class="font-semibold">{angkaEstimasi(bayes.proyeksiTotalLow)} sampai {angkaEstimasi(bayes.proyeksiTotalHigh)}</dd></div>
 							<div class="flex justify-between gap-2 py-2"><dt class="text-muted">Prior model histori</dt><dd class="font-semibold">≈ {angkaEstimasi(bayes.totalPriorPelamar)}</dd></div>
 						</dl>
 						<p class="mt-3 text-sm leading-relaxed text-muted">
@@ -327,13 +319,13 @@
 				{/each}
 			</dl>
 			<p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-muted">
-				Galat model histori per formasi masih besar (rentang 70% aslinya rata-rata selebar 5×), karena itu
-				label lama “keyakinan tinggi” kami ganti menjadi <strong class="text-ink">dasar data</strong>: kuat, sedang,
-				atau tipis. Uji Bayesian di atas masih jangka pendek (beberapa hari ke depan); proyeksi ke hari penutupan
+				Galat model histori per formasi masih cukup lebar (rentang 70% aslinya rata-rata selebar 5×), sehingga
+				formasi 1 kursi atau rasio tinggi selalu ditampilkan dalam bentuk <strong class="text-ink">kisaran 80%</strong>,
+				bukan satu angka tunggal. Uji Bayesian di atas masih jangka pendek (beberapa hari ke depan); proyeksi ke hari penutupan
 				lebih tidak pasti, makanya intervalnya lebih lebar. Koreksi GAM di level formasi juga baru diuji pada data
 				2024: ia membantu rata-rata, tetapi bisa salah besar untuk formasi niche, sehingga bobotnya kecil dan
 				dibatasi guardrail. Parameter model histori: elastisitas kuota
-				β = {data.kalibrasi.beta_kuota_elasticity ?? '—'}, suplai regional γ = {data.kalibrasi.gamma_regional_supply ?? '—'}.
+				β = {data.kalibrasi.beta_kuota_elasticity ?? 'tidak ada'}, suplai regional γ = {data.kalibrasi.gamma_regional_supply ?? 'tidak ada'}.
 			</p>
 
 			<p class="mt-5 max-w-[56ch] text-sm leading-relaxed text-muted">
